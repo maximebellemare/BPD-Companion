@@ -51,22 +51,30 @@ def collect():
     if result['status']!='completed':return
     source = {e['id']:e for e in json.loads((W/'source.json').read_text())}
     drafts = json.loads((W/'drafts.json').read_text()); mapping = json.loads((W/'review-mapping.json').read_text()); pending=set(mapping); issues=[]
-    for line in batch.req('GET','/files/'+result['output_file_id']+'/content',raw=True).splitlines():
+    output=batch.req('GET','/files/'+result['output_file_id']+'/content',raw=True)
+    (W/'review-output.jsonl').write_bytes(output)
+    usage={'prompt_tokens':0,'completion_tokens':0}; corrected=0
+    for line in output.splitlines():
         x=json.loads(line); custom=x['custom_id']; lang=custom.rsplit('-',1)[0]; ids=mapping[custom]
         try:
-            choice=x['response']['body']['choices'][0]
+            body=x['response']['body']; choice=body['choices'][0]
+            for k in usage: usage[k]+=body.get('usage',{}).get(k,0)
             if choice['finish_reason']!='stop':raise ValueError('incomplete review')
-            seen=set()
+            seen=set(); validated={}
             for fix in json.loads(choice['message']['content'])['corrections']:
                 i=fix['index'];value=fix['text']
                 if type(i)!=int or not 0<=i<len(ids) or i in seen:raise ValueError('invalid correction index')
                 seen.add(i); key=ids[i]
                 if not isinstance(value,str) or not value.strip() or batch.placeholders(value)!=batch.placeholders(source[key]['source']):raise ValueError('placeholder or text mismatch')
-                drafts[lang][key]=value
+                validated[key]=value
+            drafts[lang].update(validated); corrected+=len(validated)
             pending.remove(custom)
         except Exception as e:issues.append({'request':custom,'error':str(e)})
     if pending:issues.append({'pending':sorted(pending)})
     batch.dump(W/'review-issues.json',issues)
+    batch.dump(W/'review-report.json',{'requests':len(mapping),'validated_requests':len(mapping)-len(pending),'corrected_entries':corrected,'usage':usage,'issues':len(issues)})
+    batch.dump(W/'review-progress.json',drafts)
+    print('Validated review requests:',len(mapping)-len(pending),'corrected entries:',corrected,'unresolved requests:',len(pending))
     if issues:raise ValueError('Repair review issues before materialization')
     batch.dump(W/'machine-reviewed.json',drafts); print('Machine review complete. Professional linguistic, safety and device QA still required.')
 if __name__=='__main__':

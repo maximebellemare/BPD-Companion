@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { localizedText } from '@/lib/i18n/staticText';
+import { i18n } from '@/lib/i18n';
 
 export type CrisisResource = {
   id: string;
@@ -179,13 +180,13 @@ export function getCrisisResources(region: CrisisResourceRegion = getDetectedReg
   return region === 'UNKNOWN' ? [directory, ...localized] : [...localized, directory];
 }
 
-export function getPrimaryCrisisResourceText(region: CrisisResourceRegion = getDetectedRegion()): string {
+// A device language is not an actual country. Default AI guidance to the directory;
+// only use a regional number when the caller supplies a verified current country.
+export function getPrimaryCrisisResourceText(region: CrisisResourceRegion = 'UNKNOWN'): string {
   const resource = getCrisisResources(region)[0];
   if (resource.webUrl) return `${resource.label}: ${resource.webUrl}. ${resource.description}`;
-  if (resource.phone || resource.sms) {
-    return `${resource.label}: ${getResourceContactText(resource)}. ${resource.description}. If you are in immediate danger, call your local emergency number now.`;
-  }
-  return `${resource.label}: ${resource.actionLabel}. ${resource.description}. If you are in immediate danger, call your local emergency number now.`;
+  const immediateDanger = i18n.t('safety:banner.immediateDanger');
+  return `${resource.label}: ${getResourceContactText(resource)}. ${resource.description}. ${immediateDanger}`;
 }
 
 export function getResourceContactText(resource: CrisisResource): string {

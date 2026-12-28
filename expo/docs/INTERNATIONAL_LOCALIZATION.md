@@ -16,3 +16,12 @@ Baseline: 1.1.19; separate `international-localization` branch. Existing account
 
 ## No perfect-translation claim
 Machine translation and structural checks cannot guarantee clinical accuracy, safety, or native phrasing. A fluent reviewer must approve safety-critical content; run QA and track regressions. The old Spanish lesson implementation uses repetitive generated summaries rather than a faithful translation of every section. Replace Spanish lesson text with full source-faithful translations before launch.
+
+## Translation checkpoint (2026-12-28)
+- 8,872 extracted source entries (including static candidates, pre-existing bilingual variants, and safety phrase candidates); 28 non-English drafts; 248,416 source/locale pairs, no missing or structurally invalid entries.
+- Identifier-locked repair batches have completed. A separate fresh-context machine review was submitted; see review report and validated correction catalogs after retrieval.
+- Catalogs use lazy per-locale resource loading and compact static IDs. Production remains gated to English.
+- Unresolved source audit: 155 dynamic expressions require classification/wiring; 62 conditional/nested template entries (some overlap) need locale-safe handling, including pluralization. The static candidate count is not a count of distinct lessons or confirmed UI strings.
+- Generated safety phrase candidates are **not enabled** until bilingual safety testing. Review emergency guidance in each market, and test direct links and appropriate responses. A device language alone does not establish a user's actual country.
+- The existing en-US metadata is stale (includes an optional-free-core claim); reconcile it with the actual current paywall and subscription offer before translating it for store listings.
+- Before a release: reconcile every remaining expression, run native reviewer checks, RTL and truncation checks, test paywall/store offer eligibility, validate localized App Store / Play metadata and screenshots, and confirm install attribution does not transmit health data.

@@ -10,6 +10,7 @@ export function localizedText(english: string, spanish: string): string {
 
 export function localizedArray(english: string[], spanish: string[]): string[] {
   const lang = normalizeLanguageTag(i18n.language) ?? 'en';
+  if (lang === 'en') return english;
   if (lang === 'es' && !staticTranslations.es) return spanish;
   return english.map((value, index) => localizedText(value, spanish[index] ?? value));
 }

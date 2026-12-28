@@ -1,4 +1,6 @@
 import { generateText } from '@rork-ai/toolkit-sdk';
+import { getAiLanguageInstruction, i18n } from '@/lib/i18n';
+import { normalizeLanguageTag } from '@/lib/i18n/languages';
 import { AIJournalMode, AI_JOURNAL_MODE_CONFIG, AIJournalMessage, AIJournalSessionSummary } from '@/types/journalDaily';
 import { SmartJournalEntry } from '@/types/journalEntry';
 import {
@@ -16,6 +18,7 @@ export async function generateAIJournalResponse(
   console.log('[AIJournalCoach] Generating response for mode:', mode, 'messages:', messages.length);
 
   const config = AI_JOURNAL_MODE_CONFIG[mode];
+  const languageInstruction = getAiLanguageInstruction(normalizeLanguageTag(i18n.language) ?? 'en') ?? '';
 
   const recentContext = recentEntries.slice(0, 3).map(e => {
     const emotions = e.emotions.map(em => em.label).join(', ');
@@ -24,6 +27,7 @@ export async function generateAIJournalResponse(
   }).join('\n');
 
   const systemMessage = `You are a compassionate, intelligent journaling guide for someone managing BPD (Borderline Personality Disorder).
+${languageInstruction}
 
 Mode: ${config.label}
 Context: ${config.systemContext}
@@ -101,6 +105,7 @@ export async function generateSessionSummary(
 ): Promise<AIJournalSessionSummary> {
   console.log('[AIJournalCoach] Generating session summary from', messages.length, 'messages');
 
+  const languageInstruction = getAiLanguageInstruction(normalizeLanguageTag(i18n.language) ?? 'en') ?? '';
   const conversation = messages.map(m => `${m.role}: ${m.content}`).join('\n');
 
   try {
@@ -108,7 +113,7 @@ export async function generateSessionSummary(
       messages: [
         {
           role: 'user',
-          content: `Summarize this journaling session concisely. Extract:
+          content: `Summarize this journaling session concisely. ${languageInstruction} Keep the exact uppercase field prefixes below and the sentinel "none identified" unchanged; translate the human-readable values only. Extract:
 1. Main trigger (if any)
 2. Core emotion
 3. Key interpretation the person made

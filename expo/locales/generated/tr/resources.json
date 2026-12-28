@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Özel hesap",
+      "heroText": "Duygusal kalıpları anlayın, dürtüsel tepkileri duraklatın ve düzenleme becerilerini uygulayın.",
+      "featurePatternsTitle": "Kalıplarınızı anlayın",
+      "featurePatternsBody": "Duyguları, tetikleyicileri, korkuları, dürtüleri ve sonuçları takip edin",
+      "featurePauseTitle": "Tepki vermeden önce duraklayın",
+      "featurePauseBody": "Zor anlarda Companion, Gönderme ve sakinleştirici araçları kullanın.",
+      "createAccount": "Hesap oluştur",
+      "haveAccount": "Zaten bir hesabım var"
+    },
+    "signIn": {
+      "title": "Tekrar hoş geldiniz",
+      "subtitle": "Companion’unuz, araçlarınız ve kaydedilmiş duygusal haritanızla devam edin.",
+      "missing": "Lütfen e-posta adresinizi ve parolanızı girin.",
+      "invalidEmail": "Lütfen geçerli bir e-posta girin.",
+      "failed": "Giriş başarısız oldu",
+      "forgot": "Parolanızı mı unuttunuz?",
+      "submit": "Giriş yap",
+      "switchPrefix": "Yeni misiniz?",
+      "switchAction": "Hesap oluşturun"
+    },
+    "signUp": {
+      "title": "Hesabınızı oluşturun",
+      "subtitle": "Kalıplarınızı anlamak, duyguları düzenlemek, ilişkileri iyileştirmek ve tepki vermeden önce duraklamanıza yardımcı olan beceriler geliştirmek için özel bir alan oluşturun.",
+      "displayName": "Adınız",
+      "displayNamePlaceholder": "Size nasıl hitap edelim?",
+      "passwordPlaceholder": "En az 6 karakter",
+      "termsPrefix": "Hesap oluşturarak şunları kabul etmiş olursunuz:",
+      "termsMiddle": "ve",
+      "submit": "Hesap oluştur",
+      "switchPrefix": "Zaten bir hesabınız var mı?",
+      "switchAction": "Giriş yap",
+      "validationName": "Lütfen adınızı girin.",
+      "validationEmail": "Lütfen geçerli bir e-posta girin.",
+      "validationPassword": "Parola en az 6 karakter olmalıdır.",
+      "errors": {
+        "duplicate": "Bu e-posta için zaten bir hesap var. Bunun yerine giriş yapmayı deneyin.",
+        "rateLimit": "Çok fazla kayıt denemesi yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+        "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+        "weakPassword": "Lütfen en az 6 karakterden oluşan daha güçlü bir parola seçin.",
+        "network": "Bağlantı sorunu. Lütfen tekrar deneyin.",
+        "missingConfig": "Hesap oluşturma geçici olarak kullanılamıyor. Lütfen kısa süre sonra tekrar deneyin.",
+        "unknown": "Kayıt tamamlanmadı. Lütfen tekrar deneyin."
+      }
+    },
+    "forgot": {
+      "title": "Parolayı sıfırla",
+      "subtitle": "Hesap e-postanızı girin; size güvenli bir sıfırlama bağlantısı göndereceğiz.",
+      "invalidEmail": "Hesabınıza ait e-posta adresini girin.",
+      "success": "Parola sıfırlama talimatları {{email}} adresine gönderildi.",
+      "alertTitle": "E-postanızı kontrol edin",
+      "failed": "Sıfırlama talimatları gönderilemedi.",
+      "submit": "Sıfırlama bağlantısını gönder",
+      "backToSignIn": "Girişe geri dön"
+    }
+  },
+  "common": {
+    "language": "Dil",
+    "english": "İngilizce",
+    "spanish": "Español",
+    "back": "Geri",
+    "continue": "Devam",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor",
+    "cancel": "İptal",
+    "tryAgain": "Tekrar dene",
+    "loading": "Yükleniyor...",
+    "email": "E-posta",
+    "password": "Parola",
+    "name": "Ad",
+    "privacyPolicy": "Gizlilik Politikası",
+    "termsOfService": "Hizmet Şartları",
+    "notTherapy": "BPD Companion eğitim amaçlı bir destektir; tıbbi tavsiye, kriz desteği ya da terapinin yerine geçmez."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Ne olduğunu, ne hissettiğinizi ve ardından genelde ne olduğunu anlamak için sakin bir alan.",
+    "cardTitle": "Şu anda neler oluyor?",
+    "placeholderWithMic": "Birkaç kelime yazın ya da mikrofonu kullanın. Göndermeden önce düzenleyebilirsiniz.",
+    "placeholder": "Birkaç kelime yazın. Göndermeden önce düzenleyebilirsiniz.",
+    "talkItThrough": "Konuşup açılın",
+    "gps": "Duygusal GPS",
+    "learning": "Sizin hakkınızda öğrendiklerim",
+    "emptyMemory": "Kontrol ettikçe ve üzerinde düşündükçe kalıplarınızı öğreneceğim.",
+    "pauseKicker": "Göndermeden önce duraklayın",
+    "pauseBody": "Mesajı önce yapıştırın. Companion tonunu, kalıpları ve daha sakin bir sürümü kontrol etmenize yardımcı olacak.",
+    "recent": "Son konuşmalar",
+    "conversation": "Konuşma",
+    "continueConversation": "Kaldığınız yerden devam edin",
+    "quickPrompts": "Hızlı yönlendirmeler",
+    "startVoice": "Sesli girişi başlat",
+    "stopVoice": "Sesli girişi durdur",
+    "promptOverwhelmed": "Kendimi bunalmış hissediyorum",
+    "promptRejected": "Reddedilmiş hissediyorum",
+    "promptReact": "Mesaj atmak/tepki vermek istiyorum",
+    "promptCalm": "Sakinleşmeme yardımcı olun",
+    "promptMessages": {
+      "overwhelmed": "Kendimi bunalmış hissediyorum. Bunu neyin tetiklediğini ve bedenimin neye ihtiyaç duyduğunu anlamama yardımcı olun.",
+      "rejected": "Reddedilmiş hissediyorum. Olanı, zihnimin bunun ne anlama geldiğini söylediğinden ayırmama yardımcı olun.",
+      "react": "Mesaj atmak ya da dürtüsel tepki vermek istiyorum. Olanı, ne hissettiğimi ve genelde sonra ne yaptığımı adlandırmama yardımcı olun.",
+      "calm": "Önce sakinleşmeme yardımcı olun, sonra bunun yoğunlaşmasından hemen önce ne olduğunu adlandırmama yardımcı olun."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Yaygın tetikleyici: {{value}}",
+      "recentEmotion": "Son duygu: {{value}}",
+      "recurringLoop": "Tekrarlayan döngü: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Son zamanlarda {{emotion}} hissettiğinizi hatırlıyorum. Bugün bununla bağlantılı mı geliyor, yoksa bu farklı bir duygu mu?"
+    },
+    "greetingFallback": "Merhaba. Hangi konuyu konuşmak sizin için en önemli?",
+    "greetingWithName": "Merhaba {{name}}. {{question}}",
+    "aiLanguageInstruction": "Dil tercihi: varsayılan olarak nötr Latin Amerika İspanyolcasında yanıt verin. Kullanıcının metnini değiştirmeden koruyun. Önceki konuşma geçmişini otomatik olarak çevirmeyin. İç uygulama bağlamı İngilizce olsa bile, kullanıcı açıkça başka bir dil istemedikçe İspanyolca devam edin. Tüm kriz ve güvenlik davranışlarını değiştirmeden koruyun.",
+    "chat": {
+      "thinking": "Companion düşünüyor...",
+      "saveInsight": "⭐ İçgörüyü Kaydet",
+      "savedInsight": "İçgörü, İçgörüler’e kaydedildi",
+      "saveInsightHint": "Bu konuşma içgörüsünü kaydedin; böylece daha sonra İçgörüler bölümünde görünsün.",
+      "feedback": "Bu yararlı mıydı?",
+      "emptyTitle": "En acil hissettiren şeyle başlayın",
+      "emptySubtitle": "Yakın zamandaki kontrol noktalarınızı, tetikleyicilerinizi ve hedeflerinizi kullanarak yavaşlamanıza, düşünmenize ya da tepki vermeden önce duraklamanıza yardımcı olabilirim.",
+      "orStartWith": "veya şununla başlayın",
+      "newConversation": "Yeni konuşma",
+      "deleteConversation": "Konuşmayı sil",
+      "chooseSupportStyle": "Destek stilini seçin",
+      "autoDetect": "Otomatik algıla",
+      "memoryActive": "Hafıza etkin",
+      "safetyTitle": "Acil destek faydalı olabilir",
+      "safetyText": "Kendinize ya da başka birine zarar verebileceğinizi düşünüyorsanız, şimdi yerel acil servislere veya bir kriz hattına başvurun.",
+      "inputPlaceholder": "Aklınızdan geçenleri paylaşın...",
+      "privateHelper": "Buradaki her şey gizlidir ve destekleyicidir",
+      "voiceStart": "Sesli girişi başlat",
+      "voiceStop": "Sesli girişi durdur",
+      "quickActions": {
+        "Ground me": "Beni toprakla",
+        "Show coping tools": "Baş etme araçlarını göster",
+        "Journal this": "Bunu günlüğe yaz",
+        "Help me rewrite a message": "Bir mesajı yeniden yazmama yardım et",
+        "Don't Send It": "Gönderme",
+        "Slow this down": "Bunu yavaşlat",
+        "Safety mode": "Güvenlik modu",
+        "Reflection": "Yansıtma",
+        "What pattern do you see?": "Hangi örüntüyü görüyorsun?",
+        "Help me respond securely": "Güvenli bir şekilde yanıt vermeme yardım et"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Bunu biraz yavaşlatmam gerekiyor. Adım adım, küçük küçük gidebilir miyiz?",
+        "Reflection": "Şu anda ne hissettiğime odaklanmak istiyorum. Bunu keşfetmeme yardım eder misin?",
+        "What pattern do you see?": "Hakkımda bildiklerine dayanarak, burada hangi örüntüleri fark ediyorsun?",
+        "Help me respond securely": "Bir tepkisellikten değil, güven duygusundan gelen bir yanıt oluşturmama yardım et."
+      },
+      "contextLabels": {
+        "topic": "Konu: {{value}}",
+        "sharing": "Paylaştığım şey: {{value}}",
+        "noted": "Yoldaşın not ettiği: {{value}}",
+        "prefill": "Yoldaş sohbetinden:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Ne oldu?",
+        "factsPrompt": "Olanların gerçekleriyle başlamama yardım et.",
+        "emotionLabel": "Duyguyu adlandır",
+        "emotionPrompt": "Şu anda en güçlü duyguyu adlandırmama yardım et.",
+        "urgeLabel": "Ne yapmak istiyorum?",
+        "urgePrompt": "Beni bir sonraki adımda ne yapmaya iten şeyi adlandırmama yardım et.",
+        "bodyFirstLabel": "Önce bedenimi sakinleştir",
+        "bodyFirstPrompt": "Ne söyleyeceğime ya da yapacağıma karar vermeden önce bedenimi sakinleştirmeme yardım et.",
+        "beforeAngerLabel": "İlk ne oldu?",
+        "beforeAngerPrompt": "Öfkenin hemen öncesinde ne olduğunu belirlememe yardım et.",
+        "waitLabel": "Ne fark ettim?",
+        "waitPrompt": "Duygu güçlenmeden önce fark ettiğim somut şeyi adlandırmama yardım et.",
+        "emptyTypeLabel": "Ne tür bir boşluk?",
+        "emptyTypePrompt": "Bunun hissiz, yalnız, kopuk, sıkılmış ya da umutsuz gibi mi hissettirdiğini anlamama yardım et.",
+        "whenStartedLabel": "Ne zaman başladı?",
+        "whenStartedPrompt": "Bu duygunun ne zaman başladığını belirlememe yardım et.",
+        "rewriteLabel": "Yeniden yazmama yardım et",
+        "rewritePrompt": "Söylemek istediğimi daha sakin ve daha net bir şekilde yeniden yazmama yardım et.",
+        "patternLabel": "Genelde ne olur?",
+        "patternPrompt": "Bu başladığında genelde ne olduğunu adlandırmama yardım et."
+      },
+      "starterChips": [
+        [
+          "Terk edilmiş hissediyorum",
+          "Terk edilmiş hissediyorum. Yavaşlamama ve bunun içimde neyi harekete geçirdiğini anlamama yardım et."
+        ],
+        [
+          "Onlara tekrar mesaj atmak istiyorum",
+          "Onlara tekrar mesaj atmak istiyorum. Ne olduğunu, ne hissettiğimi ve genelde sonra ne yaptığımı adlandırmama yardım et."
+        ],
+        [
+          "Boş hissediyorum",
+          "Kendimi boş ve kopuk hissediyorum. Benimle kal ve neler oluyor olabileceğini adlandırmama yardım et."
+        ],
+        [
+          "Pişman olacağım bir şey söyleyebilirim",
+          "Öfkeliyim ve pişman olacağım bir şey söyleyebilirim. Öfkenin hemen öncesinde ne olduğunu belirlememe yardım et."
+        ],
+        [
+          "Bu tetikleyiciyi anlamama yardım et",
+          "Bu tetikleyicinin izini sürmeme yardım et: ne oldu, benim için ne anlama geldi, hangi korku ortaya çıktı ve sonra hangi dürtü geldi."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 Mart 2026",
+      "title": "Gizlilik Politikası",
+      "heroTitle": "Gizliliğiniz Önemlidir",
+      "heroDescription": "{{brand}}, duygusal güvenliğinizi ve veri gizliliğinizi merkezine alacak şekilde tasarlanmıştır. Size anlamlı bir deneyim sunmak için yalnızca gerekli olan bilgileri topluyoruz.",
+      "lastUpdatedLabel": "Son güncelleme: {{date}}",
+      "sections": [
+        {
+          "title": "Topladıklarımız",
+          "body": [
+            "Gönüllü olarak sağladığınız bilgileri toplarız, bunlar arasında şunlar vardır:",
+            "Açıkça paylaşmadıkça, gerçek adınızı, telefon kişi listenizi, konumunuzu veya bu uygulama dışındaki herhangi bir veriyi toplamayız."
+          ],
+          "bullets": [
+            "Günlük girdileri ve check-in verileri",
+            "Duygusal durum ve ruh hâli bilgileri",
+            "Mesaj taslakları ve iletişim örüntüleri",
+            "Profil tercihleri ve ayarlar",
+            "Anonim kullanım analitiği"
+          ]
+        },
+        {
+          "title": "Verilerinizi Nasıl Koruyoruz",
+          "body": [
+            "Tüm kişisel veriler varsayılan olarak cihazınızda yerel olarak saklanır. Bulut eşitleme etkinleştirilirse, veriler aktarım sırasında ve depolanırken şifrelenir."
+          ],
+          "bullets": [
+            "Eşitlenen veriler için uçtan uca şifreleme",
+            "Üçüncü taraf reklamcılık veya veri satışı yoktur",
+            "Uygulamaya erişim için isteğe bağlı biyometrik kilit",
+            "Varsayılan olarak anonim topluluk paylaşımı"
+          ]
+        },
+        {
+          "title": "Yapay Zekâ İşleme",
+          "body": [
+            "Yapay zekâ destekli özellikleri (yoldaş sohbeti, mesaj analizi, içgörüler) kullandığınızda, yanıt oluşturmak için girdiniz yapay zekâ sistemlerimiz tarafından işlenir."
+          ],
+          "bullets": [
+            "Yapay zekâ sohbetleri modelleri eğitmek için kullanılmaz",
+            "İşleme, şifreli bağlantılarla güvenli şekilde yapılır",
+            "Yapay zekâ sohbet geçmişini istediğiniz zaman silebilirsiniz",
+            "Yapay zekâ hafızası profil ayarlarınızdan temizlenebilir"
+          ]
+        },
+        {
+          "title": "Veri Silme",
+          "body": [
+            "Verilerinizi istediğiniz zaman silme hakkınız vardır. Şunları yapabilirsiniz:",
+            "Tam veri silme işlemi, uygulamanın Ayarlar bölümünden veya destekle iletişime geçerek talep edilebilir. Silme işlemi 30 gün içinde tamamlanır."
+          ],
+          "bullets": [
+            "Tek tek girdileri silin (günlükler, mesajlar vb.)",
+            "Yapay zekâ yoldaş belleğini temizle",
+            "Hesabınızın ve tüm verilerinizin silinmesini talep edin",
+            "Verilerinizi silmeden önce dışa aktarın"
+          ]
+        },
+        {
+          "title": "Bize Ulaşın",
+          "body": [
+            "Bu gizlilik politikası veya verileriniz hakkında sorularınız varsa, lütfen bize ulaşın:",
+            "Tüm gizlilik sorularına 48 saat içinde yanıt vermeyi amaçlıyoruz."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-posta",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "{{brand}}’ı kullanarak, bu politika doğrultusunda bilgilerin toplanmasını ve kullanılmasını kabul etmiş olursunuz. Bu politikayı zaman zaman güncelleyebiliriz ve önemli değişiklikler hakkında sizi bilgilendiririz."
+    },
+    "terms": {
+      "lastUpdated": "14 Mart 2026",
+      "title": "Kullanım Şartları",
+      "heroDescription": "Lütfen bu şartları dikkatle okuyun. {{brand}}’ı kullanarak bu şartlara bağlı olmayı kabul etmiş olursunuz.",
+      "effectiveLabel": "Yürürlük tarihi: {{date}}",
+      "sections": [
+        {
+          "title": "Şartların Kabulü",
+          "body": [
+            "{{brand}}’ı indirmek, kurmak veya kullanmakla (\"Uygulama\") bu Kullanım Şartlarını kabul etmiş olursunuz. Bu şartları kabul etmiyorsanız lütfen Uygulamayı kullanmayın.",
+            "Bu Uygulamayı kullanmak için en az 16 yaşında olmanız gerekir. 18 yaşından küçükseniz, bu şartları bir ebeveyn veya vasiyle birlikte gözden geçirmelisiniz."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Uygulamanın Niteliği",
+          "warning": "{{brand}}, bir öz yardım yoldaşı aracıdır. Profesyonel ruh sağlığı tedavisinin, terapinin veya tıbbi tavsiyenin yerine geçmez.",
+          "body": [
+            "Uygulama, duygusal farkındalık, günlük tutma, iletişim desteği ve öz yansıtma için araçlar sağlar. Yapay zekâ özellikleri tarafından oluşturulan içerik yalnızca bilgilendirme ve yansıtma amaçlıdır.",
+            "Krizdeyseniz veya bir ruh sağlığı acil durumu yaşıyorsanız, lütfen derhal yerel acil servislere veya ülkenizdeki bir kriz destek hattına başvurun."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kullanıcı Hesapları ve Verileri",
+          "body": [
+            "Hesabınızın gizliliğini korumaktan siz sorumlusunuz. Uygulamaya girdiğiniz tüm veriler (günlük girdileri, mesajlar, check-in’ler) sizin kişisel verilerinizdir."
+          ],
+          "bullets": [
+            "İçeriğinizin mülkiyeti sizde kalır",
+            "Verileri Gizlilik Politikamızda açıklandığı şekilde saklarız",
+            "Verilerinizin silinmesini istediğiniz zaman talep edebilirsiniz",
+            "Kişisel verilerinizi reklam amaçlı üçüncü taraflarla paylaşmayız"
+          ]
+        },
+        {
+          "title": "Abonelikler ve Ödemeler",
+          "label": "Uygulama İçi Satın Almalar",
+          "body": [
+            "BPD Companion etkin bir üyelik gerektirir. Abonelikler App Store veya Google Play hesabınız üzerinden faturalandırılır."
+          ],
+          "bullets": [
+            "Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmedikçe otomatik olarak yenilenir",
+            "Abonelikleri cihaz ayarlarınızdan yönetebilirsiniz",
+            "İadeler, Apple/Google tarafından kendi politikalarına göre ele alınır",
+            "Kriz desteği dâhil ücretsiz özelliklere her zaman erişilebilir"
+          ]
+        },
+        {
+          "title": "Kabul Edilebilir Kullanım",
+          "body": [
+            "Şunları yapmamayı kabul edersiniz:"
+          ],
+          "bullets": [
+            "Uygulamayı başkalarına zarar vermek, tehdit etmek veya taciz etmek için kullanmak",
+            "Topluluk özelliklerinde zararlı, istismarcı veya yasa dışı içerik paylaşmak",
+            "Uygulamayı tersine mühendislik yoluyla çözmeye veya istismar etmeye çalışmak",
+            "Yapay zekâ özelliklerini zararlı içerik üretmek için kullanmak",
+            "Hesap bilgilerinizi başkalarıyla paylaşmak"
+          ]
+        },
+        {
+          "title": "Topluluk Kuralları",
+          "body": [
+            "Topluluk özellikleri akran desteği için tasarlanmıştır. Tüm topluluk etkileşimleri saygılı, destekleyici ve yapıcı olmalıdır.",
+            "Bu kuralları ihlal eden içerikleri kaldırma veya hesapları askıya alma hakkını saklı tutarız."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Sorumluluğun Sınırlandırılması",
+          "label": "Yasal Uyarı",
+          "body": [
+            "Uygulama, hiçbir tür garanti olmaksızın \"olduğu gibi\" sunulmaktadır. Uygulama içeriğine, yapay zekâ tarafından oluşturulan önerilere veya topluluk etkileşimlerine dayanarak verilen kararlar nedeniyle sorumlu değiliz.",
+            "Yasaların izin verdiği azami ölçüde, Uygulamayı kullanımınızdan kaynaklanan dolaylı, arızi veya sonuç niteliğindeki zararlardan sorumlu olmayacağız."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Şartlarda Değişiklikler",
+          "body": [
+            "Bu şartları zaman zaman güncelleyebiliriz. Değişikliklerden sonra Uygulamayı kullanmaya devam etmeniz, güncellenmiş şartları kabul ettiğiniz anlamına gelir. Önemli değişiklikler hakkında sizi Uygulama üzerinden bilgilendireceğiz."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "İletişim",
+          "body": [
+            "Bu şartlar hakkında sorularınız için:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-posta",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "{{brand}}'ı kullanarak, bu Hizmet Şartlarını okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan etmiş olursunuz."
+    }
+  },
+  "navigation": {
+    "today": "Bugün",
+    "companion": "Arkadaş",
+    "insights": "İçgörüler",
+    "tools": "Araçlar",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Bir destek anı sizin için burada.",
+    "daily_checkin": [
+      {
+        "title": "Kendinize bir an ayırın",
+        "body": "Kendinizle kısa bir yoklama yapın."
+      },
+      {
+        "title": "Bugün nasılsınız?",
+        "body": "Kısa bir yoklama gününüze açıklık getirebilir."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Haftalık değerlendirmeniz hazır",
+        "body": "Bu haftaya şefkat ve merakla bakın."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Nazik bir duraklama",
+        "body": "Yanıt vermeden önce yavaşlamaktan fayda görebilirsiniz."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Şu anda nasılsınız?",
+        "body": "Daha önce her şey yoğundu. İhtiyacınız olduğunda daha sakin bir alan burada."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Kişiselleştirmeniz kaydediliyor",
+      "preparing": "Üyelik seçenekleriniz hazırlanıyor",
+      "secure": "Yanıtlarınız güvenli bir şekilde kaydediliyor.",
+      "errorTitle": "Kurulum tamamlanamadı",
+      "errorBody": "Lütfen bağlantınızı kontrol edin ve yeniden deneyin."
+    },
+    "welcome": {
+      "headline": "BPD Companion, Sınırda Kişilik Bozukluğu ile yaşayan kişiler için geliştirildi.",
+      "subtext": "Deneyiminizi 2 dakikadan kısa sürede size özel hale getireceğiz."
+    },
+    "steps": {
+      "personalize": "Kişiselleştir",
+      "hardMoments": "Zor anlar",
+      "goals": "Hedefleriniz",
+      "focus": "Kişiselleştirilmiş odak",
+      "howHelps": "Uygulama nasıl yardımcı olur",
+      "membership": "Üyelik"
+    },
+    "questions": {
+      "reasonsTitle": "Bugün sizi buraya ne getirdi?",
+      "reasonsSubtitle": "Uyan seçeneklerin hepsini seçin. Sonra yön değiştirebilirsiniz.",
+      "reasonsOther": "Sizi buraya neyin getirdiğini anlatın",
+      "situationsTitle": "Hangi durumlar sizin için en zorlayıcı?",
+      "situationsSubtitle": "Bu, BPD Companion'ın desteğin önce nerede sunulması gerektiğini anlamasına yardımcı olur.",
+      "situationsOther": "Başka bir durum ekleyin",
+      "successTitle": "3 ay sonra başarı nasıl görünürdü?",
+      "successSubtitle": "Anlamlı olacak değişiklikleri seçin.",
+      "successOther": "Kendi hedefinizi ekleyin",
+      "selectAtLeastOne": "En az birini seçin."
+    },
+    "options": {
+      "emotional_overwhelm": "Duygusal taşkınlık",
+      "fear_of_abandonment": "Terk edilme korkusu",
+      "relationship_problems": "İlişki sorunları",
+      "mood_swings": "Duygu durum değişimleri",
+      "anger": "Öfke",
+      "impulsive_behaviours": "Dürtüsel davranışlar",
+      "anxiety": "Kaygı",
+      "depression": "Depresyon",
+      "self_esteem": "Özsaygı",
+      "recently_diagnosed": "Yakın zamanda tanı aldım",
+      "understand_myself": "Kendimi daha iyi anlamak istiyorum",
+      "arguments": "Tartışmalar",
+      "feeling_ignored": "Görmezden gelinmiş hissetmek",
+      "rejection": "Reddedilme",
+      "breakups": "Ayrılıklar",
+      "loneliness": "Yalnızlık",
+      "family": "Aile",
+      "dating": "Flört",
+      "work": "İş",
+      "stress": "Stres",
+      "better_emotional_control": "Duyguları daha iyi düzenlemek",
+      "healthier_relationships": "Daha sağlıklı ilişkiler",
+      "less_anxiety": "Daha az kaygı",
+      "fewer_emotional_crises": "Daha az duygusal kriz yaşamak",
+      "better_communication": "Daha iyi iletişim",
+      "feeling_calmer": "Daha sakin hissetmek",
+      "understanding_triggers": "Tetikleyicilerimi anlamak",
+      "building_healthy_habits": "Sağlıklı alışkanlıklar oluşturmak",
+      "other": "Diğer"
+    },
+    "focus": {
+      "intro": "Yanıtlarınıza göre kişiselleştirilmiş odağınız şu:",
+      "relationship": "İlişki istikrarı",
+      "regulation": "Duygu düzenleme",
+      "pause": "Tepki vermeden önce duraklamak",
+      "triggers": "Tetikleyicileri anlamak",
+      "steadiness": "Günlük denge",
+      "supportWith": "{{answer}} ile ilgili destek",
+      "helps": "BPD Companion bu konuda yardımcı olabilir.",
+      "primary": "Birincil odak",
+      "secondary": "İkincil odak",
+      "third": "Üçüncü odak"
+    },
+    "helps": {
+      "headline": "BPD Companion size {{items}} konusunda yardımcı olabilir.",
+      "companion": "Yapay zekâ desteği, zor anları krize dönüşmeden işlemeye yardımcı olur.",
+      "checkins": "Günlük yoklamalar duygusal örüntüleri belirlemeye yardımcı olur.",
+      "tools": "Yönlendirmeli araçlar, tepki vermeden önce duraklamanıza yardımcı olur.",
+      "insights": "İçgörüler, tetikleyicileri ve ilerlemenizi anlamanıza yardımcı olur.",
+      "community": "Topluluk, kullanıcıların kendilerini daha az yalnız hissetmesine yardımcı olur.",
+      "checkinsTitle": "Günlük yoklamalar",
+      "toolsTitle": "Duraklama araçları",
+      "insightsTitle": "Kişiselleştirilmiş içgörüler"
+    },
+    "membership": {
+      "headline": "Ücretsiz denemenizi başlatın.",
+      "subheadline": "İlk günden itibaren her şeyin kilidi açık.",
+      "transformTitle": "Kendinizi şöyle hissederken hayal edin:",
+      "includesTitle": "Üyeliğiniz şunları içerir:",
+      "trialNote": "Deneme süreniz bitmeden istediğiniz zaman iptal edebilirsiniz. Denemeniz bitene kadar ücretlendirilmezsiniz.",
+      "primary": "Ücretsiz Denemeyi Başlatın",
+      "marketingTitle": "BPD Companion denemenizden daha fazlasını elde edin",
+      "marketingDescription": "E-posta ile pratik BPD araçları, yeni özellik güncellemeleri ve üyelere özel fırsatlar alın.",
+      "marketingSaveError": "E-posta tercihiniz kaydedilemedi. Bunu daha sonra Profil'den güncelleyebilirsiniz.",
+      "referralLabel": "Yönlendirme kodu",
+      "referralDescription": "Bir BPD Companion içerik üreticisinden kodunuz mu var? Buraya girin.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Bu içerik üretici kodu aktif değil. Kodu kontrol edin ve yeniden deneyin.",
+      "referralSelf": "İçerik üretici kodları, içerik üreticinin kendi hesabında kullanılamaz.",
+      "referralSaveError": "Bu içerik üretici kodu uygulanamadı. Kodsuz devam edebilirsiniz.",
+      "transformations": [
+        "Tartışmalar sırasında hemen tepki vermek yerine daha sakin olmak",
+        "Bugün ruh hâlinizin neden değiştiğini anlayabilmek",
+        "Tetikleyicilerin kontrolden çıkmadan önce farkında olmak",
+        "Zor mesajlar göndermeden önce daha güvende hissetmek",
+        "Daha az yalnız ve daha az yargılanmış hissetmek",
+        "Yalnızca kriz anlarında değil, her gün desteklenmek"
+      ],
+      "benefits": [
+        "Sınırsız AI Companion",
+        "Sınırsız check-in",
+        "BDT Düşünce Kaydı",
+        "DBT araçları",
+        "Sakinleş ve Gönderme Öncesi Dur",
+        "Tetikleyicileri anlama",
+        "Duygusal harita",
+        "İlişki desteği",
+        "Yansıtma araçları",
+        "Topluluk",
+        "İlerleme takibi",
+        "Gelecek güncellemeler dahil"
+      ],
+      "marketingConsentLabel": "Bana faydalı e-postalar ve özel teklifler gönder",
+      "marketingFooter": "İsteğe bağlı. İstediğiniz zaman aboneliği iptal edebilirsiniz."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Giriş yapılmadı",
+    "you": "Siz",
+    "sections": {
+      "subscription": "ABONELİK",
+      "account": "HESAP",
+      "communityProfile": "TOPLULUK PROFİLİ",
+      "notifications": "BİLDİRİMLER",
+      "appearance": "GÖRÜNÜM",
+      "privacySafety": "GİZLİLİK VE GÜVENLİK",
+      "legalHelp": "YASAL VE YARDIM",
+      "accountControl": "HESAP KONTROLÜ"
+    },
+    "header": {
+      "eyebrow": "Hesap",
+      "title": "Profil ve ayarlar",
+      "signedInAs": "Olarak giriş yaptı"
+    },
+    "membership": {
+      "expoLocalDescription": "Aylık ve yıllık üyelik planlarını görüntüleyin.",
+      "startTitle": "Üyeliğinizi başlatın",
+      "membershipTitle": "Üyelik",
+      "manageTitle": "Üyeliği yönet",
+      "trialDescription": "3 günlük denemeniz aktif. Üyeliğinizi istediğiniz zaman yönetin.",
+      "activeDescription": "Planları, yenileme ayrıntılarını ve üyelik erişimini görüntüleyin.",
+      "plansDescription": "Aylık ve yıllık üyelik planlarını görüntüleyin.",
+      "restoreTitle": "Satın alımları geri yükle",
+      "restoringTitle": "Satın alımlar geri yükleniyor...",
+      "restoreDescription": "Etkin bir App Store veya Google Play aboneliğini geri yükleyin.",
+      "restoreActive": "Abonelik geri yüklendi. Üyelik aktif.",
+      "restoreInactive": "Etkin bir üyelik bulunamadı.",
+      "restoreLoadingTitle": "Satın alımı geri yükle",
+      "restoreLoadingMessage": "Üyelik seçenekleri yükleniyor. Lütfen biraz sonra tekrar deneyin."
+    },
+    "account": {
+      "email": "E-posta",
+      "changePassword": "Parolayı değiştir",
+      "changePasswordDescription": "Güvenli bir parola sıfırlama e-postası gönderin.",
+      "emailRequiredTitle": "E-posta gerekli",
+      "emailRequiredMessage": "Parolanızı sıfırlamak için bir e-posta adresiyle giriş yapın.",
+      "resetSent": "Parola sıfırlama e-postası {{email}} adresine gönderildi.",
+      "resetFailedTitle": "Sıfırlama başarısız",
+      "resetFailedMessage": "Parola sıfırlama e-postası gönderemedik.",
+      "sendResetTitle": "Parola sıfırlama e-postası gönderilsin mi?",
+      "sendResetMessage": "Sıfırlama yönergelerini {{email}} adresine e-posta ile göndereceğiz.",
+      "send": "Gönder"
+    },
+    "community": {
+      "setup": "Topluluk profilini ayarla",
+      "description": "Topluluk, e-postanızı asla göstermez; kullanıcı adınızı veya görünen adınızı gösterir.",
+      "username": "Kullanıcı adı",
+      "usernamePlaceholder": "kullanıcı adı",
+      "usernameHelp": "3-20 karakter. Yalnızca harf, sayı ve alt çizgi kullanın.",
+      "displayName": "Görünen ad isteğe bağlı",
+      "displayNamePlaceholder": "İnsanların size nasıl seslenebileceği",
+      "avatarColor": "Avatar rengi",
+      "saving": "Kaydediliyor...",
+      "saved": "Kaydedildi",
+      "save": "Topluluk profilini kaydet",
+      "create": "Topluluk profili oluştur",
+      "saveError": "Topluluk profili kaydedilemedi.",
+      "errors": {
+        "tooShort": "Kullanıcı adı en az 3 karakter olmalı.",
+        "tooLong": "Kullanıcı adı en fazla 20 karakter olabilir.",
+        "invalidCharacters": "Yalnızca harfler, sayılar ve alt çizgiler kullanın. Boşluk yok.",
+        "taken": "Bu kullanıcı adı zaten alınmış. Başka bir tane deneyin."
+      }
+    },
+    "notifications": {
+      "settings": "Bildirim ayarları",
+      "summary": "{{frequency}} sıklık · {{quietHours}}",
+      "quietOn": "Sessiz saatler açık",
+      "quietOff": "Sessiz saatler kapalı",
+      "frequencies": {
+        "minimal": "Minimum",
+        "balanced": "Dengeli",
+        "supportive": "Destekleyici"
+      },
+      "dailyReminder": "Günlük kontrol hatırlatıcısı",
+      "dailyReminderDescription": "Alışkanlığı sürdürmek için nazik bir hatırlatma."
+    },
+    "appearance": {
+      "language": "Dil",
+      "theme": "Tema tercihi",
+      "themeDescription": "Açık veya koyu bir arayüz seçin.",
+      "light": "Açık",
+      "dark": "Koyu",
+      "replayTutorial": "Uygulama eğitimini yeniden oynat",
+      "replayTutorialDescription": "Bugün, Refakatçi, Araçlar, İçgörüler, Topluluk ve Profil ayarlarını gözden geçirin.",
+      "tutorialReady": "Uygulama eğitimi yeniden oynatılmaya hazır.",
+      "tutorialFailedTitle": "Eğitim yeniden oynatılamadı"
+    },
+    "privacy": {
+      "shareContext": "Yapay Zekâ Refakatçisi ile bağlam paylaş",
+      "shareContextDescription": "Yapay zekânın kaydedilmiş kalıplarınıza başvurmasına izin verin.",
+      "medicalDisclaimer": "Tıbbi uyarılar / kriz kaynakları",
+      "medicalDisclaimerDescription": "Güvenlik rehberliğini okuyun ve acil destek seçeneklerini bulun.",
+      "crisisSettings": "Kriz desteği ayarları",
+      "crisisSettingsDescription": "Acil durum kişileriniz ve kriz destek tercihleriniz."
+    },
+    "legal": {
+      "privacyPolicy": "Gizlilik Politikası",
+      "privacyPolicyDescription": "Bilgilerinizin nasıl korunduğu ve kullanıldığı.",
+      "terms": "Kullanım Koşulları",
+      "termsDescription": "Abonelik, hesap ve uygulama kullanım şartları.",
+      "support": "Destekle iletişime geç",
+      "supportDescription": "Yardım alın, bir sorunu bildirin veya geri bildirim gönderin.",
+      "rate": "BPD Companion'ı puanlayın",
+      "rateDescription": "Uygulama size yardımcı olduysa dürüst bir yorum paylaşın."
+    },
+    "accountControl": {
+      "delete": "Hesabı sil",
+      "deleteDescription": "Hesap ve kişisel verilerin silinmesini isteyin.",
+      "logout": "Oturumu kapat",
+      "logoutDescription": "Bu cihazdaki oturumu kapatın.",
+      "logoutFailedTitle": "Çıkış başarısız",
+      "logoutConfirmWeb": "BPD Companion'dan çıkış yapılsın mı?",
+      "logoutTitle": "Oturumu kapat?",
+      "logoutMessage": "İstediğiniz zaman yeniden giriş yapabilirsiniz.",
+      "tryAgain": "Lütfen tekrar deneyin."
+    },
+    "notificationPreferences": {
+      "title": "Bildirim Tercihleri",
+      "subtitle": "Size uygun gelen hatırlatmaları seçin. Bunlar baskı kurmak için değil, destek olmak için tasarlanmıştır.",
+      "sections": {
+        "frequency": "HATIRLATICI SIKLIĞI",
+        "daily": "GÜNLÜK HATIRLATICILAR",
+        "weekly": "HAFTALIK HATIRLATICILAR",
+        "contextual": "BAĞLAMSAL DESTEK",
+        "membership": "ÜYELİK",
+        "smart": "AKILLI DAVRANIŞ BİLDİRİMLERİ",
+        "quiet": "SESSİZ SAATLER"
+      },
+      "frequencyHints": {
+        "minimal": "Yalnızca günlük kontrol ve haftalık yansıma gibi temel hatırlatmalar.",
+        "balanced": "Temel hatırlatmalar artı nazik bağlamsal destek.",
+        "supportive": "Seri ve yeniden etkileşim hatırlatmaları dahil tüm mevcut hatırlatmalar."
+      },
+      "labels": {
+        "reminderTime": "Hatırlatıcı zamanı",
+        "morningTime": "Sabah zamanı",
+        "eveningTime": "Akşam zamanı",
+        "preferredDay": "Tercih edilen gün",
+        "preferredTime": "Tercih edilen zaman",
+        "start": "Başlangıç",
+        "end": "Bitiş",
+        "to": "ile"
+      },
+      "weekdaysShort": [
+        "Paz",
+        "Pzt",
+        "Sal",
+        "Çar",
+        "Per",
+        "Cum",
+        "Cmt"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Günlük Kontrol Etme",
+          "Kendinle kısa bir kontrol yapman için nazik bir hatırlatma"
+        ],
+        "morningRitual": [
+          "Sabah Ritüeli",
+          "Güne duygusal farkındalıkla başla"
+        ],
+        "streakSupport": [
+          "Süreklilik Desteği",
+          "Kontrol etme ritmini sürdürmen için teşvik"
+        ],
+        "weeklyReflection": [
+          "Haftalık Yansıma",
+          "Haftalık özetin hazır olduğunda"
+        ],
+        "therapistReport": [
+          "Terapist Raporu",
+          "Yeni bir terapi raporu oluşturulduğunda"
+        ],
+        "weekendReminders": [
+          "Hafta Sonu Hatırlatmaları",
+          "Hafta sonları da hatırlatmalar al"
+        ],
+        "relationshipSupport": [
+          "İlişki Desteği",
+          "İlişki tetikleyicileri sırasında nazik duraklama hatırlatmaları"
+        ],
+        "regulationFollowUps": [
+          "Düzenleme Takipleri",
+          "Yüksek sıkıntı dönemlerinden sonra kontrol et"
+        ],
+        "calmFollowups": [
+          "Sakinleşme Takipleri",
+          "Yoğun anlar yatıştıktan sonra nazik bir kontrol"
+        ],
+        "gentleNudges": [
+          "Nazik Hatırlatmalar",
+          "Günün sonunda destekleyici hatırlatmalar"
+        ],
+        "reengagement": [
+          "Yeniden Etkileşim",
+          "Bir süredir ziyaret etmediysen destekleyici bir hatırlatma"
+        ],
+        "membershipInsights": [
+          "Üyelik İçgörüleri",
+          "Daha derin duygusal örüntü bildirimleri"
+        ],
+        "featureReminders": [
+          "Özellik Hatırlatmaları",
+          "Keşfettiğin gelişmiş özelliklerle ilgili ara sıra hatırlatmalar"
+        ],
+        "membershipReminders": [
+          "Üyelik Hatırlatmaları",
+          "Üyelik avantajlarıyla ilgili saygılı hatırlatmalar"
+        ],
+        "behaviorCheckIns": [
+          "Nazik Kontroller",
+          "Bir süredir ziyaret etmediysen destekleyici bir hatırlatma"
+        ],
+        "distressSupport": [
+          "Sıkıntı Desteği",
+          "Duygusal örüntüler yoğunlaştığında destekleyici hatırlatmalar"
+        ],
+        "reflectionPrompts": [
+          "Yansıtma Soruları",
+          "Yoğun mesajlaşma oturumlarından sonra günlük yazma soruları"
+        ],
+        "progressCelebrations": [
+          "İlerleme Kutlamaları",
+          "Sürekliliği, içgörüleri ve duygusal gelişimi kutla"
+        ],
+        "quietHours": [
+          "Sessiz Saatleri Etkinleştir",
+          "Bu zaman aralığında bildirim yok"
+        ]
+      },
+      "membershipNote": "Üyelik hatırlatmaları hiçbir zaman yüksek sıkıntı ya da kriz anlarında gönderilmez.",
+      "smartNote": "Bu bildirimler davranışına ve duygusal örüntülerine uyum sağlar. Her zaman mevcut duygusal durumuna saygı duyar.",
+      "safetyNote": "Suçluluk hissettiren hatırlatmalar, baskı içeren ifadeler veya üyelik yönlendirmeleri yüksek sıkıntı sırasında asla gönderilmez. Önce duygusal güvenliğin gelir."
+    },
+    "crisisSettings": {
+      "title": "Kriz Desteği",
+      "save": "Kaydet",
+      "intro": "Bu ayarlar, uygulamanın yüksek sıkıntı anlarında sana destek olmasına yardımcı olur. Her şey cihazında gizli kalır.",
+      "emergencyContact": "Acil Durum İletişimi",
+      "phoneOrName": "Telefon Numarası veya İsim",
+      "phonePlaceholder": "ör. 555-123-4567 veya Anne",
+      "crisisLine": "Kriz Hattı",
+      "preferredLine": "Tercih Edilen Kriz Hattı Numarası",
+      "linePlaceholder": "ör. yerel kriz hattı",
+      "lineHelper": "Güvenlik Modu, kullanılabildiğinde bölgesel kaynakları da otomatik olarak gösterebilir.",
+      "threshold": "Güvenlik Modu Eşiği",
+      "thresholdDescription": "Sıkıntı yoğunluğun bu seviyeye ulaştığında, uygulama Güvenlik Modunu etkinleştirmeni önerecek.",
+      "reminder": "Güvenlik Modu Hatırlatması",
+      "reminderDescription": "Sıkıntı yüksek olduğunda nazik bir hatırlatma göster",
+      "note": "Bir güvenlik ağı kurmak, kendine sevgi göstermenin bir yoludur. En zor anlarında desteği hak ediyorsun."
+    },
+    "dataDeletion": {
+      "title": "Verilerimi Sil",
+      "warningTitle": "Veri silme işlemi kalıcıdır",
+      "warningDescription": "Seçilen veriler bu cihazdan kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.",
+      "selectData": "Silinecek verileri seç",
+      "selectAll": "Tümünü Seç",
+      "deselectAll": "Tümünün Seçimini Kaldır",
+      "deleted": "Silindi",
+      "deleteButton": "{{count}} kategoriyi sil",
+      "deleteButton_plural": "{{count}} kategoriyi sil",
+      "confirmAllTitle": "Tüm veriler silinsin mi?",
+      "confirmSomeTitle": "Seçilen veriler silinsin mi?",
+      "confirmAllMessage": "Bu, tüm verilerini bu cihazdan kalıcı olarak silecek. Bu işlem geri alınamaz.",
+      "confirmSomeMessage": "Bu, {{count}} veri kategorisini kalıcı olarak silecek. Bu işlem geri alınamaz.",
+      "confirmSomeMessage_plural": "Bu, {{count}} veri kategorisini kalıcı olarak silecek. Bu işlem geri alınamaz.",
+      "deletePermanently": "Kalıcı olarak sil",
+      "errorTitle": "Hata",
+      "errorMessage": "Verilerin silinirken bir sorun oluştu. Lütfen tekrar dene.",
+      "needHelp": "Yardıma mı ihtiyacın var?",
+      "helpText": "Hesabını, sunucu tarafındaki veriler de dahil olmak üzere tamamen silmek istiyorsan, lütfen bizimle şu adresten iletişime geç:",
+      "email": "E-posta",
+      "processing": "Hesap silme talepleri 30 gün içinde işleme alınır. İşlem tamamlandığında bir onay e-postası alacaksın.",
+      "categories": {
+        "journal": [
+          "Günlük Kayıtları",
+          "Tüm günlük kayıtları, rehberli günlükler ve yansımalar"
+        ],
+        "messages": [
+          "Mesaj Taslakları ve Geçmişi",
+          "Tüm mesaj taslakları, yeniden yazımlar, sonuçlar ve iletişim örüntüleri"
+        ],
+        "companion": [
+          "Yapay Zekâ Destekçi Verileri",
+          "Sohbet geçmişi, destekçi hafızası ve öğrenilmiş tercihler"
+        ],
+        "emotions": [
+          "Duygusal Veriler",
+          "Kontroller, duygusal profiller, ruh hali geçmişi ve içgörüler"
+        ],
+        "profile": [
+          "Profil ve Tercihler",
+          "Profil ayarların, ilk kurulum verilerin ve tüm uygulama tercihlerin"
+        ]
+      }
+    },
+    "support": {
+      "title": "Destek ve Geri Bildirim",
+      "quickLinks": "HIZLI BAĞLANTILAR",
+      "emailSupport": "E-posta Desteği",
+      "privacyDescription": "Verilerinizi nasıl koruyoruz",
+      "termsDescription": "Kullanım koşulları",
+      "deleteDescription": "Kişisel verilerini sil",
+      "sendFeedback": "GERİ BİLDİRİM GÖNDER",
+      "feedbackType": "Ne tür geri bildirim?",
+      "experience": "Deneyimini nasıl değerlendirirsin?",
+      "message": "Mesajın",
+      "messagePlaceholder": "Aklından geçenleri bize yaz...",
+      "submit": "Geri Bildirim Gönder",
+      "missingTitle": "Eksik bilgi",
+      "missingMessage": "Lütfen bir geri bildirim türü seçin ve mesajınızı yazın.",
+      "errorTitle": "Hata",
+      "errorMessage": "Geri bildirimin kaydedilemedi. Lütfen tekrar dene.",
+      "thanks": "Teşekkürler",
+      "thanksDescription": "Geri bildirimin, {{brand}}'ı herkes için daha iyi hale getirmemize yardımcı oluyor. Her mesajı okuyoruz.",
+      "sendMore": "Daha Fazla Geri Bildirim Gönder",
+      "done": "Tamamlandı",
+      "faqTitle": "SIKÇA SORULAN SORULAR",
+      "types": {
+        "bug": "Hata Raporu",
+        "feature": "Özellik Fikri",
+        "general": "Genel Geri Bildirim",
+        "appreciation": "Takdir"
+      },
+      "faq": [
+        [
+          "Verilerim gizli mi?",
+          "Evet. Tüm veriler varsayılan olarak cihazınızda yerel olarak saklanır. Ayrıntılar için Gizlilik Politikamıza bakın."
+        ],
+        [
+          "Aboneliğimi nasıl iptal ederim?",
+          "Aboneliklerinizi cihaz ayarlarınızdan (App Store veya Google Play) yönetebilirsiniz."
+        ],
+        [
+          "Verilerimi silebilir miyim?",
+          "Evet. Belirli kategorileri veya tüm verileri kaldırmak için Profil > Verilerimi Sil bölümüne gidin."
+        ],
+        [
+          "Yapay zekâ gerçek bir terapist mi?",
+          "Hayır. Yapay zekâ yardımcısı bir öz-yardım aracıdır; profesyonel ruh sağlığı bakımının yerine geçmez."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Ruh Sağlığı Sorumluluk Reddi",
+      "heroTitle": "Önemli Bilgiler",
+      "heroDescription": "Lütfen {{brand}}’i kullanmadan önce bunu dikkatlice okuyun",
+      "primaryWarning": "{{brand}}, bir öz-yardım yardımcı uygulamasıdır. Profesyonel ruh sağlığı bakımı, terapi, tanı veya ilaç tedavisinin yerine geçmez.",
+      "whatItIs": "Bu uygulama nedir",
+      "whatItIsNot": "Bu uygulama ne değildir",
+      "aiTitle": "Yapay zekâ tarafından üretilen içerik",
+      "aiIntro": "Yapay zekâ yardımcısı, mesaj analizi ve içgörü özellikleri, yanıt üretmek için yapay zekâ kullanır. Bu yanıtlar:",
+      "aiFooter": "Klinik kararlar için her zaman nitelikli ruh sağlığı uzmanlarına danışın.",
+      "crisisTitle": "Kriz kaynakları",
+      "crisisDescription": "Siz veya tanıdığınız biri acil tehlike altındaysa ya da bir ruh sağlığı krizi yaşıyorsa, lütfen şu kaynaklardan biriyle iletişime geçin:",
+      "immediateDanger": "Acil tehlike altındaysanız, şimdi yerel acil durum numaranızı arayın.",
+      "footer": "İyi oluşunuzu derinden önemsiyoruz. Zorlanıyorsanız, lütfen bir ruh sağlığı uzmanına ulaşın. Gerçek, nitelikli desteği hak ediyorsunuz.",
+      "isItems": [
+        "Duygusal farkındalık ve öz-yansıtma için bir araç",
+        "İletişim becerilerini pratik etmek için bir yardımcı",
+        "Günlük tutma ve duygu takibi alanı",
+        "Profesyonel tedaviye ek bir destek",
+        "DBT temelli başa çıkma becerilerini pratik etmek için bir alan"
+      ],
+      "notItems": [
+        "Bir terapist veya ruh sağlığı uzmanı değil",
+        "Bir tanı aracı değil",
+        "İlaç yönetiminin yerine geçmez",
+        "Bir acil durum veya kriz hizmeti değil",
+        "Klinik tavsiye vermeye yetkin değil"
+      ],
+      "aiItems": [
+        "Klinik tavsiye değildir",
+        "Her zaman doğru olmayabilir veya durumunuza uygun olmayabilir",
+        "Kalıplara dayalı olarak üretilir, profesyonel değerlendirme değildir",
+        "Uzman rehberliğinin yerine değil, yansımayı desteklemek için tasarlanmıştır"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion bir kriz desteği değildir. Kendinize veya başkasına zarar verebileceğinizi düşünüyorsanız, şimdi yerel acil durum hizmetlerini veya bir kriz hattını arayın.",
+    "notTherapy": "Bu uygulama yansıtma ve beceri pratiğini destekler. Terapinin, tıbbi bakımın veya acil desteğin yerine geçmez.",
+    "banner": {
+      "compactCrisis": "Siz önemlisiniz. Destek 7/24 sunulmaktadır.",
+      "compactElevated": "Zor bir dönemden geçiyorsunuz. Araçlar sizin için burada.",
+      "crisisHeader": "Şu anda yalnız değilsiniz",
+      "supportHeader": "Destek sizin için burada",
+      "dismiss": "Tamam",
+      "immediateDanger": "Acil tehlike altındaysanız, şimdi yerel acil durum numaranızı arayın.",
+      "calmTool": "Sakinleşmeme Yardım Et",
+      "crisisMode": "Kriz modu",
+      "trustedContactPrompt": "Şu anda ulaşabileceğiniz güvendiğiniz biri var mı?"
+    },
+    "mode": {
+      "title": "Zor bir andasınız",
+      "subtitle": "Bu geçecek. Şu anda güvende kalmanıza yardımcı olalım.",
+      "breathe": "Benimle nefes al",
+      "breathingInstruction": "Al... 2... 3... 4... Tut... Ver... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Şimdi destek alın",
+      "grounding": "Bir topraklama egzersizi deneyin",
+      "guided": "Rehberli Düzenleme Modu",
+      "reminder": "Bundan önceki her zor anı atlattınız.\nBunu da atlatacaksınız."
+    },
+    "crisisMode": {
+      "title": "Kriz Modu",
+      "subtitle": "Adım adım. Burada güvendesiniz.",
+      "breathHint": "4 saniye al... 4 saniye tut... 6 saniye ver...",
+      "continueGrounding": "Topraklamaya devam et",
+      "groundingTitle": "5-4-3-2-1 Topraklama",
+      "groundingSubtitle": "Duyularınızla ana yeniden bağlanın",
+      "done": "Bitti",
+      "progress": "{{done}} / {{total}} tamamlandı",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "calmTitle": "Sakin Destek",
+      "calmSubtitle": "Kısa, basit yönlendirme - adım adım",
+      "anotherThought": "Bir nazik düşünce daha",
+      "openCompanion": "Yapay Zekâ Yardımcısını Aç",
+      "delayTitle": "Göndermeden Önce Duraklatma",
+      "delaySubtitle": "Kendinize alan tanıyın. Bunu daha sonra her zaman gönderebilirsiniz.",
+      "setPause": "{{minutes}} dakikalık duraklama ayarla",
+      "pauseSet": "Mesaj duraklatması {{minutes}} dakika için ayarlandı",
+      "pauseHint": "Bu zamanı nefes almak, topraklanmak ya da sadece sakin kalmak için kullanın.",
+      "crisisLines": "Kriz Hatları",
+      "contactReminder": "Acil tehlike altındaysanız, şimdi yerel acil durum numaranızı arayın.\n\nBundan önceki her zor anı atlattınız.\nBunu da atlatacaksınız.",
+      "phases": {
+        "breathing": "Nefes al",
+        "grounding": "Topraklan",
+        "ai_calm": "Destek",
+        "message_delay": "Duraklat",
+        "contact_safe": "Ulaş"
+      },
+      "breathLabels": {
+        "inhale": "Nefes alırken...",
+        "hold": "Tut...",
+        "exhale": "Nefes verirken..."
+      },
+      "senses": {
+        "sight": "Görme",
+        "touch": "Dokunma",
+        "sound": "Ses",
+        "smell": "Koku",
+        "taste": "Tat"
+      },
+      "groundingPrompts": {
+        "g1": "Şu anda görebildiğiniz 5 şeyi söyleyin",
+        "g2": "Dokunabileceğiniz veya hissedebileceğiniz 4 şeyi söyleyin",
+        "g3": "Duyabildiğiniz 3 şeyi söyleyin",
+        "g4": "Koklayabildiğiniz 2 şeyi söyleyin",
+        "g5": "Tadabildiğiniz 1 şeyi söyleyin"
+      },
+      "calmResponses": [
+        "Şu anda güvendesiniz. Bunu an be an alalım.",
+        "Bu duygu yoğun, ama geçecek. Daha önce de atlattınız.",
+        "Şu anda karar verilmesi gereken hiçbir şey yok. Sadece nefes alın.",
+        "Şu anda hiçbir şeye yanıt vermek zorunda değilsiniz. Bu an sadece sizin için.",
+        "Duygularınız geçerli. Hadi birlikte biraz yavaşlayalım.",
+        "Birer nefes alın. Şu anda yapmanız gereken tek şey bu.",
+        "Bunalmış hissetmeniz normal. Burada olarak zaten cesur bir şey yapıyorsunuz.",
+        "Şu anda dikkatinizi gerektiren acil bir şey yok. Sadece burada olun."
+      ]
+    },
+    "regulation": {
+      "title": "Kriz Düzenleme",
+      "subtitle": "Adım adım. Burada güvendesiniz.",
+      "entryMessages": [
+        "Şu anda her şey yoğun gelebilir. Bunu basitleştirelim.",
+        "Şu anda her şeyi çözmeniz gerekmiyor. Önce küçük bir adım.",
+        "Hadi bunu birlikte yavaşlatalım. Burada güvendesiniz."
+      ],
+      "startCalming": "Şimdi sakinleşmeye başla",
+      "orChoose": "veya ihtiyacınızı seçin",
+      "choosePace": "Kendi temponuzu seçin",
+      "durationQuestion": "Ne kadar süre nefes almak istersiniz?",
+      "beginBreathing": "Nefes almaya başla",
+      "breathHint": "4 saniye al... 4 saniye tut... 6 saniye ver...",
+      "continueGrounding": "Topraklamaya devam et",
+      "feelCalmer": "Artık daha sakin hissediyorum",
+      "groundTitle": "Kendini toprakla",
+      "groundSubtitle": "Şu ana, bir duyudan başlayarak yeniden bağlanın",
+      "done": "Bitti",
+      "progress": "{{done}} / {{total}} tamamlandı",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "nextStep": "Sonraki adım",
+      "urgeTitle": "Dürtüyü fark et",
+      "urgeSubtitle": "Şu anda en güçlü gelen dürtü hangisi?",
+      "intensity": "Bu ne kadar yoğun?",
+      "breatheFirst": "Önce nefes al",
+      "groundMe": "Beni toprakla",
+      "delayAction": "Eylemi ertele",
+      "calmerNext": "Daha sakin sonraki adımları gör",
+      "helpNotTextTitle": "Henüz mesaj atmama yardım et",
+      "helpNotTextSubtitle": "Göndermeden bir taslak kaydedebilirsin. Sakinleşince geri dön.",
+      "draftLabel": "Bunu burada yaz (isteğe bağlı)",
+      "draftPlaceholder": "Ne söylemek istiyorsun? Dök bunu burada güvenle...",
+      "saveDraft": "Taslağı güvenle kaydet",
+      "draftSaved": "Taslak kaydedildi. Sonra geri dönebilirsin.",
+      "pauseTitle": "Göndermeden önce bir ara ver",
+      "pauseSubtitle": "Zamanlayıcı bitince geri dön - dürtü çoğu zaman azalır",
+      "breatheWaiting": "Beklerken nefes al",
+      "otherOptions": "Diğer seçenekleri gör",
+      "calmNextTitle": "Yavaşladın. Bu gerçek bir güç ister.",
+      "calmNextSubtitle": "Daha sakin bir sonraki adım seç ya da hazır olduğunda bunu kapat.",
+      "feelBetter": "Şimdi daha iyi hissediyorum",
+      "entryChoices": {
+        "ec1": "Benimle nefes al",
+        "ec2": "Beni toprakla",
+        "ec3": "Henüz mesaj atmama yardım et",
+        "ec4": "Güçlü bir dürtü hissediyorum"
+      },
+      "urges": {
+        "ru1": "Onlara mesaj at",
+        "ru2": "Onları ara",
+        "ru3": "Her şeyi açıklamak",
+        "ru4": "Kaybolmak",
+        "ru5": "Öfkeyle çıkışmak",
+        "ru6": "Güvence istemek",
+        "ru7": "Kendimi izole etmek",
+        "ru8": "Aşırı özür dilemek"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Şu anda görebildiğin 5 şeyi say",
+          "GÖR"
+        ],
+        "gs2": [
+          "Fiziksel olarak hissedebildiğin 4 şeyi say",
+          "HİSSET"
+        ],
+        "gs3": [
+          "Duyabildiğin 3 şeyi say",
+          "DUY"
+        ],
+        "gs4": [
+          "Bulunduğun odaya yönel - yavaşça önce sola, sonra sağa bak",
+          "YÖNEL"
+        ],
+        "gs5": [
+          "Ayaklarını yerde hisset. Hafifçe bastır.",
+          "ANKORLAA"
+        ]
+      },
+      "compassion": [
+        "Bu dürtü anlamlı. İçindeki gerçek bir ihtiyaçtan geliyor.",
+        "Bu dürtüyü ona uymadan da hissedebilirsin. Geçecek.",
+        "Dürtü, ona uymadan da geçebilir.",
+        "Dürtüler yükselir ve azalır. Yapman gereken sadece beklemek, eyleme geçmek değil.",
+        "Bu, sinir sisteminin konuşması. Onu takip etmeden de duyabilirsin."
+      ],
+      "intensityLabels": {
+        "mild": "hafif",
+        "moderate": "orta",
+        "strong": "güçlü",
+        "very strong": "çok güçlü",
+        "overwhelming": "ezici"
+      },
+      "delayEncouragement": {
+        "2": "İki dakika her şeyi değiştirebilir. Sadece nefes al.",
+        "5": "Beş dakika alan, kendine bir armağandır.",
+        "10": "On dakika, çoğu dürtünün yumuşaması için yeterlidir."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Günlüğe yaz",
+          "Düşünceleri güvenle kelimelere dök"
+        ],
+        "cna2": [
+          "Yapay Zekâ Yoldaş ile konuş",
+          "Sakin destekle işleyip anlamlandır"
+        ],
+        "cna3": [
+          "Yanıtları simüle et",
+          "Farklı iletişim seçeneklerini dene"
+        ],
+        "cna4": [
+          "Güvenli yeniden yazımı kullan",
+          "Daha sakin bir mesaj yaz"
+        ],
+        "cna5": [
+          "Bir tur daha topraklanma yap",
+          "Sakinliği sürdür"
+        ],
+        "cna6": [
+          "10 dakika sonra geri dön",
+          "Kendine alan ver"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "İlk günden itibaren her şey açık: Companion, yoklamalar, araçlar, Topluluk, içgörüler ve ilerleme takibi.",
+    "whatHelpsWith": "Üyelik neye yardımcı olur",
+    "fullAccessIncludes": "Tam erişim şunları içerir",
+    "alsoIncluded": "Ayrıca dahil edilenler",
+    "tryAgain": "Tekrar dene",
+    "restore": "Satın alımı geri yükle",
+    "restoring": "Geri yükleniyor...",
+    "processing": "İşleniyor...",
+    "manageTitle": "Üyeliği yönet",
+    "manageFallback": "Üyeliğini yönetmek için App Store veya Google Play abonelik ayarlarını aç.",
+    "loadingTitle": "Üyelik seçenekleri yükleniyor",
+    "unavailableTitle": "Üyelik seçenekleri kullanılamıyor",
+    "loadingBody": "Üyelik seçenekleri yükleniyor. Lütfen biraz sonra tekrar dene. Mevcut bir aboneliği yine de geri yükleyebilirsin.",
+    "unavailableBody": "Lütfen tekrar dene. Mevcut bir aboneliği yine de geri yükleyebilirsin.",
+    "loadingAlertTitle": "Üyelik seçenekleri yükleniyor",
+    "loadingAlertBody": "Lütfen biraz sonra tekrar dene.",
+    "closeRequiresTrial": "BPD Companion’a başlamak için ücretsiz denemeni başlat.",
+    "restoreActive": "Abonelik geri yüklendi. Üyelik erişimi etkin.",
+    "restoreNone": "Bu mağaza hesabı için aktif bir üyelik bulunamadı.",
+    "restoreFailed": "Geri yükleme tamamlanamadı. Lütfen tekrar dene.",
+    "currentPlan": "Geçerli plan",
+    "bestValue": "En iyi değer",
+    "scheduled": "Planlandı",
+    "trialEligible": "Uygun yeni aboneler için {{trialLength}} deneme · İstediğin zaman iptal et",
+    "cancelAnytime": "İstediğin zaman iptal et",
+    "trialClarifier": "{{trialLength}} denemen bitmeden önce istediğin zaman iptal et. Denemen bitene kadar ücretlendirilmezsin.",
+    "settingsClarifier": "App Store veya Google Play abonelik ayarlarından istediğin zaman iptal et.",
+    "disclaimer": "Ödeme, satın alım onayında Apple ID veya Google Play hesabına yansıtılır. Abonelik, mevcut dönem bitmeden iptal edilmezse otomatik olarak yenilenir. Aboneliğini mağaza hesabı ayarlarından yönetebilir ve iptal edebilirsin. Bu bir yoldaş uygulamadır; terapi veya tıbbi tavsiyenin yerine geçmez.",
+    "plans": {
+      "monthly": "Aylık",
+      "yearly": "Yıllık"
+    },
+    "valueItems": {
+      "patternsTitle": "Duygusal kalıpları anla",
+      "patternsDescription": "Tetikleyicileri, duyguları, korkuları, dürtüleri, eylemleri ve sonuçları birbirine bağla.",
+      "pauseTitle": "Dürtüsel tepkilere ara ver",
+      "pauseDescription": "Mesajlardan, çatışmadan veya pişmanlıktan önce Companion ve Gönderme seçeneğini kullanma.",
+      "skillsTitle": "Düzenleme becerileri geliştir",
+      "skillsDescription": "Sakinleştirici araçları, DBT tarzı becerileri ve kısa gerçek yaşam derslerini uygula."
+    },
+    "features": {
+      "companionTitle": "Sınırsız Yapay Zekâ Yoldaş",
+      "companionDescription": "Zor anları kişiselleştirilmiş bağlam ve hafıza desteğiyle konuşarak aş.",
+      "checkinsTitle": "Günlük yoklamalar ve duygusal izleme",
+      "checkinsDescription": "Yoğunluğu, duyguları, tetikleyicileri, dürtüleri, ilişkileri ve notları takip et.",
+      "insightsTitle": "Kişiselleştirilmiş içgörüler ve duygusal harita",
+      "insightsDescription": "Kaydedilen içgörüleri, tekrarlayan kalıpları, tetikleyicileri ve zaman içindeki ilerlemeyi gör.",
+      "cbtDbtTitle": "BDT Düşünce Kaydı ve DBT araçları",
+      "cbtDbtDescription": "Düşünceyi yeniden çerçevelemeyi, sıkıntıya dayanmayı, DUR ve başa çıkma becerilerini uygula.",
+      "calmTitle": "Sakinleşmemi sağla",
+      "calmDescription": "Duygular yoğunlaştığında rehberli düzenleme araçlarını kullan.",
+      "pauseTitle": "Göndermeden Önce Dur",
+      "pauseDescription": "Mesaj atmadan, e-posta göndermeden veya yanıt vermeden önce tepkisel mesajları gözden geçir.",
+      "relationshipsTitle": "İlişki desteği ve tetikleyicileri anlama",
+      "relationshipsDescription": "Çatışmayı, terk edilme korkusunu, reddedilmeyi, utancı ve onarımı anlayın.",
+      "communityTitle": "Topluluk ve yansıtma araçları",
+      "communityDescription": "Kriz ve tıbbi destek sınırları net kalırken daha az yalnız hissedin."
+    },
+    "includes": [
+      "Günlük sınır yok",
+      "Sınırsız Yapay Zekâ Yoldaşı",
+      "Sınırsız kontrol ve duygu takibi",
+      "Yansıtma, BDT, DDT, sakinleşme ve iletişim için sınırsız araçlar",
+      "Kişiselleştirilmiş içgörüler, kaydedilen örüntüler ve duygusal harita",
+      "Topluluk ve kriz güvenli destek dili"
+    ],
+    "status": {
+      "yourMembership": "Üyeliğiniz",
+      "startTrialHero": "{{trialLength}} denemenizi başlatın.",
+      "startMembershipHero": "Üyeliğinizi başlatın.",
+      "managePlan": "Planınızı yönetin",
+      "choosePlan": "Planınızı seçin",
+      "checkingTitle": "Üyelik durumu kontrol ediliyor",
+      "checkingBody": "Plan değişiklikleri gösterilmeden önce mevcut üyeliğiniz yükleniyor.",
+      "membershipActive": "Üyelik aktif",
+      "membershipExpired": "Üyelik süresi doldu",
+      "billingIssue": "Faturalama sorunu",
+      "renewalDate": "yenileme tarihiniz",
+      "startTrialTitle": "{{trialLength}} denemenizi başlatın",
+      "startMembershipTitle": "Üyeliğinizi başlatın",
+      "fullAccess": "Yoldaş, check-in'ler, araçlar, içgörüler ve Topluluk dahil tüm özelliklere tam erişiminiz var.",
+      "expired": "Önceki üyeliğiniz {{date}} tarihinde sona erdi. İlk günden itibaren tam erişim için üyeliği yeniden başlatın.",
+      "trial": "Geçerli plan: {{plan}}. Deneme süresi {{date}} tarihinde ücrete dönüşür. Mağaza denemeniz sırasında her şeyin kilidi açıktır.",
+      "trialDays": "Geçerli plan: {{plan}}. Deneme süresi {{count}} gün içinde sona eriyor. Mağaza denemeniz sırasında her şeyin kilidi açıktır.",
+      "trialOneDay": "Geçerli plan: {{plan}}. Deneme süresi 1 gün içinde sona eriyor. Mağaza denemeniz sırasında her şeyin kilidi açıktır.",
+      "renews": "Geçerli plan: {{plan}}. {{date}} tarihinde yenilenir. Yoldaş, check-in'ler, araçlar, içgörüler ve Topluluk dahil tüm özelliklere tam erişiminiz var.",
+      "activeNoDate": "Geçerli plan: {{plan}}. Yoldaş, check-in'ler, araçlar, içgörüler ve Topluluk dahil tüm özelliklere tam erişiminiz var.",
+      "cancelled": "Geçerli plan: {{plan}}. Erişim {{date}} tarihinde sona erer. Faturalamayı yönetebilir veya istediğiniz zaman başka bir plan seçebilirsiniz.",
+      "cancelledNoDate": "Geçerli plan: {{plan}}. Erişim, mevcut ücretli dönem bitene kadar aktif kalır.",
+      "billing": "Geçerli plan: {{plan}}. Bir faturalama sorunu algıladık{{dateText}}. Erişiminizi aktif tutmak için mağaza aboneliğinizi yönetin.",
+      "pending": "Geçerli plan: {{source}}. Mevcut plan {{date}} tarihine kadar aktif kalır. Planlanan sonraki plan: {{target}}. {{target}} üyeliğiniz, mevcut {{source}} döneminiz {{date}} tarihinde sona erdikten sonra başlayacak.",
+      "startTrialBody": "İlk günden itibaren tam erişim için {{trialLength}} denemenizi başlatın. Deneme bitmeden istediğiniz zaman iptal edebilirsiniz.",
+      "startMembershipBody": "İlk günden itibaren tam erişim için üyeliği başlatın. İstediğiniz zaman iptal edebilirsiniz.",
+      "membershipActiveTitle": "{{plan}} üyeliği aktif",
+      "trialActiveTitle": "{{plan}} denemesi aktif",
+      "membershipCancelledTitle": "{{plan}} üyeliği iptal edildi"
+    },
+    "actions": {
+      "continue": "BPD Companion'a devam et",
+      "manage": "Mevcut aboneliği yönet",
+      "scheduled": "{{plan}} değişikliği planlandı",
+      "switch": "{{plan}} planına geç",
+      "purchaseTrial": "{{trialLength}} denemeyi başlat",
+      "purchaseMembership": "Üyeliği başlat",
+      "loading": "Üyelik seçenekleri yükleniyor..."
+    },
+    "planChange": {
+      "androidDated": "{{source}} üyeliğinizi {{date}} tarihine kadar koruyacaksınız. {{target}} üyeliğiniz bundan sonra başlayacak.",
+      "androidGeneric": "{{source}} üyeliğinizi mevcut faturalama dönemi bitene kadar koruyacaksınız. {{target}} üyeliğiniz bundan sonra başlayacak.",
+      "iosMonthlyToYearly": "Yıllık üyeliğiniz hemen başlayabilir. Apple, onaylamadan önce tam tutarı ve varsa uygulanacak ayarlamayı gösterecek.",
+      "iosYearlyToMonthly": "Aylık üyeliğinizin, mevcut Yıllık döneminiz bittikten sonra başlaması bekleniyor. Apple, onaylamadan önce geçerli tarihi doğrulayacak.",
+      "iosGeneric": "Apple, yeni planın ne zaman başlayacağını ve varsa faturalama ayarlamasını onaylamadan önce gösterecek."
+    },
+    "personalization": {
+      "relationship": "İlişki stresi son zamanlarda etkin görünüyor. Üyelik, Yoldaş, Bunu Gönderme ve ilişki desteğini kullanıma açık tutar.",
+      "intense": "Hafta yoğun geçmiş gibi görünüyor. Üyelik, ihtiyaç duyduğunuzda sakinleştirici araçları ve Yoldaş desteğini kullanıma açık tutar.",
+      "practice": "Üyelik, pratik yapmaya devam etmenize yardımcı olur: örüntüyü anlayın, tepkiyi durdurun, bir sonraki adımı seçin."
+    },
+    "anchors": {
+      "weekly_reflection": "Daha derin haftalık yansıtma içgörüleriyle devam et",
+      "therapist_report": "Terapi raporlarınızın tam geçmişini saklayın",
+      "unlimited_ai": "Sınırsız Yapay Zekâ Yoldaş desteğiyle devam et",
+      "relationship_analysis": "İlişki örüntüsü desteğiyle devam et",
+      "emotional_profile": "Daha derin duygusal örüntü zekâsını keşfedin",
+      "secure_rewrite": "Sakin, kendine saygılı yeniden yazımlarla devam et",
+      "message_simulation": "Göndermeden önce olası sonuçları görün",
+      "message_health_scoring": "Ayrıntılı mesaj sağlığı analizi alın",
+      "communication_insights": "İletişim örüntülerinizi keşfedin",
+      "unlimited_rewrites": "Sınırsız mesaj yeniden yazımlarıyla devam et",
+      "fallback": "Daha derin destek araçlarıyla devam et"
+    },
+    "trialReminder": {
+      "today": "Bugün — {{trialLength}} denemenizi başlatın",
+      "reminder": "Bitmeden önce — Size hatırlatacağız",
+      "day3": "Denemenizden sonra — İptal etmediğiniz sürece seçtiğiniz planla devam edin",
+      "reassurance": "Denemeniz bitmeden önce size hatırlatacağız.",
+      "permissionNote": "Ödeme sonrası bildirimlere izin verirseniz, BPD Companion denemeniz bitmeden yaklaşık 24 saat önce bir hatırlatma gönderecek."
+    }
+  },
+  "today": {
+    "checkInToday": "Bugün check-in yapın",
+    "complete": "Bugünkü check-in tamamlandı",
+    "viewInsights": "Bugünün içgörülerini görüntüle",
+    "intensityQuestion": "Şu anda ne kadar yoğun geliyor?",
+    "intensityLow": "1 = oldukça yönetilebilir",
+    "intensityHigh": "10 = bunaltıcı",
+    "custom": {
+      "trigger": "Bunu neyin tetiklediğini yazın",
+      "emotion": "Neler hissettiğinizi yazın",
+      "sensation": "Bunu bedeninizde nerede hissettiğinizi yazın",
+      "urge": "Dürtüyü yazın",
+      "notes": "Söylemek istediğiniz her şey..."
+    },
+    "actions": {
+      "back": "Geri",
+      "done": "Bitti",
+      "save": "Kaydet",
+      "next": "İleri",
+      "lastHint": "Denemek için bir araca dokunun veya kapatmak için Bitti'ye dokunun",
+      "notesHint": "Bu, günlüğünüze kaydedilecek",
+      "skipHint": "Atlayabilirsiniz — size uygun olanı seçin",
+      "talkThrough": "Bunu konuşarak açın",
+      "companionHigh": "Yapay Zekâ Yoldaş ile daha sakin destek alın",
+      "companionProcess": "Yapay Zekâ Yoldaş ile hissettiklerinizi işleyin"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Kaygılı",
+        "e2": "Kızgın",
+        "e3": "Üzgün",
+        "e4": "Boş",
+        "e5": "Utanç duyan",
+        "e6": "Yalnız",
+        "e7": "Reddedilmiş",
+        "e8": "Terk edilmiş",
+        "e9": "Kıskanç",
+        "e10": "Uyuşmuş",
+        "e11": "Bunalmış",
+        "e12": "Sakin",
+        "e13": "Başka bir şey"
+      },
+      "triggers": {
+        "t1": "Geciken yanıt",
+        "t2": "Ton değişikliği",
+        "t3": "Yok sayıldığını hissetme",
+        "t4": "Eleştiri",
+        "t5": "Çatışma",
+        "t6": "Utanç",
+        "t7": "Yalnızlık",
+        "t8": "Uyku",
+        "t9": "İş/okul",
+        "t10": "Aile",
+        "t11": "Para",
+        "t12": "Başka bir şey"
+      },
+      "body": {
+        "b1": "Göğüs",
+        "b2": "Mide",
+        "b3": "Boğaz",
+        "b4": "Baş",
+        "b5": "Çene",
+        "b6": "Omuzlar",
+        "b7": "Eller",
+        "b8": "Tüm beden / her yer",
+        "b9": "Bilmiyorum",
+        "b10": "Başka bir yerde"
+      },
+      "urges": {
+        "u1": "Tekrar mesaj at",
+        "u2": "Defalarca ara",
+        "u3": "Tartış",
+        "u4": "İçe çekil",
+        "u5": "Fazla özür dile",
+        "u6": "Sosyal medyayı kontrol et",
+        "u7": "Güvence istemek",
+        "u8": "Para harcamak",
+        "u9": "İçki içmek / madde kullanmak",
+        "u10": "İlişkiyi bitir",
+        "u11": "Can yakıcı bir şey söyle",
+        "u12": "Bilmiyorum",
+        "u13": "Başka bir şey"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Ebeveyn",
+        "friend": "Arkadaş",
+        "ex": "Eski partner",
+        "coworker": "İş arkadaşı",
+        "other": "Diğer"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Bunu ne tetikledi?",
+      "triggersSubtitle": "Uygun olanların hepsini seç. Burada yargı yok.",
+      "relationshipsTitle": "Bu kimleri kapsadı?",
+      "relationshipsSubtitle": "İsteğe bağlı. Bu, ilişkiyle ilgili içgörülerin daha net kalmasına yardımcı olur.",
+      "emotionsTitle": "Ne hissediyorsun?",
+      "emotionsSubtitle": "Adını koy ki etkisi azalsın. Uyanı seç.",
+      "bodyTitle": "Bunu bedeninde nerede hissediyorsun?",
+      "bodySubtitle": "Bedenin bilgelik taşır. Nerede olduğunu fark et.",
+      "urgesTitle": "Hangi dürtüler geliyor?",
+      "urgesSubtitle": "Dürtülerin olması normal. Onlara ad vermek sana güç verir.",
+      "intensityTitle": "Bu sana şu anda ne kadar yoğun geliyor?",
+      "intensitySubtitle": "1 = çok yönetilebilir · 10 = bunaltıcı",
+      "notesTitle": "Başka bir şey var mı?",
+      "notesSubtitle": "İsteğe bağlı. İçinden çıkarmak istediğin her şeyi yaz.",
+      "suggestionsTitle": "Senin için buradayız",
+      "suggestionsSubtitle": "Paylaştıklarına göre, bunlar şu anda yardımcı olabilir."
+    },
+    "intensityLabels": {
+      "manageable": "Yönetilebilir",
+      "difficult": "Zor",
+      "veryIntense": "Çok yoğun",
+      "overwhelming": "Bunaltıcı"
+    },
+    "home": {
+      "today": "Bugün",
+      "subtitle": "Başlamak için tek bir dürüst işaret yeterli.",
+      "quickCheckIn": "Hızlı yoklama",
+      "checkInTitle": "Şu anda nasıl hissediyorsun?",
+      "completedTitle": "Bugünkü yoklama tamamlandı ✓",
+      "notesHeader": "Bugünün hızlı yoklaması",
+      "whatFeelsClosest": "En yakını neye benziyor?",
+      "whatInfluenced": "Bunu ne etkiledi?",
+      "optionalChoose": "İsteğe bağlı. Uyan herhangi bir şeyi seç.",
+      "customInfluence": "Bunu ne etkilediğini yaz",
+      "anyoneInvolved": "Buna biri dahil oldu mu?",
+      "contextHint": "İsteğe bağlı. Bu sadece sen, başka biri ya da bir ortam olabilir.",
+      "customContext": "Kim ya da ne olduğunu yaz",
+      "recommendedNextStep": "Önerilen sonraki adım",
+      "medicationDue": "İlaç zamanı geldi",
+      "appointmentToday": "Bugün randevu var",
+      "upcomingAppointment": "Yaklaşan randevu",
+      "quietWin": "Sessiz bir başarı",
+      "greetings": {
+        "stillUp": "Hâlâ uyanık mısın?",
+        "morning": "Günaydın",
+        "afternoon": "İyi günler",
+        "evening": "İyi akşamlar",
+        "windingDown": "Günün yorgunluğunu mu atıyorsun?"
+      },
+      "saved": {
+        "created": "Bugünkü yoklama kaydedildi.",
+        "updated": "Bugünkü yoklama güncellendi."
+      },
+      "actions": {
+        "calmMeDown": "Beni Sakinleştir",
+        "companion": "Eşlikçi",
+        "dontSendIt": "Gönderme",
+        "taken": "Alındı",
+        "talkToCompanion": "Eşlikçi ile konuş",
+        "viewInsights": "İçgörüleri gör",
+        "editCheckIn": "Yoklamayı düzenle",
+        "saveCheckIn": "Yoklamayı kaydet",
+        "saveFirst": "Önce yoklamayı kaydet",
+        "gotIt": "Anladım",
+        "continue": "Devam et"
+      },
+      "spiral": {
+        "kicker": "Kısır döngü tespiti",
+        "title": "Benzer örüntüleri daha önce gördük.",
+        "body": "Bu, daha önce sıkıntıya yol açan bir örüntüye benziyor. Bu kesin değil, ama şimdi yavaşlamak yardımcı olabilir.",
+        "evidence": "İşaretler: {{signals}}. Güven: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Duygu",
+        "strength": "Güç",
+        "intensity": "Yoğunluk",
+        "influence": "Etkileme",
+        "context": "Bağlam",
+        "time": "Zaman"
+      },
+      "empty": {
+        "notAdded": "Eklenmedi",
+        "noInfluence": "Etkileme kaydedilmedi",
+        "noContext": "Bağlam kaydedilmedi"
+      },
+      "intensityLabels": {
+        "slight": "Hafif",
+        "noticeable": "Belirgin",
+        "strong": "Güçlü",
+        "veryStrong": "Çok güçlü",
+        "mild": "Hafif",
+        "moderate": "Orta",
+        "intense": "Yoğun",
+        "veryIntense": "Çok yoğun"
+      },
+      "emotions": {
+        "calm": "Sakin",
+        "hopeful": "Umutlu",
+        "proud": "Gururlu",
+        "grateful": "Minnettar",
+        "happy": "Mutlu",
+        "connected": "Bağlı",
+        "motivated": "Motivasyonlu",
+        "okay": "İyi",
+        "anxious": "Kaygılı",
+        "angry": "Kızgın",
+        "sad": "Üzgün",
+        "empty": "Boş",
+        "ashamed": "Utanç duyan",
+        "rejected": "Reddedilmiş",
+        "abandoned": "Terk edilmiş",
+        "overwhelmed": "Bunalmış",
+        "numb": "Uyuşmuş",
+        "lonely": "Yalnız",
+        "triggered": "Tetiklenmiş",
+        "other": "Diğer/özel"
+      },
+      "triggers": {
+        "abandonment_fear": "Terk edilme korkusu",
+        "relationship_conflict": "İlişki çatışması",
+        "delayed_reply": "Gecikmeli yanıt",
+        "feeling_ignored": "Görmezden gelinmiş hissetmek",
+        "criticism": "Eleştiri",
+        "loneliness": "Yalnızlık",
+        "shame": "Utanç",
+        "work": "İş/okul",
+        "family": "Aile",
+        "money": "Para",
+        "sleep": "Uyku",
+        "good_sleep": "İyi uyku",
+        "exercise": "Egzersiz",
+        "supportive_conversation": "Destekleyici konuşma",
+        "felt_connected": "Bağlı hissetmek",
+        "completed_something": "Bir şeyi tamamlamak",
+        "time_outside": "Dışarıda zaman geçirmek",
+        "therapy_session": "Terapi/seans",
+        "medication_routine": "İlaç rutini",
+        "self_care": "Öz bakım",
+        "work_progress": "İş ilerlemesi",
+        "proud_moment": "Gurur duyduğum bir şey",
+        "other": "Diğer/özel"
+      },
+      "contexts": {
+        "none": "Kimse yok / sadece ben",
+        "partner": "Partner",
+        "friend": "Arkadaş",
+        "family": "Aile",
+        "work_school": "İş/okul",
+        "community": "Topluluk",
+        "other": "Diğer/özel"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Ebeveyn",
+        "friend": "Arkadaş",
+        "ex": "Eski sevgili",
+        "coworker": "İş arkadaşı",
+        "other": "Diğer"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Önce bedenini sakinleştir",
+          "body": "Duygular çok yoğun hissettirdiğinde, BPD Companion düşünmeden önce bir topraklama aracı önerir.",
+          "cta": "Beni Sakinleştir'i başlat"
+        },
+        "pause": {
+          "title": "Tepki vermeden önce dur",
+          "body": "Göndermeden önce mesajı ya da yanıtı kontrol et.",
+          "cta": "Göndermeyelim'i aç"
+        },
+        "reflect": {
+          "title": "Altında ne olduğunu adlandır",
+          "body": "Birkaç kelime, belirsiz bir duyguyu bakım verebileceğin bir şeye dönüştürmeye yardımcı olabilir.",
+          "cta": "Bir yansıma ekle"
+        },
+        "positive": {
+          "title": "Neye iyi geldiğini fark et",
+          "savedBody": "Girişin kaydedildi. Olumlu ve dengeli anlar, seni nelerin desteklediğini ortaya çıkarır.",
+          "unsavedBody": "Gelecekteki içgörülerin neyin yardımcı olduğunu fark edebilmesi için buna neyin etki ettiğini kaydet."
+        },
+        "default": {
+          "savedTitle": "İçgörün oluşuyor",
+          "unsavedTitle": "Basit tut",
+          "savedBody": "Girişin kaydedildi. Küçük kayıtlar, zamanla örüntüleri ortaya çıkarır.",
+          "unsavedBody": "Bu girişi kaydet. Küçük, dürüst kayıtlar, uygulamayı zamanla daha yararlı kılar."
+        }
+      },
+      "smallInsight": {
+        "title": "Küçük içgörü",
+        "moreCheckins": "İlk duygusal örüntünü açmak için daha fazla giriş tamamla.",
+        "average": "Son girişlerin ortalama {{average}}/10 yoğunlukta. Bu örüntüyü daha net görmek için giriş yapmaya devam et."
+      },
+      "tutorial": {
+        "title": "BPD Companion nasıl yardımcı olur",
+        "steps": [
+          "Bugün: bir hızlı duygusal giriş kaydet",
+          "Companion: olanları birlikte konuşun",
+          "Araçlar: tepki vermeden önce sakinleş, dur ya da yansıt",
+          "İçgörüler: örüntülerin daha netleşmesini izle",
+          "Topluluk: akran desteğiyle bağlantı kur",
+          "Profil: üyeliği ve ayarları yönet"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Şu anda neye ihtiyacın var?",
+    "homeSubtitle": "İçinde olduğun anı seç. BPD Companion seni faydalı bir eyleme yönlendirecek.",
+    "suggested": "Önerilen",
+    "moreSupport": "Daha fazla destek",
+    "secondary": {
+      "medications": {
+        "title": "İlaçlar",
+        "description": "İlaç programlarını, dozları, notları ve bugün alınan dozları takip et."
+      },
+      "appointments": {
+        "title": "Randevular",
+        "description": "Terapi, psikiyatri, doktor ve grup randevularını düzenli tut."
+      },
+      "community": {
+        "title": "Topluluk",
+        "description": "Seni anlayan diğer kişilerle oku ve paylaş. Akran desteğidir; kriz desteği ya da tıbbi tavsiye değildir."
+      },
+      "skillLibrary": "Beceri kütüphanesi",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Akademisi",
+          "description": "Gerçek anlar için 2-5 dakikalık kısa dersler"
+        },
+        "relationshipSimulator": {
+          "title": "İlişki Simülatörü",
+          "description": "Zor konuşmaları güvenli şekilde pratik et"
+        },
+        "rewriteMessage": {
+          "title": "Mesajı Yeniden Yaz",
+          "description": "Sakin ve açık iletişim pratiği yap"
+        },
+        "spotDistortion": {
+          "title": "Çarpıtmayı Fark Et",
+          "description": "Zihin okuma, felaketleştirme ve daha fazlasını tanı"
+        },
+        "emotionalDetective": {
+          "title": "Duygu Dedektifi",
+          "description": "Tetikleyici → sonuç zincirlerini bulmayı pratik et"
+        },
+        "dbt": {
+          "title": "DBT Becerileri Akademisi",
+          "description": "Gerçek dünyaya uygun pratik senaryolar"
+        },
+        "grounding": {
+          "title": "Beni Sakinleştir",
+          "description": "2 dakikalık rahatlama akışı"
+        },
+        "cbtThoughtRecord": {
+          "title": "BDT Düşünce Kaydı",
+          "description": "Acı veren otomatik bir düşünceyi sorgula"
+        }
+      }
+    },
+    "calmTitle": "Şimdi sakinleş",
+    "calmDescription": "Yoğun duygular, panik veya bunaltı için. Beni Sakinleştir'i başlat.",
+    "calmAction": "Beni sakinleştir",
+    "pauseTitle": "Tepki vermeden önce dur",
+    "pauseDescription": "Mesaj yazmak, tartışmak veya dürtüsel istekler için. Eylemden önce küçük bir boşluk yarat.",
+    "pauseAction": "Önce dur",
+    "triggerTitle": "Bir tetikleyiciyi anla",
+    "triggerDescription": "Olanı tetikleyici, duygu, korku ve dürtüye ayır.",
+    "triggerAction": "Zinciri ortaya çıkar",
+    "reflectTitle": "Yansıt ve öğren",
+    "reflectDescription": "Bir şey olduktan sonra, çıkarılacak dersi ve sırada neyi deneyeceğini belirle.",
+    "reflectAction": "Dersi bul",
+    "structured": {
+      "progress": "{{current}} / {{total}}",
+      "purposeLabel": "Bu araç şunu yanıtlar",
+      "completionThoughtTitle": "Düşünce kaydı kaydedildi.",
+      "completionReflectionTitle": "Yansıma kaydedildi.",
+      "completionBody": "Bu, duygusal haritana eklendi; böylece Companion ve İçgörüler bunu daha sonra kullanabilir.",
+      "savedSummary": "Kaydedilen özet",
+      "viewRecords": "İçgörüler / Kayıtlar'da görüntüle",
+      "talkToCompanion": "Bunun hakkında Companion ile konuş",
+      "backToTools": "Araçlara geri dön",
+      "startAgain": "Başka bir şey üzerine yansıt",
+      "pastRecords": "Geçmiş Kayıtlar",
+      "thoughtRecord": "Düşünce kaydı",
+      "intensity": "yoğunluk",
+      "askCompanion": "Bu adımda yardım etmesi için Companion'dan iste",
+      "saved": "Kaydedildi",
+      "saveReflection": "Yansımayı kaydet",
+      "next": "Sonraki",
+      "notRecorded": "Kaydedilmedi",
+      "notSure": "Henüz emin değilim."
+    },
+    "reflect": {
+      "eyebrow": "Yansıt ve Öğren",
+      "title": "Dersi Çıkar",
+      "subtitle": "Bu, bir şey olduktan sonradır. Neyin işe yaradığını, neyi zorlaştırdığını ve bir dahaki sefere ne denemek istediğini fark et.",
+      "purpose": "Buradan ne öğrenebilirim?",
+      "steps": {
+        "event": {
+          "label": "Olay",
+          "question": "Ne oldu?",
+          "placeholder": "Durumu kısaca anlat..."
+        },
+        "lesson": {
+          "label": "Ders",
+          "question": "Ne öğrendin?",
+          "placeholder": "Örnek: Güvence istemeden önce bir an durmam gerekiyor..."
+        },
+        "different": {
+          "label": "Bir dahaki sefere",
+          "question": "Bir dahaki sefere neyi farklı yapardın?",
+          "placeholder": "Örnek: 20 dakika bekle, Gönderme’yi kullan, doğrudan sor..."
+        },
+        "helped": {
+          "label": "İşe yaradı",
+          "question": "Ne yardımcı oldu?",
+          "placeholder": "Örnek: Nefes almak, uzaklaşmak, Companion ile konuşmak..."
+        },
+        "worse": {
+          "label": "Daha zorlaştıran",
+          "question": "Neyi daha kötü hale getirdi?",
+          "placeholder": "Örnek: Telefonumu tekrar tekrar kontrol etmek, mesajları hızlıca göndermek..."
+        },
+        "emotion": {
+          "label": "Duygu",
+          "question": "Bu yansımada en önemli duygu neydi?",
+          "placeholder": "Örnek: Kaygı, utanç, öfke, üzüntü..."
+        },
+        "intensity": {
+          "label": "Yoğunluk",
+          "question": "En yüksek noktada ne kadar yoğundu?",
+          "placeholder": "1-10 seç"
+        }
+      },
+      "summary": {
+        "whatHappened": "Olan: {{value}}",
+        "learned": "Öğrendiğim şey: {{value}}",
+        "different": "Bir dahaki sefere denemek istiyorum: {{value}}",
+        "helped": "Ne yardımcı oldu: {{value}}",
+        "worse": "Neyi daha da kötüleştirdi: {{value}}"
+      },
+      "companionPrompt": "Bana bu yansımayı tek bir pratik derse dönüştürmeme yardım et.\nOlan: {{whatHappened}}\nÖğrendiğim şey: {{learned}}\nFarklı yapacağım şey: {{different}}\nNe yardımcı oldu: {{helped}}\nNeyi daha kötü hale getirdi: {{worse}}\nLütfen kısa tut ve seçebileceğim bir sonraki deneyi belirlememe yardım et."
+    },
+    "trigger": {
+      "eyebrow": "Tetikleyiciyi Anla",
+      "title": "Duygusal zinciri ortaya çıkar",
+      "subtitle": "Anı yavaşlat: tetikleyici → anlam → korku → dürtü. Bu, duygusal olarak ne olduğunu anlamak içindir.",
+      "purpose": "Bu an bende neye dokundu?",
+      "steps": {
+        "whatHappened": {
+          "label": "Tetikleyici",
+          "question": "Ne oldu?",
+          "placeholder": "Örnek: Bütün gün bekledikten sonra tek kelimelik yanıt verdiler..."
+        },
+        "meaning": {
+          "label": "Anlam",
+          "question": "O anda bu senin için ne anlama geliyordu?",
+          "placeholder": "Örnek: Sanki yanlış bir şey yapmışım ya da benden uzaklaşıyorlarmış gibi hissettirdi..."
+        },
+        "fear": {
+          "label": "Korku",
+          "question": "Neyden korktun?",
+          "placeholder": "Örnek: Beni bırakacakları, reddedecekleri ya da umursamayı bırakacakları..."
+        },
+        "emotion": {
+          "label": "Duygu",
+          "question": "Hangi duygu ortaya çıktı?",
+          "placeholder": "Örnek: Kaygı, öfke, utanç, üzüntü, boşluk..."
+        },
+        "intensity": {
+          "label": "Yoğunluk",
+          "question": "Ne kadar yoğun hissettin?",
+          "placeholder": "1-10 seç"
+        },
+        "urge": {
+          "label": "Dürtü",
+          "question": "Hangi dürtü ortaya çıktı?",
+          "placeholder": "Örnek: Tekrar mesaj atmak, geri çekilmek, tartışmak, özür dilemek, sosyal medyayı kontrol etmek..."
+        },
+        "action": {
+          "label": "Eylem",
+          "question": "Ne yaptın?",
+          "placeholder": "Örnek: Bir mesaj daha attım, sessiz kaldım, dikkatimi başka yere verdim..."
+        },
+        "outcome": {
+          "label": "Sonuç",
+          "question": "Sonra ne oldu?",
+          "placeholder": "Örnek: Bir dakika rahatladım, sonra daha kaygılı hissettim..."
+        }
+      },
+      "summary": {
+        "trigger": "Tetikleyici: {{value}}",
+        "meaning": "Anlam: {{value}}",
+        "fear": "Korku: {{value}}",
+        "emotion": "Duygu: {{value}}",
+        "urge": "Dürtü: {{value}}",
+        "action": "Eylem: {{value}}",
+        "outcome": "Sonuç: {{value}}",
+        "possiblePattern": "Olası kalıp: {{value}}",
+        "patternWithFear": "{{trigger}}, {{fear}} duygusuna dokundu.",
+        "patternFallback": "Bunu takip etmeye devam et; böylece örüntüyü daha net görebilirsin.",
+        "suggestedNextStep": "Önerilen sonraki adım: daha fazla tepki vermeden önce sakinleştirici ya da geciktirici bir eylem seç."
+      },
+      "companionPrompt": "Bana bu tetikleyiciyi duygusal zaman çizgisiyle anlamamda yardım et.\nOlan: {{whatHappened}}\nBana ne anlama geldiği: {{meaning}}\nKorku: {{fear}}\nDuygu: {{emotion}}\nDürtü: {{urge}}\nEylem: {{action}}\nSonuç: {{outcome}}\nLütfen olası korkuyu, olası örüntüyü ve bir sonraki adımı özetle."
+    },
+    "calm": {
+      "headerTitle": "Sakinleşmeme Yardım Et",
+      "headerSubtitle": "Kısa bir sıfırlama seçin",
+      "kicker": "1, 2 ya da 5 dakikalık sıfırlama",
+      "title": "Sakinleşmeme Yardım Et",
+      "body": "Nefesini yavaşlatacağız, duyularını sabitleyeceğiz ve aciliyetin arkasında ne olabileceğini adlandıracağız.",
+      "supportItems": [
+        "Yönlendirmeli nefes alma",
+        "Yönlendirmeli topraklanma",
+        "Sakinleşmeme Yardım Et akışı"
+      ],
+      "chooseLength": "Sürenizi seçin",
+      "durationDescriptions": {
+        "60": "Hızlı sıfırlama",
+        "120": "Önerilen",
+        "300": "Daha derin sakinlik"
+      },
+      "durationAccessibility": "{{label}} Calm Me Down oturumunu seçin, {{description}}",
+      "intensityBefore": "Yoğunluğunuz şu anda ne kadar?",
+      "intensityAfter": "Yoğunluğunuz şu anda kaçta?",
+      "start": "Sakinleşmeme Yardım Et’i başlat",
+      "steps": {
+        "breathe": "1/4. adım · nefes",
+        "anchor": "2/4. adım · sabitle",
+        "pattern": "3/4. adım · kişiselleştir",
+        "after": "4/4. adım · sonrası"
+      },
+      "breath": {
+        "inhale": "Nefes al",
+        "hold": "Bekle",
+        "exhale": "Nefes ver"
+      },
+      "cycle": "{{current}}/{{total}} döngü. {{cue}}",
+      "exhaleCue": "Nefes verişin yavaş ve tam olsun.",
+      "followCue": "İpucunu takip et ve nazik kal.",
+      "skipBreathing": "Nefes almayı atla",
+      "anchorTitle": "Şu ana geri dön",
+      "anchors": [
+        "Ayaklarını yere bastır ve seni neyin desteklediğini fark et.",
+        "Düz bir çizgi, yumuşak bir renk ve hareket etmeyen bir nesne ara.",
+        "Bir elini sağlam bir yere koy. Bedenine bunun bu an olduğunu, her an olmadığını söyle."
+      ],
+      "didThis": "Bunu yaptım",
+      "patternTitle": "Dalgayı ona uymadan adlandır",
+      "support": {
+        "relationship": "İlişki stresi, aciliyeti tehlike gibi hissettirebilir. Şu anda tek görevin bedenini yavaşlatmak.",
+        "abandonment": "Terk edilme korkusu çok yakın ve ikna edici gelebilir. İlişkiyi tam bu dakika çözmek zorunda değilsin.",
+        "shame": "Utanç, tüm benliğinin sorun olduğu hissini yaratabilir. Şu anda duyguyu senden ayırıyoruz.",
+        "conflict": "Çatışma, sinir sisteminin darbeye hazır halde kalmasına neden olabilir. Ne yapacağına karar vermeden önce bedeninin sakinleşmesine izin ver.",
+        "default": "Bu bir dalga. Yoğun olabilir ama kalıcı olmak zorunda değil. Önümüzdeki iki dakikayı birlikte geçeceğiz."
+      },
+      "basedOnEntries": "Girdilere dayanarak",
+      "patternBoth": "{{emotion}} çoğu zaman {{trigger}} çevresinde ortaya çıkıyor.",
+      "patternTrigger": "{{trigger}}, son kontrol ve yansımalarında ortaya çıktı.",
+      "patternEmotion": "{{emotion}}, son kontrol ve yansımalarında ortaya çıktı.",
+      "patternFallback": "Kontrol ettikçe ve yansıttıkça bunu daha da kişiselleştireceğim.",
+      "statement": "“Bunu güçlü hissedebilirim ve yine de harekete geçmeden önce bekleyebilirim.”",
+      "checkIntensity": "Yoğunluğumu kontrol et",
+      "afterBody": "Mükemmel derecede sakin olman gerekmez. Bir puanlık değişim bile sayılır.",
+      "finish": "Bitir",
+      "completeShift_one": "Yoğunluğun {{count}} puan azaldı.",
+      "completeShift_other": "{{count}} puan düştünüz.",
+      "completeNoShift": "Anda kaldınız.",
+      "completeBody": "Bu işte uygulama bu: bedeni yavaşlat, dalgayı adlandır, bir sonraki adımı daha dengeli bir yerden seç.",
+      "talkTitle": "Konuşarak netleştirin",
+      "talkBody": "Companion, sıradaki adımı seçmenize yardımcı olsun.",
+      "pauseTitle": "Henüz gönderme",
+      "pauseBody": "Yanıtlamadan önce bir mesajı kontrol edin.",
+      "okay": "Şimdilik iyiyim",
+      "intensityLabels": {
+        "calmer": "Biraz daha sakin",
+        "activated": "Hâlâ tetikte",
+        "intense": "Çok yoğun",
+        "overwhelming": "Bunaltıcı"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Gönderme",
+      "title": "Göndermeden önce durakla",
+      "subtitle": "Mesajı yapıştırın. İstediğiniz sonucu netleştirmenize ve daha dengeli bir yerden yanıt vermenize yardımcı olacağız.",
+      "inputTitle": "Mesajı buraya yapıştırın",
+      "placeholder": "Mesajı buraya yapıştırın...",
+      "recipientQuestion": "Bu kimin için?",
+      "outcomeQuestion": "Aslında hangi sonucu istiyorsunuz?",
+      "outcomeHint": "Yeniden yazma, duygusal olarak düzenli ve etkili olsun diye önce sonucu seçin.",
+      "instructionQuestion": "Yeniden yazımı ayarlayın (isteğe bağlı)",
+      "analyze": "Göndermeden önce analiz et",
+      "noBlock": "Bu, göndermenizi asla engellemez. Sadece size bir duraklama, bir örüntü kontrolü ve daha sakin bir seçenek sunar.",
+      "reactiveTitle": "Bu tepkisel olabilir",
+      "groundedTitle": "Bu çoğunlukla sağlam görünüyor",
+      "scoreBody": "Olası duygusal durum: {{state}} · Dürtüsellik riski: {{risk}}",
+      "sections": {
+        "hearing": "Fark ettiklerim",
+        "intensity": "Duygu yoğunluğu",
+        "risk": "Bu risk düzeyinin nedeni",
+        "consequences": "Olası sonuçlar",
+        "pattern": "Örüntü kontrolü",
+        "noticing": "Fark ettiklerim",
+        "rewrites": "Daha sakin versiyonlar",
+        "waiting": "Bekleme önerisi"
+      },
+      "estimatedIntensity": "Tahmini yoğunluk: {{intensity}}/10. Olası duygusal durum: {{state}}.",
+      "copied": "Kopyalandı",
+      "copy": "Sürümü kopyala",
+      "saved": "Kaydedildi",
+      "saveDraft": "Bekletilen taslağı kaydet",
+      "saveExplanation": "Bekletilen taslağı kaydet, orijinali ve seçilen yeniden yazımı gönderilmemiş olarak saklar; böylece daha sonra mesaj geçmişinde inceleyebilirsiniz.",
+      "discuss": "Companion ile tartışın",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Ebeveyn",
+        "friend": "Arkadaş",
+        "ex": "Eski sevgili",
+        "coworker": "İş arkadaşı",
+        "other": "Diğer"
+      },
+      "outcomes": {
+        "express_hurt": "Canını acıttığını ifade et",
+        "set_boundary": "Sınır koy",
+        "start_conversation": "Bir konuşma başlat",
+        "get_response": "Yanıt almak",
+        "end_relationship": "İlişkiyi bitir",
+        "vent_only": "Sadece içini dök"
+      },
+      "instructions": {
+        "more_direct": "Daha doğrudan",
+        "less_direct": "Daha az doğrudan",
+        "more_compassionate": "Daha şefkatli",
+        "more_assertive": "Daha kararlı",
+        "shorter": "Daha kısa",
+        "longer": "Daha uzun"
+      },
+      "risk": {
+        "low": "Düşük",
+        "medium": "Orta",
+        "high": "Yüksek",
+        "very_high": "Çok yüksek"
+      },
+      "signals": {
+        "threatening language": "tehditkâr dil",
+        "personal attack": "kişisel saldırı",
+        "hostility": "düşmanca tutum",
+        "repeated accusations": "tekrarlayan suçlamalar",
+        "urgency or pressure": "acele ya da baskı",
+        "contempt or cutoff language": "küçümseyici ya da koparıcı dil",
+        "high activation in tone": "tonda yüksek duygusal yoğunluk",
+        "emotional venting": "duygusal boşalma"
+      },
+      "waiting": {
+        "5 min": "5 dk",
+        "20 min": "20 dk",
+        "1 hour": "1 saat",
+        "Tomorrow": "Yarın"
+      },
+      "companionPrompt": "Don’t Send It özelliğini kullandım ve yanıt vermeden önce bunu konuşmak istiyorum.\n\nOrijinal mesaj: {{message}}\n\nDuygusal yoğunluk: {{intensity}}/10\nOlası duygusal durum: {{state}}\nDürtüsellik riski: {{risk}}\nNeden: {{reason}}\nBu kime ait: {{recipient}}\nİstenen sonuç: {{outcome}}\nÖrüntü kontrolü: {{patterns}}\n\nYeniden yazma seçenekleri: {{rewrites}}\nBekleme önerisi: {{waiting}}\n\nLütfen aslında neye ihtiyacım olduğunu ve bir şey göndermeden önce beklemem gerekip gerekmediğini anlamama yardım edin."
+    }
+  }
+}

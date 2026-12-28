@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Yksityinen tili",
+      "heroText": "Ymmärrä tunteiden kaavoja, pysäytä impulsiiviset reaktiot ja harjoittele säätelytaitoja.",
+      "featurePatternsTitle": "Ymmärrä kaavasi",
+      "featurePatternsBody": "Seuraa tunteita, laukaisijoita, pelkoja, impulsseja ja seurauksia",
+      "featurePauseTitle": "Pysähdy ennen reagointia",
+      "featurePauseBody": "Käytä Companionia, Don’t Send It -toimintoa ja rauhoittavia työkaluja vaikeina hetkinä",
+      "createAccount": "Luo tili",
+      "haveAccount": "Minulla on jo tili"
+    },
+    "signIn": {
+      "title": "Tervetuloa takaisin",
+      "subtitle": "Jatka Companionin, työkalujen ja tallennetun tunnekuvasi parissa.",
+      "missing": "Syötä sähköpostiosoitteesi ja salasanasi.",
+      "invalidEmail": "Syötä kelvollinen sähköpostiosoite.",
+      "failed": "Kirjautuminen epäonnistui",
+      "forgot": "Unohditko salasanan?",
+      "submit": "Kirjaudu sisään",
+      "switchPrefix": "Uusi täällä?",
+      "switchAction": "Luo tili"
+    },
+    "signUp": {
+      "title": "Luo tilisi",
+      "subtitle": "Luo yksityinen tila, jossa voit ymmärtää kaavojasi, säädellä tunteita, parantaa ihmissuhteita ja kehittää taitoja, jotka auttavat sinua pysähtymään ennen reagointia.",
+      "displayName": "Nimesi",
+      "displayNamePlaceholder": "Mitä nimeä käytämme sinusta?",
+      "passwordPlaceholder": "Vähintään 6 merkkiä",
+      "termsPrefix": "Luomalla tilin hyväksyt",
+      "termsMiddle": "ja",
+      "submit": "Luo tili",
+      "switchPrefix": "Onko sinulla jo tili?",
+      "switchAction": "Kirjaudu sisään",
+      "validationName": "Syötä nimesi.",
+      "validationEmail": "Syötä kelvollinen sähköpostiosoite.",
+      "validationPassword": "Salasanan on oltava vähintään 6 merkkiä pitkä.",
+      "errors": {
+        "duplicate": "Tällä sähköpostiosoitteella on jo tili. Kokeile sen sijaan kirjautua sisään.",
+        "rateLimit": "Tilin luontiyrityksiä on liian monta. Odota hetki ja yritä uudelleen.",
+        "invalidEmail": "Syötä kelvollinen sähköpostiosoite.",
+        "weakPassword": "Valitse vahvempi salasana, jossa on vähintään 6 merkkiä.",
+        "network": "Yhteysongelma. Yritä uudelleen.",
+        "missingConfig": "Tilin luominen ei ole tilapäisesti käytettävissä. Yritä hetken kuluttua uudelleen.",
+        "unknown": "Rekisteröityminen ei valmistunut. Yritä uudelleen."
+      }
+    },
+    "forgot": {
+      "title": "Nollaa salasana",
+      "subtitle": "Syötä tilisi sähköpostiosoite, niin lähetämme suojatun palautuslinkin.",
+      "invalidEmail": "Syötä tilisi sähköpostiosoite.",
+      "success": "Salasanan vaihtamisohjeet lähetettiin osoitteeseen {{email}}.",
+      "alertTitle": "Tarkista sähköpostisi",
+      "failed": "Salasanan vaihtamisohjeita ei voitu lähettää.",
+      "submit": "Lähetä palautuslinkki",
+      "backToSignIn": "Takaisin kirjautumiseen"
+    }
+  },
+  "common": {
+    "language": "Kieli",
+    "english": "Englanti",
+    "spanish": "Espanja",
+    "back": "Takaisin",
+    "continue": "Jatka",
+    "save": "Tallenna",
+    "saving": "Tallennetaan",
+    "cancel": "Peruuta",
+    "tryAgain": "Yritä uudelleen",
+    "loading": "Ladataan...",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "name": "Nimi",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "termsOfService": "Käyttöehdot",
+    "notTherapy": "BPD Companion on opetuksellista tukea, ei lääketieteellistä neuvontaa, kriisitukea eikä terapian korvike."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Rauhallinen paikka ymmärtää, mitä tapahtui, mitä tunnet ja mitä yleensä tapahtuu seuraavaksi.",
+    "cardTitle": "Mitä nyt tapahtuu?",
+    "placeholderWithMic": "Kirjoita muutama sana tai käytä mikrofonia. Voit muokata ennen lähettämistä.",
+    "placeholder": "Kirjoita muutama sana. Voit muokata ennen lähettämistä.",
+    "talkItThrough": "Puhu asia läpi",
+    "gps": "Emotionaalinen GPS",
+    "learning": "Mitä opettelen sinusta",
+    "emptyMemory": "Opin kaavojasi, kun kirjaudut palveluun ja pohdit asioita.",
+    "pauseKicker": "Pysähdy ennen lähettämistä",
+    "pauseBody": "Liitä viesti ensin. Companion auttaa tarkistamaan sävyn, kaavat ja rauhallisemman version.",
+    "recent": "Viimeaikaiset keskustelut",
+    "conversation": "Keskustelu",
+    "continueConversation": "Jatka siitä, mihin jäit",
+    "quickPrompts": "Pikakehotteet",
+    "startVoice": "Aloita äänisyöttö",
+    "stopVoice": "Lopeta äänisyöttö",
+    "promptOverwhelmed": "Tunnen oloni kuormittuneeksi",
+    "promptRejected": "Tunnen itseni torjutuksi",
+    "promptReact": "Haluaisin lähettää viestin tai reagoida",
+    "promptCalm": "Auta minua rauhoittumaan",
+    "promptMessages": {
+      "overwhelmed": "Tunnen oloni kuormittuneeksi. Auta minua ymmärtämään, mikä tämän laukaisi ja mitä kehoni pyytää.",
+      "rejected": "Tunnen itseni torjutuksi. Auta minua erottamaan, mitä tapahtui, siitä, mitä mieleni sanoo sen tarkoittavan.",
+      "react": "Haluan lähettää viestin tai reagoida impulsiivisesti. Auta minua nimeämään, mitä tapahtui, mitä tunnen ja mitä teen yleensä seuraavaksi.",
+      "calm": "Auta minua ensin rauhoittumaan ja auta sitten nimeämään, mitä tapahtui juuri ennen kuin tämä äityi."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Tavanomainen laukaisin: {{value}}",
+      "recentEmotion": "Tuore tunne: {{value}}",
+      "recurringLoop": "Toistuva sykli: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Muistan, että {{emotion}} nousi esiin hiljattain. Tuntuuko tänään siltä, että se liittyy siihen, vai onko tämä eri tunne?"
+    },
+    "greetingFallback": "Hei. Mistä on tärkeintä puhua juuri nyt?",
+    "greetingWithName": "Hei {{name}}. {{question}}",
+    "aiLanguageInstruction": "Kieliasetus: vastaa oletuksena neutraalilla Latinalaisen Amerikan espanjalla. Säilytä käyttäjän teksti muuttumattomana. Älä käännä aiempaa keskusteluhistoriaa automaattisesti. Jatka espanjaksi, vaikka sisäinen sovelluskonteksti olisi englanti, ellei käyttäjä nimenomaisesti pyydä muuta kieltä. Säilytä kaikki kriisi- ja turvakäytännöt ennallaan.",
+    "chat": {
+      "thinking": "Companion ajattelee...",
+      "saveInsight": "⭐ Tallenna oivallus",
+      "savedInsight": "Oivallus tallennettu kohtaan Oivallukset",
+      "saveInsightHint": "Tallenna tämä keskustelun oivallus, jotta se näkyy myöhemmin kohdassa Oivallukset.",
+      "feedback": "Oliko tästä apua?",
+      "emptyTitle": "Aloita siitä, mikä tuntuu kiireellisimmältä",
+      "emptySubtitle": "Voin käyttää viimeaikaisia kirjauksiasi, laukaisijoitasi ja tavoitteitasi auttaakseni sinua hidastamaan, pohtimaan tai pysähtymään ennen reagointia.",
+      "orStartWith": "tai aloita",
+      "newConversation": "Uusi keskustelu",
+      "deleteConversation": "Poista keskustelu",
+      "chooseSupportStyle": "Valitse tukityyli",
+      "autoDetect": "Tunnista automaattisesti",
+      "memoryActive": "Muisti käytössä",
+      "safetyTitle": "Välitön tuki voi auttaa",
+      "safetyText": "Jos saatat satuttaa itseäsi tai jotakuta muuta, ota nyt yhteys paikallisiin hätäpalveluihin tai kriisipuhelimeen.",
+      "inputPlaceholder": "Kerro, mitä mielessäsi on...",
+      "privateHelper": "Kaikki täällä on yksityistä ja tukevaa.",
+      "voiceStart": "Aloita äänisyöttö",
+      "voiceStop": "Lopeta äänisyöttö",
+      "quickActions": {
+        "Ground me": "Maadoita minut",
+        "Show coping tools": "Näytä selviytymiskeinot",
+        "Journal this": "Kirjoita tämä päiväkirjaan",
+        "Help me rewrite a message": "Auta minua muotoilemaan viesti uudelleen",
+        "Don't Send It": "Älä lähetä sitä",
+        "Slow this down": "Hidasta tätä",
+        "Safety mode": "Turvatila",
+        "Reflection": "Pohdinta",
+        "What pattern do you see?": "Minkä kuvion näet?",
+        "Help me respond securely": "Auta minua vastaamaan turvallisesti."
+      },
+      "quickActionMessages": {
+        "Slow this down": "Tarvitsen, että hidastamme tätä. Voimmeko edetä yksi pieni askel kerrallaan?",
+        "Reflection": "Haluan pohtia, mitä tunnen juuri nyt. Voitko auttaa minua tutkimaan tätä?",
+        "What pattern do you see?": "Sen perusteella, mitä tiedät minusta, mitä kuvioita huomaat tässä?",
+        "Help me respond securely": "Auta minua muotoilemaan vastaus, joka lähtee turvallisuudesta eikä reaktiosta."
+      },
+      "contextLabels": {
+        "topic": "Aihe: {{value}}",
+        "sharing": "Mitä kerroin: {{value}}",
+        "noted": "Kumppani merkitsi: {{value}}",
+        "prefill": "Kumppanikeskustelusta:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Mitä tapahtui?",
+        "factsPrompt": "Auta minua aloittamaan siitä, mitä tapahtui faktoina.",
+        "emotionLabel": "Nimeä tunne",
+        "emotionPrompt": "Auta minua nimeämään vahvin tunne juuri nyt.",
+        "urgeLabel": "Mitä haluan tehdä?",
+        "urgePrompt": "Auta minua nimeämään, mihin minua vetää seuraavaksi.",
+        "bodyFirstLabel": "Rauhoita keho ensin",
+        "bodyFirstPrompt": "Auta minua rauhoittamaan kehoani ennen kuin päätän, mitä sanon tai teen.",
+        "beforeAngerLabel": "Mitä tapahtui ensin?",
+        "beforeAngerPrompt": "Auta minua tunnistamaan, mitä tapahtui juuri ennen vihaa.",
+        "waitLabel": "Mitä huomasin?",
+        "waitPrompt": "Auta minua nimeämään konkreettinen asia, jonka huomasin ennen kuin tunne voimistui.",
+        "emptyTypeLabel": "Millaista tyhjyyttä?",
+        "emptyTypePrompt": "Auta minua kertomaan, tuntuuko tämä turtuneelta, yksinäiseltä, irti olevilta, tylsistyneeltä vai toivottomalta.",
+        "whenStartedLabel": "Milloin se alkoi?",
+        "whenStartedPrompt": "Auta minua tunnistamaan, milloin tämä tunne alkoi.",
+        "rewriteLabel": "Auta minua muotoilemaan uudelleen",
+        "rewritePrompt": "Auta minua muotoilemaan uudelleen se, mitä haluan sanoa, rauhallisemmin ja selkeämmin.",
+        "patternLabel": "Mitä yleensä tapahtuu?",
+        "patternPrompt": "Auta minua nimeämään, mitä yleensä tapahtuu, kun tämä alkaa."
+      },
+      "starterChips": [
+        [
+          "Tunnen itseni hylätyksi",
+          "Tunnen itseni hylätyksi. Auta minua hidastamaan ja ymmärtämään, mihin tämä minussa osuu."
+        ],
+        [
+          "Haluan lähettää heille viestin uudelleen",
+          "Haluan lähettää heille viestin uudelleen. Auta minua nimeämään, mitä tapahtui, mitä tunnen ja mitä yleensä teen seuraavaksi."
+        ],
+        [
+          "Tunnen tyhjyyttä",
+          "Tunnen tyhjyyttä ja irtautuneisuutta. Ole tässä kanssani ja auta minua nimeämään, mitä saattaa olla meneillään."
+        ],
+        [
+          "Saatan sanoa jotain, mitä kadun",
+          "Olen vihainen ja saatan sanoa jotain, mitä kadun. Auta minua tunnistamaan, mitä tapahtui juuri ennen vihaa."
+        ],
+        [
+          "Auta minua ymmärtämään tämä laukaisija",
+          "Auta minua jäljittämään tämä laukaisija: mitä tapahtui, mitä se merkitsi minulle, mikä pelko nousi esiin ja mikä tarve tuli seuraavaksi."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14. maaliskuuta 2026",
+      "title": "Tietosuojakäytäntö",
+      "heroTitle": "Tietosi ovat tärkeitä",
+      "heroDescription": "{{brand}} on suunniteltu tunneturvallisuutesi ja tietosuojasi lähtökohdista. Keräämme vain sen, mikä on tarpeen merkityksellisen käyttökokemuksen tarjoamiseksi.",
+      "lastUpdatedLabel": "Päivitetty viimeksi: {{date}}",
+      "sections": [
+        {
+          "title": "Mitä keräämme",
+          "body": [
+            "Keräämme tietoja, jotka annat vapaaehtoisesti, mukaan lukien:",
+            "Emme kerää oikeaa nimeäsi, puhelinyhteystietojasi, sijaintiasi tai mitään tietoja tämän sovelluksen ulkopuolelta, ellet nimenomaisesti anna niitä."
+          ],
+          "bullets": [
+            "Päiväkirjamerkinnät ja kuulumistiedot",
+            "Tunnetila- ja mielialatiedot",
+            "Viestiluonnokset ja viestintämallit",
+            "Profiiliasetukset ja -asetukset",
+            "Anonyymit käyttöanalytiikat"
+          ]
+        },
+        {
+          "title": "Miten suojaamme tietosi",
+          "body": [
+            "Kaikki henkilötiedot tallennetaan oletuksena paikallisesti laitteeseesi. Jos pilvisynkronointi on käytössä, tiedot salataan siirron aikana ja levossa."
+          ],
+          "bullets": [
+            "Päästä päähän -salaus synkronoiduille tiedoille",
+            "Ei kolmannen osapuolen mainontaa tai tietojen myyntiä",
+            "Valinnainen biometrinen lukitus sovelluksen käyttöä varten",
+            "Anonyymi yhteisöjulkaisu oletuksena"
+          ]
+        },
+        {
+          "title": "Tekoälykäsittely",
+          "body": [
+            "Kun käytät tekoälypohjaisia toimintoja (kumppanichat, viestianalyysi, oivallukset), syötteesi käsitellään tekoälyjärjestelmissämme vastausten luomiseksi."
+          ],
+          "bullets": [
+            "Tekoälykeskusteluja ei käytetä mallien kouluttamiseen",
+            "Käsittely tehdään turvallisesti salattujen yhteyksien kautta",
+            "Voit poistaa tekoälykeskusteluhistorian milloin tahansa",
+            "Tekoälyn muisti voidaan tyhjentää profiiliasetuksista"
+          ]
+        },
+        {
+          "title": "Tietojen poistaminen",
+          "body": [
+            "Sinulla on oikeus poistaa tietosi milloin tahansa. Voit:",
+            "Koko tietojen poistoa voi pyytää sovelluksen Asetuksista tai ottamalla yhteyttä tukeen. Poisto käsitellään 30 päivän kuluessa."
+          ],
+          "bullets": [
+            "Poistaa yksittäisiä merkintöjä (päiväkirjat, viestit jne.)",
+            "Tyhjentää tekoälykumppanin muistin",
+            "Pyytää koko tilin ja tietojen poistoa",
+            "Viedä tietosi ennen poistoa"
+          ]
+        },
+        {
+          "title": "Ota yhteyttä",
+          "body": [
+            "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä tai tiedoistasi, ota yhteyttä:",
+            "Tavoitteemme on vastata kaikkiin tietosuojaa koskeviin yhteydenottoihin 48 tunnin kuluessa."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Sähköposti",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Käyttämällä {{brand}}-sovellusta hyväksyt, että tietoja kerätään ja käytetään tämän käytännön mukaisesti. Saatamme päivittää tätä käytäntöä ajoittain ja ilmoitamme sinulle merkittävistä muutoksista."
+    },
+    "terms": {
+      "lastUpdated": "14. maaliskuuta 2026",
+      "title": "Käyttöehdot",
+      "heroDescription": "Lue nämä ehdot huolellisesti. Käyttämällä {{brand}}-sovellusta hyväksyt nämä ehdot.",
+      "effectiveLabel": "Voimassa alkaen: {{date}}",
+      "sections": [
+        {
+          "title": "Ehtojen hyväksyminen",
+          "body": [
+            "Lataamalla, asentamalla tai käyttämällä {{brand}}-sovellusta (\"Sovellus\") hyväksyt nämä käyttöehdot. Jos et hyväksy näitä ehtoja, älä käytä Sovellusta.",
+            "Sinun on oltava vähintään 16-vuotias käyttääksesi tätä Sovellusta. Jos olet alle 18-vuotias, vanhemman tai huoltajan tulisi käydä nämä ehdot läpi kanssasi."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Sovelluksen luonne",
+          "warning": "{{brand}} on itsehoidon tukityökalu. Se ei korvaa ammatillista mielenterveyshoitoa, terapiaa tai lääketieteellistä neuvontaa.",
+          "body": [
+            "Sovellus tarjoaa työkaluja tunteiden tunnistamiseen, päiväkirjan pitämiseen, viestintätukeen ja itsetutkiskeluun. Tekoälytoimintojen tuottama sisältö on tarkoitettu vain tiedoksi ja pohdinnan tueksi.",
+            "Jos olet kriisissä tai koet mielenterveyden hätätilanteen, ota välittömästi yhteyttä oman maasi paikallisiin hätäpalveluihin tai kriisipuhelimeen."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Käyttäjätilit ja tiedot",
+          "body": [
+            "Olet vastuussa tilisi luottamuksellisuuden säilyttämisestä. Kaikki Sovellukseen syöttämäsi tiedot (päiväkirjamerkinnät, viestit, kuulumiset) ovat henkilökohtaisia tietojasi."
+          ],
+          "bullets": [
+            "Säilytät omistajuuden sisältöösi",
+            "Säilytämme tietoja tietosuojakäytäntömme mukaisesti",
+            "Voit pyytää tietojen poistoa milloin tahansa",
+            "Emme jaa henkilötietojasi kolmansille osapuolille mainontaa varten"
+          ]
+        },
+        {
+          "title": "Tilaukset ja maksut",
+          "label": "Sovelluksen sisäiset ostot",
+          "body": [
+            "BPD Companion edellyttää aktiivista jäsenyyttä. Tilaukset veloitetaan App Store- tai Google Play -tilisi kautta."
+          ],
+          "bullets": [
+            "Tilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen kuluvan kauden päättymistä",
+            "Voit hallita tilauksia laitteesi asetuksissa",
+            "Hyvitykset hoidetaan Applen/Googlen toimesta heidän käytäntöjensä mukaisesti",
+            "Ilmaiset ominaisuudet, mukaan lukien kriisituki, pysyvät aina käytettävissä"
+          ]
+        },
+        {
+          "title": "Sallittu käyttö",
+          "body": [
+            "Sitoudut siihen, ettet:"
+          ],
+          "bullets": [
+            "Käytä Sovellusta vahingoittaaksesi, uhkaillaksesi tai häiritäksesi muita",
+            "Julkaise haitallista, loukkaavaa tai laitonta sisältöä yhteisöominaisuuksissa",
+            "Yritä purkaa Sovelluksen rakennetta tai hyödyntää sitä väärin",
+            "Käytä tekoälytoimintoja haitallisen sisällön luomiseen",
+            "Jaa tilisi kirjautumistiedot muiden kanssa"
+          ]
+        },
+        {
+          "title": "Yhteisön ohjeet",
+          "body": [
+            "Yhteisöominaisuudet on suunniteltu vertaistukeen. Kaiken yhteisövuorovaikutuksen tulee olla kunnioittavaa, tukevaa ja rakentavaa.",
+            "Pidätämme oikeuden poistaa sisältöä tai jäädyttää tilejä, jotka rikkovat näitä ohjeita."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Vastuunrajoitus",
+          "label": "Oikeudellinen vastuuvapauslauseke",
+          "body": [
+            "Sovellus tarjotaan \"sellaisena kuin se on\" ilman minkäänlaisia takuita. Emme ole vastuussa päätöksistä, jotka tehdään Sovelluksen sisällön, tekoälyn tuottamien ehdotusten tai yhteisövuorovaikutusten perusteella.",
+            "Sovellettavan lain sallimissa rajoissa emme ole vastuussa Sovelluksen käytöstäsi aiheutuvista välillisistä, satunnaisista tai seurannaisvahingoista."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Ehtojen muutokset",
+          "body": [
+            "Voimme päivittää näitä ehtoja ajoittain. Sovelluksen käytön jatkaminen muutosten jälkeen merkitsee päivitettyjen ehtojen hyväksymistä. Ilmoitamme sinulle merkittävistä muutoksista Sovelluksen kautta."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Yhteystiedot",
+          "body": [
+            "Kysymyksissä näistä ehdoista:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Sähköposti",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Käyttämällä {{brand}}-palvelua vahvistat, että olet lukenut, ymmärtänyt ja hyväksyt nämä käyttöehdot."
+    }
+  },
+  "navigation": {
+    "today": "Tänään",
+    "companion": "Kumppani",
+    "insights": "Oivallukset",
+    "tools": "Työkalut",
+    "profile": "Profiili"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Tuen hetki on tässä sinua varten.",
+    "daily_checkin": [
+      {
+        "title": "Hetki sinulle",
+        "body": "Pysähdy hetkeksi tarkistamaan vointiasi."
+      },
+      {
+        "title": "Miten voit tänään?",
+        "body": "Nopea tilanteen tarkistus voi tuoda selkeyttä päivääsi."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Viikoittainen pohdintasi on valmis",
+        "body": "Katso kulunutta viikkoa myötätunnolla ja uteliaisuudella."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Hellä tauko",
+        "body": "Sinun voisi olla hyödyllistä hidastaa ennen vastaamista."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Miten voit nyt?",
+        "body": "Aiemmin tuntui raskaalta. Rauhallisempi tila on täällä, kun sitä tarvitset."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Tallennetaan personointiasi",
+      "preparing": "Valmistellaan jäsenyysvaihtoehtojasi",
+      "secure": "Vastauksiasi tallennetaan turvallisesti.",
+      "errorTitle": "Asetuksia ei voitu viimeistellä",
+      "errorBody": "Tarkista yhteytesi ja yritä uudelleen."
+    },
+    "welcome": {
+      "headline": "BPD Companion on suunniteltu ihmisille, joilla on epävakaa persoonallisuushäiriö.",
+      "subtext": "Personoimme käyttökokemuksesi alle 2 minuutissa."
+    },
+    "steps": {
+      "personalize": "Personoi",
+      "hardMoments": "Vaikeat hetket",
+      "goals": "Tavoitteesi",
+      "focus": "Yksilöllinen painotus",
+      "howHelps": "Miten sovellus auttaa",
+      "membership": "Jäsenyys"
+    },
+    "questions": {
+      "reasonsTitle": "Mikä toi sinut tänään tänne?",
+      "reasonsSubtitle": "Valitse kaikki, jotka sopivat. Voit muuttaa suuntaa myöhemmin.",
+      "reasonsOther": "Kerro, mikä toi sinut tänne",
+      "situationsTitle": "Mitkä tilanteet ovat sinulle vaikeimpia?",
+      "situationsSubtitle": "Tämä auttaa BPD Companionia ymmärtämään, missä tuki pitäisi näkyä ensin.",
+      "situationsOther": "Lisää toinen tilanne",
+      "successTitle": "Miltä onnistuminen näyttäisi 3 kuukauden kuluttua?",
+      "successSubtitle": "Valitse muutokset, jotka tuntuisivat merkityksellisiltä.",
+      "successOther": "Lisää oma tavoitteesi",
+      "selectAtLeastOne": "Valitse vähintään yksi."
+    },
+    "options": {
+      "emotional_overwhelm": "Tunnekuormitus",
+      "fear_of_abandonment": "Hylätyksi tulemisen pelko",
+      "relationship_problems": "Ihmissuhdeongelmat",
+      "mood_swings": "Mielialan vaihtelut",
+      "anger": "Viha",
+      "impulsive_behaviours": "Impulsiivinen käyttäytyminen",
+      "anxiety": "Ahdistus",
+      "depression": "Masennus",
+      "self_esteem": "Itsetunto",
+      "recently_diagnosed": "Minulla on hiljattain diagnosoitu epävakaa persoonallisuushäiriö",
+      "understand_myself": "Haluan ymmärtää itseäni paremmin",
+      "arguments": "Riidat",
+      "feeling_ignored": "Tunne, että minut sivuutetaan",
+      "rejection": "Torjutuksi tuleminen",
+      "breakups": "Erotilanteet",
+      "loneliness": "Yksinäisyys",
+      "family": "Perhe",
+      "dating": "Seurustelu",
+      "work": "Työ",
+      "stress": "Stressi",
+      "better_emotional_control": "Parempi tunteiden hallinta",
+      "healthier_relationships": "Terveemmät ihmissuhteet",
+      "less_anxiety": "Vähemmän ahdistusta",
+      "fewer_emotional_crises": "Vähemmän tunnekuohuja",
+      "better_communication": "Parempi viestintä",
+      "feeling_calmer": "Rauhallisempi olo",
+      "understanding_triggers": "Laukaisijoiden ymmärtäminen",
+      "building_healthy_habits": "Terveiden tapojen rakentaminen",
+      "other": "Muu"
+    },
+    "focus": {
+      "intro": "Vastaustesi perusteella yksilöllinen painopisteesi on:",
+      "relationship": "Ihmissuhteiden vakaus",
+      "regulation": "Tunteiden säätely",
+      "pause": "Pysähtyminen ennen reagointia",
+      "triggers": "Laukaisijoiden ymmärtäminen",
+      "steadiness": "Päivittäinen tasaisuus",
+      "supportWith": "Tukea aiheeseen {{answer}}",
+      "helps": "BPD Companion voi auttaa tässä.",
+      "primary": "Ensisijainen painotus",
+      "secondary": "Toissijainen painotus",
+      "third": "Kolmas painotus"
+    },
+    "helps": {
+      "headline": "BPD Companion voi auttaa sinua näissä: {{items}}.",
+      "companion": "AI Companion auttaa käsittelemään vaikeita hetkiä ennen kuin ne muuttuvat kriiseiksi.",
+      "checkins": "Päivittäiset check-init auttavat tunnistamaan tunteiden kaavoja.",
+      "tools": "Ohjatut työkalut auttavat sinua pysähtymään ennen reagointia.",
+      "insights": "Oivallukset auttavat sinua ymmärtämään laukaisijoita ja edistymistä.",
+      "community": "Yhteisö auttaa käyttäjiä tuntemaan olonsa vähemmän yksinäiseksi.",
+      "checkinsTitle": "Päivittäiset tilanteen tarkistukset",
+      "toolsTitle": "Taukotyökalut",
+      "insightsTitle": "Yksilölliset oivallukset"
+    },
+    "membership": {
+      "headline": "Aloita ilmainen kokeilujakso.",
+      "subheadline": "Kaikki on avattu jo ensimmäisestä päivästä lähtien.",
+      "transformTitle": "Kuvittele, että tunnet olosi:",
+      "includesTitle": "Jäsenyyteesi sisältyy:",
+      "trialNote": "Peru milloin tahansa ennen kokeilujakson päättymistä. Sinulta ei veloiteta ennen kuin kokeilujakso on ohi.",
+      "primary": "Aloita ilmainen kokeilu",
+      "marketingTitle": "Saat enemmän irti BPD Companion -kokeilustasi",
+      "marketingDescription": "Saat käytännöllisiä BPD-työkaluja, uutuuksia ominaisuuksista ja jäsenille tarkoitettuja tarjouksia sähköpostitse.",
+      "marketingSaveError": "Sähköpostiasetuksia ei voitu tallentaa. Voit päivittää ne myöhemmin Profiili-välilehdellä.",
+      "referralLabel": "Suosituskoodi",
+      "referralDescription": "Onko sinulla koodi BPD Companionin sisällöntuottajalta? Syötä se tähän.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Tämä sisällöntuottajan koodi ei ole aktiivinen. Tarkista koodi ja yritä uudelleen.",
+      "referralSelf": "Sisällöntuottajan koodeja ei voi käyttää sisällöntuottajan omalle tilille.",
+      "referralSaveError": "Kyseistä sisällöntuottajan koodia ei voitu käyttää. Voit jatkaa ilman sitä.",
+      "transformations": [
+        "Rauhallisempi riitatilanteissa sen sijaan, että reagoisit heti",
+        "Pystyä ymmärtämään, miksi mielialasi muuttui tänään",
+        "Huomata laukaisijat ennen kuin ne kärjistyvät",
+        "Varmempi olo ennen vaikeiden viestien lähettämistä",
+        "Vähemmän yksinäinen ja vähemmän tuomittu olo",
+        "Tukea joka päivä, ei vain kriisitilanteissa"
+      ],
+      "benefits": [
+        "Rajaton AI Companion",
+        "Rajattomat check-init",
+        "CBT Thought Record",
+        "DBT-työkalut",
+        "Rauhoitu ja pidä tauko ennen kuin lähetät",
+        "Laukaisijoiden ymmärtäminen",
+        "Tunnepohjainen kartta",
+        "Suhdetuki",
+        "Pohdintatyökalut",
+        "Yhteisö",
+        "Edistymisen seuranta",
+        "Tulevat päivitykset mukana"
+      ],
+      "marketingConsentLabel": "Lähetä minulle hyödyllisiä sähköposteja ja erikoistarjouksia",
+      "marketingFooter": "Valinnainen. Voit perua tilauksen milloin tahansa."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Ei kirjautunut sisään",
+    "you": "Sinä",
+    "sections": {
+      "subscription": "TILAUS",
+      "account": "TILI",
+      "communityProfile": "YHTEISÖPROFIILI",
+      "notifications": "ILMOITUKSET",
+      "appearance": "ULKOASU",
+      "privacySafety": "TIETOSUOJA JA TURVALLISUUS",
+      "legalHelp": "LAKI JA TUKI",
+      "accountControl": "TILIN HALLINTA"
+    },
+    "header": {
+      "eyebrow": "Tili",
+      "title": "Profiili ja asetukset",
+      "signedInAs": "Kirjautunut käyttäjänä"
+    },
+    "membership": {
+      "expoLocalDescription": "Katso kuukausi- ja vuosijäsenyyssuunnitelmat.",
+      "startTitle": "Aloita tilauksesi",
+      "membershipTitle": "Tilaus",
+      "manageTitle": "Hallitse tilausta",
+      "trialDescription": "3 päivän kokeilujaksosi on aktiivinen. Voit hallita tilaustasi milloin tahansa.",
+      "activeDescription": "Katso suunnitelmat, uusimistiedot ja jäsenyyden käyttöoikeus.",
+      "plansDescription": "Näytä kuukausi- ja vuositilaussuunnitelmat.",
+      "restoreTitle": "Palauta ostokset",
+      "restoringTitle": "Ostoksia palautetaan...",
+      "restoreDescription": "Palauta aktiivinen App Store- tai Google Play -tilaus.",
+      "restoreActive": "Tilaus palautettu. Tilaus on aktiivinen.",
+      "restoreInactive": "Aktiivista tilausta ei löytynyt.",
+      "restoreLoadingTitle": "Palauta ostos",
+      "restoreLoadingMessage": "Tilausvaihtoehdot latautuvat. Yritä hetken kuluttua uudelleen."
+    },
+    "account": {
+      "email": "Sähköposti",
+      "changePassword": "Vaihda salasana",
+      "changePasswordDescription": "Lähetä suojattu sähköpostiviesti salasanan nollaamiseksi.",
+      "emailRequiredTitle": "Sähköposti vaaditaan",
+      "emailRequiredMessage": "Kirjaudu sisään sähköpostiosoitteella salasanan nollaamiseksi.",
+      "resetSent": "Salasanan nollausviesti lähetetty osoitteeseen {{email}}.",
+      "resetFailedTitle": "Salasanan nollaus epäonnistui",
+      "resetFailedMessage": "Emme voineet lähettää salasanan nollausviestiä.",
+      "sendResetTitle": "Lähetetäänkö salasanan nollaus?",
+      "sendResetMessage": "Lähetämme nollausohjeet osoitteeseen {{email}}.",
+      "send": "Lähetä"
+    },
+    "community": {
+      "setup": "Määritä yhteisöprofiili",
+      "description": "Yhteisössä näkyy käyttäjänimesi tai näyttönimesi, ei koskaan sähköpostiosoitettasi.",
+      "username": "Käyttäjänimi",
+      "usernamePlaceholder": "käyttäjänimi",
+      "usernameHelp": "3–20 merkkiä. Vain kirjaimet, numerot ja alaviivat.",
+      "displayName": "Näyttönimi valinnainen",
+      "displayNamePlaceholder": "Miten sinua voidaan kutsua",
+      "avatarColor": "Avatarkin väri",
+      "saving": "Tallennetaan...",
+      "saved": "Tallennettu",
+      "save": "Tallenna yhteisöprofiili",
+      "create": "Luo yhteisöprofiili",
+      "saveError": "Yhteisöprofiilia ei voitu tallentaa.",
+      "errors": {
+        "tooShort": "Käyttäjänimen on oltava vähintään 3 merkkiä.",
+        "tooLong": "Käyttäjänimi saa olla enintään 20 merkkiä pitkä.",
+        "invalidCharacters": "Käytä vain kirjaimia, numeroita ja alaviivoja. Ei välilyöntejä.",
+        "taken": "Käyttäjänimi on jo varattu. Kokeile toista."
+      }
+    },
+    "notifications": {
+      "settings": "Ilmoitusasetukset",
+      "summary": "{{frequency}} tahti · {{quietHours}}",
+      "quietOn": "Hiljaiset tunnit päällä",
+      "quietOff": "Hiljaiset tunnit pois päältä",
+      "frequencies": {
+        "minimal": "Minimaalinen",
+        "balanced": "Tasapainoinen",
+        "supportive": "Kannustava"
+      },
+      "dailyReminder": "Päivittäinen muistutus kirjautua sisään.",
+      "dailyReminderDescription": "Hellä muistutus, joka auttaa pitämään tavan yllä."
+    },
+    "appearance": {
+      "language": "Kieli",
+      "theme": "Teemavalinta",
+      "themeDescription": "Valitse vaalea tai tumma käyttöliittymä.",
+      "light": "Vaalea",
+      "dark": "Tumma",
+      "replayTutorial": "Toista sovelluksen opastus",
+      "replayTutorialDescription": "Kertaa Tänään, Kumppani, Työkalut, Oivallukset, Yhteisö- ja Profiili-asetukset.",
+      "tutorialReady": "Sovelluksen opastus valmis toistettavaksi.",
+      "tutorialFailedTitle": "Opastusta ei voitu toistaa"
+    },
+    "privacy": {
+      "shareContext": "Jaa konteksti tekoälykumppanin kanssa",
+      "shareContextDescription": "Salli tekoälyn viitata tallentamiisi kaavoihin.",
+      "medicalDisclaimer": "Lääketieteellinen vastuuvapauslauseke / kriisiresurssit",
+      "medicalDisclaimerDescription": "Lue turvallisuusohjeet ja löydä kiireellisen tuen vaihtoehdot.",
+      "crisisSettings": "Kriisituen asetukset",
+      "crisisSettingsDescription": "Hätäyhteystiedot ja kriisituen asetukset."
+    },
+    "legal": {
+      "privacyPolicy": "Tietosuojakäytäntö",
+      "privacyPolicyDescription": "Miten tietojasi suojataan ja käytetään.",
+      "terms": "Käyttöehdot",
+      "termsDescription": "Tilauksen, tilin ja sovelluksen käyttöä koskevat ehdot.",
+      "support": "Ota yhteyttä tukeen",
+      "supportDescription": "Pyydä apua, ilmoita ongelmasta tai lähetä palautetta.",
+      "rate": "Arvostele BPD Companion",
+      "rateDescription": "Jaa rehellinen arvostelu, jos sovellus on ollut avuksi."
+    },
+    "accountControl": {
+      "delete": "Poista tili",
+      "deleteDescription": "Pyydä tilin ja henkilötietojen poistamista.",
+      "logout": "Kirjaudu ulos",
+      "logoutDescription": "Kirjaudu ulos tältä laitteelta.",
+      "logoutFailedTitle": "Uloskirjautuminen epäonnistui",
+      "logoutConfirmWeb": "Kirjaudutaanko ulos BPD Companionista?",
+      "logoutTitle": "Kirjaudutaanko ulos?",
+      "logoutMessage": "Voit kirjautua takaisin sisään milloin tahansa.",
+      "tryAgain": "Yritä uudelleen."
+    },
+    "notificationPreferences": {
+      "title": "Ilmoitusasetukset",
+      "subtitle": "Valitse, mitkä muistutukset tuntuvat sinulle sopivilta. Ne on suunniteltu tukemaan, ei painostamaan.",
+      "sections": {
+        "frequency": "MUISTUTUSTEN TIHEYS",
+        "daily": "PÄIVITTÄISET MUISTUTUKSET",
+        "weekly": "VIIKOITTAISET MUISTUTUKSET",
+        "contextual": "KONTEKSTUAALINEN TUKI",
+        "membership": "TILAUS",
+        "smart": "ÄLYKKÄÄT KÄYTTÄYTYMISILMOITUKSET",
+        "quiet": "HILJAISET TUNNIT"
+      },
+      "frequencyHints": {
+        "minimal": "Vain välttämättömät muistutukset, kuten päivittäinen sisäänkirjautuminen ja viikoittainen pohdinta.",
+        "balanced": "Perusmuistutukset sekä lempeä kontekstuaalinen tuki.",
+        "supportive": "Kaikki saatavilla olevat muistutukset, mukaan lukien putkien ylläpitoon ja uudelleenaktivointiin liittyvät kehotteet."
+      },
+      "labels": {
+        "reminderTime": "Muistutuksen aika",
+        "morningTime": "Aamuaika",
+        "eveningTime": "Ilta-aika",
+        "preferredDay": "Haluttu päivä",
+        "preferredTime": "Ensisijainen aika",
+        "start": "Alku",
+        "end": "Loppu",
+        "to": "–"
+      },
+      "weekdaysShort": [
+        "Su",
+        "Ma",
+        "Ti",
+        "Ke",
+        "To",
+        "Pe",
+        "La"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Päivittäinen tarkistus",
+          "Lempeä muistutus pysähtyä kuuntelemaan itseäsi"
+        ],
+        "morningRitual": [
+          "Aamurutiini",
+          "Aloita päivä tunteiden tiedostamisella"
+        ],
+        "streakSupport": [
+          "Kannustusta ylläpitää kirjautumisrytmiä",
+          "Kannustusta ylläpitää kirjautumisrytmiä"
+        ],
+        "weeklyReflection": [
+          "Viikkopohdinta",
+          "Kun viikkopohdinnan yhteenveto on valmis"
+        ],
+        "therapistReport": [
+          "Terapeuttiraportti",
+          "Kun uusi terapiaraportti luodaan"
+        ],
+        "weekendReminders": [
+          "Viikonloppumuistutukset",
+          "Vastaanota muistutuksia myös viikonloppuisin"
+        ],
+        "relationshipSupport": [
+          "Parisuhdetuki",
+          "Lempeitä taukomuistutuksia parisuhteen laukaisevien tilanteiden aikana"
+        ],
+        "regulationFollowUps": [
+          "Tunteiden säätelyn seurantaviestit",
+          "Tarkista vointisi voimakkaan ahdistuksen jaksojen jälkeen"
+        ],
+        "calmFollowups": [
+          "Rauhoittumisen seurantaviestit",
+          "Lempeä tarkistus, kun voimakkaat tunteet ovat tasaantuneet"
+        ],
+        "gentleNudges": [
+          "Lempeät kehotukset",
+          "Tukevia päivän päätteeksi -muistutuksia"
+        ],
+        "reengagement": [
+          "Uudelleenaktivointi",
+          "Tukeva muistutus, jos et ole käynyt hetkeen"
+        ],
+        "membershipInsights": [
+          "Jäsenyystiedot",
+          "Syvällisempiä tunnekuvioita koskevia ilmoituksia"
+        ],
+        "featureReminders": [
+          "Ominaisuuksien muistutukset",
+          "Satunnaisia muistutuksia tutkituista edistyneistä ominaisuuksista"
+        ],
+        "membershipReminders": [
+          "Jäsenyysmuistutukset",
+          "Kunnioittavia muistutuksia jäsenyyden eduista"
+        ],
+        "behaviorCheckIns": [
+          "Lempeät tarkistukset",
+          "Tukeva muistutus, jos et ole käynyt hetkeen"
+        ],
+        "distressSupport": [
+          "Ahdistuksen tuki",
+          "Tukikehotuksia, kun tunnekokemukset ovat voimakkaita"
+        ],
+        "reflectionPrompts": [
+          "Pohdintakehotteet",
+          "Päiväkirjakehotteita voimakkaiden viestikeskustelujen jälkeen"
+        ],
+        "progressCelebrations": [
+          "Edistymisen juhlistaminen",
+          "Juhlista putkia, oivalluksia ja tunnekehitystä"
+        ],
+        "quietHours": [
+          "Ota hiljaiset tunnit käyttöön",
+          "Ei ilmoituksia tämän aikavälin aikana"
+        ]
+      },
+      "membershipNote": "Jäsenyysmuistutuksia ei koskaan lähetetä voimakkaan ahdistuksen tai kriisin hetkillä.",
+      "smartNote": "Nämä ilmoitukset mukautuvat käyttäytymiseesi ja tunnetiloihisi. Ne ottavat aina huomioon senhetkisen tunnetilasi.",
+      "safetyNote": "Emme koskaan lähetä syyllistäviä muistutuksia, painostavia viestejä tai jäsenyyteen liittyviä kehotteita voimakkaan ahdistuksen aikana. Tunneturvallisuutesi on etusijalla."
+    },
+    "crisisSettings": {
+      "title": "Kriisituki",
+      "save": "Tallenna",
+      "intro": "Nämä asetukset auttavat sovellusta tukemaan sinua voimakkaan ahdistuksen hetkinä. Kaikki pysyy yksityisenä laitteellasi.",
+      "emergencyContact": "Hätäyhteyshenkilö",
+      "phoneOrName": "Puhelinnumero tai nimi",
+      "phonePlaceholder": "esim. 555-123-4567 tai äiti",
+      "crisisLine": "Kriisipuhelin",
+      "preferredLine": "Ensisijainen kriisipuhelinnumero",
+      "linePlaceholder": "esim. paikallinen kriisipuhelin",
+      "lineHelper": "Turvatila voi näyttää myös alueellisia kriisipuhelinnumeroita automaattisesti, kun niitä on saatavilla.",
+      "threshold": "Turvatilan kynnys",
+      "thresholdDescription": "Kun ahdistuksesi voimakkuus saavuttaa tämän tason, sovellus ehdottaa Turvatilan aktivointia.",
+      "reminder": "Turvatilan muistutus",
+      "reminderDescription": "Näytä lempeä muistutus, kun ahdistus on voimakasta",
+      "note": "Turvaverkon rakentaminen on itsemyötätunnon osoitus. Ansaitset tukea vaikeimpina hetkinäsi."
+    },
+    "dataDeletion": {
+      "title": "Poista tietoni",
+      "warningTitle": "Tietojen poistaminen on pysyvää",
+      "warningDescription": "Valitut tiedot poistetaan pysyvästi tältä laitteelta. Tätä ei voi perua.",
+      "selectData": "Valitse poistettavat tiedot",
+      "selectAll": "Valitse kaikki",
+      "deselectAll": "Poista kaikki valinnat",
+      "deleted": "Poistettu",
+      "deleteButton": "Poista {{count}} kategoria",
+      "deleteButton_plural": "Poista {{count}} kategoriaa",
+      "confirmAllTitle": "Poistetaanko kaikki tiedot?",
+      "confirmSomeTitle": "Poistetaanko valitut tiedot?",
+      "confirmAllMessage": "Tämä poistaa kaikki tietosi pysyvästi tältä laitteelta. Tätä toimintoa ei voi perua.",
+      "confirmSomeMessage": "Tämä poistaa pysyvästi {{count}} tietoluokan. Tätä toimintoa ei voi perua.",
+      "confirmSomeMessage_plural": "Tämä poistaa pysyvästi {{count}} tietoluokkaa. Tätä toimintoa ei voi perua.",
+      "deletePermanently": "Poista pysyvästi",
+      "errorTitle": "Virhe",
+      "errorMessage": "Tietojesi poistamisessa tapahtui virhe. Yritä uudelleen.",
+      "needHelp": "Tarvitsetko apua?",
+      "helpText": "Jos haluat poistaa tilisi kokonaan, mukaan lukien mahdolliset palvelinpuolen tiedot, ota meihin yhteyttä osoitteessa:",
+      "email": "Sähköposti",
+      "processing": "Tilin poistopyynnöt käsitellään 30 päivän kuluessa. Saat vahvistussähköpostin, kun käsittely on valmis.",
+      "categories": {
+        "journal": [
+          "Päiväkirjamerkinnät",
+          "Kaikki päiväkirjamerkinnät, ohjatut päiväkirjat ja pohdinnat"
+        ],
+        "messages": [
+          "Viestiluonnokset ja historia",
+          "Kaikki viestiluonnokset, uudelleenmuotoilut, lopputulokset ja viestintämallit"
+        ],
+        "companion": [
+          "Tekoälykumppanin tiedot",
+          "Keskusteluhistoria, kumppanin muisti ja opitut mieltymykset"
+        ],
+        "emotions": [
+          "Tunnetiedot",
+          "Tarkistukset, tunnetilat, mielialahistoria ja oivallukset"
+        ],
+        "profile": [
+          "Profiili ja asetukset",
+          "Profiiliasetuksesi, aloitustiedot ja kaikki sovelluksen asetukset"
+        ]
+      }
+    },
+    "support": {
+      "title": "Tuki ja palaute",
+      "quickLinks": "PIKALINKIT",
+      "emailSupport": "Sähköpostituki",
+      "privacyDescription": "Kuinka suojaamme tietosi",
+      "termsDescription": "Käyttöehdot",
+      "deleteDescription": "Poista henkilötietosi",
+      "sendFeedback": "LÄHETÄ PALAUTE",
+      "feedbackType": "Millaista palautetta?",
+      "experience": "Miten arvioisit kokemustasi?",
+      "message": "Viestisi",
+      "messagePlaceholder": "Kerro, mitä mielessäsi on...",
+      "submit": "Lähetä palaute",
+      "missingTitle": "Puuttuvat tiedot",
+      "missingMessage": "Valitse palautetyyppi ja kirjoita viestisi.",
+      "errorTitle": "Virhe",
+      "errorMessage": "Palautettasi ei voitu tallentaa. Yritä uudelleen.",
+      "thanks": "Kiitos",
+      "thanksDescription": "Palautteesi auttaa meitä tekemään {{brand}}:sta paremman kaikille. Luemme jokaisen viestin.",
+      "sendMore": "Lähetä lisää palautetta",
+      "done": "Valmis",
+      "faqTitle": "USEIN KYSYTYT KYSYMYKSET",
+      "types": {
+        "bug": "Virheraportti",
+        "feature": "Ominaisuusidea",
+        "general": "Yleinen palaute",
+        "appreciation": "Kiitos"
+      },
+      "faq": [
+        [
+          "Onko tietoni yksityisiä?",
+          "Kyllä. Kaikki tiedot tallennetaan oletuksena paikallisesti laitteellesi. Lisätietoja saat tietosuojakäytännöstämme."
+        ],
+        [
+          "Miten voin peruuttaa tilaukseni?",
+          "Voit hallita tilauksia laitteesi asetuksista (App Store tai Google Play)."
+        ],
+        [
+          "Voinko poistaa tietoni?",
+          "Kyllä. Siirry kohtaan Profiili > Poista tietoni poistaaksesi tietyt kategoriat tai kaikki tiedot."
+        ],
+        [
+          "Onko tekoäly oikea terapeutti?",
+          "Ei. Tekoälykumppani on itseaputyökalu, ei korvike ammatilliselle mielenterveyden hoidolle."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Mielenterveyttä koskeva vastuuvapauslauseke",
+      "heroTitle": "Tärkeää tietoa",
+      "heroDescription": "Lue tämä huolellisesti ennen kuin käytät {{brand}}-sovellusta",
+      "primaryWarning": "{{brand}} on itseapukumppanisovellus. Se ei korvaa ammatillista mielenterveyden hoitoa, terapiaa, diagnoosia tai lääkitystä.",
+      "whatItIs": "Mikä tämä sovellus on",
+      "whatItIsNot": "Mikä tämä sovellus ei ole",
+      "aiTitle": "Tekoälyn tuottama sisältö",
+      "aiIntro": "Tekoälykumppani, viestien analysointi ja oivallusominaisuudet käyttävät tekoälyä vastausten tuottamiseen. Nämä vastaukset ovat:",
+      "aiFooter": "Ota aina yhteyttä päteviin mielenterveyden ammattilaisiin kliinisiä päätöksiä varten.",
+      "crisisTitle": "Kriisiresurssit",
+      "crisisDescription": "Jos sinä tai joku tuntemasi on välittömässä vaarassa tai kokee mielenterveyskriisin, ota yhteyttä johonkin näistä resursseista:",
+      "immediateDanger": "Jos olet välittömässä vaarassa, soita nyt paikalliseen hätänumeroosi.",
+      "footer": "Välitämme hyvinvoinnistasi syvästi. Jos sinulla on vaikeaa, ota yhteyttä mielenterveyden ammattilaiseen. Ansaitset oikeaa, pätevää tukea.",
+      "isItems": [
+        "Työkalu tunteiden tiedostamiseen ja itsereflektioon",
+        "Kumppani vuorovaikutustaitojen harjoitteluun",
+        "Päiväkirja- ja mielialanseurantatila",
+        "Lisä hoidon tueksi",
+        "Tila DBT:hen perustuvien selviytymistaitojen harjoitteluun"
+      ],
+      "notItems": [
+        "Ei terapeutti tai mielenterveyden ammattilainen",
+        "Ei diagnostinen työkalu",
+        "Ei lääkityksen hallinnan korvike",
+        "Ei hätä- tai kriisipalvelu",
+        "Ei pätevä antamaan kliinistä neuvontaa"
+      ],
+      "aiItems": [
+        "Ei kliinistä neuvontaa",
+        "Ei aina tarkkaa tai tilanteeseesi sopivaa",
+        "Luotu mallien perusteella, ei ammatillisen arvioinnin pohjalta",
+        "Tarkoitettu tukemaan pohdintaa, ei korvaamaan asiantuntijaohjausta"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion ei ole kriisitukea. Jos saatat satuttaa itseäsi tai muita, ota heti yhteyttä paikallisiin hätäpalveluihin tai kriisipuhelimeen.",
+    "notTherapy": "Tämä sovellus tukee pohdintaa ja taitojen harjoittelua. Se ei korvaa terapiaa, lääketieteellistä hoitoa tai hätätukea.",
+    "banner": {
+      "compactCrisis": "Sinä olet tärkeä. Tukea on saatavilla ympäri vuorokauden.",
+      "compactElevated": "Käyt läpi raskasta hetkeä. Työkalut ovat sinua varten.",
+      "crisisHeader": "Et ole yksin juuri nyt",
+      "supportHeader": "Tukea on sinua varten",
+      "dismiss": "OK",
+      "immediateDanger": "Jos olet välittömässä vaarassa, soita nyt paikalliseen hätänumeroosi.",
+      "calmTool": "Rauhoitu kanssani",
+      "crisisMode": "Kriisitila",
+      "trustedContactPrompt": "Onko sinulla joku luotettava ihminen, johon voisit ottaa yhteyttä juuri nyt?"
+    },
+    "mode": {
+      "title": "Olet vaikeassa hetkessä",
+      "subtitle": "Tämä menee ohi. Pidetään sinut nyt turvassa.",
+      "breathe": "Hengitä kanssani",
+      "breathingInstruction": "Sisään... 2... 3... 4... Pidä... Ulos... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Ota yhteys nyt",
+      "grounding": "Kokeile maadoittumisharjoitusta",
+      "guided": "Ohjattu säätelytila",
+      "reminder": "Olet selvinnyt kaikista vaikeista hetkistä ennen tätä.\nSelviät tästäkin."
+    },
+    "crisisMode": {
+      "title": "Kriisitila",
+      "subtitle": "Yksi askel kerrallaan. Olet täällä turvassa.",
+      "breathHint": "Sisään 4... Pidä 4... Ulos 6...",
+      "continueGrounding": "Jatka maadoitusharjoitukseen",
+      "groundingTitle": "5-4-3-2-1-maadoitus",
+      "groundingSubtitle": "Yhdistä nykyhetkeen aistiesi kautta",
+      "done": "Valmis",
+      "progress": "{{done}} / {{total}} suoritettu",
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "calmTitle": "Rauhallinen tuki",
+      "calmSubtitle": "Lyhyt, selkeä ohjeistus – yksi askel kerrallaan",
+      "anotherThought": "Toinen lempeä ajatus",
+      "openCompanion": "Avaa tekoälykumppani",
+      "delayTitle": "Tauko ennen lähettämistä",
+      "delaySubtitle": "Anna itsellesi tilaa. Voit aina lähettää sen myöhemmin.",
+      "setPause": "Aseta {{minutes}} minuutin tauko",
+      "pauseSet": "Viestin tauko asetettu {{minutes}} minuutiksi",
+      "pauseHint": "Käytä tämä aika hengittämiseen, maadoittumiseen tai vain paikallaan olemiseen.",
+      "crisisLines": "Kriisipuhelimet",
+      "contactReminder": "Jos olet välittömässä vaarassa, soita nyt paikalliseen hätänumeroosi.\n\nOlet selvinnyt kaikista vaikeista hetkistä ennen tätä.\nSelviät tästäkin.",
+      "phases": {
+        "breathing": "Hengitä",
+        "grounding": "Maadoitu",
+        "ai_calm": "Tuki",
+        "message_delay": "Tauko",
+        "contact_safe": "Ota yhteyttä"
+      },
+      "breathLabels": {
+        "inhale": "Hengitä sisään...",
+        "hold": "Pidätä...",
+        "exhale": "Hengitä ulos..."
+      },
+      "senses": {
+        "sight": "Näkö",
+        "touch": "Tunto",
+        "sound": "Ääni",
+        "smell": "Haju",
+        "taste": "Maku"
+      },
+      "groundingPrompts": {
+        "g1": "Nimeä 5 asiaa, jotka näet juuri nyt",
+        "g2": "Nimeä 4 asiaa, joita voit koskettaa tai tuntea",
+        "g3": "Nimeä 3 asiaa, jotka kuulet",
+        "g4": "Nimeä 2 asiaa, jotka haistat",
+        "g5": "Nimeä 1 asia, jonka maistat"
+      },
+      "calmResponses": [
+        "Olet nyt turvassa. Käydään tämä hetki kerrallaan.",
+        "Tunne on voimakas, mutta se menee ohi. Olet selvinnyt tästä ennenkin.",
+        "Juuri nyt mitään ei tarvitse päättää. Hengitä vain.",
+        "Sinun ei tarvitse vastata mihinkään juuri nyt. Tämä hetki on vain sinua varten.",
+        "Tunteesi ovat oikeutettuja. Hidastetaan vain yhdessä.",
+        "Yksi hengenveto kerrallaan. Se on kaikki, mitä sinun tarvitsee tehdä juuri nyt.",
+        "On ihan okei tuntea olonsa kuormittuneeksi. Teet jo jotain rohkeaa olemalla täällä.",
+        "Mikään kiireellinen ei tarvitse huomiotasi juuri nyt. Ole vain tässä."
+      ]
+    },
+    "regulation": {
+      "title": "Kriisisäätely",
+      "subtitle": "Yksi askel kerrallaan. Olet täällä turvassa.",
+      "entryMessages": [
+        "Vaikuttaa siltä, että asiat voivat tuntua nyt voimakkailta. Tehdään tästä yksinkertaista.",
+        "Sinun ei tarvitse ratkaista kaikkea juuri nyt. Ensin vain yksi pieni askel.",
+        "Hidastetaan tätä yhdessä. Olet täällä turvassa."
+      ],
+      "startCalming": "Aloita rauhoittuminen nyt",
+      "orChoose": "tai valitse mitä tarvitset",
+      "choosePace": "Valitse oma tahtisi",
+      "durationQuestion": "Kuinka pitkään haluat hengittää?",
+      "beginBreathing": "Aloita hengittäminen",
+      "breathHint": "Sisään 4... Pidä 4... Ulos 6...",
+      "continueGrounding": "Jatka maadoittumiseen",
+      "feelCalmer": "Tunnen oloni nyt rauhallisemmaksi",
+      "groundTitle": "Maadoita itsesi",
+      "groundSubtitle": "Yhdisty nykyhetkeen, yksi aisti kerrallaan",
+      "done": "Valmis",
+      "progress": "{{done}}/{{total}} valmiina",
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "nextStep": "Seuraava vaihe",
+      "urgeTitle": "Huomaa mieliteko",
+      "urgeSubtitle": "Mikä mieliteko tuntuu nyt voimakkaimmalta?",
+      "intensity": "Kuinka voimakas tämä on?",
+      "breatheFirst": "Hengitä ensin",
+      "groundMe": "Maadoita minut",
+      "delayAction": "Siirrä toimintaa myöhemmäksi",
+      "calmerNext": "Näe rauhallisemmat seuraavat askeleet",
+      "helpNotTextTitle": "Auta minua olemaan lähettämättä vielä",
+      "helpNotTextSubtitle": "Voit tallentaa luonnoksen lähettämättä. Palaa siihen, kun olet rauhallisempi.",
+      "draftLabel": "Kirjoita tämä tähän sen sijaan (valinnainen)",
+      "draftPlaceholder": "Mitä haluat sanoa? Päästä se ulos tähän turvallisesti...",
+      "saveDraft": "Tallenna luonnos turvallisesti",
+      "draftSaved": "Luonnos tallennettu. Voit palata siihen myöhemmin.",
+      "pauseTitle": "Aseta tauko ennen lähettämistä",
+      "pauseSubtitle": "Palaa, kun ajastin loppuu - mieliteko usein hiipuu",
+      "breatheWaiting": "Hengitä odottaessa",
+      "otherOptions": "Näe muut vaihtoehdot",
+      "calmNextTitle": "Olet hidastanut tahtia. Se vaatii aitoa voimaa.",
+      "calmNextSubtitle": "Valitse rauhallisempi seuraava askel tai sulje tämä, kun olet valmis.",
+      "feelBetter": "Minulla on jo parempi olo",
+      "entryChoices": {
+        "ec1": "Hengitä kanssani",
+        "ec2": "Maadoita minut",
+        "ec3": "Auta minua olemaan lähettämättä vielä",
+        "ec4": "Minulla on voimakas mieliteko"
+      },
+      "urges": {
+        "ru1": "Lähetä heille viesti",
+        "ru2": "Soita heille",
+        "ru3": "Selitä kaikki",
+        "ru4": "Katoa",
+        "ru5": "Purkaudu",
+        "ru6": "Pyydä vakuuttelua",
+        "ru7": "Vetäydy eristäytymään",
+        "ru8": "Pyydä liikaa anteeksi"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Nimeä 5 asiaa, jotka näet juuri nyt",
+          "NÄE"
+        ],
+        "gs2": [
+          "Nimeä 4 asiaa, jotka tunnet kehossasi",
+          "TUNNE"
+        ],
+        "gs3": [
+          "Nimeä 3 asiaa, jotka kuulet",
+          "KUULE"
+        ],
+        "gs4": [
+          "Suuntaudu huoneeseen - katso hitaasti vasemmalle ja sitten oikealle",
+          "SUUNTAUDU"
+        ],
+        "gs5": [
+          "Tunne jalkasi lattiaa vasten. Paina kevyesti alaspäin.",
+          "ANKKUROI"
+        ]
+      },
+      "compassion": [
+        "Tämä mieliteko on ymmärrettävä. Se kumpuaa todellisesta tarpeesta sisälläsi.",
+        "Voit tuntea tämän mieliteon tottelematta sitä. Se menee ohi.",
+        "Mieliteko voi mennä ohi, vaikka et toteuttaisi sitä.",
+        "Mieliteot voimistuvat ja sitten hiipuvat. Sinun tarvitsee vain odottaa, ei toimia.",
+        "Tämä on hermostosi tapa viestiä. Voit kuunnella sitä seuraamatta sitä."
+      ],
+      "intensityLabels": {
+        "mild": "lievä",
+        "moderate": "kohtalainen",
+        "strong": "voimakas",
+        "very strong": "erittäin voimakas",
+        "overwhelming": "ylivoimainen"
+      },
+      "delayEncouragement": {
+        "2": "Kaksi minuuttia voi muuttaa kaiken. Hengitä vain.",
+        "5": "Viisi minuuttia tilaa on lahja itsellesi.",
+        "10": "Kymmenen minuuttia riittää useimpien mielitekojen pehmenemiseen."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Kirjoita päiväkirjaan",
+          "Pue ajatukset sanoiksi turvallisesti"
+        ],
+        "cna2": [
+          "Keskustele AI Companionin kanssa",
+          "Käsittele asioita rauhallisen tuen avulla"
+        ],
+        "cna3": [
+          "Simuloi vastauksia",
+          "Kokeile erilaisia viestintävaihtoehtoja"
+        ],
+        "cna4": [
+          "Käytä turvallista muokkausta",
+          "Laadi rauhallisempi viesti"
+        ],
+        "cna5": [
+          "Tee toinen maadoituskierros",
+          "Jatka rauhoittumista"
+        ],
+        "cna6": [
+          "Palaa 10 minuutin kuluttua",
+          "Anna itsellesi tilaa"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Kaikki on avattu ensimmäisestä päivästä lähtien: Companion, tarkistukset, työkalut, yhteisö, oivallukset ja edistymisen seuranta.",
+    "whatHelpsWith": "Mihin jäsenyydestä on apua",
+    "fullAccessIncludes": "Täysi käyttöoikeus sisältää",
+    "alsoIncluded": "Mukana myös",
+    "tryAgain": "Yritä uudelleen",
+    "restore": "Palauta ostos",
+    "restoring": "Palautetaan...",
+    "processing": "Käsitellään...",
+    "manageTitle": "Hallitse tilausta",
+    "manageFallback": "Avaa App Store- tai Google Play -tilauksesi asetukset hallitaksesi jäsenyyttäsi.",
+    "loadingTitle": "Ladataan jäsenyysvaihtoehtoja",
+    "unavailableTitle": "Jäsenyysvaihtoehdot eivät ole käytettävissä",
+    "loadingBody": "Jäsenyysvaihtoehtoja ladataan. Yritä hetken kuluttua uudelleen. Voit silti palauttaa olemassa olevan tilauksen.",
+    "unavailableBody": "Yritä uudelleen. Voit silti palauttaa olemassa olevan tilauksen.",
+    "loadingAlertTitle": "Jäsenyysvaihtoehtoja ladataan",
+    "loadingAlertBody": "Yritä hetken kuluttua uudelleen.",
+    "closeRequiresTrial": "Aloita ilmainen kokeilujakso päästäksesi BPD Companioniin.",
+    "restoreActive": "Tilaus palautettu. Jäsenyyden käyttöoikeus on aktiivinen.",
+    "restoreNone": "Tälle kauppatilille ei löytynyt aktiivista jäsenyyttä.",
+    "restoreFailed": "Palautusta ei voitu завершить. Yritä uudelleen.",
+    "currentPlan": "Nykyinen suunnitelma",
+    "bestValue": "Paras vastine",
+    "scheduled": "Ajoitettu",
+    "trialEligible": "{{trialLength}} kokeilujakso oikeutetuille uusille tilaajille · Peruuta milloin tahansa",
+    "cancelAnytime": "Peruuta milloin tahansa",
+    "trialClarifier": "Peruuta milloin tahansa ennen kuin {{trialLength}} kokeilujaksosi päättyy. Sinulta ei veloiteta ennen kuin kokeilujakso on ohi.",
+    "settingsClarifier": "Peruuta milloin tahansa App Storen tai Google Playn tilausasetuksista.",
+    "disclaimer": "Maksu veloitetaan Apple ID:ltäsi tai Google Play -tililtäsi oston vahvistamisen yhteydessä. Tilaus uusiutuu automaattisesti, ellei sitä peruuteta ennen kuluvan jakson päättymistä. Voit hallita tilaustasi ja peruuttaa sen kauppatilisi asetuksista. Tämä on tukisovellus, ei korvaus terapialle tai lääketieteellisille neuvoille.",
+    "plans": {
+      "monthly": "Kuukausitilaus",
+      "yearly": "Vuositilaus"
+    },
+    "valueItems": {
+      "patternsTitle": "Ymmärrä tunnekuvioita",
+      "patternsDescription": "Yhdistä laukaisevat tekijät, tunteet, pelot, mieliteot, teot ja seuraukset.",
+      "pauseTitle": "Keskeytä impulsiiviset reaktiot",
+      "pauseDescription": "Käytä Companionia ja Älä lähetä -toimintoa ennen viestejä, ristiriitoja tai katumusta.",
+      "skillsTitle": "Rakenna säätelytaitoja",
+      "skillsDescription": "Harjoittele rauhoittumiskeinoja, dialektisen käyttäytymisterapian (DKT) taitoja ja lyhyitä arjen oppitunteja."
+    },
+    "features": {
+      "companionTitle": "Rajoittamaton AI Companion",
+      "companionDescription": "Käsittele vaikeita hetkiä personoidun kontekstin ja muistin avulla.",
+      "checkinsTitle": "Päivittäiset tarkistukset ja tunteiden seuranta",
+      "checkinsDescription": "Seuraa voimakkuutta, tunteita, laukaisevia tekijöitä, mielitekoja, ihmissuhteita ja muistiinpanoja.",
+      "insightsTitle": "Personoidut oivallukset ja tunnekartta",
+      "insightsDescription": "Näe tallennetut oivallukset, toistuvat kaavat, laukaisevat tekijät ja edistymisesi ajan myötä.",
+      "cbtDbtTitle": "Kognitiivisen käyttäytymisterapian ajatuslomake ja DKT-työkalut",
+      "cbtDbtDescription": "Harjoittele ajatusten uudelleenmuotoilua, ahdistuksen sietämistä, STOPia ja selviytymistaitoja.",
+      "calmTitle": "Rauhoita minut",
+      "calmDescription": "Käytä ohjattuja säätelytyökaluja, kun tunteet tuntuvat voimakkailta.",
+      "pauseTitle": "Tauko ennen lähettämistä",
+      "pauseDescription": "Tarkista reaktiiviset viestit ennen kuin lähetät tekstiviestin, sähköpostin tai vastaat.",
+      "relationshipsTitle": "Ihmissuhteiden tuki ja laukaisijoiden ymmärtäminen",
+      "relationshipsDescription": "Ymmärrä ristiriita, hylätyksi tulemisen pelko, torjutuksi tulemisen kokemus, häpeä ja korjaaminen.",
+      "communityTitle": "Yhteisö- ja pohdintatyökalut",
+      "communityDescription": "Tunne olosi vähemmän yksinäiseksi pitäen kriisi- ja lääketuen rajat selkeinä."
+    },
+    "includes": [
+      "Ei päivittäisiä rajoituksia",
+      "Rajoittamaton AI-kumppani",
+      "Rajoittamattomat check-init ja tunteiden seuranta",
+      "Rajoittamattomat työkalut pohdintaan, kognitiiviseen käyttäytymisterapiaan (CBT), dialektiseen käyttäytymisterapiaan (DBT), rauhoittumiseen ja viestintään",
+      "Yksilölliset oivallukset, tallennetut toimintamallit ja tunnekartta",
+      "Yhteisön ja kriisiturvallisen tuen kieli"
+    ],
+    "status": {
+      "yourMembership": "Jäsenyytesi",
+      "startTrialHero": "Aloita {{trialLength}}-kokeilujakso.",
+      "startMembershipHero": "Aloita jäsenyytesi.",
+      "managePlan": "Hallitse tilaustasi",
+      "choosePlan": "Valitse suunnitelmasi",
+      "checkingTitle": "Tarkistetaan jäsenyyden tila",
+      "checkingBody": "Ladataan nykyinen jäsenyytesi ennen kuin näytämme planin muutokset.",
+      "membershipActive": "Jäsenyys aktiivinen",
+      "membershipExpired": "Jäsenyys vanhentunut",
+      "billingIssue": "Laskutusongelma",
+      "renewalDate": "uusimispäiväsi",
+      "startTrialTitle": "Aloita {{trialLength}}-kokeilujakso",
+      "startMembershipTitle": "Aloita jäsenyytesi",
+      "fullAccess": "Sinulla on täysi käyttöoikeus kaikkiin ominaisuuksiin, mukaan lukien Companion, check-init, työkalut, oivallukset ja Community.",
+      "expired": "Edellinen jäsenyytesi päättyi {{date}}. Aloita jäsenyys uudelleen saadaksesi täyden käyttöoikeuden alusta alkaen.",
+      "trial": "Nykyinen suunnitelma: {{plan}}. Kokeilu muuttuu maksulliseksi {{date}}. Kaikki on auki kaupan kokeilujakson aikana.",
+      "trialDays": "Nykyinen suunnitelma: {{plan}}. Kokeilujaksoa on jäljellä {{count}} päivää. Kaikki on auki kaupan kokeilujakson aikana.",
+      "trialOneDay": "Nykyinen suunnitelma: {{plan}}. Kokeilujaksoa on jäljellä 1 päivä. Kaikki on auki kaupan kokeilujakson aikana.",
+      "renews": "Nykyinen suunnitelma: {{plan}}. Uusitaan {{date}}. Sinulla on täysi käyttöoikeus kaikkiin ominaisuuksiin, mukaan lukien Companion, check-init, työkalut, oivallukset ja Community.",
+      "activeNoDate": "Nykyinen suunnitelma: {{plan}}. Sinulla on täysi käyttöoikeus kaikkiin ominaisuuksiin, mukaan lukien Companion, check-init, työkalut, oivallukset ja Community.",
+      "cancelled": "Nykyinen suunnitelma: {{plan}}. Käyttöoikeus päättyy {{date}}. Voit hallita laskutusta tai valita toisen suunnitelman milloin tahansa.",
+      "cancelledNoDate": "Nykyinen suunnitelma: {{plan}}. Käyttöoikeus pysyy aktiivisena, kunnes nykyinen maksettu jakso päättyy.",
+      "billing": "Nykyinen suunnitelma: {{plan}}. Havaitsimme laskutusongelman{{dateText}}. Hallitse kaupan tilaustasi, jotta käyttöoikeus pysyy aktiivisena.",
+      "pending": "Nykyinen suunnitelma: {{source}}. Nykyinen suunnitelma pysyy aktiivisena {{date}} asti. Suunniteltu seuraava suunnitelma: {{target}}. {{target}}-jäsenyytesi alkaa nykyisen {{source}}-jakson päätyttyä {{date}}.",
+      "startTrialBody": "Aloita {{trialLength}}-kokeilujakso, jotta saat täyden käyttöoikeuden alusta alkaen. Peruuta milloin tahansa ennen kokeilujakson päättymistä.",
+      "startMembershipBody": "Aloita jäsenyys, jotta saat täyden käyttöoikeuden alusta alkaen. Peruuta milloin tahansa.",
+      "membershipActiveTitle": "{{plan}}-jäsenyys aktiivinen",
+      "trialActiveTitle": "{{plan}}-kokeilujakso aktiivinen",
+      "membershipCancelledTitle": "{{plan}}-jäsenyys peruutettu"
+    },
+    "actions": {
+      "continue": "Jatka BPD Companioniin",
+      "manage": "Hallitse olemassa olevaa tilausta",
+      "scheduled": "{{plan}}-vaihto ajoitettu",
+      "switch": "Vaihda suunnitelmaan {{plan}}",
+      "purchaseTrial": "Aloita {{trialLength}}-kokeilujakso",
+      "purchaseMembership": "Aloita jäsenyys",
+      "loading": "Ladataan jäsenyysvaihtoehtoja..."
+    },
+    "planChange": {
+      "androidDated": "Pidät {{source}}-jäsenyytesi {{date}} asti. {{target}}-jäsenyytesi alkaa sen jälkeen.",
+      "androidGeneric": "Pidät {{source}}-jäsenyytesi nykyisen laskutusjakson loppuun asti. {{target}}-jäsenyytesi alkaa sen jälkeen.",
+      "iosMonthlyToYearly": "Vuosisjäsenyytesi voi alkaa heti. Apple näyttää tarkan maksun ja mahdollisen sovellettavan hyvityksen ennen kuin vahvistat.",
+      "iosYearlyToMonthly": "Kuukausijäsenyytesi odotetaan alkavan nykyisen vuosijakson päätyttyä. Apple vahvistaa voimaantulopäivän ennen kuin vahvistat.",
+      "iosGeneric": "Apple näyttää ennen kuin vahvistat, milloin uusi suunnitelma alkaa, sekä mahdollisen laskutusmuutoksen."
+    },
+    "personalization": {
+      "relationship": "Parisuhdestressi näyttää olevan viime aikoina aktiivinen. Jäsenyys pitää Companionin, Älä lähetä sitä -toiminnon ja parisuhdetuen käytettävissä.",
+      "intense": "Tämä on tainnut olla intensiivinen viikko. Jäsenyys pitää rauhoittavat työkalut ja Companionin tuen käytettävissä silloin kun tarvitset niitä.",
+      "practice": "Jäsenyys auttaa sinua harjoittelemaan: ymmärrä kaava, pysäytä reaktio, valitse seuraava askel."
+    },
+    "anchors": {
+      "weekly_reflection": "Jatka syvemmillä viikoittaisilla pohdintaoivalluksilla",
+      "therapist_report": "Pidä täydellinen historia terapiaraporteistasi",
+      "unlimited_ai": "Jatka rajoittamattomalla AI-kumppanituelta",
+      "relationship_analysis": "Jatka parisuhdemallien tuella",
+      "emotional_profile": "Löydä syvempää tietoa tunneskaavoistasi",
+      "secure_rewrite": "Jatka rauhallisilla, itseä kunnioittavilla uudelleenmuotoiluilla",
+      "message_simulation": "Näe todennäköiset seuraukset ennen lähettämistä",
+      "message_health_scoring": "Saat yksityiskohtaisen viestin terveysanalyysin",
+      "communication_insights": "Löydä viestintäkaavasi",
+      "unlimited_rewrites": "Jatka rajoittamattomilla viestien uudelleenmuotoiluilla",
+      "fallback": "Jatka syvemmillä tukityökaluilla"
+    },
+    "trialReminder": {
+      "today": "Tänään — Aloita {{trialLength}}-kokeilujakso",
+      "reminder": "Ennen sen päättymistä — Muistutamme sinua",
+      "day3": "Kokeilujakson jälkeen — Jatka valitsemallasi suunnitelmalla, ellet peruuta",
+      "reassurance": "Muistutamme sinua ennen kokeilujakson päättymistä.",
+      "permissionNote": "Jos sallit ilmoitukset ostoksen jälkeen, BPD Companion lähettää yhden muistutuksen noin 24 tuntia ennen kokeilujakson päättymistä."
+    }
+  },
+  "today": {
+    "checkInToday": "Tee tämän päivän check-in",
+    "complete": "Tämän päivän check-in valmis",
+    "viewInsights": "Näytä tämän päivän oivallukset",
+    "intensityQuestion": "Kuinka voimakkaalta tämä tuntuu juuri nyt?",
+    "intensityLow": "1 = hyvin hallittavissa",
+    "intensityHigh": "10 = ylivoimainen",
+    "custom": {
+      "trigger": "Kirjoita, mikä tämän laukaisi",
+      "emotion": "Kirjoita, mitä tunnet",
+      "sensation": "Kirjoita, missä tunnet sen",
+      "urge": "Kirjoita yllyke",
+      "notes": "Mitä ikinä haluat sanoa..."
+    },
+    "actions": {
+      "back": "Takaisin",
+      "done": "Valmis",
+      "save": "Tallenna",
+      "next": "Seuraava",
+      "lastHint": "Napauta työkalua kokeillaksesi sitä, tai sulje tämä Valmis-painikkeella",
+      "notesHint": "Tämä tallennetaan päiväkirjaasi",
+      "skipHint": "Voit ohittaa tämän — valitse se, mikä tuntuu oikealta",
+      "talkThrough": "Käy tämä läpi",
+      "companionHigh": "Saat rauhallisempaa tukea AI-kumppanilta",
+      "companionProcess": "Käsittele tunteitasi AI-kumppanin kanssa"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Ahdistunut",
+        "e2": "Vihainen",
+        "e3": "Surullinen",
+        "e4": "Tyhjä",
+        "e5": "Häpeissään",
+        "e6": "Yksinäinen",
+        "e7": "Torjuttu",
+        "e8": "Hylätty",
+        "e9": "Mustasukkainen",
+        "e10": "Turtunut",
+        "e11": "Kuormittunut",
+        "e12": "Rauhallinen",
+        "e13": "Jotain muuta"
+      },
+      "triggers": {
+        "t1": "Viivästynyt vastaus",
+        "t2": "Sävyn muutos",
+        "t3": "Tunne, ettei minua huomata",
+        "t4": "Kritiikki",
+        "t5": "Ristiriita",
+        "t6": "Häpeä",
+        "t7": "Yksinäisyys",
+        "t8": "Uni",
+        "t9": "Työ/koulu",
+        "t10": "Perhe",
+        "t11": "Raha",
+        "t12": "Jotain muuta"
+      },
+      "body": {
+        "b1": "Rintakehä",
+        "b2": "Vatsa",
+        "b3": "Kurkkua",
+        "b4": "Pää",
+        "b5": "Leuka",
+        "b6": "Hartiat",
+        "b7": "Kädet",
+        "b8": "Koko keho / kaikkialla",
+        "b9": "En tiedä",
+        "b10": "Jossain muualla"
+      },
+      "urges": {
+        "u1": "Lähetä viesti uudelleen",
+        "u2": "Soita toistuvasti",
+        "u3": "Riitele",
+        "u4": "Vetäydy",
+        "u5": "Pahoittele liikaa",
+        "u6": "Tarkista sosiaalinen media",
+        "u7": "Pyydä vakuuttelua",
+        "u8": "Kuluta rahaa",
+        "u9": "Juo/käytä päihteitä",
+        "u10": "Lopeta suhde",
+        "u11": "Sano jotain loukkaavaa",
+        "u12": "En tiedä",
+        "u13": "Jotain muuta"
+      },
+      "relationships": {
+        "partner": "Kumppani",
+        "parent": "Vanhempi",
+        "friend": "Ystävä",
+        "ex": "Entinen",
+        "coworker": "Työtoveri",
+        "other": "Muu"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Mikä tämän laukaisi?",
+      "triggersSubtitle": "Valitse kaikki, jotka sopivat. Ei arvostelua.",
+      "relationshipsTitle": "Ketä tämä koski?",
+      "relationshipsSubtitle": "Valinnainen. Tämä auttaa pitämään ihmissuhdehavainnot tarkkoina.",
+      "emotionsTitle": "Mitä tunnet?",
+      "emotionsSubtitle": "Nimeä se, niin se helpottaa. Valitse sopiva.",
+      "bodyTitle": "Missä tunnet sen?",
+      "bodySubtitle": "Kehosi tietää paljon. Huomaa, missä.",
+      "urgesTitle": "Mitä impulsseja nousee?",
+      "urgesSubtitle": "On ihan ok tuntea impulsseja. Niiden nimeäminen antaa sinulle voimaa.",
+      "intensityTitle": "Kuinka voimakkaalta tämä tuntuu juuri nyt?",
+      "intensitySubtitle": "1 = hyvin hallittavissa · 10 = ylivoimainen",
+      "notesTitle": "Onko vielä jotain?",
+      "notesSubtitle": "Valinnainen. Kirjoita kaikki, mikä pitää saada ulos.",
+      "suggestionsTitle": "Täällä sinua varten",
+      "suggestionsSubtitle": "Sen perusteella, mitä kerroit, nämä voivat auttaa juuri nyt."
+    },
+    "intensityLabels": {
+      "manageable": "Hallittavissa",
+      "difficult": "Vaikea",
+      "veryIntense": "Hyvin voimakas",
+      "overwhelming": "Ylivoimainen"
+    },
+    "home": {
+      "today": "Tänään",
+      "subtitle": "Yksi rehellinen merkki riittää aluksi.",
+      "quickCheckIn": "Pikainen tilannekatsaus",
+      "checkInTitle": "Miltä sinusta tuntuu juuri nyt?",
+      "completedTitle": "Tämän päivän tilannekatsaus tallennettu ✓",
+      "notesHeader": "Nopea tämän päivän tilannekatsaus",
+      "whatFeelsClosest": "Mikä tuntuu lähimmältä?",
+      "whatInfluenced": "Mikä vaikutti tähän?",
+      "optionalChoose": "Valinnainen. Valitse mikä tahansa sopiva.",
+      "customInfluence": "Kirjoita, mikä vaikutti tähän",
+      "anyoneInvolved": "Oliko joku mukana?",
+      "contextHint": "Valinnainen. Tämä voi olla vain sinä, toinen henkilö tai ympäristö.",
+      "customContext": "Kirjoita kuka tai mikä ympäristö",
+      "recommendedNextStep": "Suositeltu seuraava askel",
+      "medicationDue": "Lääkitys on otettava",
+      "appointmentToday": "Tänään on tapaaminen",
+      "upcomingAppointment": "Lähestyvä tapaaminen",
+      "quietWin": "Hiljainen onnistuminen",
+      "greetings": {
+        "stillUp": "Oletko vielä hereillä?",
+        "morning": "Hyvää huomenta",
+        "afternoon": "Hyvää iltapäivää",
+        "evening": "Hyvää iltaa",
+        "windingDown": "Oletko rauhoittumassa?"
+      },
+      "saved": {
+        "created": "Tämän päivän tilannekatsaus tallennettu.",
+        "updated": "Tämän päivän tilannekatsaus päivitetty."
+      },
+      "actions": {
+        "calmMeDown": "Rauhoitu",
+        "companion": "Kumppani",
+        "dontSendIt": "Älä lähetä sitä",
+        "taken": "Otettu",
+        "talkToCompanion": "Keskustele Companionin kanssa",
+        "viewInsights": "Näytä havainnot",
+        "editCheckIn": "Muokkaa kuulumisten tarkistusta",
+        "saveCheckIn": "Tallenna kuulumisten tarkistus",
+        "saveFirst": "Tallenna kuulumisten tarkistus ensin",
+        "gotIt": "Selvä",
+        "continue": "Jatka"
+      },
+      "spiral": {
+        "kicker": "Kierteentunnistus",
+        "title": "Olemme nähneet tällaisia malleja ennenkin.",
+        "body": "Tämä muistuttaa mallia, joka on aiemmin johtanut ahdistukseen. Tämä ei ole varmaa, mutta nyt hidastaminen voi auttaa.",
+        "evidence": "Merkit: {{signals}}. Varmuus: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Tunne",
+        "strength": "Voimakkuus",
+        "intensity": "Voimakkuus",
+        "influence": "Vaikutus",
+        "context": "Konteksti",
+        "time": "Aika"
+      },
+      "empty": {
+        "notAdded": "Ei lisätty",
+        "noInfluence": "Vaikutusta ei kirjattu",
+        "noContext": "Kontekstia ei kirjattu"
+      },
+      "intensityLabels": {
+        "slight": "Hieman",
+        "noticeable": "Huomattava",
+        "strong": "Voimakas",
+        "veryStrong": "Hyvin voimakas",
+        "mild": "Lievä",
+        "moderate": "Kohtalainen",
+        "intense": "Voimakas",
+        "veryIntense": "Hyvin voimakas"
+      },
+      "emotions": {
+        "calm": "Rauhallinen",
+        "hopeful": "Toiveikas",
+        "proud": "Ylpeä",
+        "grateful": "Kiitollinen",
+        "happy": "Onnellinen",
+        "connected": "Yhteydessä",
+        "motivated": "Motivoitunut",
+        "okay": "Ihan ok",
+        "anxious": "Ahdistunut",
+        "angry": "Vihainen",
+        "sad": "Surullinen",
+        "empty": "Tyhjä",
+        "ashamed": "Häpeissään",
+        "rejected": "Torjuttu",
+        "abandoned": "Hylätty",
+        "overwhelmed": "Ylikuormittunut",
+        "numb": "Turtunut",
+        "lonely": "Yksinäinen",
+        "triggered": "Laukaistu",
+        "other": "Muu/mukautettu"
+      },
+      "triggers": {
+        "abandonment_fear": "Hylätyksi tulemisen pelko",
+        "relationship_conflict": "Ihmissuhdekonflikti",
+        "delayed_reply": "Viivästynyt vastaus",
+        "feeling_ignored": "Tunne, että minut sivuutetaan",
+        "criticism": "Kritiikki",
+        "loneliness": "Yksinäisyys",
+        "shame": "Häpeä",
+        "work": "Työ/koulu",
+        "family": "Perhe",
+        "money": "Raha",
+        "sleep": "Uni",
+        "good_sleep": "Hyvä uni",
+        "exercise": "Liikunta",
+        "supportive_conversation": "Tukea antava keskustelu",
+        "felt_connected": "Tunsin yhteyttä",
+        "completed_something": "Sain jotain valmiiksi",
+        "time_outside": "Aikaa ulkona",
+        "therapy_session": "Terapia/sessio",
+        "medication_routine": "Lääkitysrutiini",
+        "self_care": "Itsestä huolehtiminen",
+        "work_progress": "Edistyminen työssä",
+        "proud_moment": "Jotain, josta olen ylpeä",
+        "other": "Muu/mukautettu"
+      },
+      "contexts": {
+        "none": "Ei ketään / vain minä",
+        "partner": "Kumppani",
+        "friend": "Ystävä",
+        "family": "Perhe",
+        "work_school": "Työ/koulu",
+        "community": "Yhteisö",
+        "other": "Muu/mukautettu"
+      },
+      "relationships": {
+        "partner": "Kumppani",
+        "parent": "Vanhempi",
+        "friend": "Ystävä",
+        "ex": "Ex",
+        "coworker": "Työkaveri",
+        "other": "Muu"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Aloita rauhoittamalla kehoasi",
+          "body": "Kun tunteet käyvät voimakkaiksi, BPD Companion suosittelee maadoittavaa harjoitusta ennen pohdintaa.",
+          "cta": "Aloita Calm Me Down"
+        },
+        "pause": {
+          "title": "Pysähdy ennen kuin reagoit",
+          "body": "Tarkista viesti tai vastaus ennen kuin lähetät sen.",
+          "cta": "Avaa Don’t Send It"
+        },
+        "reflect": {
+          "title": "Nimeä, mikä on pinnan alla",
+          "body": "Muutama sana voi auttaa muuttamaan epämääräisen tunteen joksikin, josta voit pitää huolta.",
+          "cta": "Lisää pohdinta"
+        },
+        "positive": {
+          "title": "Huomaa, mikä auttoi",
+          "savedBody": "Tarkistuksesi on tallennettu. Myönteiset ja tasaiset hetket auttavat paljastamaan, mikä tukee sinua.",
+          "unsavedBody": "Tallenna, mikä vaikutti tähän, jotta tulevat oivalluksesi voivat huomata, mikä auttaa."
+        },
+        "default": {
+          "savedTitle": "Oivalluksesi rakentuu",
+          "unsavedTitle": "Pidä se yksinkertaisena",
+          "savedBody": "Tarkistuksesi on tallennettu. Pienet merkinnät paljastavat ajan myötä toistuvat kaavat.",
+          "unsavedBody": "Tallenna tämä tarkistus. Pienet, rehelliset merkinnät tekevät sovelluksesta ajan myötä hyödyllisemmän."
+        }
+      },
+      "smallInsight": {
+        "title": "Pieni oivallus",
+        "moreCheckins": "Tee lisää tarkistuksia avataksesi ensimmäisen tunnesi kaavan.",
+        "average": "Viimeaikaisten tarkistustesi keskiarvo on {{average}}/10 voimakkuudessa. Jatka tarkistuksia, niin tästä kaavasta tulee selkeämpi."
+      },
+      "tutorial": {
+        "title": "Miten BPD Companion auttaa",
+        "steps": [
+          "Tänään: tallenna yksi nopea tunnekirjaus",
+          "Companion: käy läpi, mitä tapahtui",
+          "Työkalut: rauhoitu, pysähdy tai pohdi ennen reagointia",
+          "Oivallukset: seuraa, miten kaavat selkiytyvät",
+          "Yhteisö: yhdisty vertaistukeen",
+          "Profiili: hallinnoi jäsenyyttä ja asetuksia"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Mitä tarvitset juuri nyt?",
+    "homeSubtitle": "Valitse hetki, jossa olet. BPD Companion vie sinut yhteen hyödylliseen toimintaan.",
+    "suggested": "Suositeltu",
+    "moreSupport": "Lisää tukea",
+    "secondary": {
+      "medications": {
+        "title": "Lääkkeet",
+        "description": "Seuraa lääkitysaikatauluja, annoksia, muistiinpanoja ja tämän päivän otettuja annoksia."
+      },
+      "appointments": {
+        "title": "Ajanvaraukset",
+        "description": "Pidä terapia-, psykiatria-, lääkäri- ja ryhmätapaamiset järjestyksessä."
+      },
+      "community": {
+        "title": "Yhteisö",
+        "description": "Lue ja jaa muiden kanssa, jotka ymmärtävät. Vertaistukea, ei kriisitukea eikä lääketieteellistä neuvontaa."
+      },
+      "skillLibrary": "Taitokirjasto",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Academy",
+          "description": "Pienet 2–5 minuutin oppitunnit todellisiin hetkiin"
+        },
+        "relationshipSimulator": {
+          "title": "Parisuhdesimulaattori",
+          "description": "Harjoittele vaikeita keskusteluja turvallisesti"
+        },
+        "rewriteMessage": {
+          "title": "Kirjoita viesti uudelleen",
+          "description": "Harjoittele rauhallista, selkeää viestintää"
+        },
+        "spotDistortion": {
+          "title": "Tunnista vääristymä",
+          "description": "Tunnista mielentäydennys, katastrofiajattelu ja muuta"
+        },
+        "emotionalDetective": {
+          "title": "Tunneetsivä",
+          "description": "Harjoittele laukaisija → seuraus -ketjujen löytämistä"
+        },
+        "dbt": {
+          "title": "DBT-taitojen akatemia",
+          "description": "Käytännön harjoitustilanteita"
+        },
+        "grounding": {
+          "title": "Calm Me Down",
+          "description": "2 minuutin helpotustila"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT-ajatuskirjaus",
+          "description": "Haasta kivulias automaattinen ajatus"
+        }
+      }
+    },
+    "calmTitle": "Rauhoitu nyt",
+    "calmDescription": "Voimakkaille tunteille, paniikkiin tai kuormitukseen. Aloita Calm Me Down.",
+    "calmAction": "Rauhoita minut",
+    "pauseTitle": "Pysähdy ennen kuin reagoit",
+    "pauseDescription": "Viestittelyyn, riitelyyn tai impulssiivisiin haluihin. Luo pieni tauko ennen toimintaa.",
+    "pauseAction": "Pysähdy ensin",
+    "triggerTitle": "Ymmärrä laukaisija",
+    "triggerDescription": "Jaa tapahtunut osiin: laukaisija, tunne, pelko ja halu.",
+    "triggerAction": "Selvitä ketju",
+    "reflectTitle": "Pohdi ja opi",
+    "reflectDescription": "Kun jokin on tapahtunut, poimi opetus ja mieti, mitä kokeilla seuraavaksi.",
+    "reflectAction": "Löydä opetus",
+    "structured": {
+      "progress": "{{current}}/{{total}}",
+      "purposeLabel": "Tämä työkalu vastaa",
+      "completionThoughtTitle": "Ajatuskirjaus tallennettu.",
+      "completionReflectionTitle": "Pohdinta tallennettu.",
+      "completionBody": "Se on lisätty tunnetehkääsi, jotta Companion ja Oivallukset voivat käyttää sitä myöhemmin.",
+      "savedSummary": "Tallennettu yhteenveto",
+      "viewRecords": "Näytä Oivalluksissa / Merkinnöissä",
+      "talkToCompanion": "Keskustele tästä Companionin kanssa",
+      "backToTools": "Takaisin Työkaluihin",
+      "startAgain": "Pohdi jotain muuta",
+      "pastRecords": "Aiempia merkintöjä",
+      "thoughtRecord": "Ajatuskirjaus",
+      "intensity": "voimakkuus",
+      "askCompanion": "Pyydä Companioniä auttamaan tässä vaiheessa",
+      "saved": "Tallennettu",
+      "saveReflection": "Tallenna pohdinta",
+      "next": "Seuraava",
+      "notRecorded": "Ei tallennettu",
+      "notSure": "En ole vielä varma."
+    },
+    "reflect": {
+      "eyebrow": "Pohdi ja opi",
+      "title": "Poimi oppi",
+      "subtitle": "Tämä on tilanteeseen sen jälkeen, kun jotain on tapahtunut. Huomaa, mikä auttoi, mikä teki siitä vaikeampaa ja mitä haluat kokeilla ensi kerralla.",
+      "purpose": "Mitä voin oppia tästä?",
+      "steps": {
+        "event": {
+          "label": "Tapahtuma",
+          "question": "Mitä tapahtui?",
+          "placeholder": "Kuvaa tilanne lyhyesti..."
+        },
+        "lesson": {
+          "label": "Oppi",
+          "question": "Mitä opit?",
+          "placeholder": "Esimerkki: Minun täytyy pysähtyä ennen kuin pyydän varmistusta..."
+        },
+        "different": {
+          "label": "Seuraavalla kerralla",
+          "question": "Mitä tekisit toisin seuraavalla kerralla?",
+          "placeholder": "Esimerkki: Odota 20 minuuttia, käytä Älä lähetä sitä -toimintoa, kysy suoraan..."
+        },
+        "helped": {
+          "label": "Auttoi",
+          "question": "Mikä auttoi?",
+          "placeholder": "Esimerkki: Hengittäminen, pois lähteminen, puhuminen Kumppanin kanssa..."
+        },
+        "worse": {
+          "label": "Vaikeutti",
+          "question": "Mikä teki tilanteesta vaikeamman?",
+          "placeholder": "Esimerkki: Puhelimen toistuva tarkistaminen, viestien lähettäminen nopeasti..."
+        },
+        "emotion": {
+          "label": "Tunne",
+          "question": "Mikä tunne oli tässä pohdinnassa tärkein?",
+          "placeholder": "Esimerkki: Ahdistus, häpeä, viha, suru..."
+        },
+        "intensity": {
+          "label": "Voimakkuus",
+          "question": "Kuinka voimakasta se oli huippukohdassa?",
+          "placeholder": "Valitse 1–10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Mitä tapahtui: {{value}}",
+        "learned": "Mitä opin: {{value}}",
+        "different": "Seuraavalla kerralla haluan kokeilla: {{value}}",
+        "helped": "Mikä auttoi: {{value}}",
+        "worse": "Mikä teki tilanteesta vaikeamman: {{value}}"
+      },
+      "companionPrompt": "Auta minua muuttamaan tästä pohdinnasta yksi käytännöllinen oppi.\nMitä tapahtui: {{whatHappened}}\nMitä opin: {{learned}}\nMitä tekisin toisin: {{different}}\nMikä auttoi: {{helped}}\nMikä teki siitä vaikeampaa: {{worse}}\nPidä se lyhyenä ja auta minua valitsemaan yksi seuraava kokeilu."
+    },
+    "trigger": {
+      "eyebrow": "Ymmärrä laukaiseva tekijä",
+      "title": "Tunneketjun jäljille",
+      "subtitle": "Hidasta hetki: laukaiseva tekijä → merkitys → pelko → impulssi. Tämä on tarkoitettu ymmärtämään, mitä tunnepuolella tapahtui.",
+      "purpose": "Mikä tässä hetkessä osui minuun?",
+      "steps": {
+        "whatHappened": {
+          "label": "Laukaiseva tekijä",
+          "question": "Mitä tapahtui?",
+          "placeholder": "Esimerkki: He vastasivat yhdellä sanalla sen jälkeen, kun odotin koko päivän..."
+        },
+        "meaning": {
+          "label": "Merkitys",
+          "question": "Mitä se merkitsi sinulle sillä hetkellä?",
+          "placeholder": "Esimerkki: Tuntui siltä, että tein jotain väärin tai että he etääntyivät..."
+        },
+        "fear": {
+          "label": "Pelko",
+          "question": "Mitä pelkäsit?",
+          "placeholder": "Esimerkki: Että he lähtisivät, torjuisivat minut tai lakkaisivat välittämästä..."
+        },
+        "emotion": {
+          "label": "Tunne",
+          "question": "Mikä tunne nousi esiin?",
+          "placeholder": "Esimerkki: Ahdistus, viha, häpeä, suru, tyhjyys..."
+        },
+        "intensity": {
+          "label": "Voimakkuus",
+          "question": "Kuinka voimakkaalta se tuntui?",
+          "placeholder": "Valitse 1–10"
+        },
+        "urge": {
+          "label": "Impulssi",
+          "question": "Mikä impulssi tuli?",
+          "placeholder": "Esimerkki: Lähettää uusi viesti, vetäytyä, väitellä, pyytää anteeksi, tarkistaa sosiaalinen media..."
+        },
+        "action": {
+          "label": "Toiminta",
+          "question": "Mitä teit?",
+          "placeholder": "Esimerkki: Lähetin toisen viestin, olin hiljaa, harhautin itseäni..."
+        },
+        "outcome": {
+          "label": "Seuraus",
+          "question": "Mitä tapahtui seuraavaksi?",
+          "placeholder": "Esimerkki: Tunsin helpotusta minuutin ajan, sitten ahdistus kasvoi..."
+        }
+      },
+      "summary": {
+        "trigger": "Laukaiseva tekijä: {{value}}",
+        "meaning": "Merkitys: {{value}}",
+        "fear": "Pelko: {{value}}",
+        "emotion": "Tunne: {{value}}",
+        "urge": "Impulssi: {{value}}",
+        "action": "Toiminta: {{value}}",
+        "outcome": "Seuraus: {{value}}",
+        "possiblePattern": "Mahdollinen kaava: {{value}}",
+        "patternWithFear": "{{trigger}} kosketti kohtaa {{fear}}.",
+        "patternFallback": "Jatka tämän seuraamista, jotta kaava näkyy selvemmin.",
+        "suggestedNextStep": "Ehdotettu seuraava askel: valitse yksi rauhoittava tai viivyttävä toiminta ennen kuin reagoit lisää."
+      },
+      "companionPrompt": "Auta minua ymmärtämään tämä laukaiseva tekijä tunneajanlinjan avulla.\nMitä tapahtui: {{whatHappened}}\nMitä se merkitsi minulle: {{meaning}}\nPelko: {{fear}}\nTunne: {{emotion}}\nImpulssi: {{urge}}\nToiminta: {{action}}\nSeuraus: {{outcome}}\nTiivistä mahdollinen pelko, mahdollinen kaava ja yksi seuraava askel."
+    },
+    "calm": {
+      "headerTitle": "Rauhoita minut",
+      "headerSubtitle": "Valitse lyhyt nollaus",
+      "kicker": "1, 2 tai 5 minuutin nollaus",
+      "title": "Rauhoita minut",
+      "body": "Hidastamme hengitystäsi, ankkuroimme aistisi ja nimeämme, mikä voi ruokkia kiireen tuntua.",
+      "supportItems": [
+        "Ohjattu hengitys",
+        "Ohjattu maadoittuminen",
+        "Rauhoita minut -harjoitus"
+      ],
+      "chooseLength": "Valitse kesto",
+      "durationDescriptions": {
+        "60": "Nopea nollaus",
+        "120": "Suositeltu",
+        "300": "Syvempi rauhoittuminen"
+      },
+      "durationAccessibility": "Valitse {{label}} Rauhoita minut -istunto, {{description}}",
+      "intensityBefore": "Kuinka voimakas se on nyt?",
+      "intensityAfter": "Missä voimakkuutesi on nyt?",
+      "start": "Aloita Rauhoita minut",
+      "steps": {
+        "breathe": "Vaihe 1/4 · hengitä",
+        "anchor": "Vaihe 2/4 · ankkuroi",
+        "pattern": "Vaihe 3/4 · personoi",
+        "after": "Vaihe 4/4 · jälkeenpäin"
+      },
+      "breath": {
+        "inhale": "Sisäänhengitys",
+        "hold": "Pidä",
+        "exhale": "Uloshengitys"
+      },
+      "cycle": "Kierros {{current}}/{{total}}. {{cue}}",
+      "exhaleCue": "Anna uloshengityksen olla hidas ja täydellinen.",
+      "followCue": "Seuraa ohjetta ja pidä se lempeänä.",
+      "skipBreathing": "Ohita hengitysharjoitus",
+      "anchorTitle": "Palaa tähän hetkeen",
+      "anchors": [
+        "Paina jalat lattiaan ja huomaa, mikä pitää sinut pystyssä.",
+        "Etsi yksi suora linja, yksi pehmeä väri ja yksi esine, joka ei liiku.",
+        "Laita toinen käsi johonkin vakaaseen. Anna kehollesi viesti, että tämä on tämä hetki, ei kaikki hetket."
+      ],
+      "didThis": "Tein tämän",
+      "patternTitle": "Nimeä aalto tottelematta sitä",
+      "support": {
+        "relationship": "Parisuhdestressi voi saada kiireen tuntumaan vaaralta. Juuri nyt ainoa tehtäväsi on hidastaa kehoa.",
+        "abandonment": "Pelko siitä, että sinut jätetään, voi tuntua välittömältä ja vakuuttavalta. Sinun ei tarvitse ratkaista suhdetta juuri tässä minuutissa.",
+        "shame": "Häpeä voi saada koko itsesi tuntumaan ongelmalta. Juuri nyt erotamme tunteen siitä, kuka olet.",
+        "conflict": "Riita voi pitää hermoston valmiina iskua varten. Anna kehosi laskea ennen kuin päätät, mitä teet.",
+        "default": "Tämä on aalto. Se voi olla voimakas olematta pysyvä. Kuljemme seuraavat kaksi minuuttia yhdessä."
+      },
+      "basedOnEntries": "Perustuu kirjauksiisi",
+      "patternBoth": "{{emotion}} liittyy usein kohtaan {{trigger}}.",
+      "patternTrigger": "{{trigger}} on näkynyt viimeaikaisissa kirjauksissasi.",
+      "patternEmotion": "{{emotion}} on näkynyt viimeaikaisissa kirjauksissasi.",
+      "patternFallback": "Muokkaan tätä tarkemmaksi sitä mukaa, kun kirjaat ja pohdit.",
+      "statement": "“Voin tuntea tämän voimakkaasti ja silti odottaa ennen kuin toimin.”",
+      "checkIntensity": "Tarkista voimakkuuteni",
+      "afterBody": "Sinun ei tarvitse olla täysin rauhallinen. Yhden pisteen muutoskin lasketaan.",
+      "finish": "Valmis",
+      "completeShift_one": "Voimakkuutesi laski {{count}} pykälää.",
+      "completeShift_other": "Laskit {{count}} pistettä.",
+      "completeNoShift": "Pysyit hetkessä.",
+      "completeBody": "Se on harjoitusta: hidasta kehoa, nimeä aalto, valitse seuraava askel vakaammasta paikasta.",
+      "talkTitle": "Puhu siitä läpi",
+      "talkBody": "Anna Companionin auttaa sinua päättämään, mitä tehdä seuraavaksi.",
+      "pauseTitle": "Älä lähetä vielä",
+      "pauseBody": "Tarkista viesti ennen kuin reagoit.",
+      "okay": "Olen nyt kunnossa",
+      "intensityLabels": {
+        "calmer": "Hieman rauhallisempi",
+        "activated": "Yhä kiihtynyt",
+        "intense": "Erittäin voimakas",
+        "overwhelming": "Ylivoimainen"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Älä lähetä",
+      "title": "Pysähdy ennen lähettämistä",
+      "subtitle": "Liitä viesti. Autamme sinua selkeyttämään, mitä lopulta haluat, ja vastaamaan vakaammasta paikasta.",
+      "inputTitle": "Liitä viesti tähän",
+      "placeholder": "Liitä viesti tähän...",
+      "recipientQuestion": "Kenelle tämä on?",
+      "outcomeQuestion": "Mitä tulosta oikeasti haluat?",
+      "outcomeHint": "Valitse ensin tavoite, jotta muotoilu voidaan kirjoittaa tunnesäätelyn kannalta sopivaksi ja tehokkaaksi.",
+      "instructionQuestion": "Säädä muotoilua (valinnainen)",
+      "analyze": "Analysoi ennen lähettämistä",
+      "noBlock": "Tämä ei koskaan estä sinua lähettämästä. Se antaa sinulle tauon, kaavan tarkistuksen ja rauhallisemman vaihtoehdon.",
+      "reactiveTitle": "Tämä voi olla reaktiivinen",
+      "groundedTitle": "Tämä näyttää enimmäkseen tasapainoiselta",
+      "scoreBody": "Todennäköinen tunnetila: {{state}} · Impulsiivisuuden riski: {{risk}}",
+      "sections": {
+        "hearing": "Mitä huomaan",
+        "intensity": "Tunteen voimakkuus",
+        "risk": "Miksi tämä riskitaso",
+        "consequences": "Mahdolliset seuraukset",
+        "pattern": "Kaavan tarkistus",
+        "noticing": "Mitä huomaan",
+        "rewrites": "Rauhallisemmat versiot",
+        "waiting": "Odottamisvinkki"
+      },
+      "estimatedIntensity": "Arvioitu voimakkuus: {{intensity}}/10. Todennäköinen tunnetila: {{state}}.",
+      "copied": "Kopioitu",
+      "copy": "Kopioi versio",
+      "saved": "Tallennettu",
+      "saveDraft": "Tallenna pysäytetty luonnos",
+      "saveExplanation": "Save paused draft tallentaa alkuperäisen viestin ja valitun muokkauksen lähettämättöminä, jotta voit tarkastella niitä myöhemmin viestihistoriassa.",
+      "discuss": "Keskustele Companionin kanssa",
+      "recipients": {
+        "partner": "Kumppani",
+        "parent": "Vanhempi",
+        "friend": "Ystävä",
+        "ex": "Ex",
+        "coworker": "Työkaveri",
+        "other": "Muu"
+      },
+      "outcomes": {
+        "express_hurt": "Ilmaise loukkaantuminen",
+        "set_boundary": "Aseta raja",
+        "start_conversation": "Aloita keskustelu",
+        "get_response": "Saa vastaus",
+        "end_relationship": "Päätä suhde",
+        "vent_only": "Vain purkaudu"
+      },
+      "instructions": {
+        "more_direct": "Suorempi",
+        "less_direct": "Vähemmän suora",
+        "more_compassionate": "Myötätuntoisempi",
+        "more_assertive": "Jämäkämpi",
+        "shorter": "Lyhyempi",
+        "longer": "Pidempi"
+      },
+      "risk": {
+        "low": "Matala",
+        "medium": "Keskitaso",
+        "high": "Korkea",
+        "very_high": "Erittäin korkea"
+      },
+      "signals": {
+        "threatening language": "uhkaava kieli",
+        "personal attack": "henkilökohtainen hyökkäys",
+        "hostility": "vihamielisyys",
+        "repeated accusations": "toistuvat syytökset",
+        "urgency or pressure": "kiireen tai painostuksen luominen",
+        "contempt or cutoff language": "halveksiva tai katkaiseva kieli",
+        "high activation in tone": "voimakas tunnekuohun sävy",
+        "emotional venting": "tunteiden purkautuminen"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 tunti",
+        "Tomorrow": "Huomenna"
+      },
+      "companionPrompt": "Käytin Don't Send It -toimintoa ja haluan käydä tämän läpi ennen kuin vastaan.\n\nAlkuperäinen viesti: {{message}}\n\nTunnetason voimakkuus: {{intensity}}/10\nTodennäköinen tunnetila: {{state}}\nImpulsiivisuuden riski: {{risk}}\nSyy: {{reason}}\nKenelle tämä on: {{recipient}}\nToivottu lopputulos: {{outcome}}\nKaavan tarkistus: {{patterns}}\n\nMuokkausvaihtoehdot: {{rewrites}}\nOdottamissuositus: {{waiting}}\n\nAuta minua ymmärtämään, mitä todella tarvitsen, ja pitäisikö minun odottaa ennen kuin lähetän mitään."
+    }
+  }
+}

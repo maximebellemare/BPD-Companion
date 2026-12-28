@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Akun pribadi",
+      "heroText": "Pahami pola emosi, jeda sebelum bereaksi impulsif, dan latih keterampilan regulasi.",
+      "featurePatternsTitle": "Pahami pola Anda",
+      "featurePatternsBody": "Lacak emosi, pemicu, ketakutan, dorongan, dan hasil",
+      "featurePauseTitle": "Jeda sebelum bereaksi",
+      "featurePauseBody": "Gunakan Companion, Jangan Kirim, dan alat penenang di saat-saat sulit",
+      "createAccount": "Buat akun",
+      "haveAccount": "Saya sudah punya akun"
+    },
+    "signIn": {
+      "title": "Selamat datang kembali",
+      "subtitle": "Lanjutkan dengan Companion, alat, dan peta emosi yang tersimpan.",
+      "missing": "Silakan masukkan email dan kata sandi Anda.",
+      "invalidEmail": "Silakan masukkan email yang valid.",
+      "failed": "Gagal masuk",
+      "forgot": "Lupa kata sandi?",
+      "submit": "Masuk",
+      "switchPrefix": "Baru di sini?",
+      "switchAction": "Buat akun"
+    },
+    "signUp": {
+      "title": "Buat akun Anda",
+      "subtitle": "Mulailah ruang pribadi untuk memahami pola Anda, mengatur emosi, memperbaiki hubungan, dan membangun keterampilan yang membantu Anda berhenti sejenak sebelum bereaksi.",
+      "displayName": "Nama Anda",
+      "displayNamePlaceholder": "Bagaimana kami boleh memanggil Anda?",
+      "passwordPlaceholder": "Minimal 6 karakter",
+      "termsPrefix": "Dengan membuat akun, Anda menyetujui",
+      "termsMiddle": "dan",
+      "submit": "Buat akun",
+      "switchPrefix": "Sudah punya akun?",
+      "switchAction": "Masuk",
+      "validationName": "Silakan masukkan nama Anda.",
+      "validationEmail": "Silakan masukkan email yang valid.",
+      "validationPassword": "Kata sandi harus terdiri dari minimal 6 karakter.",
+      "errors": {
+        "duplicate": "Sudah ada akun untuk email ini. Coba masuk saja.",
+        "rateLimit": "Terlalu banyak percobaan pendaftaran. Silakan tunggu sebentar lalu coba lagi.",
+        "invalidEmail": "Silakan masukkan alamat email yang valid.",
+        "weakPassword": "Silakan pilih kata sandi yang lebih kuat dengan minimal 6 karakter.",
+        "network": "Ada masalah koneksi. Silakan coba lagi.",
+        "missingConfig": "Pembuatan akun sedang tidak tersedia untuk sementara. Silakan coba lagi sebentar lagi.",
+        "unknown": "Pendaftaran tidak selesai. Silakan coba lagi."
+      }
+    },
+    "forgot": {
+      "title": "Atur ulang kata sandi",
+      "subtitle": "Masukkan email akun Anda, dan kami akan mengirimkan tautan reset yang aman.",
+      "invalidEmail": "Masukkan alamat email untuk akun Anda.",
+      "success": "Petunjuk pengaturan ulang kata sandi telah dikirim ke {{email}}.",
+      "alertTitle": "Periksa email Anda",
+      "failed": "Tidak dapat mengirim instruksi pengaturan ulang.",
+      "submit": "Kirim tautan reset",
+      "backToSignIn": "Kembali ke masuk"
+    }
+  },
+  "common": {
+    "language": "Bahasa",
+    "english": "Inggris",
+    "spanish": "Spanyol",
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "save": "Simpan",
+    "saving": "Menyimpan",
+    "cancel": "Batal",
+    "tryAgain": "Coba lagi",
+    "loading": "Memuat...",
+    "email": "Email",
+    "password": "Kata sandi",
+    "name": "Nama",
+    "privacyPolicy": "Kebijakan Privasi",
+    "termsOfService": "Ketentuan Layanan",
+    "notTherapy": "BPD Companion adalah dukungan edukatif, bukan nasihat medis, dukungan krisis, atau pengganti terapi."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Tempat yang tenang untuk memahami apa yang terjadi, apa yang Anda rasakan, dan apa yang biasanya terjadi selanjutnya.",
+    "cardTitle": "Apa yang sedang terjadi sekarang?",
+    "placeholderWithMic": "Tulis beberapa kata atau gunakan mikrofon. Anda bisa mengedit sebelum mengirim.",
+    "placeholder": "Tulis beberapa kata. Anda bisa mengedit sebelum mengirim.",
+    "talkItThrough": "Bicarakan sampai tuntas",
+    "gps": "GPS Emosi",
+    "learning": "Apa yang saya pelajari tentang Anda",
+    "emptyMemory": "Saya akan mempelajari pola Anda saat Anda check-in dan merefleksikannya.",
+    "pauseKicker": "Jeda sebelum mengirim",
+    "pauseBody": "Tempelkan dulu pesannya. Companion akan membantu memeriksa nada, pola, dan versi yang lebih tenang.",
+    "recent": "Percakapan terbaru",
+    "conversation": "Percakapan",
+    "continueConversation": "Lanjutkan dari tempat Anda berhenti",
+    "quickPrompts": "Prompt cepat",
+    "startVoice": "Mulai input suara",
+    "stopVoice": "Hentikan input suara",
+    "promptOverwhelmed": "Saya merasa kewalahan",
+    "promptRejected": "Saya merasa ditolak",
+    "promptReact": "Saya ingin mengirim pesan/merespons",
+    "promptCalm": "Bantu saya tenang",
+    "promptMessages": {
+      "overwhelmed": "Saya merasa kewalahan. Bantu saya memahami apa yang memicunya dan apa yang dibutuhkan tubuh saya.",
+      "rejected": "Saya merasa ditolak. Bantu saya memisahkan apa yang terjadi dari apa yang menurut pikiran saya artinya.",
+      "react": "Saya ingin mengirim pesan atau bereaksi secara impulsif. Bantu saya menyebutkan apa yang terjadi, apa yang saya rasakan, dan apa yang biasanya saya lakukan selanjutnya.",
+      "calm": "Bantu saya tenang dulu, lalu bantu saya menyebutkan apa yang terjadi tepat sebelum ini menjadi intens."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Pemicu umum: {{value}}",
+      "recentEmotion": "Emosi terbaru: {{value}}",
+      "recurringLoop": "Siklus berulang: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Saya ingat {{emotion}} muncul baru-baru ini. Apakah hari ini terasa terkait dengan itu, atau ini perasaan yang berbeda?"
+    },
+    "greetingFallback": "Hai. Apa yang paling penting untuk dibicarakan?",
+    "greetingWithName": "Hai {{name}}. {{question}}",
+    "aiLanguageInstruction": "Preferensi bahasa: jawab dalam bahasa Spanyol Latin Amerika netral secara default. Pertahankan teks pengguna apa adanya. Jangan terjemahkan riwayat percakapan sebelumnya secara otomatis. Lanjutkan dalam bahasa Spanyol meskipun konteks aplikasi internal berbahasa Inggris, kecuali pengguna secara eksplisit meminta bahasa lain. Pertahankan semua perilaku krisis dan keselamatan tanpa perubahan.",
+    "chat": {
+      "thinking": "Companion sedang berpikir...",
+      "saveInsight": "⭐ Simpan Wawasan",
+      "savedInsight": "Wawasan disimpan ke Insights",
+      "saveInsightHint": "Simpan wawasan percakapan ini agar nanti muncul di Wawasan.",
+      "feedback": "Apakah ini membantu?",
+      "emptyTitle": "Mulai dari yang terasa mendesak",
+      "emptySubtitle": "Saya dapat menggunakan check-in, pemicu, dan tujuan terbaru Anda untuk membantu Anda melambat, merenung, atau berhenti sejenak sebelum bereaksi.",
+      "orStartWith": "atau mulai dengan",
+      "newConversation": "Percakapan baru",
+      "deleteConversation": "Hapus percakapan",
+      "chooseSupportStyle": "Pilih gaya dukungan",
+      "autoDetect": "Deteksi otomatis",
+      "memoryActive": "Memori aktif",
+      "safetyTitle": "Dukungan segera mungkin membantu",
+      "safetyText": "Jika Anda mungkin menyakiti diri sendiri atau orang lain, hubungi layanan darurat lokal atau saluran krisis sekarang.",
+      "inputPlaceholder": "Bagikan apa yang ada di pikiran Anda...",
+      "privateHelper": "Semua di sini bersifat pribadi dan suportif",
+      "voiceStart": "Mulai input suara",
+      "voiceStop": "Hentikan input suara",
+      "quickActions": {
+        "Ground me": "Buat saya lebih tenang",
+        "Show coping tools": "Tampilkan alat bantu koping",
+        "Journal this": "Catat ini di jurnal",
+        "Help me rewrite a message": "Bantu saya menulis ulang pesan",
+        "Don't Send It": "Jangan Kirim",
+        "Slow this down": "Perlambat ini",
+        "Safety mode": "Mode keamanan",
+        "Reflection": "Refleksi",
+        "What pattern do you see?": "Pola apa yang kamu lihat?",
+        "Help me respond securely": "Bantu saya merespons dengan aman"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Saya perlu memperlambat ini. Bisakah kita ambil satu langkah kecil setiap kali?",
+        "Reflection": "Saya ingin merenungkan apa yang sedang saya rasakan sekarang. Bisakah kamu membantu saya mengeksplorasinya?",
+        "What pattern do you see?": "Berdasarkan apa yang kamu ketahui tentang saya, pola apa yang kamu lihat di sini?",
+        "Help me respond securely": "Bantu saya merangkai respons yang berasal dari rasa aman, bukan reaktivitas."
+      },
+      "contextLabels": {
+        "topic": "Topik: {{value}}",
+        "sharing": "Yang saya bagikan: {{value}}",
+        "noted": "Pendamping mencatat: {{value}}",
+        "prefill": "Dari percakapan dengan pendamping:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Apa yang terjadi?",
+        "factsPrompt": "Bantu saya mulai dari fakta tentang apa yang terjadi.",
+        "emotionLabel": "Nama emosi",
+        "emotionPrompt": "Bantu saya menamai emosi terkuat saat ini.",
+        "urgeLabel": "Apa yang ingin saya lakukan?",
+        "urgePrompt": "Bantu saya menamai apa yang saya rasakan terdorong untuk lakukan selanjutnya.",
+        "bodyFirstLabel": "Menenangkan tubuh saya dulu",
+        "bodyFirstPrompt": "Bantu saya menenangkan tubuh saya sebelum memutuskan apa yang akan saya katakan atau lakukan.",
+        "beforeAngerLabel": "Apa yang terjadi lebih dulu?",
+        "beforeAngerPrompt": "Bantu saya mengidentifikasi apa yang terjadi tepat sebelum marah.",
+        "waitLabel": "Apa yang saya perhatikan?",
+        "waitPrompt": "Bantu saya menamai hal konkret yang saya perhatikan sebelum perasaannya makin kuat.",
+        "emptyTypeLabel": "Hampa yang seperti apa?",
+        "emptyTypePrompt": "Bantu saya menjelaskan apakah ini terasa seperti mati rasa, kesepian, terputus, bosan, atau putus asa.",
+        "whenStartedLabel": "Kapan mulainya?",
+        "whenStartedPrompt": "Bantu saya mengidentifikasi kapan perasaan ini mulai.",
+        "rewriteLabel": "Bantu saya menulis ulang",
+        "rewritePrompt": "Bantu saya menulis ulang apa yang ingin saya katakan dengan cara yang lebih tenang dan jelas.",
+        "patternLabel": "Apa yang biasanya terjadi?",
+        "patternPrompt": "Bantu saya menamai apa yang biasanya terjadi ketika ini dimulai."
+      },
+      "starterChips": [
+        [
+          "Saya merasa ditinggalkan",
+          "Saya merasa ditinggalkan. Bantu saya memperlambat dan memahami apa yang sedang tersentuh dalam diri saya."
+        ],
+        [
+          "Saya ingin mengirim pesan lagi",
+          "Saya ingin mengirim pesan lagi. Bantu saya menamai apa yang terjadi, apa yang saya rasakan, dan apa yang biasanya saya lakukan selanjutnya."
+        ],
+        [
+          "Saya merasa hampa",
+          "Saya merasa hampa dan terputus. Temani saya dan bantu saya menamai apa yang mungkin sedang terjadi."
+        ],
+        [
+          "Saya mungkin akan mengatakan sesuatu yang saya sesali",
+          "Saya sedang marah dan mungkin akan mengatakan sesuatu yang saya sesali. Bantu saya mengidentifikasi apa yang terjadi tepat sebelum marah."
+        ],
+        [
+          "Bantu saya memahami pemicunya",
+          "Bantu saya menelusuri pemicu ini: apa yang terjadi, apa artinya bagi saya, ketakutan apa yang muncul, dan dorongan apa yang muncul setelahnya."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 Maret 2026",
+      "title": "Kebijakan Privasi",
+      "heroTitle": "Privasi Anda Penting",
+      "heroDescription": "{{brand}} dirancang dengan keselamatan emosional dan privasi data Anda sebagai inti. Kami hanya mengumpulkan hal yang diperlukan untuk memberi Anda pengalaman yang bermakna.",
+      "lastUpdatedLabel": "Terakhir diperbarui: {{date}}",
+      "sections": [
+        {
+          "title": "Apa yang Kami Kumpulkan",
+          "body": [
+            "Kami mengumpulkan informasi yang Anda berikan secara sukarela, termasuk:",
+            "Kami tidak mengumpulkan nama asli Anda, kontak telepon, lokasi, atau data apa pun dari luar aplikasi ini kecuali Anda secara eksplisit memberikannya."
+          ],
+          "bullets": [
+            "Entri jurnal dan data check-in",
+            "Informasi keadaan emosional dan suasana hati",
+            "Draf pesan dan pola komunikasi",
+            "Preferensi dan pengaturan profil",
+            "Analitik penggunaan anonim"
+          ]
+        },
+        {
+          "title": "Cara Kami Melindungi Data Anda",
+          "body": [
+            "Semua data pribadi disimpan secara lokal di perangkat Anda secara default. Jika sinkronisasi cloud diaktifkan, data dienkripsi saat dikirim dan saat disimpan."
+          ],
+          "bullets": [
+            "Enkripsi end-to-end untuk data yang disinkronkan",
+            "Tanpa iklan pihak ketiga atau penjualan data",
+            "Kunci biometrik opsional untuk akses aplikasi",
+            "Posting di komunitas secara anonim sebagai default"
+          ]
+        },
+        {
+          "title": "Pemrosesan AI",
+          "body": [
+            "Saat Anda menggunakan fitur bertenaga AI (chat pendamping, analisis pesan, insight), input Anda diproses oleh sistem AI kami untuk menghasilkan respons."
+          ],
+          "bullets": [
+            "Percakapan AI tidak digunakan untuk melatih model",
+            "Pemrosesan dilakukan dengan aman melalui koneksi terenkripsi",
+            "Anda dapat menghapus riwayat percakapan AI kapan saja",
+            "Memori AI dapat dihapus dari pengaturan profil Anda"
+          ]
+        },
+        {
+          "title": "Penghapusan Data",
+          "body": [
+            "Anda berhak menghapus data Anda kapan saja. Anda dapat:",
+            "Penghapusan data lengkap dapat diminta melalui Pengaturan aplikasi atau dengan menghubungi dukungan. Penghapusan diproses dalam waktu 30 hari."
+          ],
+          "bullets": [
+            "Menghapus entri individual (jurnal, pesan, dll.)",
+            "Hapus memori pendamping AI",
+            "Minta penghapusan akun dan data secara lengkap",
+            "Mengekspor data Anda sebelum penghapusan"
+          ]
+        },
+        {
+          "title": "Hubungi Kami",
+          "body": [
+            "Jika Anda punya pertanyaan tentang kebijakan privasi ini atau data Anda, silakan hubungi:",
+            "Kami menargetkan untuk menanggapi semua pertanyaan privasi dalam waktu 48 jam."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Dengan menggunakan {{brand}}, Anda menyetujui pengumpulan dan penggunaan informasi sesuai dengan kebijakan ini. Kami dapat memperbarui kebijakan ini dari waktu ke waktu dan akan memberi tahu Anda tentang perubahan penting."
+    },
+    "terms": {
+      "lastUpdated": "14 Maret 2026",
+      "title": "Ketentuan Layanan",
+      "heroDescription": "Harap baca ketentuan ini dengan saksama. Dengan menggunakan {{brand}}, Anda setuju untuk terikat pada ketentuan ini.",
+      "effectiveLabel": "Berlaku: {{date}}",
+      "sections": [
+        {
+          "title": "Penerimaan Ketentuan",
+          "body": [
+            "Dengan mengunduh, memasang, atau menggunakan {{brand}} (\"Aplikasi\"), Anda menyetujui Ketentuan Layanan ini. Jika Anda tidak menyetujui ketentuan ini, jangan gunakan Aplikasi.",
+            "Anda harus berusia minimal 16 tahun untuk menggunakan Aplikasi ini. Jika Anda berusia di bawah 18 tahun, sebaiknya orang tua atau wali meninjau ketentuan ini bersama Anda."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Sifat Aplikasi",
+          "warning": "{{brand}} adalah alat pendamping swabantu. Ini bukan pengganti perawatan kesehatan mental profesional, terapi, atau nasihat medis.",
+          "body": [
+            "Aplikasi ini menyediakan alat untuk kesadaran emosi, journaling, dukungan komunikasi, dan refleksi diri. Konten yang dihasilkan oleh fitur AI hanya untuk tujuan informasi dan refleksi.",
+            "Jika Anda sedang dalam krisis atau mengalami keadaan darurat kesehatan mental, segera hubungi layanan darurat setempat atau saluran dukungan krisis di negara Anda."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Akun Pengguna & Data",
+          "body": [
+            "Anda bertanggung jawab menjaga kerahasiaan akun Anda. Semua data yang Anda masukkan ke dalam Aplikasi (entri jurnal, pesan, check-in) adalah data pribadi Anda."
+          ],
+          "bullets": [
+            "Anda tetap memiliki kepemilikan atas konten Anda",
+            "Kami menyimpan data seperti yang dijelaskan dalam Kebijakan Privasi kami",
+            "Anda dapat meminta penghapusan data kapan saja",
+            "Kami tidak akan membagikan data pribadi Anda dengan pihak ketiga untuk iklan"
+          ]
+        },
+        {
+          "title": "Langganan & Pembayaran",
+          "label": "Pembelian Dalam Aplikasi",
+          "body": [
+            "BPD Companion memerlukan keanggotaan aktif. Langganan ditagihkan melalui akun App Store atau Google Play Anda."
+          ],
+          "bullets": [
+            "Langganan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum akhir periode saat ini",
+            "Anda dapat mengelola langganan di pengaturan perangkat Anda",
+            "Pengembalian dana ditangani oleh Apple/Google sesuai kebijakan mereka",
+            "Fitur gratis, termasuk dukungan krisis, tetap selalu dapat diakses"
+          ]
+        },
+        {
+          "title": "Penggunaan yang Diizinkan",
+          "body": [
+            "Anda setuju untuk tidak:"
+          ],
+          "bullets": [
+            "Menggunakan Aplikasi untuk menyakiti, mengancam, atau melecehkan orang lain",
+            "Memposting konten yang berbahaya, abusif, atau ilegal dalam fitur komunitas",
+            "Mencoba merekayasa balik atau mengeksploitasi Aplikasi",
+            "Menggunakan fitur AI untuk menghasilkan konten berbahaya",
+            "Membagikan kredensial akun Anda dengan orang lain"
+          ]
+        },
+        {
+          "title": "Pedoman Komunitas",
+          "body": [
+            "Fitur komunitas dirancang untuk dukungan antarpeers. Semua interaksi komunitas harus penuh hormat, mendukung, dan konstruktif.",
+            "Kami berhak menghapus konten atau menangguhkan akun yang melanggar pedoman ini."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Pembatasan Tanggung Jawab",
+          "label": "Penafian Hukum",
+          "body": [
+            "Aplikasi disediakan \"sebagaimana adanya\" tanpa jaminan apa pun. Kami tidak bertanggung jawab atas keputusan apa pun yang dibuat berdasarkan konten Aplikasi, saran yang dihasilkan AI, atau interaksi komunitas.",
+            "Sejauh yang diizinkan oleh hukum, kami tidak bertanggung jawab atas kerugian tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan Aplikasi oleh Anda."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Perubahan pada Ketentuan",
+          "body": [
+            "Kami dapat memperbarui ketentuan ini dari waktu ke waktu. Penggunaan Aplikasi secara berlanjut setelah perubahan berarti Anda menerima ketentuan yang diperbarui. Kami akan memberi tahu Anda tentang perubahan penting melalui Aplikasi."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kontak",
+          "body": [
+            "Untuk pertanyaan tentang ketentuan ini:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Dengan menggunakan {{brand}}, Anda menyatakan bahwa Anda telah membaca, memahami, dan menyetujui Ketentuan Layanan ini."
+    }
+  },
+  "navigation": {
+    "today": "Hari ini",
+    "companion": "Pendamping",
+    "insights": "Wawasan",
+    "tools": "Alat",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Ada momen dukungan untuk Anda.",
+    "daily_checkin": [
+      {
+        "title": "Saatnya untuk Anda",
+        "body": "Luangkan sejenak untuk memeriksa keadaan diri Anda."
+      },
+      {
+        "title": "Bagaimana kabar Anda hari ini?",
+        "body": "Pemeriksaan singkat dapat memberi kejelasan pada hari Anda."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Tinjauan mingguan Anda sudah siap",
+        "body": "Lihat kembali minggu ini dengan belas kasih dan rasa ingin tahu."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Jeda yang lembut",
+        "body": "Anda mungkin akan terbantu dengan memperlambat langkah sebelum merespons."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Bagaimana keadaan Anda sekarang?",
+        "body": "Sebelumnya terasa intens. Ruang yang lebih tenang tersedia saat Anda membutuhkannya."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Menyimpan personalisasi Anda",
+      "preparing": "Menyiapkan opsi keanggotaan Anda",
+      "secure": "Jawaban Anda sedang disimpan dengan aman.",
+      "errorTitle": "Tidak dapat menyelesaikan penyiapan",
+      "errorBody": "Periksa koneksi Anda dan coba lagi."
+    },
+    "welcome": {
+      "headline": "BPD Companion dibuat untuk orang yang hidup dengan Gangguan Kepribadian Ambang (BPD).",
+      "subtext": "Kami akan mempersonalisasi pengalaman Anda dalam waktu kurang dari 2 menit."
+    },
+    "steps": {
+      "personalize": "Personalisasi",
+      "hardMoments": "Momen sulit",
+      "goals": "Tujuan Anda",
+      "focus": "Fokus yang dipersonalisasi",
+      "howHelps": "Cara aplikasi membantu",
+      "membership": "Keanggotaan"
+    },
+    "questions": {
+      "reasonsTitle": "Apa yang membawa Anda ke sini hari ini?",
+      "reasonsSubtitle": "Pilih apa pun yang cocok. Anda dapat mengubah arah nanti.",
+      "reasonsOther": "Ceritakan apa yang membawa Anda ke sini",
+      "situationsTitle": "Situasi apa yang paling sulit bagi Anda?",
+      "situationsSubtitle": "Ini membantu BPD Companion memahami di mana dukungan perlu muncul terlebih dahulu.",
+      "situationsOther": "Tambahkan situasi lain",
+      "successTitle": "Seperti apa keberhasilan dalam 3 bulan?",
+      "successSubtitle": "Pilih perubahan yang akan terasa bermakna.",
+      "successOther": "Tambahkan tujuan Anda sendiri",
+      "selectAtLeastOne": "Pilih setidaknya satu."
+    },
+    "options": {
+      "emotional_overwhelm": "Kewalahan secara emosional",
+      "fear_of_abandonment": "Takut ditinggalkan",
+      "relationship_problems": "Masalah hubungan",
+      "mood_swings": "Perubahan suasana hati",
+      "anger": "Amarah",
+      "impulsive_behaviours": "Perilaku impulsif",
+      "anxiety": "Kecemasan",
+      "depression": "Depresi",
+      "self_esteem": "Harga diri",
+      "recently_diagnosed": "Saya baru didiagnosis",
+      "understand_myself": "Saya ingin lebih memahami diri saya",
+      "arguments": "Pertengkaran",
+      "feeling_ignored": "Merasa diabaikan",
+      "rejection": "Penolakan",
+      "breakups": "Putus hubungan",
+      "loneliness": "Kesepian",
+      "family": "Keluarga",
+      "dating": "Pacaran",
+      "work": "Pekerjaan",
+      "stress": "Stres",
+      "better_emotional_control": "Pengendalian emosi yang lebih baik",
+      "healthier_relationships": "Hubungan yang lebih sehat",
+      "less_anxiety": "Lebih sedikit kecemasan",
+      "fewer_emotional_crises": "Lebih jarang mengalami krisis emosional",
+      "better_communication": "Komunikasi yang lebih baik",
+      "feeling_calmer": "Merasa lebih tenang",
+      "understanding_triggers": "Memahami pemicu saya",
+      "building_healthy_habits": "Membangun kebiasaan sehat",
+      "other": "Lainnya"
+    },
+    "focus": {
+      "intro": "Berdasarkan jawaban Anda, fokus yang dipersonalisasi adalah:",
+      "relationship": "Kestabilan hubungan",
+      "regulation": "Regulasi emosi",
+      "pause": "Berhenti sejenak sebelum bereaksi",
+      "triggers": "Memahami pemicu",
+      "steadiness": "Kestabilan sehari-hari",
+      "supportWith": "Dukungan dengan {{answer}}",
+      "helps": "BPD Companion dapat membantu dengan ini.",
+      "primary": "Fokus Utama",
+      "secondary": "Fokus Sekunder",
+      "third": "Fokus Ketiga"
+    },
+    "helps": {
+      "headline": "BPD Companion dapat membantu Anda dengan {{items}}.",
+      "companion": "Pendamping AI membantu memproses momen sulit sebelum berubah menjadi krisis.",
+      "checkins": "Pemeriksaan harian membantu mengidentifikasi pola emosi.",
+      "tools": "Alat terpandu membantu Anda berhenti sejenak sebelum bereaksi.",
+      "insights": "Wawasan membantu Anda memahami pemicu dan kemajuan.",
+      "community": "Komunitas membantu pengguna merasa tidak sendirian.",
+      "checkinsTitle": "Pemeriksaan harian",
+      "toolsTitle": "Alat untuk jeda",
+      "insightsTitle": "Wawasan yang dipersonalisasi"
+    },
+    "membership": {
+      "headline": "Mulai uji coba gratis.",
+      "subheadline": "Semua terbuka sejak hari pertama.",
+      "transformTitle": "Bayangkan merasa:",
+      "includesTitle": "Keanggotaan Anda mencakup:",
+      "trialNote": "Batalkan kapan saja sebelum uji coba Anda berakhir. Anda tidak akan dikenai biaya sampai uji coba Anda berakhir.",
+      "primary": "Mulai Uji Coba Gratis",
+      "marketingTitle": "Dapatkan lebih banyak dari uji coba BPD Companion Anda",
+      "marketingDescription": "Dapatkan alat BPD yang praktis, pembaruan fitur baru, dan penawaran khusus anggota melalui email.",
+      "marketingSaveError": "Tidak dapat menyimpan preferensi email Anda. Anda dapat memperbaruinya nanti di Profil.",
+      "referralLabel": "Kode referral",
+      "referralDescription": "Punya kode dari kreator BPD Companion? Masukkan di sini.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Kode kreator itu tidak aktif. Periksa kodenya dan coba lagi.",
+      "referralSelf": "Kode kreator tidak dapat diterapkan ke akun kreator itu sendiri.",
+      "referralSaveError": "Tidak dapat menerapkan kode kreator itu. Anda dapat melanjutkan tanpa kode tersebut.",
+      "transformations": [
+        "Lebih tenang saat berdebat alih-alih bereaksi seketika",
+        "Mampu memahami mengapa suasana hati Anda berubah hari ini",
+        "Menyadari pemicu sebelum semuanya memburuk",
+        "Lebih percaya diri sebelum mengirim pesan yang sulit",
+        "Merasa tidak terlalu sendiri dan tidak terlalu dihakimi",
+        "Mendapat dukungan setiap hari, bukan hanya saat krisis"
+      ],
+      "benefits": [
+        "Pendamping AI tanpa batas",
+        "Check-in tanpa batas",
+        "Catatan Pikiran CBT",
+        "Alat DBT",
+        "Tenangkan Diri dan Jeda Sebelum Anda Mengirim",
+        "Memahami pemicu",
+        "Peta emosi",
+        "Dukungan hubungan",
+        "Alat refleksi",
+        "Komunitas",
+        "Pelacakan progres",
+        "Pembaruan mendatang sudah termasuk"
+      ],
+      "marketingConsentLabel": "Kirim email yang bermanfaat dan penawaran khusus kepada saya",
+      "marketingFooter": "Opsional. Berhenti berlangganan kapan saja."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Belum masuk",
+    "you": "Anda",
+    "sections": {
+      "subscription": "LANGGANAN",
+      "account": "AKUN",
+      "communityProfile": "PROFIL KOMUNITAS",
+      "notifications": "NOTIFIKASI",
+      "appearance": "TAMPILAN",
+      "privacySafety": "PRIVASI & KEAMANAN",
+      "legalHelp": "HUKUM & BANTUAN",
+      "accountControl": "KONTROL AKUN"
+    },
+    "header": {
+      "eyebrow": "Akun",
+      "title": "Profil & pengaturan",
+      "signedInAs": "Masuk sebagai"
+    },
+    "membership": {
+      "expoLocalDescription": "Lihat paket keanggotaan bulanan dan tahunan.",
+      "startTitle": "Mulai keanggotaan Anda",
+      "membershipTitle": "Keanggotaan",
+      "manageTitle": "Kelola Keanggotaan",
+      "trialDescription": "Uji coba 3 hari Anda aktif. Kelola keanggotaan Anda kapan saja.",
+      "activeDescription": "Lihat paket, detail perpanjangan, dan akses keanggotaan.",
+      "plansDescription": "Lihat paket keanggotaan bulanan dan tahunan.",
+      "restoreTitle": "Pulihkan pembelian",
+      "restoringTitle": "Memulihkan pembelian...",
+      "restoreDescription": "Pulihkan langganan aktif di App Store atau Google Play.",
+      "restoreActive": "Langganan dipulihkan. Keanggotaan aktif.",
+      "restoreInactive": "Tidak ditemukan keanggotaan aktif.",
+      "restoreLoadingTitle": "Pulihkan pembelian",
+      "restoreLoadingMessage": "Opsi keanggotaan sedang dimuat. Silakan coba lagi sebentar lagi."
+    },
+    "account": {
+      "email": "Email",
+      "changePassword": "Ubah kata sandi",
+      "changePasswordDescription": "Kirim email reset kata sandi yang aman.",
+      "emailRequiredTitle": "Email diperlukan",
+      "emailRequiredMessage": "Masuk dengan alamat email untuk mengatur ulang kata sandi Anda.",
+      "resetSent": "Email pengaturan ulang kata sandi dikirim ke {{email}}.",
+      "resetFailedTitle": "Pengaturan ulang gagal",
+      "resetFailedMessage": "Kami tidak dapat mengirim email pengaturan ulang kata sandi.",
+      "sendResetTitle": "Kirim pengaturan ulang kata sandi?",
+      "sendResetMessage": "Kami akan mengirimkan instruksi pengaturan ulang ke {{email}}.",
+      "send": "Kirim"
+    },
+    "community": {
+      "setup": "Siapkan profil komunitas",
+      "description": "Komunitas menampilkan nama pengguna atau nama tampilan Anda, bukan email Anda.",
+      "username": "Nama pengguna",
+      "usernamePlaceholder": "nama pengguna",
+      "usernameHelp": "3-20 karakter. Hanya huruf, angka, dan garis bawah.",
+      "displayName": "Nama tampilan opsional",
+      "displayNamePlaceholder": "Bagaimana orang dapat memanggil Anda",
+      "avatarColor": "Warna avatar",
+      "saving": "Menyimpan...",
+      "saved": "Tersimpan",
+      "save": "Simpan profil komunitas",
+      "create": "Buat profil komunitas",
+      "saveError": "Tidak dapat menyimpan profil komunitas.",
+      "errors": {
+        "tooShort": "Nama pengguna harus minimal 3 karakter.",
+        "tooLong": "Nama pengguna harus 20 karakter atau kurang.",
+        "invalidCharacters": "Gunakan hanya huruf, angka, dan garis bawah. Tanpa spasi.",
+        "taken": "Nama pengguna itu sudah dipakai. Coba yang lain."
+      }
+    },
+    "notifications": {
+      "settings": "Pengaturan notifikasi",
+      "summary": "Frekuensi {{frequency}} · {{quietHours}}",
+      "quietOn": "Jam tenang aktif",
+      "quietOff": "Jam tenang nonaktif",
+      "frequencies": {
+        "minimal": "Minimal",
+        "balanced": "Seimbang",
+        "supportive": "Mendukung"
+      },
+      "dailyReminder": "Pengingat check-in harian",
+      "dailyReminderDescription": "Dorongan lembut untuk menjaga kebiasaan tetap berjalan."
+    },
+    "appearance": {
+      "language": "Bahasa",
+      "theme": "Preferensi tema",
+      "themeDescription": "Pilih tampilan terang atau gelap.",
+      "light": "Terang",
+      "dark": "Gelap",
+      "replayTutorial": "Putar ulang tutorial aplikasi",
+      "replayTutorialDescription": "Tinjau pengaturan Hari Ini, Pendamping, Alat, Wawasan, Komunitas, dan Profil.",
+      "tutorialReady": "Tutorial aplikasi siap diputar ulang.",
+      "tutorialFailedTitle": "Tidak dapat memutar ulang tutorial"
+    },
+    "privacy": {
+      "shareContext": "Bagikan konteks dengan AI Companion",
+      "shareContextDescription": "Izinkan AI merujuk pada pola tersimpan Anda.",
+      "medicalDisclaimer": "Peringatan medis / sumber daya krisis",
+      "medicalDisclaimerDescription": "Baca panduan keselamatan dan temukan opsi dukungan darurat.",
+      "crisisSettings": "Pengaturan dukungan krisis",
+      "crisisSettingsDescription": "Kontak darurat dan preferensi dukungan krisis."
+    },
+    "legal": {
+      "privacyPolicy": "Kebijakan Privasi",
+      "privacyPolicyDescription": "Bagaimana informasi Anda dilindungi dan digunakan.",
+      "terms": "Ketentuan Penggunaan",
+      "termsDescription": "Ketentuan langganan, akun, dan penggunaan aplikasi.",
+      "support": "Hubungi dukungan",
+      "supportDescription": "Dapatkan bantuan, laporkan masalah, atau kirim masukan.",
+      "rate": "Beri ulasan BPD Companion",
+      "rateDescription": "Bagikan ulasan jujur jika aplikasi ini membantu."
+    },
+    "accountControl": {
+      "delete": "Hapus akun",
+      "deleteDescription": "Minta penghapusan akun dan data pribadi.",
+      "logout": "Keluar",
+      "logoutDescription": "Keluar dari perangkat ini.",
+      "logoutFailedTitle": "Gagal keluar",
+      "logoutConfirmWeb": "Keluar dari BPD Companion?",
+      "logoutTitle": "Keluar?",
+      "logoutMessage": "Anda dapat masuk kembali kapan saja.",
+      "tryAgain": "Silakan coba lagi."
+    },
+    "notificationPreferences": {
+      "title": "Preferensi Notifikasi",
+      "subtitle": "Pilih pengingat yang terasa tepat untuk Anda. Ini dirancang untuk mendukung, bukan menekan.",
+      "sections": {
+        "frequency": "FREKUENSI PENGINGAT",
+        "daily": "PENGINGAT HARIAN",
+        "weekly": "PENGINGAT MINGGUAN",
+        "contextual": "DUKUNGAN KONTEKSTUAL",
+        "membership": "KEANGGOTAAN",
+        "smart": "NOTIFIKASI PERILAKU CERDAS",
+        "quiet": "JAM TENANG"
+      },
+      "frequencyHints": {
+        "minimal": "Hanya pengingat penting seperti check-in harian dan refleksi mingguan.",
+        "balanced": "Pengingat inti plus dukungan kontekstual yang lembut.",
+        "supportive": "Semua pengingat yang tersedia termasuk dorongan streak dan keterlibatan kembali."
+      },
+      "labels": {
+        "reminderTime": "Waktu pengingat",
+        "morningTime": "Waktu pagi",
+        "eveningTime": "Waktu malam",
+        "preferredDay": "Hari pilihan",
+        "preferredTime": "Waktu yang diinginkan",
+        "start": "Mulai",
+        "end": "Selesai",
+        "to": "ke"
+      },
+      "weekdaysShort": [
+        "Min",
+        "Sen",
+        "Sel",
+        "Rab",
+        "Kam",
+        "Jum",
+        "Sab"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Check-in Harian",
+          "Pengingat lembut untuk memeriksa keadaan diri Anda"
+        ],
+        "morningRitual": [
+          "Ritual Pagi",
+          "Mulai hari Anda dengan kesadaran emosi"
+        ],
+        "streakSupport": [
+          "Dukungan Streak",
+          "Dorongan untuk menjaga ritme check-in Anda"
+        ],
+        "weeklyReflection": [
+          "Refleksi Mingguan",
+          "Saat ringkasan refleksi mingguan Anda siap"
+        ],
+        "therapistReport": [
+          "Laporan Terapis",
+          "Saat laporan terapi baru dibuat"
+        ],
+        "weekendReminders": [
+          "Pengingat Akhir Pekan",
+          "Terima pengingat juga di akhir pekan"
+        ],
+        "relationshipSupport": [
+          "Dukungan Relasi",
+          "Pengingat jeda lembut saat pemicu relasi muncul"
+        ],
+        "regulationFollowUps": [
+          "Tindak Lanjut Regulasi",
+          "Check-in setelah episode dengan tingkat distres tinggi"
+        ],
+        "calmFollowups": [
+          "Tindak Lanjut Ketenangan",
+          "Check-in lembut setelah momen intens mereda"
+        ],
+        "gentleNudges": [
+          "Dorongan Lembut",
+          "Pengingat penutup hari yang mendukung"
+        ],
+        "reengagement": [
+          "Mengajak Kembali",
+          "Dorongan suportif jika Anda sudah lama tidak membuka aplikasi"
+        ],
+        "membershipInsights": [
+          "Wawasan Keanggotaan",
+          "Notifikasi pola emosional yang lebih mendalam"
+        ],
+        "featureReminders": [
+          "Pengingat Fitur",
+          "Pengingat sesekali tentang fitur lanjutan yang pernah Anda jelajahi"
+        ],
+        "membershipReminders": [
+          "Pengingat Keanggotaan",
+          "Pengingat yang hormat tentang manfaat keanggotaan"
+        ],
+        "behaviorCheckIns": [
+          "Check-in Lembut",
+          "Dorongan suportif jika Anda sudah lama tidak mengunjungi aplikasi"
+        ],
+        "distressSupport": [
+          "Dukungan Distres",
+          "Dorongan dukungan saat pola emosional terasa intens"
+        ],
+        "reflectionPrompts": [
+          "Pemicu Refleksi",
+          "Prompt jurnal setelah sesi pesan yang intens"
+        ],
+        "progressCelebrations": [
+          "Perayaan Kemajuan",
+          "Rayakan streak, wawasan, dan pertumbuhan emosional"
+        ],
+        "quietHours": [
+          "Aktifkan Jam Tenang",
+          "Tidak ada notifikasi selama rentang waktu ini"
+        ]
+      },
+      "membershipNote": "Pengingat keanggotaan tidak pernah dikirim saat distres tinggi atau momen krisis.",
+      "smartNote": "Notifikasi ini menyesuaikan diri dengan perilaku dan pola emosi Anda. Notifikasi ini selalu menghormati kondisi emosional Anda saat ini.",
+      "safetyNote": "Kami tidak pernah mengirim pengingat yang bernada menyalahkan, kalimat yang menekan, atau ajakan keanggotaan saat distres tinggi. Keamanan emosional Anda adalah yang utama."
+    },
+    "crisisSettings": {
+      "title": "Dukungan Krisis",
+      "save": "Simpan",
+      "intro": "Pengaturan ini membantu aplikasi mendukung Anda saat momen dengan distres tinggi. Semuanya tetap privat di perangkat Anda.",
+      "emergencyContact": "Kontak Darurat",
+      "phoneOrName": "Nomor Telepon atau Nama",
+      "phonePlaceholder": "mis., 555-123-4567 atau Ibu",
+      "crisisLine": "Saluran Krisis",
+      "preferredLine": "Nomor Saluran Krisis Pilihan",
+      "linePlaceholder": "mis., saluran krisis setempat",
+      "lineHelper": "Mode Aman juga dapat menampilkan sumber daya regional secara otomatis jika tersedia.",
+      "threshold": "Ambang Batas Mode Aman",
+      "thresholdDescription": "Saat tingkat distres Anda mencapai level ini, aplikasi akan menyarankan untuk mengaktifkan Mode Aman.",
+      "reminder": "Pengingat Mode Aman",
+      "reminderDescription": "Tampilkan pengingat lembut saat distres tinggi",
+      "note": "Menyiapkan jaring pengaman adalah wujud cinta pada diri sendiri. Anda layak mendapatkan dukungan di saat-saat tersulit Anda."
+    },
+    "dataDeletion": {
+      "title": "Hapus Data Saya",
+      "warningTitle": "Penghapusan data bersifat permanen",
+      "warningDescription": "Data yang dipilih akan dihapus secara permanen dari perangkat ini. Tindakan ini tidak dapat dibatalkan.",
+      "selectData": "Pilih data yang akan dihapus",
+      "selectAll": "Pilih Semua",
+      "deselectAll": "Batal Pilih Semua",
+      "deleted": "Dihapus",
+      "deleteButton": "Hapus {{count}} kategori",
+      "deleteButton_plural": "Hapus {{count}} kategori",
+      "confirmAllTitle": "Hapus semua data?",
+      "confirmSomeTitle": "Hapus data yang dipilih?",
+      "confirmAllMessage": "Ini akan menghapus semua data Anda dari perangkat ini secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "confirmSomeMessage": "Ini akan menghapus {{count}} kategori data secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "confirmSomeMessage_plural": "Ini akan menghapus {{count}} kategori data secara permanen. Tindakan ini tidak dapat dibatalkan.",
+      "deletePermanently": "Hapus secara permanen",
+      "errorTitle": "Kesalahan",
+      "errorMessage": "Terjadi kesalahan saat menghapus data Anda. Silakan coba lagi.",
+      "needHelp": "Butuh bantuan?",
+      "helpText": "Jika Anda ingin menghapus akun Anda sepenuhnya, termasuk data apa pun di sisi server, silakan hubungi kami di:",
+      "email": "Email",
+      "processing": "Permintaan penghapusan akun diproses dalam 30 hari. Anda akan menerima email konfirmasi setelah proses selesai.",
+      "categories": {
+        "journal": [
+          "Entri Jurnal",
+          "Semua entri jurnal, jurnal terpandu, dan refleksi"
+        ],
+        "messages": [
+          "Draf & Riwayat Pesan",
+          "Semua draf pesan, penulisan ulang, hasil, dan pola komunikasi Anda"
+        ],
+        "companion": [
+          "Data Pendamping AI",
+          "Riwayat percakapan, memori pendamping, dan preferensi yang dipelajari"
+        ],
+        "emotions": [
+          "Data Emosi",
+          "Check-in, profil emosional, riwayat suasana hati, dan wawasan"
+        ],
+        "profile": [
+          "Profil & Preferensi",
+          "Pengaturan profil Anda, data onboarding, dan semua preferensi aplikasi"
+        ]
+      }
+    },
+    "support": {
+      "title": "Dukungan & Masukan",
+      "quickLinks": "TAUTAN CEPAT",
+      "emailSupport": "Dukungan Email",
+      "privacyDescription": "Cara kami melindungi data Anda",
+      "termsDescription": "Syarat dan ketentuan penggunaan",
+      "deleteDescription": "Hapus data pribadi Anda",
+      "sendFeedback": "KIRIM MASUKAN",
+      "feedbackType": "Jenis masukan apa?",
+      "experience": "Bagaimana Anda menilai pengalaman Anda?",
+      "message": "Pesan Anda",
+      "messagePlaceholder": "Ceritakan apa yang Anda pikirkan...",
+      "submit": "Kirim Masukan",
+      "missingTitle": "Informasi belum lengkap",
+      "missingMessage": "Silakan pilih jenis masukan dan tulis pesan Anda.",
+      "errorTitle": "Kesalahan",
+      "errorMessage": "Masukan Anda tidak dapat disimpan. Silakan coba lagi.",
+      "thanks": "Terima Kasih",
+      "thanksDescription": "Masukan Anda membantu kami membuat {{brand}} lebih baik untuk semua orang. Kami membaca setiap pesan.",
+      "sendMore": "Kirim Masukan Lagi",
+      "done": "Selesai",
+      "faqTitle": "PERTANYAAN YANG SERING DIAJUKAN",
+      "types": {
+        "bug": "Laporan Bug",
+        "feature": "Ide Fitur",
+        "general": "Masukan Umum",
+        "appreciation": "Apresiasi"
+      },
+      "faq": [
+        [
+          "Apakah data saya bersifat pribadi?",
+          "Ya. Secara default, semua data disimpan secara lokal di perangkat Anda. Lihat Kebijakan Privasi kami untuk detailnya."
+        ],
+        [
+          "Bagaimana cara membatalkan langganan saya?",
+          "Anda dapat mengelola langganan melalui pengaturan perangkat Anda (App Store atau Google Play)."
+        ],
+        [
+          "Bisakah saya menghapus data saya?",
+          "Ya. Buka Profil > Hapus Data Saya untuk menghapus kategori tertentu atau semua data."
+        ],
+        [
+          "Apakah AI ini terapis sungguhan?",
+          "Tidak. Pendamping AI adalah alat bantu swabantu, bukan pengganti perawatan kesehatan mental profesional."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Penyangkalan Terkait Kesehatan Mental",
+      "heroTitle": "Informasi Penting",
+      "heroDescription": "Silakan baca ini dengan saksama sebelum menggunakan {{brand}}",
+      "primaryWarning": "{{brand}} adalah aplikasi pendamping swabantu. Aplikasi ini bukan pengganti perawatan kesehatan mental profesional, terapi, diagnosis, atau obat-obatan.",
+      "whatItIs": "Apa aplikasi ini",
+      "whatItIsNot": "Apa yang bukan aplikasi ini",
+      "aiTitle": "Konten yang dihasilkan AI",
+      "aiIntro": "Pendamping AI, analisis pesan, dan fitur wawasan menggunakan kecerdasan buatan untuk menghasilkan respons. Respons ini:",
+      "aiFooter": "Selalu konsultasikan dengan profesional kesehatan mental yang berkualifikasi untuk keputusan klinis.",
+      "crisisTitle": "Sumber daya krisis",
+      "crisisDescription": "Jika Anda atau seseorang yang Anda kenal berada dalam bahaya segera atau mengalami krisis kesehatan mental, silakan hubungi salah satu sumber daya berikut:",
+      "immediateDanger": "Jika Anda berada dalam bahaya segera, hubungi nomor darurat setempat sekarang.",
+      "footer": "Kami sangat peduli pada kesejahteraan Anda. Jika Anda sedang kesulitan, silakan hubungi profesional kesehatan mental. Anda layak mendapatkan dukungan yang nyata dan berkualifikasi.",
+      "isItems": [
+        "Alat untuk kesadaran emosi dan refleksi diri",
+        "Pendamping untuk melatih keterampilan komunikasi",
+        "Ruang untuk menulis jurnal dan melacak suasana hati",
+        "Pelengkap untuk perawatan profesional",
+        "Ruang untuk melatih keterampilan koping yang terinspirasi DBT"
+      ],
+      "notItems": [
+        "Bukan terapis atau profesional kesehatan mental",
+        "Bukan alat diagnosis",
+        "Bukan pengganti pengelolaan obat",
+        "Bukan layanan darurat atau krisis",
+        "Tidak berkualifikasi untuk memberikan saran klinis"
+      ],
+      "aiItems": [
+        "Bukan saran klinis",
+        "Tidak selalu akurat atau sesuai untuk situasi Anda",
+        "Dihasilkan berdasarkan pola, bukan penilaian profesional",
+        "Dimaksudkan untuk mendukung refleksi, bukan menggantikan panduan ahli"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion bukan dukungan krisis. Jika Anda mungkin melukai diri sendiri atau orang lain, hubungi layanan darurat setempat atau lini krisis sekarang.",
+    "notTherapy": "Aplikasi ini mendukung refleksi dan latihan keterampilan. Aplikasi ini tidak menggantikan terapi, perawatan medis, atau dukungan darurat.",
+    "banner": {
+      "compactCrisis": "Anda penting. Dukungan tersedia 24/7.",
+      "compactElevated": "Anda sedang melalui sesuatu yang berat. Alat bantu tersedia untuk Anda.",
+      "crisisHeader": "Anda tidak sendirian sekarang",
+      "supportHeader": "Dukungan ada untuk Anda",
+      "dismiss": "Oke",
+      "immediateDanger": "Jika Anda berada dalam bahaya segera, hubungi nomor darurat setempat sekarang.",
+      "calmTool": "Tenangkan Saya",
+      "crisisMode": "Mode krisis",
+      "trustedContactPrompt": "Adakah seseorang yang Anda percayai yang bisa Anda hubungi sekarang?"
+    },
+    "mode": {
+      "title": "Anda sedang berada dalam momen yang sulit",
+      "subtitle": "Ini akan berlalu. Mari jaga keselamatan Anda sekarang.",
+      "breathe": "Bernapaslah bersama saya",
+      "breathingInstruction": "Masuk... 2... 3... 4... Tahan... Keluar... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Hubungi sekarang",
+      "grounding": "Coba latihan grounding",
+      "guided": "Mode Regulasi Terpandu",
+      "reminder": "Anda telah melewati setiap momen sulit sebelum ini.\nAnda juga akan melewati yang ini."
+    },
+    "crisisMode": {
+      "title": "Mode Krisis",
+      "subtitle": "Selangkah demi selangkah. Anda aman di sini.",
+      "breathHint": "Masuk 4... Tahan 4... Keluar 6...",
+      "continueGrounding": "Lanjut ke grounding",
+      "groundingTitle": "Grounding 5-4-3-2-1",
+      "groundingSubtitle": "Hubungkan kembali dengan momen sekarang melalui indera Anda",
+      "done": "Selesai",
+      "progress": "{{done}} dari {{total}} selesai",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "calmTitle": "Dukungan Tenang",
+      "calmSubtitle": "Panduan singkat dan sederhana - satu langkah demi satu langkah",
+      "anotherThought": "Satu pikiran lembut lagi",
+      "openCompanion": "Buka Pendamping AI",
+      "delayTitle": "Jeda Sebelum Mengirim",
+      "delaySubtitle": "Beri diri Anda ruang. Anda selalu bisa mengirimnya nanti.",
+      "setPause": "Atur jeda {{minutes}} menit",
+      "pauseSet": "Jeda pesan diatur selama {{minutes}} menit",
+      "pauseHint": "Gunakan waktu ini untuk bernapas, melakukan grounding, atau sekadar diam.",
+      "crisisLines": "Lini Krisis",
+      "contactReminder": "Jika Anda berada dalam bahaya segera, hubungi nomor darurat setempat sekarang.\n\nAnda telah melewati setiap momen sulit sebelum ini.\nAnda juga akan melewati yang ini.",
+      "phases": {
+        "breathing": "Bernapas",
+        "grounding": "Grounding",
+        "ai_calm": "Dukungan",
+        "message_delay": "Jeda",
+        "contact_safe": "Hubungi"
+      },
+      "breathLabels": {
+        "inhale": "Tarik napas...",
+        "hold": "Tahan...",
+        "exhale": "Hembuskan napas..."
+      },
+      "senses": {
+        "sight": "Penglihatan",
+        "touch": "Sentuhan",
+        "sound": "Suara",
+        "smell": "Bau",
+        "taste": "Rasa"
+      },
+      "groundingPrompts": {
+        "g1": "Sebutkan 5 hal yang bisa Anda lihat sekarang",
+        "g2": "Sebutkan 4 hal yang bisa Anda sentuh atau rasakan",
+        "g3": "Sebutkan 3 hal yang bisa Anda dengar",
+        "g4": "Sebutkan 2 hal yang bisa Anda cium",
+        "g5": "Sebutkan 1 hal yang bisa Anda rasakan di lidah Anda"
+      },
+      "calmResponses": [
+        "Anda aman sekarang. Mari jalani ini satu saat demi satu saat.",
+        "Perasaan ini sangat intens, tetapi akan berlalu. Anda pernah melewatinya sebelumnya.",
+        "Saat ini, tidak ada yang perlu diputuskan. Cukup bernapas.",
+        "Anda tidak perlu menanggapi apa pun sekarang. Momen ini hanya untuk Anda.",
+        "Perasaan Anda valid. Mari kita perlambat bersama.",
+        "Satu napas pada satu waktu. Itu saja yang perlu Anda lakukan sekarang.",
+        "Tidak apa-apa jika Anda merasa kewalahan. Anda sudah melakukan sesuatu yang berani dengan berada di sini.",
+        "Tidak ada hal mendesak yang membutuhkan perhatian Anda sekarang. Cukup hadir di sini."
+      ]
+    },
+    "regulation": {
+      "title": "Regulasi Saat Krisis",
+      "subtitle": "Selangkah demi selangkah. Anda aman di sini.",
+      "entryMessages": [
+        "Sepertinya keadaan mungkin terasa intens sekarang. Mari kita buat ini sederhana.",
+        "Anda tidak perlu menyelesaikan semuanya sekarang. Satu langkah kecil dulu.",
+        "Mari perlambat ini bersama. Anda aman di sini."
+      ],
+      "startCalming": "Mulai menenangkan diri sekarang",
+      "orChoose": "atau pilih apa yang Anda butuhkan",
+      "choosePace": "Pilih tempo Anda",
+      "durationQuestion": "Berapa lama Anda ingin bernapas?",
+      "beginBreathing": "Mulai bernapas",
+      "breathHint": "Masuk 4... Tahan 4... Keluar 6...",
+      "continueGrounding": "Lanjut ke grounding",
+      "feelCalmer": "Saya merasa lebih tenang sekarang",
+      "groundTitle": "Lakukan grounding pada diri Anda",
+      "groundSubtitle": "Hubungkan kembali dengan momen sekarang, satu indera pada satu waktu",
+      "done": "Selesai",
+      "progress": "{{done}} dari {{total}} selesai",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "nextStep": "Langkah berikutnya",
+      "urgeTitle": "Sadari dorongan itu",
+      "urgeSubtitle": "Dorongan mana yang paling kuat sekarang?",
+      "intensity": "Seberapa kuat ini?",
+      "breatheFirst": "Tarik napas dulu",
+      "groundMe": "Bumikan saya",
+      "delayAction": "Tunda tindakan",
+      "calmerNext": "Lihat langkah berikutnya yang lebih tenang",
+      "helpNotTextTitle": "Bantu saya agar belum mengirim pesan",
+      "helpNotTextSubtitle": "Anda bisa menyimpan draf tanpa mengirimnya. Kembali saat Anda lebih tenang.",
+      "draftLabel": "Tulis di sini saja (opsional)",
+      "draftPlaceholder": "Apa yang ingin Anda katakan? Keluarkan di sini dengan aman...",
+      "saveDraft": "Simpan draf dengan aman",
+      "draftSaved": "Draf tersimpan. Anda bisa kembali lagi nanti.",
+      "pauseTitle": "Atur jeda sebelum mengirim",
+      "pauseSubtitle": "Kembali setelah timer selesai - dorongan sering kali mereda",
+      "breatheWaiting": "Bernapaslah sambil menunggu",
+      "otherOptions": "Lihat opsi lain",
+      "calmNextTitle": "Anda sudah lebih melambat. Itu butuh kekuatan yang nyata.",
+      "calmNextSubtitle": "Pilih langkah berikutnya yang lebih tenang, atau tutup ini kapan pun Anda siap.",
+      "feelBetter": "Saya sudah merasa lebih baik sekarang",
+      "entryChoices": {
+        "ec1": "Bernapas bersama saya",
+        "ec2": "Bumikan saya",
+        "ec3": "Bantu saya agar belum mengirim pesan",
+        "ec4": "Saya merasakan dorongan yang kuat"
+      },
+      "urges": {
+        "ru1": "Kirim pesan ke mereka",
+        "ru2": "Telepon mereka",
+        "ru3": "Jelaskan semuanya",
+        "ru4": "Menghilang",
+        "ru5": "Melampiaskan kemarahan",
+        "ru6": "Mencari penegasan",
+        "ru7": "Mengisolasi diri",
+        "ru8": "Minta maaf berlebihan"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Sebutkan 5 hal yang bisa Anda lihat sekarang",
+          "LIHAT"
+        ],
+        "gs2": [
+          "Sebutkan 4 hal yang bisa Anda rasakan secara fisik",
+          "RASAKAN"
+        ],
+        "gs3": [
+          "Sebutkan 3 hal yang bisa Anda dengar",
+          "DENGAR"
+        ],
+        "gs4": [
+          "Arahkan perhatian ke ruangan - lihat ke kiri, lalu ke kanan, perlahan",
+          "ARAHKAN"
+        ],
+        "gs5": [
+          "Rasakan kaki Anda di lantai. Tekan perlahan ke bawah.",
+          "JADI TUMPUAN"
+        ]
+      },
+      "compassion": [
+        "Dorongan ini masuk akal. Ini berasal dari kebutuhan nyata di dalam diri Anda.",
+        "Anda bisa merasakan dorongan ini tanpa menuruti dorongan itu. Dorongan ini akan berlalu.",
+        "Dorongan itu bisa berlalu tanpa Anda menuruti.",
+        "Dorongan memuncak lalu mereda. Anda hanya perlu menunggu, bukan bertindak.",
+        "Ini adalah sistem saraf Anda yang sedang berbicara. Anda bisa mendengarkannya tanpa mengikutinya."
+      ],
+      "intensityLabels": {
+        "mild": "ringan",
+        "moderate": "sedang",
+        "strong": "kuat",
+        "very strong": "sangat kuat",
+        "overwhelming": "sangat kuat"
+      },
+      "delayEncouragement": {
+        "2": "Dua menit bisa mengubah segalanya. Tarik napas saja.",
+        "5": "Lima menit memberi ruang untuk diri sendiri adalah hadiah untuk diri sendiri.",
+        "10": "Sepuluh menit cukup untuk membuat sebagian besar dorongan mulai mereda."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Tulis di jurnal",
+          "Ubah pikiran menjadi kata-kata dengan aman"
+        ],
+        "cna2": [
+          "Bicara dengan AI Companion",
+          "Berdiskusi dengan dukungan yang tenang"
+        ],
+        "cna3": [
+          "Simulasikan respons",
+          "Coba berbagai pilihan komunikasi"
+        ],
+        "cna4": [
+          "Gunakan penulisan ulang aman",
+          "Susun pesan yang lebih tenang"
+        ],
+        "cna5": [
+          "Lakukan satu putaran grounding lagi",
+          "Terus bangun ketenangan"
+        ],
+        "cna6": [
+          "Kembali dalam 10 menit",
+          "Berikan ruang untuk diri sendiri"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Semua sudah terbuka sejak hari pertama: Companion, check-in, alat, Community, insight, dan pelacakan progres.",
+    "whatHelpsWith": "Apa saja yang dibantu oleh keanggotaan",
+    "fullAccessIncludes": "Akses penuh mencakup",
+    "alsoIncluded": "Juga termasuk",
+    "tryAgain": "Coba lagi",
+    "restore": "Pulihkan pembelian",
+    "restoring": "Memulihkan...",
+    "processing": "Memproses...",
+    "manageTitle": "Kelola langganan",
+    "manageFallback": "Buka pengaturan langganan App Store atau Google Play Anda untuk mengelola keanggotaan.",
+    "loadingTitle": "Memuat opsi keanggotaan",
+    "unavailableTitle": "Opsi keanggotaan tidak tersedia",
+    "loadingBody": "Opsi keanggotaan sedang dimuat. Coba lagi sebentar lagi. Anda masih bisa memulihkan langganan yang sudah ada.",
+    "unavailableBody": "Silakan coba lagi. Anda masih bisa memulihkan langganan yang sudah ada.",
+    "loadingAlertTitle": "Opsi keanggotaan sedang dimuat",
+    "loadingAlertBody": "Silakan coba lagi sebentar lagi.",
+    "closeRequiresTrial": "Mulai uji coba gratis untuk masuk ke BPD Companion.",
+    "restoreActive": "Langganan berhasil dipulihkan. Akses keanggotaan aktif.",
+    "restoreNone": "Tidak ditemukan keanggotaan aktif untuk akun toko ini.",
+    "restoreFailed": "Pemulihan tidak dapat diselesaikan. Silakan coba lagi.",
+    "currentPlan": "Paket saat ini",
+    "bestValue": "Nilai Terbaik",
+    "scheduled": "Terjadwal",
+    "trialEligible": "{{trialLength}} masa uji coba untuk pelanggan baru yang memenuhi syarat · Batal kapan saja",
+    "cancelAnytime": "Batal kapan saja",
+    "trialClarifier": "Batal kapan saja sebelum uji coba {{trialLength}} Anda berakhir. Anda tidak akan dikenai biaya sampai uji coba selesai.",
+    "settingsClarifier": "Batal kapan saja dari pengaturan langganan App Store atau Google Play Anda.",
+    "disclaimer": "Pembayaran akan dibebankan ke Apple ID atau akun Google Play Anda saat pembelian dikonfirmasi. Langganan akan diperpanjang otomatis kecuali dibatalkan sebelum periode berjalan berakhir. Anda dapat mengelola dan membatalkan langganan di pengaturan akun toko Anda. Ini adalah aplikasi pendamping, bukan pengganti terapi atau saran medis.",
+    "plans": {
+      "monthly": "Bulanan",
+      "yearly": "Tahunan"
+    },
+    "valueItems": {
+      "patternsTitle": "Pahami pola emosi",
+      "patternsDescription": "Hubungkan pemicu, emosi, ketakutan, dorongan, tindakan, dan hasil.",
+      "pauseTitle": "Hentikan reaksi impulsif",
+      "pauseDescription": "Gunakan Companion dan Don't Send It sebelum mengirim pesan, saat konflik, atau saat merasa menyesal.",
+      "skillsTitle": "Bangun keterampilan regulasi",
+      "skillsDescription": "Latih alat bantu menenangkan, keterampilan bergaya DBT, dan pelajaran singkat untuk kehidupan nyata."
+    },
+    "features": {
+      "companionTitle": "AI Companion tanpa batas",
+      "companionDescription": "Bicarakan momen-momen sulit dengan konteks dan memori yang dipersonalisasi.",
+      "checkinsTitle": "Check-in harian dan pelacakan emosi",
+      "checkinsDescription": "Lacak intensitas, emosi, pemicu, dorongan, hubungan, dan catatan.",
+      "insightsTitle": "Insight yang dipersonalisasi dan peta emosi",
+      "insightsDescription": "Lihat insight yang tersimpan, pola berulang, pemicu, dan progres dari waktu ke waktu.",
+      "cbtDbtTitle": "Catatan Pikiran CBT dan alat DBT",
+      "cbtDbtDescription": "Latih penataan ulang pikiran, toleransi distres, STOP, dan keterampilan koping.",
+      "calmTitle": "Tenangkan Saya",
+      "calmDescription": "Gunakan alat regulasi terpandu saat emosi terasa intens.",
+      "pauseTitle": "Jeda Sebelum Mengirim",
+      "pauseDescription": "Tinjau pesan yang reaktif sebelum mengirim pesan, email, atau membalas.",
+      "relationshipsTitle": "Dukungan hubungan dan pemahaman pemicu",
+      "relationshipsDescription": "Pahami konflik, ketakutan akan ditinggalkan, penolakan, rasa malu, dan pemulihan hubungan.",
+      "communityTitle": "Alat komunitas dan refleksi",
+      "communityDescription": "Beri diri Anda rasa tidak sendirian sambil menjaga batas dukungan krisis dan medis tetap jelas."
+    },
+    "includes": [
+      "Tanpa batas harian",
+      "Pendamping AI tanpa batas",
+      "Check-in dan pelacakan emosi tanpa batas",
+      "Alat tanpa batas untuk refleksi, CBT, DBT, menenangkan diri, dan komunikasi",
+      "Wawasan yang dipersonalisasi, pola tersimpan, dan peta emosi",
+      "Bahasa dukungan komunitas dan krisis yang aman"
+    ],
+    "status": {
+      "yourMembership": "Keanggotaan Anda",
+      "startTrialHero": "Mulai uji coba {{trialLength}} Anda.",
+      "startMembershipHero": "Mulai keanggotaan Anda.",
+      "managePlan": "Kelola paket Anda",
+      "choosePlan": "Pilih paket Anda",
+      "checkingTitle": "Memeriksa status keanggotaan",
+      "checkingBody": "Memuat keanggotaan Anda saat ini sebelum menampilkan perubahan paket.",
+      "membershipActive": "Keanggotaan aktif",
+      "membershipExpired": "Keanggotaan berakhir",
+      "billingIssue": "Masalah penagihan",
+      "renewalDate": "tanggal perpanjangan Anda",
+      "startTrialTitle": "Mulai uji coba {{trialLength}} Anda",
+      "startMembershipTitle": "Mulai keanggotaan Anda",
+      "fullAccess": "Anda memiliki akses penuh ke semua fitur, termasuk Companion, check-in, alat, wawasan, dan Komunitas.",
+      "expired": "Keanggotaan Anda sebelumnya berakhir pada {{date}}. Mulai keanggotaan lagi untuk akses penuh sejak hari pertama.",
+      "trial": "Paket saat ini: {{plan}}. Uji coba berakhir pada {{date}}. Semua fitur terbuka selama uji coba toko Anda.",
+      "trialDays": "Paket saat ini: {{plan}}. Uji coba berakhir dalam {{count}} hari. Semua fitur terbuka selama uji coba toko Anda.",
+      "trialOneDay": "Paket saat ini: {{plan}}. Uji coba berakhir dalam 1 hari. Semua fitur terbuka selama uji coba toko Anda.",
+      "renews": "Paket saat ini: {{plan}}. Perpanjangan pada {{date}}. Anda memiliki akses penuh ke semua fitur, termasuk Companion, check-in, alat, wawasan, dan Komunitas.",
+      "activeNoDate": "Paket saat ini: {{plan}}. Anda memiliki akses penuh ke semua fitur, termasuk Companion, check-in, alat, wawasan, dan Komunitas.",
+      "cancelled": "Paket saat ini: {{plan}}. Akses berakhir pada {{date}}. Anda dapat mengelola penagihan atau memilih paket lain kapan saja.",
+      "cancelledNoDate": "Paket saat ini: {{plan}}. Akses tetap aktif sampai akhir periode berbayar saat ini.",
+      "billing": "Paket saat ini: {{plan}}. Kami mendeteksi masalah penagihan{{dateText}}. Kelola langganan toko Anda agar akses tetap aktif.",
+      "pending": "Paket saat ini: {{source}}. Paket saat ini tetap aktif sampai {{date}}. Paket berikutnya yang dijadwalkan: {{target}}. Keanggotaan {{target}} Anda akan dimulai setelah periode {{source}} Anda saat ini berakhir pada {{date}}.",
+      "startTrialBody": "Mulai uji coba {{trialLength}} Anda untuk akses penuh sejak hari pertama. Batalkan kapan saja sebelum uji coba berakhir.",
+      "startMembershipBody": "Mulai keanggotaan untuk akses penuh sejak hari pertama. Batalkan kapan saja.",
+      "membershipActiveTitle": "keanggotaan {{plan}} aktif",
+      "trialActiveTitle": "uji coba {{plan}} aktif",
+      "membershipCancelledTitle": "keanggotaan {{plan}} dibatalkan"
+    },
+    "actions": {
+      "continue": "Lanjutkan ke BPD Companion",
+      "manage": "Kelola langganan yang sudah ada",
+      "scheduled": "Peralihan ke {{plan}} dijadwalkan",
+      "switch": "Beralih ke {{plan}}",
+      "purchaseTrial": "Mulai uji coba {{trialLength}}",
+      "purchaseMembership": "Mulai keanggotaan",
+      "loading": "Memuat opsi keanggotaan..."
+    },
+    "planChange": {
+      "androidDated": "Anda akan tetap memiliki keanggotaan {{source}} sampai {{date}}. Setelah itu, keanggotaan {{target}} Anda akan dimulai.",
+      "androidGeneric": "Anda akan tetap memiliki keanggotaan {{source}} sampai periode penagihan saat ini berakhir. Setelah itu, keanggotaan {{target}} Anda akan dimulai.",
+      "iosMonthlyToYearly": "Keanggotaan Tahunan Anda dapat dimulai segera. Apple akan menampilkan biaya yang tepat dan penyesuaian yang berlaku sebelum Anda mengonfirmasi.",
+      "iosYearlyToMonthly": "Keanggotaan Bulanan Anda diperkirakan akan dimulai setelah periode Tahunan Anda saat ini berakhir. Apple akan mengonfirmasi tanggal efektif sebelum Anda mengonfirmasi.",
+      "iosGeneric": "Apple akan menampilkan kapan paket baru dimulai dan penyesuaian penagihan apa pun sebelum Anda mengonfirmasi."
+    },
+    "personalization": {
+      "relationship": "Stres hubungan tampaknya sedang aktif belakangan ini. Keanggotaan membuat Companion, Don't Send It, dan dukungan hubungan tetap tersedia.",
+      "intense": "Sepertinya ini minggu yang berat. Keanggotaan menjaga alat menenangkan diri dan dukungan Companion tetap tersedia saat Anda membutuhkannya.",
+      "practice": "Keanggotaan membantu Anda terus berlatih: pahami polanya, jeda reaksi, pilih langkah berikutnya."
+    },
+    "anchors": {
+      "weekly_reflection": "Lanjutkan dengan wawasan refleksi mingguan yang lebih mendalam",
+      "therapist_report": "Simpan riwayat lengkap laporan terapis Anda",
+      "unlimited_ai": "Lanjutkan dengan dukungan Pendamping AI tanpa batas",
+      "relationship_analysis": "Lanjutkan dengan dukungan pola hubungan",
+      "emotional_profile": "Temukan kecerdasan pola emosi yang lebih mendalam",
+      "secure_rewrite": "Lanjutkan dengan penulisan ulang yang tenang dan menghargai diri sendiri",
+      "message_simulation": "Lihat kemungkinan hasil sebelum Anda mengirim",
+      "message_health_scoring": "Dapatkan analisis kesehatan pesan yang terperinci",
+      "communication_insights": "Temukan pola komunikasi Anda",
+      "unlimited_rewrites": "Lanjutkan dengan penulisan ulang pesan tanpa batas",
+      "fallback": "Lanjutkan dengan alat dukungan yang lebih mendalam"
+    },
+    "trialReminder": {
+      "today": "Hari ini — Mulai uji coba {{trialLength}} Anda",
+      "reminder": "Sebelum berakhir — Kami akan mengingatkan Anda",
+      "day3": "Setelah uji coba Anda — Lanjutkan dengan paket yang Anda pilih kecuali Anda membatalkan",
+      "reassurance": "Kami akan mengingatkan Anda sebelum uji coba berakhir.",
+      "permissionNote": "Jika Anda mengizinkan notifikasi setelah checkout, BPD Companion akan mengirim satu pengingat sekitar 24 jam sebelum uji coba Anda berakhir."
+    }
+  },
+  "today": {
+    "checkInToday": "Check-in hari ini",
+    "complete": "Check-in hari ini selesai",
+    "viewInsights": "Lihat wawasan hari ini",
+    "intensityQuestion": "Seberapa intens rasanya sekarang?",
+    "intensityLow": "1 = sangat dapat dikelola",
+    "intensityHigh": "10 = sangat kewalahan",
+    "custom": {
+      "trigger": "Tulis apa yang memicunya",
+      "emotion": "Tulis apa yang Anda rasakan",
+      "sensation": "Tulis di mana Anda merasakannya",
+      "urge": "Tulis dorongannya",
+      "notes": "Apa pun yang perlu Anda sampaikan..."
+    },
+    "actions": {
+      "back": "Kembali",
+      "done": "Selesai",
+      "save": "Simpan",
+      "next": "Berikutnya",
+      "lastHint": "Ketuk alat untuk mencobanya, atau Selesai untuk menutup",
+      "notesHint": "Ini akan disimpan ke jurnal Anda",
+      "skipHint": "Anda boleh melewati — pilih yang terasa tepat",
+      "talkThrough": "Bicarakan ini",
+      "companionHigh": "Dapatkan dukungan yang lebih menenangkan dengan AI Companion",
+      "companionProcess": "Proses apa yang Anda rasakan dengan AI Companion"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Cemas",
+        "e2": "Marah",
+        "e3": "Sedih",
+        "e4": "Kosong",
+        "e5": "Malu",
+        "e6": "Kesepian",
+        "e7": "Merasa ditolak",
+        "e8": "Merasa ditinggalkan",
+        "e9": "Iri",
+        "e10": "Tumpul",
+        "e11": "Kewalahan",
+        "e12": "Tenang",
+        "e13": "Lainnya"
+      },
+      "triggers": {
+        "t1": "Balasan terlambat",
+        "t2": "Perubahan nada",
+        "t3": "Merasa diabaikan",
+        "t4": "Kritik",
+        "t5": "Konflik",
+        "t6": "Malu",
+        "t7": "Kesepian",
+        "t8": "Tidur",
+        "t9": "Kerja/sekolah",
+        "t10": "Keluarga",
+        "t11": "Uang",
+        "t12": "Lainnya"
+      },
+      "body": {
+        "b1": "Dada",
+        "b2": "Perut",
+        "b3": "Tenggorokan",
+        "b4": "Kepala",
+        "b5": "Rahang",
+        "b6": "Bahu",
+        "b7": "Tangan",
+        "b8": "Seluruh tubuh / di mana-mana",
+        "b9": "Saya tidak tahu",
+        "b10": "Di tempat lain"
+      },
+      "urges": {
+        "u1": "Kirim lagi",
+        "u2": "Menghubungi berulang kali",
+        "u3": "Berdebat",
+        "u4": "Menarik diri",
+        "u5": "Terlalu banyak meminta maaf",
+        "u6": "Cek media sosial",
+        "u7": "Meminta diyakinkan",
+        "u8": "Menghabiskan uang",
+        "u9": "Minum/menggunakan zat",
+        "u10": "Mengakhiri hubungan",
+        "u11": "Mengatakan sesuatu yang menyakitkan",
+        "u12": "Saya tidak tahu",
+        "u13": "Yang lain"
+      },
+      "relationships": {
+        "partner": "Pasangan",
+        "parent": "Orang tua",
+        "friend": "Teman",
+        "ex": "Mantan",
+        "coworker": "Rekan kerja",
+        "other": "Lainnya"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Apa yang memicunya?",
+      "triggersSubtitle": "Pilih semua yang sesuai. Tidak ada penilaian di sini.",
+      "relationshipsTitle": "Siapa yang terlibat?",
+      "relationshipsSubtitle": "Opsional. Ini membantu wawasan hubungan tetap spesifik.",
+      "emotionsTitle": "Apa yang Anda rasakan?",
+      "emotionsSubtitle": "Beri nama agar lebih mudah dihadapi. Pilih yang paling sesuai.",
+      "bodyTitle": "Di mana Anda merasakannya?",
+      "bodySubtitle": "Tubuh Anda menyimpan kebijaksanaan. Perhatikan di mana.",
+      "urgesTitle": "Dorongan apa yang muncul?",
+      "urgesSubtitle": "Tidak apa-apa memiliki dorongan. Menamainya memberi Anda kendali.",
+      "intensityTitle": "Seberapa kuat ini terasa sekarang?",
+      "intensitySubtitle": "1 = sangat bisa dikelola · 10 = sangat berat",
+      "notesTitle": "Ada hal lain?",
+      "notesSubtitle": "Opsional. Tulis apa pun yang perlu Anda keluarkan.",
+      "suggestionsTitle": "Di sini untuk Anda",
+      "suggestionsSubtitle": "Berdasarkan apa yang Anda bagikan, hal-hal ini mungkin membantu saat ini."
+    },
+    "intensityLabels": {
+      "manageable": "Bisa dikelola",
+      "difficult": "Sulit",
+      "veryIntense": "Sangat intens",
+      "overwhelming": "Sangat berat"
+    },
+    "home": {
+      "today": "Hari ini",
+      "subtitle": "Satu tanda yang jujur saja sudah cukup untuk memulai.",
+      "quickCheckIn": "Pemeriksaan singkat",
+      "checkInTitle": "Bagaimana perasaan Anda sekarang?",
+      "completedTitle": "Check-in hari ini selesai ✓",
+      "notesHeader": "Check-in singkat hari ini",
+      "whatFeelsClosest": "Apa yang paling cocok?",
+      "whatInfluenced": "Apa yang memengaruhi ini?",
+      "optionalChoose": "Opsional. Pilih apa pun yang cocok.",
+      "customInfluence": "Tulis apa yang memengaruhi ini",
+      "anyoneInvolved": "Apakah ada orang yang terlibat?",
+      "contextHint": "Opsional. Ini bisa hanya Anda, orang lain, atau suatu situasi.",
+      "customContext": "Tulis siapa atau konteks apa",
+      "recommendedNextStep": "Langkah berikutnya yang disarankan",
+      "medicationDue": "Obat waktunya diminum",
+      "appointmentToday": "Janji temu hari ini",
+      "upcomingAppointment": "Janji temu mendatang",
+      "quietWin": "Kemenangan kecil",
+      "greetings": {
+        "stillUp": "Masih terjaga?",
+        "morning": "Selamat pagi",
+        "afternoon": "Selamat siang",
+        "evening": "Selamat malam",
+        "windingDown": "Sudah mulai bersiap tidur?"
+      },
+      "saved": {
+        "created": "Check-in hari ini disimpan.",
+        "updated": "Check-in hari ini diperbarui."
+      },
+      "actions": {
+        "calmMeDown": "Tenangkan Saya",
+        "companion": "Pendamping",
+        "dontSendIt": "Jangan Kirim",
+        "taken": "Sudah diambil",
+        "talkToCompanion": "Bicara dengan Pendamping",
+        "viewInsights": "Lihat Wawasan",
+        "editCheckIn": "Edit check-in",
+        "saveCheckIn": "Simpan check-in",
+        "saveFirst": "Simpan check-in dulu",
+        "gotIt": "Mengerti",
+        "continue": "Lanjutkan"
+      },
+      "spiral": {
+        "kicker": "Deteksi pola spiral",
+        "title": "Kami pernah melihat pola serupa sebelumnya.",
+        "body": "Ini menyerupai pola yang sebelumnya menyebabkan tekanan. Ini belum pasti, tetapi melambat sekarang mungkin membantu.",
+        "evidence": "Sinyal: {{signals}}. Tingkat keyakinan: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Emosi",
+        "strength": "Kekuatan",
+        "intensity": "Intensitas",
+        "influence": "Pengaruh",
+        "context": "Konteks",
+        "time": "Waktu"
+      },
+      "empty": {
+        "notAdded": "Belum ditambahkan",
+        "noInfluence": "Tidak ada pengaruh yang dicatat",
+        "noContext": "Tidak ada konteks yang dicatat"
+      },
+      "intensityLabels": {
+        "slight": "Sedikit",
+        "noticeable": "Tampak",
+        "strong": "Kuat",
+        "veryStrong": "Sangat kuat",
+        "mild": "Ringan",
+        "moderate": "Sedang",
+        "intense": "Intens",
+        "veryIntense": "Sangat intens"
+      },
+      "emotions": {
+        "calm": "Tenang",
+        "hopeful": "Penuh harapan",
+        "proud": "Bangga",
+        "grateful": "Bersyukur",
+        "happy": "Bahagia",
+        "connected": "Terhubung",
+        "motivated": "Termotivasi",
+        "okay": "Oke",
+        "anxious": "Cemas",
+        "angry": "Marah",
+        "sad": "Sedih",
+        "empty": "Hampa",
+        "ashamed": "Malu",
+        "rejected": "Ditolak",
+        "abandoned": "Ditinggalkan",
+        "overwhelmed": "Kewalahan",
+        "numb": "Tumpul",
+        "lonely": "Kesepian",
+        "triggered": "Terpicu",
+        "other": "Lainnya/kustom"
+      },
+      "triggers": {
+        "abandonment_fear": "Takut ditinggalkan",
+        "relationship_conflict": "Konflik hubungan",
+        "delayed_reply": "Balasan terlambat",
+        "feeling_ignored": "Merasa diabaikan",
+        "criticism": "Kritik",
+        "loneliness": "Kesepian",
+        "shame": "Malu",
+        "work": "Pekerjaan/sekolah",
+        "family": "Keluarga",
+        "money": "Uang",
+        "sleep": "Tidur",
+        "good_sleep": "Tidur nyenyak",
+        "exercise": "Olahraga",
+        "supportive_conversation": "Percakapan yang mendukung",
+        "felt_connected": "Merasa terhubung",
+        "completed_something": "Menyelesaikan sesuatu",
+        "time_outside": "Waktu di luar ruangan",
+        "therapy_session": "Terapi/sesi",
+        "medication_routine": "Rutinitas minum obat",
+        "self_care": "Perawatan diri",
+        "work_progress": "Kemajuan kerja",
+        "proud_moment": "Sesuatu yang saya banggakan",
+        "other": "Lainnya/kustom"
+      },
+      "contexts": {
+        "none": "Tidak ada siapa pun / hanya saya",
+        "partner": "Pasangan",
+        "friend": "Teman",
+        "family": "Keluarga",
+        "work_school": "Pekerjaan/sekolah",
+        "community": "Komunitas",
+        "other": "Lainnya/kustom"
+      },
+      "relationships": {
+        "partner": "Pasangan",
+        "parent": "Orang tua",
+        "friend": "Teman",
+        "ex": "Mantan",
+        "coworker": "Rekan kerja",
+        "other": "Lainnya"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Mulai dengan menenangkan tubuh Anda",
+          "body": "Saat emosi terasa sangat intens, BPD Companion menyarankan alat grounding sebelum refleksi.",
+          "cta": "Mulai Tenangkan Saya"
+        },
+        "pause": {
+          "title": "Berhenti sejenak sebelum bereaksi",
+          "body": "Periksa pesan atau balasan sebelum Anda mengirimnya.",
+          "cta": "Buka Jangan Kirim Itu"
+        },
+        "reflect": {
+          "title": "Beri nama apa yang ada di bawahnya",
+          "body": "Beberapa kata bisa membantu mengubah perasaan yang samar menjadi sesuatu yang bisa Anda rawat.",
+          "cta": "Tambahkan refleksi"
+        },
+        "positive": {
+          "title": "Perhatikan apa yang membantu",
+          "savedBody": "Check-in Anda sudah disimpan. Momen positif dan stabil membantu menunjukkan apa yang mendukung Anda.",
+          "unsavedBody": "Simpan apa yang memengaruhi ini agar wawasan Anda di masa depan bisa mengenali apa yang membantu."
+        },
+        "default": {
+          "savedTitle": "Wawasan Anda sedang terbentuk",
+          "unsavedTitle": "Tetap sederhana",
+          "savedBody": "Check-in Anda sudah disimpan. Entri kecil membantu memperlihatkan pola dari waktu ke waktu.",
+          "unsavedBody": "Simpan check-in ini. Entri kecil dan jujur membuat aplikasi lebih berguna dari waktu ke waktu."
+        }
+      },
+      "smallInsight": {
+        "title": "Wawasan kecil",
+        "moreCheckins": "Selesaikan lebih banyak check-in untuk membuka pola emosional pertama Anda.",
+        "average": "Rata-rata check-in terbaru Anda {{average}}/10 dalam intensitas. Terus lakukan check-in agar pola ini makin jelas."
+      },
+      "tutorial": {
+        "title": "Bagaimana BPD Companion membantu",
+        "steps": [
+          "Hari ini: simpan satu check-in emosi singkat",
+          "Companion: bicarakan apa yang terjadi",
+          "Alat: tenangkan diri, berhenti sejenak, atau refleksikan sebelum bereaksi",
+          "Wawasan: lihat pola menjadi lebih jelas",
+          "Komunitas: terhubung dengan dukungan sebaya",
+          "Profil: kelola keanggotaan dan pengaturan"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Apa yang Anda butuhkan sekarang?",
+    "homeSubtitle": "Pilih momen yang sedang Anda alami. BPD Companion akan membawa Anda ke satu tindakan yang berguna.",
+    "suggested": "Disarankan",
+    "moreSupport": "Dukungan lebih lanjut",
+    "secondary": {
+      "medications": {
+        "title": "Obat-obatan",
+        "description": "Lacak jadwal obat, dosis, catatan, dan dosis yang diminum hari ini."
+      },
+      "appointments": {
+        "title": "Janji temu",
+        "description": "Atur terapi, psikiatri, dokter, dan janji kelompok dengan rapi."
+      },
+      "community": {
+        "title": "Komunitas",
+        "description": "Baca dan berbagi dengan orang lain yang memahami. Dukungan sebaya, bukan dukungan krisis atau saran medis."
+      },
+      "skillLibrary": "Perpustakaan keterampilan",
+      "library": {
+        "bpdAcademy": {
+          "title": "Akademi BPD",
+          "description": "Pelajaran singkat 2-5 menit untuk momen nyata"
+        },
+        "relationshipSimulator": {
+          "title": "Simulasi Hubungan",
+          "description": "Latih percakapan sulit dengan aman"
+        },
+        "rewriteMessage": {
+          "title": "Tulis Ulang Pesan",
+          "description": "Latih komunikasi yang tenang dan jelas"
+        },
+        "spotDistortion": {
+          "title": "Kenali Distorsi Pikiran",
+          "description": "Identifikasi membaca pikiran, membesar-besarkan, dan lainnya"
+        },
+        "emotionalDetective": {
+          "title": "Detektif Emosi",
+          "description": "Latih menemukan rantai pemicu → hasil"
+        },
+        "dbt": {
+          "title": "Akademi Keterampilan DBT",
+          "description": "Skenario latihan di dunia nyata"
+        },
+        "grounding": {
+          "title": "Tenangkan Saya",
+          "description": "Alur kelegaan 2 menit"
+        },
+        "cbtThoughtRecord": {
+          "title": "Catatan Pikiran CBT",
+          "description": "Tantang pikiran otomatis yang menyakitkan"
+        }
+      }
+    },
+    "calmTitle": "Tenang sekarang",
+    "calmDescription": "Untuk emosi yang sangat intens, panik, atau kewalahan. Mulai Tenangkan Saya.",
+    "calmAction": "Tenangkan saya",
+    "pauseTitle": "Berhenti sejenak sebelum bereaksi",
+    "pauseDescription": "Untuk mengirim pesan, berdebat, atau dorongan impulsif. Ciptakan jeda kecil sebelum bertindak.",
+    "pauseAction": "Berhenti dulu",
+    "triggerTitle": "Pahami pemicu",
+    "triggerDescription": "Petakan apa yang terjadi menjadi pemicu, emosi, ketakutan, dan dorongan untuk bertindak.",
+    "triggerAction": "Ungkap rantainya",
+    "reflectTitle": "Refleksikan dan pelajari",
+    "reflectDescription": "Setelah sesuatu terjadi, ambil pelajarannya dan tentukan apa yang akan dicoba selanjutnya.",
+    "reflectAction": "Temukan pelajarannya",
+    "structured": {
+      "progress": "{{current}} dari {{total}}",
+      "purposeLabel": "Alat ini menjawab",
+      "completionThoughtTitle": "Catatan pikiran tersimpan.",
+      "completionReflectionTitle": "Refleksi tersimpan.",
+      "completionBody": "Ini telah ditambahkan ke peta emosi Anda agar Companion dan Insights bisa menggunakannya nanti.",
+      "savedSummary": "Ringkasan tersimpan",
+      "viewRecords": "Lihat di Insights / Catatan",
+      "talkToCompanion": "Bicarakan ini dengan Companion",
+      "backToTools": "Kembali ke Tools",
+      "startAgain": "Refleksikan hal lain",
+      "pastRecords": "Catatan sebelumnya",
+      "thoughtRecord": "Catatan pikiran",
+      "intensity": "intensitas",
+      "askCompanion": "Minta Companion membantu langkah ini",
+      "saved": "Tersimpan",
+      "saveReflection": "Simpan refleksi",
+      "next": "Berikutnya",
+      "notRecorded": "Belum dicatat",
+      "notSure": "Belum yakin."
+    },
+    "reflect": {
+      "eyebrow": "Refleksi & Pelajari",
+      "title": "Ambil pelajaran dari ini",
+      "subtitle": "Ini untuk setelah sesuatu terjadi. Perhatikan apa yang membantu, apa yang membuatnya lebih sulit, dan apa yang ingin Anda coba lain kali.",
+      "purpose": "Apa yang bisa saya pelajari dari ini?",
+      "steps": {
+        "event": {
+          "label": "Peristiwa",
+          "question": "Apa yang terjadi?",
+          "placeholder": "Jelaskan situasinya secara singkat..."
+        },
+        "lesson": {
+          "label": "Pelajaran",
+          "question": "Apa yang Anda pelajari?",
+          "placeholder": "Contoh: Saya perlu berhenti sejenak sebelum meminta kepastian..."
+        },
+        "different": {
+          "label": "Lain kali",
+          "question": "Apa yang akan Anda lakukan berbeda lain kali?",
+          "placeholder": "Contoh: Tunggu 20 menit, gunakan Jangan Kirim Itu, tanya langsung..."
+        },
+        "helped": {
+          "label": "Membantu",
+          "question": "Apa yang membantu?",
+          "placeholder": "Contoh: Bernapas, menjauh sebentar, bicara dengan Companion..."
+        },
+        "worse": {
+          "label": "Lebih sulit",
+          "question": "Apa yang membuat segalanya lebih sulit?",
+          "placeholder": "Contoh: Berkali-kali memeriksa ponsel, mengirim pesan dengan cepat..."
+        },
+        "emotion": {
+          "label": "Emosi",
+          "question": "Emosi apa yang paling penting dalam refleksi ini?",
+          "placeholder": "Contoh: Kecemasan, rasa malu, marah, sedih..."
+        },
+        "intensity": {
+          "label": "Intensitas",
+          "question": "Seberapa kuat saat puncaknya?",
+          "placeholder": "Pilih 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Apa yang terjadi: {{value}}",
+        "learned": "Yang saya pelajari: {{value}}",
+        "different": "Lain kali saya ingin mencoba: {{value}}",
+        "helped": "Yang membantu: {{value}}",
+        "worse": "Yang membuat semuanya lebih sulit: {{value}}"
+      },
+      "companionPrompt": "Bantu saya mengubah refleksi ini menjadi satu pelajaran praktis.\nApa yang terjadi: {{whatHappened}}\nYang saya pelajari: {{learned}}\nYang akan saya lakukan berbeda: {{different}}\nYang membantu: {{helped}}\nYang membuatnya lebih buruk: {{worse}}\nTolong buat singkat dan bantu saya memilih satu eksperimen berikutnya."
+    },
+    "trigger": {
+      "eyebrow": "Pahami Pemicu",
+      "title": "Ungkap rantai emosi",
+      "subtitle": "Perlambat momen ini: pemicu → makna → ketakutan → dorongan. Ini untuk memahami apa yang terjadi secara emosional.",
+      "purpose": "Apa yang tersentuh dalam diri saya oleh momen ini?",
+      "steps": {
+        "whatHappened": {
+          "label": "Pemicu",
+          "question": "Apa yang terjadi?",
+          "placeholder": "Contoh: Mereka membalas dengan satu kata setelah saya menunggu seharian..."
+        },
+        "meaning": {
+          "label": "Makna",
+          "question": "Apa artinya bagi Anda saat itu?",
+          "placeholder": "Contoh: Rasanya seperti saya melakukan sesuatu yang salah atau mereka menjauh..."
+        },
+        "fear": {
+          "label": "Ketakutan",
+          "question": "Apa yang Anda takuti?",
+          "placeholder": "Contoh: Bahwa mereka akan pergi, menolak saya, atau berhenti peduli..."
+        },
+        "emotion": {
+          "label": "Emosi",
+          "question": "Emosi apa yang muncul?",
+          "placeholder": "Contoh: Kecemasan, marah, rasa malu, sedih, kosong..."
+        },
+        "intensity": {
+          "label": "Intensitas",
+          "question": "Seberapa kuat rasanya?",
+          "placeholder": "Pilih 1-10"
+        },
+        "urge": {
+          "label": "Dorongan",
+          "question": "Dorongan apa yang muncul?",
+          "placeholder": "Contoh: Kirim pesan lagi, menarik diri, berdebat, minta maaf, cek media sosial..."
+        },
+        "action": {
+          "label": "Tindakan",
+          "question": "Apa yang Anda lakukan?",
+          "placeholder": "Contoh: Saya mengirim pesan lagi, diam, mengalihkan diri..."
+        },
+        "outcome": {
+          "label": "Hasil",
+          "question": "Apa yang terjadi setelahnya?",
+          "placeholder": "Contoh: Saya merasa lega sebentar, lalu lebih cemas..."
+        }
+      },
+      "summary": {
+        "trigger": "Pemicu: {{value}}",
+        "meaning": "Makna: {{value}}",
+        "fear": "Ketakutan: {{value}}",
+        "emotion": "Emosi: {{value}}",
+        "urge": "Dorongan: {{value}}",
+        "action": "Tindakan: {{value}}",
+        "outcome": "Hasil: {{value}}",
+        "possiblePattern": "Pola yang mungkin: {{value}}",
+        "patternWithFear": "{{trigger}} menyentuh {{fear}}.",
+        "patternFallback": "Terus lacak ini untuk melihat polanya dengan lebih jelas.",
+        "suggestedNextStep": "Langkah berikutnya yang disarankan: pilih satu tindakan menenangkan atau menunda sebelum bereaksi lebih lanjut."
+      },
+      "companionPrompt": "Bantu saya memahami pemicu ini menggunakan garis waktu emosi.\nApa yang terjadi: {{whatHappened}}\nApa artinya bagi saya: {{meaning}}\nKetakutan: {{fear}}\nEmosi: {{emotion}}\nDorongan: {{urge}}\nTindakan: {{action}}\nHasil: {{outcome}}\nTolong rangkum ketakutan yang mungkin, pola yang mungkin, dan satu langkah berikutnya."
+    },
+    "calm": {
+      "headerTitle": "Tenangkan Saya",
+      "headerSubtitle": "Pilih pengaturan ulang singkat",
+      "kicker": "Pengaturan ulang 1, 2, atau 5 menit",
+      "title": "Tenangkan Saya",
+      "body": "Kami akan memperlambat napas Anda, menambatkan indra Anda, dan menamai apa yang mungkin mendorong rasa mendesak itu.",
+      "supportItems": [
+        "Pernapasan terpandu",
+        "Grounding terpandu",
+        "Alur Tenangkan Saya"
+      ],
+      "chooseLength": "Pilih durasi Anda",
+      "durationDescriptions": {
+        "60": "Pengaturan ulang cepat",
+        "120": "Direkomendasikan",
+        "300": "Ketenangan lebih dalam"
+      },
+      "durationAccessibility": "Pilih sesi Tenangkan Saya {{label}}, {{description}}",
+      "intensityBefore": "Seberapa kuat rasanya sekarang?",
+      "intensityAfter": "Di mana intensitas Anda sekarang?",
+      "start": "Mulai Tenangkan Saya",
+      "steps": {
+        "breathe": "Langkah 1 dari 4 · bernapas",
+        "anchor": "Langkah 2 dari 4 · menambatkan",
+        "pattern": "Langkah 3 dari 4 · personalisasi",
+        "after": "Langkah 4 dari 4 · sesudah"
+      },
+      "breath": {
+        "inhale": "Tarik napas",
+        "hold": "Tahan",
+        "exhale": "Buang napas"
+      },
+      "cycle": "Siklus {{current}} dari {{total}}. {{cue}}",
+      "exhaleCue": "Biarkan embusan napas perlahan dan tuntas.",
+      "followCue": "Ikuti petunjuknya dan tetap lembut.",
+      "skipBreathing": "Lewati pernapasan",
+      "anchorTitle": "Kembali ke saat ini",
+      "anchors": [
+        "Tekan telapak kaki ke lantai dan perhatikan apa yang menopang Anda.",
+        "Cari satu garis lurus, satu warna lembut, dan satu benda yang tidak bergerak.",
+        "Letakkan satu tangan di tempat yang stabil. Biarkan tubuh Anda tahu bahwa ini momen ini, bukan semua momen."
+      ],
+      "didThis": "Saya sudah melakukan ini",
+      "patternTitle": "Beri nama gelombangnya tanpa menuruti dorongannya",
+      "support": {
+        "relationship": "Stres hubungan dapat membuat urgensi terasa seperti bahaya. Sekarang, satu-satunya tugas Anda adalah memperlambat tubuh.",
+        "abandonment": "Takut ditinggalkan bisa terasa sangat mendesak dan meyakinkan. Anda tidak harus menyelesaikan hubungan ini tepat saat ini.",
+        "shame": "Rasa malu bisa membuat seluruh diri Anda terasa seperti masalahnya. Sekarang, kita memisahkan perasaan itu dari siapa Anda.",
+        "conflict": "Konflik bisa membuat sistem saraf Anda tetap tegang menunggu benturan. Biarkan tubuh Anda tenang dulu sebelum memutuskan apa yang harus dilakukan.",
+        "default": "Ini seperti gelombang. Intensitasnya bisa terasa kuat tanpa harus permanen. Kita akan melewati dua menit berikutnya bersama-sama."
+      },
+      "basedOnEntries": "Berdasarkan isian Anda",
+      "patternBoth": "{{emotion}} sering muncul saat {{trigger}}.",
+      "patternTrigger": "{{trigger}} telah muncul di cek masuk terbaru Anda.",
+      "patternEmotion": "{{emotion}} telah muncul di cek masuk terbaru Anda.",
+      "patternFallback": "Saya akan mempersonalisasi ini lebih lanjut saat Anda cek masuk dan merenung.",
+      "statement": "“Saya bisa merasakan ini dengan kuat dan tetap menunggu sebelum bertindak.”",
+      "checkIntensity": "Periksa intensitas saya",
+      "afterBody": "Anda tidak harus tenang sempurna. Pergeseran satu poin tetap dihitung.",
+      "finish": "Selesai",
+      "completeShift_one": "Anda turun {{count}} poin.",
+      "completeShift_other": "Turun {{count}} poin.",
+      "completeNoShift": "Kamu tetap bersama momen ini.",
+      "completeBody": "Itu inti latihannya: perlambat tubuh, beri nama gelombangnya, lalu pilih langkah berikutnya dari tempat yang lebih tenang.",
+      "talkTitle": "Bicarakan dulu",
+      "talkBody": "Biarkan Companion membantumu memutuskan apa yang perlu dilakukan selanjutnya.",
+      "pauseTitle": "Jangan kirim dulu",
+      "pauseBody": "Periksa pesan sebelum bereaksi.",
+      "okay": "Aku baik-baik saja untuk sekarang",
+      "intensityLabels": {
+        "calmer": "Sedikit lebih tenang",
+        "activated": "Masih terpicu",
+        "intense": "Sangat intens",
+        "overwhelming": "Melebihi batas"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Jangan Kirim Itu",
+      "title": "Berhenti sejenak sebelum mengirim",
+      "subtitle": "Tempelkan pesannya. Kami akan membantumu memperjelas hasil yang kamu inginkan dan merespons dari tempat yang lebih tenang.",
+      "inputTitle": "Tempelkan pesan di sini",
+      "placeholder": "Tempelkan pesan di sini...",
+      "recipientQuestion": "Ini untuk siapa?",
+      "outcomeQuestion": "Hasil apa yang sebenarnya kamu inginkan?",
+      "outcomeHint": "Pilih dulu hasil yang diinginkan supaya penulisan ulangnya bisa lebih tenang secara emosional dan efektif.",
+      "instructionQuestion": "Sesuaikan tulisan ulangnya (opsional)",
+      "analyze": "Analisis sebelum mengirim",
+      "noBlock": "Ini tidak akan pernah menghalangimu untuk mengirim. Ini memberi jeda, pengecekan pola, dan opsi yang lebih tenang.",
+      "reactiveTitle": "Ini mungkin reaktif",
+      "groundedTitle": "Ini terlihat sebagian besar sudah membumi",
+      "scoreBody": "Kemungkinan kondisi emosi: {{state}} · Risiko impulsivitas: {{risk}}",
+      "sections": {
+        "hearing": "Yang saya perhatikan",
+        "intensity": "Intensitas emosi",
+        "risk": "Mengapa risikonya setinggi itu",
+        "consequences": "Kemungkinan konsekuensi",
+        "pattern": "Pemeriksaan pola",
+        "noticing": "Yang saya perhatikan",
+        "rewrites": "Versi yang lebih tenang",
+        "waiting": "Saran menunggu"
+      },
+      "estimatedIntensity": "Diperkirakan pada {{intensity}}/10. Kemungkinan kondisi emosi: {{state}}.",
+      "copied": "Disalin",
+      "copy": "Salin versi",
+      "saved": "Tersimpan",
+      "saveDraft": "Simpan draf yang dijeda",
+      "saveExplanation": "Simpan draf yang dijeda menyimpan versi asli dan versi terpilih sebagai belum terkirim agar kamu bisa meninjaunya nanti di riwayat pesan.",
+      "discuss": "Bahas dengan Companion",
+      "recipients": {
+        "partner": "Pasangan",
+        "parent": "Orang tua",
+        "friend": "Teman",
+        "ex": "Mantan",
+        "coworker": "Rekan kerja",
+        "other": "Lainnya"
+      },
+      "outcomes": {
+        "express_hurt": "Mengungkapkan rasa terluka",
+        "set_boundary": "Menetapkan batasan",
+        "start_conversation": "Memulai percakapan",
+        "get_response": "Mendapatkan respons",
+        "end_relationship": "Mengakhiri hubungan",
+        "vent_only": "Curhat saja"
+      },
+      "instructions": {
+        "more_direct": "Lebih langsung",
+        "less_direct": "Kurang langsung",
+        "more_compassionate": "Lebih penuh empati",
+        "more_assertive": "Lebih tegas",
+        "shorter": "Lebih singkat",
+        "longer": "Lebih panjang"
+      },
+      "risk": {
+        "low": "Rendah",
+        "medium": "Sedang",
+        "high": "Tinggi",
+        "very_high": "Sangat tinggi"
+      },
+      "signals": {
+        "threatening language": "bahasa yang mengancam",
+        "personal attack": "serangan pribadi",
+        "hostility": "permusuhan",
+        "repeated accusations": "tuduhan berulang",
+        "urgency or pressure": "keterdesakan atau tekanan",
+        "contempt or cutoff language": "bahasa merendahkan atau memutus hubungan",
+        "high activation in tone": "nada yang sangat teraktivasi",
+        "emotional venting": "pelampiasan emosi"
+      },
+      "waiting": {
+        "5 min": "5 menit",
+        "20 min": "20 menit",
+        "1 hour": "1 jam",
+        "Tomorrow": "Besok"
+      },
+      "companionPrompt": "Saya menggunakan Jangan Kirim Itu dan ingin membahas ini dulu sebelum saya membalas.\n\nPesan asli: {{message}}\n\nIntensitas emosi: {{intensity}}/10\nKemungkinan kondisi emosi: {{state}}\nRisiko impulsivitas: {{risk}}\nAlasannya: {{reason}}\nIni untuk siapa: {{recipient}}\nHasil yang diinginkan: {{outcome}}\nPemeriksaan pola: {{patterns}}\n\nOpsi penulisan ulang: {{rewrites}}\nSaran menunggu: {{waiting}}\n\nTolong bantu saya memahami apa yang sebenarnya saya butuhkan dan apakah saya perlu menunggu sebelum mengirim apa pun."
+    }
+  }
+}

@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Privát fiók",
+      "heroText": "Értsd meg az érzelmi mintáidat, állítsd meg az impulzív reakciókat, és gyakorold a szabályozási készségeket.",
+      "featurePatternsTitle": "Értsd meg a mintáidat",
+      "featurePatternsBody": "Kövesd az érzelmeket, a kiváltó okokat, a félelmeket, a késztetéseket és a következményeket",
+      "featurePauseTitle": "Állj meg, mielőtt reagálsz",
+      "featurePauseBody": "Használd a Companiont, a Ne küldd el eszközt és a megnyugtató eszközöket nehéz pillanatokban",
+      "createAccount": "Fiók létrehozása",
+      "haveAccount": "Már van fiókom"
+    },
+    "signIn": {
+      "title": "Üdvözlünk újra",
+      "subtitle": "Folytasd a Companionnal, az eszközökkel és a mentett érzelmi térképpel.",
+      "missing": "Kérjük, add meg az e-mail-címed és a jelszavadat.",
+      "invalidEmail": "Kérjük, adj meg érvényes e-mail-címet.",
+      "failed": "A bejelentkezés sikertelen volt",
+      "forgot": "Elfelejtetted a jelszavadat?",
+      "submit": "Bejelentkezés",
+      "switchPrefix": "Új itt vagy?",
+      "switchAction": "Fiók létrehozása"
+    },
+    "signUp": {
+      "title": "Hozd létre a fiókodat",
+      "subtitle": "Indíts el egy privát teret, hogy megértsd a mintáidat, szabályozd az érzelmeidet, javítsd a kapcsolataidat, és olyan készségeket építs, amelyek segítenek megállni, mielőtt reagálsz.",
+      "displayName": "Neved",
+      "displayNamePlaceholder": "Hogy szólíthatunk?",
+      "passwordPlaceholder": "Legalább 6 karakter hosszú",
+      "termsPrefix": "A fiók létrehozásával elfogadod a következőket:",
+      "termsMiddle": "és",
+      "submit": "Fiók létrehozása",
+      "switchPrefix": "Már van fiókod?",
+      "switchAction": "Bejelentkezés",
+      "validationName": "Kérjük, add meg a nevedet.",
+      "validationEmail": "Kérjük, adj meg érvényes e-mail-címet.",
+      "validationPassword": "A jelszónak legalább 6 karakter hosszúnak kell lennie.",
+      "errors": {
+        "duplicate": "Ehhez az e-mail-címhez már létezik fiók. Próbálj inkább bejelentkezni.",
+        "rateLimit": "Túl sok regisztrációs kísérlet. Kérjük, várj egy kicsit, majd próbáld újra.",
+        "invalidEmail": "Kérjük, adj meg érvényes e-mail-címet.",
+        "weakPassword": "Kérjük, válassz erősebb, legalább 6 karakteres jelszót.",
+        "network": "Kapcsolati probléma. Kérjük, próbáld újra.",
+        "missingConfig": "A fiók létrehozása jelenleg nem elérhető. Kérjük, próbáld újra rövidesen.",
+        "unknown": "A regisztráció nem fejeződött be. Kérjük, próbáld újra."
+      }
+    },
+    "forgot": {
+      "title": "Jelszó visszaállítása",
+      "subtitle": "Add meg a fiókod e-mail-címét, és elküldünk egy biztonságos visszaállítási linket.",
+      "invalidEmail": "Add meg a fiókod e-mail-címét.",
+      "success": "A jelszó-visszaállítási útmutatót elküldtük a következő címre: {{email}}.",
+      "alertTitle": "Ellenőrizd az e-mailjeidet",
+      "failed": "Nem sikerült elküldeni a visszaállítási útmutatót.",
+      "submit": "Visszaállítási link küldése",
+      "backToSignIn": "Vissza a bejelentkezéshez"
+    }
+  },
+  "common": {
+    "language": "Nyelv",
+    "english": "Angol",
+    "spanish": "Spanyol",
+    "back": "Vissza",
+    "continue": "Folytatás",
+    "save": "Mentés",
+    "saving": "Mentés folyamatban",
+    "cancel": "Mégse",
+    "tryAgain": "Próbáld újra",
+    "loading": "Betöltés...",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "name": "Név",
+    "privacyPolicy": "Adatvédelmi szabályzat",
+    "termsOfService": "Szolgáltatási feltételek",
+    "notTherapy": "A BPD Companion oktatási támogatás, nem orvosi tanács, krízistámogatás, és nem helyettesíti a terápiát."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Nyugodt hely arra, hogy megértsd, mi történt, mit érzel, és mi szokott ezután történni.",
+    "cardTitle": "Mi történik most?",
+    "placeholderWithMic": "Írj néhány szót, vagy használd a mikrofont. Küldés előtt szerkesztheted.",
+    "placeholder": "Írj néhány szót. Küldés előtt szerkesztheted.",
+    "talkItThrough": "Beszéld át",
+    "gps": "Érzelmi GPS",
+    "learning": "Amit rólad tanulok",
+    "emptyMemory": "Meg fogom tanulni a mintáidat, ahogy bejelentkezel és átgondolod a helyzeteket.",
+    "pauseKicker": "Megállás küldés előtt",
+    "pauseBody": "Másold be először az üzenetet. A Companion segít ellenőrizni a hangnemet, a mintákat és egy nyugodtabb változatot.",
+    "recent": "Legutóbbi beszélgetések",
+    "conversation": "Beszélgetés",
+    "continueConversation": "Folytasd ott, ahol abbahagytad",
+    "quickPrompts": "Gyors javaslatok",
+    "startVoice": "Hangbevitel indítása",
+    "stopVoice": "Hangbevitel leállítása",
+    "promptOverwhelmed": "Túlterheltnek érzem magam",
+    "promptRejected": "Visszautasítva érzem magam",
+    "promptReact": "Írni / reagálni akarok",
+    "promptCalm": "Segíts megnyugodni",
+    "promptMessages": {
+      "overwhelmed": "Túlterheltnek érzem magam. Segíts megérteni, mi váltotta ki ezt, és mire van szüksége a testemnek.",
+      "rejected": "Visszautasítva érzem magam. Segíts elkülöníteni, mi történt attól, hogy az elmém mit mond, mit jelent ez.",
+      "react": "Írni akarok valakinek vagy impulzívan reagálni. Segíts megnevezni, mi történt, mit érzek, és mit szoktam ezután tenni.",
+      "calm": "Segíts először megnyugodni, aztán segíts megnevezni, mi történt közvetlenül azelőtt, hogy ez felfokozódott volna."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Gyakori kiváltó ok: {{value}}",
+      "recentEmotion": "Friss érzelem: {{value}}",
+      "recurringLoop": "Ismétlődő kör: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Eszembe jutott, hogy a {{emotion}} nemrég felbukkant. Úgy érzed, ez kapcsolódik a mai helyzethez, vagy ez egy másik érzés?"
+    },
+    "greetingFallback": "Szia. Mi az, amiről most a legfontosabb beszélni?",
+    "greetingWithName": "Szia {{name}}. {{question}}",
+    "aiLanguageInstruction": "Nyelvi beállítás: alapértelmezés szerint semleges latin-amerikai spanyol nyelven válaszolj. A felhasználó szövegét változatlanul őrizd meg. A korábbi beszélgetés előzményeit ne fordítsd le automatikusan. Maradj spanyolul akkor is, ha a belső alkalmazáskörnyezet angol, kivéve, ha a felhasználó kifejezetten más nyelvet kér. A krízis- és biztonsági viselkedés maradjon változatlan.",
+    "chat": {
+      "thinking": "A Companion gondolkodik...",
+      "saveInsight": "⭐ Megfigyelés mentése",
+      "savedInsight": "A megfigyelés mentve az Insightok közé",
+      "saveInsightHint": "Mentsd ezt a beszélgetésből származó megfigyelést, hogy később megjelenjen a Megfigyelések között.",
+      "feedback": "Hasznos volt?",
+      "emptyTitle": "Kezdd azzal, ami sürgősnek érződik",
+      "emptySubtitle": "Használhatom a legutóbbi bejelentkezéseidet, kiváltó okaidat és céljaidat, hogy segítsek lelassítani, átgondolni vagy megállni, mielőtt reagálsz.",
+      "orStartWith": "vagy kezdd ezzel:",
+      "newConversation": "Új beszélgetés",
+      "deleteConversation": "Beszélgetés törlése",
+      "chooseSupportStyle": "Válassz támogatási stílust",
+      "autoDetect": "Automatikus felismerés",
+      "memoryActive": "Memória aktív",
+      "safetyTitle": "Azonnali támogatás segíthet",
+      "safetyText": "Ha fennáll annak veszélye, hogy kárt teszel magadban vagy valaki másban, azonnal vedd fel a kapcsolatot a helyi sürgősségi szolgálatokkal vagy egy krízisvonallal.",
+      "inputPlaceholder": "Oszd meg, mi jár a fejedben...",
+      "privateHelper": "Minden itt privát és támogató",
+      "voiceStart": "Hangbevitel indítása",
+      "voiceStop": "Hangbevitel leállítása",
+      "quickActions": {
+        "Ground me": "Földelj meg",
+        "Show coping tools": "Megküzdési eszközök megjelenítése",
+        "Journal this": "Naplózd ezt",
+        "Help me rewrite a message": "Segíts átírni egy üzenetet",
+        "Don't Send It": "Ne küldd el",
+        "Slow this down": "Lassítsunk ezen",
+        "Safety mode": "Biztonsági mód",
+        "Reflection": "Reflexió",
+        "What pattern do you see?": "Milyen mintázatot látsz?",
+        "Help me respond securely": "Segíts biztonságosan reagálni"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Lassítsunk le. Meg tudjuk ezt egy-egy kis lépésben tenni?",
+        "Reflection": "Szeretnék elgondolkodni azon, amit most érzek. Segítesz feltárni ezt?",
+        "What pattern do you see?": "Az alapján, amit rólam tudsz, milyen mintázatokat veszel észre itt?",
+        "Help me respond securely": "Segíts olyan választ megfogalmazni, ami biztonságból, nem pedig reaktivitásból jön."
+      },
+      "contextLabels": {
+        "topic": "Téma: {{value}}",
+        "sharing": "Amit megosztottam: {{value}}",
+        "noted": "A társ ezt jegyezte meg: {{value}}",
+        "prefill": "A társ beszélgetéséből:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Mi történt?",
+        "factsPrompt": "Segíts úgy kezdeni, hogy a tényekkel írjuk le, mi történt.",
+        "emotionLabel": "Nevezd meg az érzelmet",
+        "emotionPrompt": "Segíts megnevezni a legerősebb érzelmet most.",
+        "urgeLabel": "Mit szeretnék tenni?",
+        "urgePrompt": "Segíts megnevezni, mire húz most a következő lépés.",
+        "bodyFirstLabel": "Előbb megnyugtatni a testemet",
+        "bodyFirstPrompt": "Segíts megnyugtatni a testemet, mielőtt eldönteném, mit mondjak vagy tegyek.",
+        "beforeAngerLabel": "Mi történt először?",
+        "beforeAngerPrompt": "Segíts azonosítani, mi történt közvetlenül a düh előtt.",
+        "waitLabel": "Mit vettem észre?",
+        "waitPrompt": "Segíts megnevezni a konkrét dolgot, amit észrevettem, mielőtt az érzés erősebb lett.",
+        "emptyTypeLabel": "Milyen üresség?",
+        "emptyTypePrompt": "Segíts megmondani, hogy ez inkább zsibbadt, magányos, elszakadtnak érzett, unott vagy reménytelen érzés-e.",
+        "whenStartedLabel": "Mikor kezdődött?",
+        "whenStartedPrompt": "Segíts azonosítani, mikor kezdődött ez az érzés.",
+        "rewriteLabel": "Segíts átírni",
+        "rewritePrompt": "Segíts nyugodtabban, világosabban átírni, amit mondani szeretnék.",
+        "patternLabel": "Mi szokott történni?",
+        "patternPrompt": "Segíts megnevezni, mi szokott történni, amikor ez elkezdődik."
+      },
+      "starterChips": [
+        [
+          "Elhagyottnak érzem magam",
+          "Elhagyottnak érzem magam. Segíts lelassítani, és megérteni, ez bennem mit érint."
+        ],
+        [
+          "Újra írni akarok nekik",
+          "Újra írni akarok nekik. Segíts megnevezni, mi történt, mit érzek, és mit szoktam ezután tenni."
+        ],
+        [
+          "Üresnek érzem magam",
+          "Üresnek és elszakadtnak érzem magam. Maradj velem, és segíts megnevezni, mi történhet bennem."
+        ],
+        [
+          "Lehet, hogy olyat mondok, amit megbánok",
+          "Dühös vagyok, és lehet, hogy olyat mondok, amit megbánok. Segíts azonosítani, mi történt közvetlenül a düh előtt."
+        ],
+        [
+          "Segíts megérteni ezt a kiváltó tényezőt",
+          "Segíts feltérképezni ezt a kiváltó okot: mi történt, mit jelentett ez nekem, milyen félelem jelent meg, és milyen késztetés jött utána."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "2026. március 14.",
+      "title": "Adatvédelmi szabályzat",
+      "heroTitle": "A magánszférád fontos számunkra",
+      "heroDescription": "A {{brand}} úgy készült, hogy az érzelmi biztonságod és az adatvédelem a középpontjában álljon. Csak azt gyűjtjük, ami egy értelmes élmény biztosításához szükséges.",
+      "lastUpdatedLabel": "Utolsó frissítés: {{date}}",
+      "sections": [
+        {
+          "title": "Mit gyűjtünk",
+          "body": [
+            "Csak azokat az információkat gyűjtjük, amelyeket önként megadsz, beleértve a következőket:",
+            "Nem gyűjtjük a valódi nevedet, a telefonos névjegyeidet, a tartózkodási helyedet vagy az alkalmazáson kívüli adataidat, hacsak azokat nem adod meg kifejezetten."
+          ],
+          "bullets": [
+            "Naplóbejegyzések és bejelentkezési adatok",
+            "Érzelmi állapotodra és hangulatodra vonatkozó információk",
+            "Üzenetvázlatok és kommunikációs mintázatok",
+            "Profilbeállítások és preferenciák",
+            "Névtelen használati elemzések"
+          ]
+        },
+        {
+          "title": "Hogyan védjük az adataidat",
+          "body": [
+            "Alapértelmezés szerint minden személyes adat a készülékeden tárolódik helyben. Ha be van kapcsolva a felhőszinkronizálás, az adatok továbbítás közben és tároláskor is titkosítva vannak."
+          ],
+          "bullets": [
+            "Végpontok közötti titkosítás a szinkronizált adatokhoz",
+            "Nincs harmadik féltől származó reklám vagy adatértékesítés",
+            "Opcionális biometrikus zárolás az alkalmazáshoz való hozzáféréshez",
+            "Alapértelmezés szerint névtelen közösségi bejegyzések"
+          ]
+        },
+        {
+          "title": "MI-feldolgozás",
+          "body": [
+            "Amikor MI-alapú funkciókat használsz (társbeszélgetés, üzenetelemzés, betekintések), a bevitt adataidat az MI-rendszereink dolgozzák fel válaszok létrehozásához."
+          ],
+          "bullets": [
+            "Az MI-beszélgetéseket nem használjuk modellek tanítására",
+            "A feldolgozás biztonságosan, titkosított kapcsolatokkal történik",
+            "Bármikor törölheted az MI-beszélgetés előzményeit",
+            "Az MI-memória a profilbeállításaidban törölhető"
+          ]
+        },
+        {
+          "title": "Adatok törlése",
+          "body": [
+            "Jogod van bármikor törölni az adataidat. A következőket teheted:",
+            "A teljes adat törlését az alkalmazás Beállítások menüpontjában vagy az ügyfélszolgálat felkeresésével kérheted. A törlést 30 napon belül feldolgozzuk."
+          ],
+          "bullets": [
+            "Egyes bejegyzések törlése (naplók, üzenetek stb.)",
+            "A BPD Companion memóriájának törlése",
+            "A teljes fiók- és adattörlés kérése",
+            "Adataid exportálása törlés előtt"
+          ]
+        },
+        {
+          "title": "Kapcsolat",
+          "body": [
+            "Ha kérdésed van ezzel az adatvédelmi irányelvvel vagy az adataiddal kapcsolatban, kérjük, vedd fel velünk a kapcsolatot:",
+            "Arra törekszünk, hogy minden adatvédelmi megkeresésre 48 órán belül válaszoljunk."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "A {{brand}} használatával elfogadod az információk e szabályzatnak megfelelő gyűjtését és használatát. Időről időre frissíthetjük ezt a szabályzatot, és értesítünk a jelentős változásokról."
+    },
+    "terms": {
+      "lastUpdated": "2026. március 14.",
+      "title": "Szolgáltatási feltételek",
+      "heroDescription": "Kérjük, figyelmesen olvasd el ezeket a feltételeket. A {{brand}} használatával elfogadod, hogy ezek a feltételek rád nézve kötelezőek.",
+      "effectiveLabel": "Hatályos: {{date}}",
+      "sections": [
+        {
+          "title": "A feltételek elfogadása",
+          "body": [
+            "A {{brand}} (\"az Alkalmazás\") letöltésével, telepítésével vagy használatával elfogadod ezeket a Szolgáltatási feltételeket. Ha nem értesz egyet ezekkel a feltételekkel, kérjük, ne használd az Alkalmazást.",
+            "Az Alkalmazás használatához legalább 16 évesnek kell lenned. Ha 18 év alatti vagy, kérd meg a szülődet vagy gondviselődet, hogy olvassa át veled ezeket a feltételeket."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Az alkalmazás jellege",
+          "warning": "A {{brand}} egy önsegítő társalkalmazás. Nem helyettesíti a szakszerű mentálhigiénés kezelést, a terápiát vagy az orvosi tanácsadást.",
+          "body": [
+            "Az Alkalmazás eszközöket nyújt az érzelmi tudatossághoz, a naplózáshoz, a kommunikáció támogatásához és az önreflexióhoz. Az MI-funkciók által generált tartalom kizárólag tájékoztató és önreflexiós célokat szolgál.",
+            "Ha krízisben vagy, vagy mentális egészségügyi vészhelyzetet élsz át, kérjük, azonnal fordulj a helyi segélyszolgálatokhoz vagy a saját országod krízistámogató vonalához."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Felhasználói fiókok és adatok",
+          "body": [
+            "Te vagy felelős a fiókod bizalmas kezeléséért. Az Alkalmazásba bevitt minden adatod (naplóbejegyzések, üzenetek, check-inek) személyes adat."
+          ],
+          "bullets": [
+            "A tartalmad tulajdonjoga nálad marad",
+            "Az adatokat az Adatvédelmi irányelveinkben leírtak szerint tároljuk",
+            "Bármikor kérheted az adataid törlését",
+            "Nem osztjuk meg személyes adataidat harmadik felekkel reklámcélokra"
+          ]
+        },
+        {
+          "title": "Előfizetések és fizetések",
+          "label": "Appon belüli vásárlások",
+          "body": [
+            "A BPD Companion aktív tagságot igényel. Az előfizetéseket az App Store vagy a Google Play fiókodon keresztül terheljük."
+          ],
+          "bullets": [
+            "Az előfizetések automatikusan megújulnak, hacsak nem mondod le őket legalább 24 órával az aktuális időszak vége előtt.",
+            "Az előfizetéseket a készüléked beállításaiban kezelheted",
+            "A visszatérítéseket az Apple/Google a saját szabályzataik szerint kezeli",
+            "Az ingyenes funkciók, beleértve a krízistámogatást is, mindig elérhetők maradnak"
+          ]
+        },
+        {
+          "title": "Elfogadható használat",
+          "body": [
+            "Elfogadod, hogy nem fogod a következőket tenni:"
+          ],
+          "bullets": [
+            "Az Alkalmazás használata mások bántására, megfenyegetésére vagy zaklatására",
+            "Káros, bántó vagy jogellenes tartalom közzététele a közösségi funkciókban",
+            "Kísérlet az Alkalmazás visszafejtésére vagy kihasználására",
+            "Az MI-funkciók használata káros tartalom létrehozására",
+            "A fiókhozzáférési adataid megosztása másokkal"
+          ]
+        },
+        {
+          "title": "Közösségi irányelvek",
+          "body": [
+            "A közösségi funkciók kortárs támogatásra szolgálnak. Minden közösségi interakciónak tiszteletteljesnek, támogató jellegűnek és építőnek kell lennie.",
+            "Fenntartjuk a jogot, hogy eltávolítsuk a tartalmat, vagy felfüggesszük azokat a fiókokat, amelyek megsértik ezeket az irányelveket."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Felelősség korlátozása",
+          "label": "Jogi nyilatkozat",
+          "body": [
+            "Az Alkalmazást „adott állapotában” biztosítjuk, bármilyen garancia nélkül. Nem vállalunk felelősséget az Alkalmazás tartalma, az MI által generált javaslatok vagy a közösségi interakciók alapján hozott döntésekért.",
+            "A jog által legnagyobb mértékben megengedett mértékben nem vállalunk felelősséget az Alkalmazás használatából eredő közvetett, járulékos vagy következményes károkért."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "A feltételek módosítása",
+          "body": [
+            "Időről időre frissíthetjük ezeket a feltételeket. Az Alkalmazás módosítás utáni további használata az updated feltételek elfogadásának minősül. A jelentős változásokról az Alkalmazáson keresztül értesítünk."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kapcsolat",
+          "body": [
+            "Ha kérdésed van ezekkel a feltételekkel kapcsolatban:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "A {{brand}} használatával tudomásul veszed, hogy elolvastad, megértetted, és elfogadod ezeket a Szolgáltatási Feltételeket."
+    }
+  },
+  "navigation": {
+    "today": "Ma",
+    "companion": "Társ",
+    "insights": "Elemzések",
+    "tools": "Eszközök",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Egy támogató pillanat most itt van számodra.",
+    "daily_checkin": [
+      {
+        "title": "Egy pillanat csak neked",
+        "body": "Állj meg egy pillanatra, és figyelj arra, hogyan vagy."
+      },
+      {
+        "title": "Hogy vagy ma?",
+        "body": "Egy gyors bejelentkezés segíthet tisztábban látni a napodat."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "A heti önreflexiód elkészült",
+        "body": "Nézz vissza erre a hétre együttérzéssel és kíváncsisággal."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Egy gyengéd megállás",
+        "body": "Jót tehet, ha lassítasz, mielőtt válaszolsz."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Hogy vagy most?",
+        "body": "Korábban nagyon intenzív volt minden. Egy nyugodtabb tér itt van, amikor szükséged van rá."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "A személyre szabás mentése",
+      "preparing": "Előfizetési lehetőségeid előkészítése",
+      "secure": "A válaszaidat biztonságosan mentjük.",
+      "errorTitle": "A beállítás befejezése nem sikerült",
+      "errorBody": "Ellenőrizd a kapcsolatodat, és próbáld újra."
+    },
+    "welcome": {
+      "headline": "A BPD Companiont olyan embereknek hoztuk létre, akik borderline személyiségzavarral élnek.",
+      "subtext": "Kevesebb mint 2 perc alatt személyre szabjuk az élményedet."
+    },
+    "steps": {
+      "personalize": "Személyre szabás",
+      "hardMoments": "Nehéz pillanatok",
+      "goals": "Céljaid",
+      "focus": "Személyre szabott fókusz",
+      "howHelps": "Hogyan segít az app",
+      "membership": "Előfizetés"
+    },
+    "questions": {
+      "reasonsTitle": "Mi hozott ide ma?",
+      "reasonsSubtitle": "Válassz bármit, ami illik rád. Később még változtathatsz.",
+      "reasonsOther": "Mondd el, mi hozott ide",
+      "situationsTitle": "Mely helyzetek a legnehezebbek számodra?",
+      "situationsSubtitle": "Ez segít a BPD Companionnak megérteni, hol érdemes először megjelennie a támogatásnak.",
+      "situationsOther": "Adj hozzá egy másik helyzetet",
+      "successTitle": "Mit jelentene számodra a siker 3 hónap múlva?",
+      "successSubtitle": "Válaszd ki azokat a változásokat, amelyek számodra igazán fontosak lennének.",
+      "successOther": "Adj hozzá egy saját célt",
+      "selectAtLeastOne": "Válassz legalább egyet."
+    },
+    "options": {
+      "emotional_overwhelm": "Érzelmi túlterheltség",
+      "fear_of_abandonment": "Elhagyástól való félelem",
+      "relationship_problems": "Kapcsolati problémák",
+      "mood_swings": "Hangulatingadozások",
+      "anger": "Düh",
+      "impulsive_behaviours": "Impulzív viselkedések",
+      "anxiety": "Szorongás",
+      "depression": "Depresszió",
+      "self_esteem": "Önértékelés",
+      "recently_diagnosed": "Nemrég diagnosztizáltak nálam",
+      "understand_myself": "Jobban szeretném megérteni magamat",
+      "arguments": "Veszekedések",
+      "feeling_ignored": "Az érzés, hogy figyelmen kívül hagynak",
+      "rejection": "Elutasítás",
+      "breakups": "Szakítások",
+      "loneliness": "Magány",
+      "family": "Család",
+      "dating": "Randizás",
+      "work": "Munka",
+      "stress": "Stressz",
+      "better_emotional_control": "Jobb érzelmi szabályozás",
+      "healthier_relationships": "Egészségesebb kapcsolatok",
+      "less_anxiety": "Kevesebb szorongás",
+      "fewer_emotional_crises": "Kevesebb érzelmi krízis",
+      "better_communication": "Jobb kommunikáció",
+      "feeling_calmer": "Nyugodtabbnak érezni magam",
+      "understanding_triggers": "A kiváltó okaim megértése",
+      "building_healthy_habits": "Egészséges szokások kialakítása",
+      "other": "Egyéb"
+    },
+    "focus": {
+      "intro": "A válaszaid alapján a személyre szabott fókuszod ez:",
+      "relationship": "Kapcsolati stabilitás",
+      "regulation": "Érzelemszabályozás",
+      "pause": "Megállás reagálás előtt",
+      "triggers": "A kiváltó okok megértése",
+      "steadiness": "Napi egyensúly",
+      "supportWith": "Támogatás a következővel: {{answer}}",
+      "helps": "A BPD Companion ebben tud segíteni.",
+      "primary": "Elsődleges fókusz",
+      "secondary": "Másodlagos fókusz",
+      "third": "Harmadik fókusz"
+    },
+    "helps": {
+      "headline": "A BPD Companion segíthet neked ezekben: {{items}}.",
+      "companion": "Az AI társ segít feldolgozni a nehéz pillanatokat, mielőtt krízissé válnának.",
+      "checkins": "A napi önellenőrzések segítenek felismerni az érzelmi mintázatokat.",
+      "tools": "Az irányított eszközök segítenek megállni, mielőtt reagálnál.",
+      "insights": "A betekintések segítenek megérteni a kiváltó okokat és a fejlődést.",
+      "community": "A közösség segít a felhasználóknak abban, hogy kevésbé érezzék magukat egyedül.",
+      "checkinsTitle": "Napi önellenőrzések",
+      "toolsTitle": "Megállító eszközök",
+      "insightsTitle": "Személyre szabott betekintések"
+    },
+    "membership": {
+      "headline": "Indítsd el az ingyenes próbaidőszakot.",
+      "subheadline": "Minden már az első naptól elérhető.",
+      "transformTitle": "Képzeld el, hogy ezt érzed:",
+      "includesTitle": "Az előfizetésed tartalma:",
+      "trialNote": "Bármikor lemondhatod a próbaidőszak lejárta előtt. Nem terhelünk meg, amíg a próbaidőszak véget nem ér.",
+      "primary": "Ingyenes próbaidőszak indítása",
+      "marketingTitle": "Hozz ki többet a BPD Companion próbádból",
+      "marketingDescription": "Kapj praktikus BPD-eszközöket, új funkciókról szóló frissítéseket és csak tagoknak szóló ajánlatokat e-mailben.",
+      "marketingSaveError": "Nem sikerült menteni az e-mailes beállításodat. Később a Profilban frissítheted.",
+      "referralLabel": "Ajánlókód",
+      "referralDescription": "Van egy kódod egy BPD Companion-alkotótól? Írd ide.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Ez az alkotói kód nem aktív. Ellenőrizd a kódot, és próbáld újra.",
+      "referralSelf": "Az alkotói kódok nem használhatók az alkotó saját fiókjában.",
+      "referralSaveError": "Nem sikerült alkalmazni ezt az alkotói kódot. Folytathatod nélküle.",
+      "transformations": [
+        "Nyugodtabb maradni veszekedések közben, ahelyett hogy azonnal reagálnál",
+        "Képesnek lenni megérteni, miért változott ma a hangulatod",
+        "Időben észrevenni a kiváltó okokat, mielőtt elhatalmasodnának",
+        "Magabiztosabbnak lenni, mielőtt nehéz üzeneteket küldenél",
+        "Kevésbé magányosnak és kevésbé megítéltnek érezni magad",
+        "Minden nap támogatást kapni, nemcsak krízishelyzetekben"
+      ],
+      "benefits": [
+        "Korlátlan AI Companion",
+        "Korlátlan bejelentkezés",
+        "CBT gondolati napló",
+        "DBT-eszközök",
+        "Nyugtass meg, és állj meg, mielőtt elküldöd",
+        "A kiváltó okok megértése",
+        "Érzelmi térkép",
+        "Támogatás a kapcsolatokhoz",
+        "Önreflexiós eszközök",
+        "Közösség",
+        "Előrehaladás követése",
+        "A jövőbeli frissítések is benne vannak"
+      ],
+      "marketingConsentLabel": "Küldjetek nekem hasznos e-maileket és különleges ajánlatokat",
+      "marketingFooter": "Opcionális. Bármikor leiratkozhatsz."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Nincs bejelentkezve",
+    "you": "Te",
+    "sections": {
+      "subscription": "ELŐFIZETÉS",
+      "account": "FIÓK",
+      "communityProfile": "KÖZÖSSÉGI PROFIL",
+      "notifications": "ÉRTESÍTÉSEK",
+      "appearance": "MEGJELENÉS",
+      "privacySafety": "ADATVÉDELEM ÉS BIZTONSÁG",
+      "legalHelp": "JOGI ÉS SEGÍTSÉG",
+      "accountControl": "FIÓKKEZELÉS"
+    },
+    "header": {
+      "eyebrow": "Fiók",
+      "title": "Profil és beállítások",
+      "signedInAs": "Bejelentkezve mint"
+    },
+    "membership": {
+      "expoLocalDescription": "Tekintsd meg a havi és éves tagsági csomagokat.",
+      "startTitle": "Indítsd el a tagságodat",
+      "membershipTitle": "Tagság",
+      "manageTitle": "Tagság kezelése",
+      "trialDescription": "A 3 napos próbaidőszakod aktív. A tagságodat bármikor kezelheted.",
+      "activeDescription": "Tekintsd meg a csomagokat, a megújítás részleteit és a tagsági hozzáférést.",
+      "plansDescription": "Tekintsd meg a havi és éves tagsági csomagokat.",
+      "restoreTitle": "Vásárlások visszaállítása",
+      "restoringTitle": "Vásárlások visszaállítása...",
+      "restoreDescription": "Állítsd vissza az aktív App Store vagy Google Play-előfizetést.",
+      "restoreActive": "Az előfizetés visszaállítva. A tagság aktív.",
+      "restoreInactive": "Nem található aktív tagság.",
+      "restoreLoadingTitle": "Vásárlás visszaállítása",
+      "restoreLoadingMessage": "A tagsági lehetőségek betöltése folyamatban van. Kérjük, próbáld újra egy pillanat múlva."
+    },
+    "account": {
+      "email": "E-mail",
+      "changePassword": "Jelszó módosítása",
+      "changePasswordDescription": "Biztonságos jelszó-visszaállító e-mailt küldünk.",
+      "emailRequiredTitle": "E-mail szükséges",
+      "emailRequiredMessage": "Jelentkezz be e-mail-címmel a jelszó visszaállításához.",
+      "resetSent": "Jelszó-visszaállító e-mail elküldve ide: {{email}}.",
+      "resetFailedTitle": "A visszaállítás sikertelen",
+      "resetFailedMessage": "Nem sikerült elküldenünk a jelszó-visszaállító e-mailt.",
+      "sendResetTitle": "Elküldjük a jelszó-visszaállító e-mailt?",
+      "sendResetMessage": "A visszaállítási útmutatót erre a címre küldjük: {{email}}.",
+      "send": "Küldés"
+    },
+    "community": {
+      "setup": "Közösségi profil beállítása",
+      "description": "A közösségben a felhasználóneved vagy a megjelenített neved látszik, az e-mail-címed soha.",
+      "username": "Felhasználónév",
+      "usernamePlaceholder": "felhasználónév",
+      "usernameHelp": "3–20 karakter. Csak betűk, számok és aláhúzásjelek.",
+      "displayName": "Megjelenített név (nem kötelező)",
+      "displayNamePlaceholder": "Ahogy mások szólíthatnak",
+      "avatarColor": "Avatar színe",
+      "saving": "Mentés...",
+      "saved": "Mentve",
+      "save": "Közösségi profil mentése",
+      "create": "Közösségi profil létrehozása",
+      "saveError": "Nem sikerült menteni a közösségi profilt.",
+      "errors": {
+        "tooShort": "A felhasználónév legalább 3 karakter hosszú legyen.",
+        "tooLong": "A felhasználónév legfeljebb 20 karakter hosszú lehet.",
+        "invalidCharacters": "Csak betűk, számok és aláhúzásjelek használhatók. Szóköz nem lehet benne.",
+        "taken": "Ez a felhasználónév már foglalt. Próbálj másikat."
+      }
+    },
+    "notifications": {
+      "settings": "Értesítési beállítások",
+      "summary": "{{frequency}} gyakoriság · {{quietHours}}",
+      "quietOn": "Csendes időszak bekapcsolva",
+      "quietOff": "Csendes időszak kikapcsolva",
+      "frequencies": {
+        "minimal": "Minimális",
+        "balanced": "Kiegyensúlyozott",
+        "supportive": "Támogató"
+      },
+      "dailyReminder": "Napi check-in emlékeztető",
+      "dailyReminderDescription": "Gyengéd emlékeztető, hogy megmaradjon a szokás."
+    },
+    "appearance": {
+      "language": "Nyelv",
+      "theme": "Téma beállítása",
+      "themeDescription": "Válassz világos vagy sötét felületet.",
+      "light": "Világos",
+      "dark": "Sötét",
+      "replayTutorial": "Az alkalmazás bemutatójának újrajátszása",
+      "replayTutorialDescription": "Nézd át a Today, Companion, Tools, Insights, Community és Profile beállításait.",
+      "tutorialReady": "Az alkalmazás bemutatója készen áll az újrajátszásra.",
+      "tutorialFailedTitle": "A bemutatót nem sikerült újrajátszani"
+    },
+    "privacy": {
+      "shareContext": "Kontextus megosztása az AI Companionnel",
+      "shareContextDescription": "Engedélyezd, hogy az AI a mentett mintáidra hivatkozzon.",
+      "medicalDisclaimer": "Orvosi felelősségkorlátozás / krízisforrások",
+      "medicalDisclaimerDescription": "Olvass biztonsági útmutatást, és találd meg a sürgős támogatási lehetőségeket.",
+      "crisisSettings": "Krízistámogatási beállítások",
+      "crisisSettingsDescription": "Sürgősségi kontaktok és krízistámogatási beállítások."
+    },
+    "legal": {
+      "privacyPolicy": "Adatvédelmi szabályzat",
+      "privacyPolicyDescription": "Hogyan védjük és használjuk az adataidat.",
+      "terms": "Felhasználási feltételek",
+      "termsDescription": "Előfizetési, fiók- és alkalmazáshasználati feltételek.",
+      "support": "Kapcsolatfelvétel az ügyfélszolgálattal",
+      "supportDescription": "Kérj segítséget, jelents problémát, vagy küldj visszajelzést.",
+      "rate": "Értékeld a BPD Companiont",
+      "rateDescription": "Ha az app hasznos volt, írj egy őszinte értékelést."
+    },
+    "accountControl": {
+      "delete": "Fiók törlése",
+      "deleteDescription": "Kérd a fiók és a személyes adatok törlését.",
+      "logout": "Kijelentkezés",
+      "logoutDescription": "Jelentkezz ki erről az eszközről.",
+      "logoutFailedTitle": "A kijelentkezés nem sikerült",
+      "logoutConfirmWeb": "Kijelentkezel a BPD Companionből?",
+      "logoutTitle": "Kijelentkezel?",
+      "logoutMessage": "Bármikor újra bejelentkezhetsz.",
+      "tryAgain": "Kérjük, próbáld újra."
+    },
+    "notificationPreferences": {
+      "title": "Értesítési beállítások",
+      "subtitle": "Válaszd ki, milyen emlékeztetők esnek jól neked. Ezek támogatásra szolgálnak, nem nyomásgyakorlásra.",
+      "sections": {
+        "frequency": "EMLÉKEZTETŐK GYAKORISÁGA",
+        "daily": "NAPI EMLÉKEZTETŐK",
+        "weekly": "HETI EMLÉKEZTETŐK",
+        "contextual": "HELYZETHEZ IGAZODÓ TÁMOGATÁS",
+        "membership": "ELŐFIZETÉS",
+        "smart": "OKOS VISZELKEDÉSI ÉRTESÍTÉSEK",
+        "quiet": "CSENDES ÓRÁK"
+      },
+      "frequencyHints": {
+        "minimal": "Csak az alapvető emlékeztetők, például a napi bejelentkezés és a heti visszatekintés.",
+        "balanced": "Alap emlékeztetők, valamint finom, helyzethez igazodó támogatás.",
+        "supportive": "Minden elérhető emlékeztető, beleértve a streak és az újbóli bevonást segítő ösztönzéseket is."
+      },
+      "labels": {
+        "reminderTime": "Emlékeztető időpontja",
+        "morningTime": "Reggeli időpont",
+        "eveningTime": "Esti időpont",
+        "preferredDay": "Preferált nap",
+        "preferredTime": "Előnyben részesített időpont",
+        "start": "Indulás",
+        "end": "Befejezés",
+        "to": "-ig"
+      },
+      "weekdaysShort": [
+        "V",
+        "H",
+        "K",
+        "Sze",
+        "Cs",
+        "Pé",
+        "Szo"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Napi bejelentkezés",
+          "Gyengéd emlékeztető, hogy figyelj magadra"
+        ],
+        "morningRitual": [
+          "Reggeli rituálé",
+          "Kezdd a napot érzelmi tudatossággal"
+        ],
+        "streakSupport": [
+          "Folytonosság-támogatás",
+          "Bátorítás, hogy tartsd meg a bejelentkezési ritmusodat"
+        ],
+        "weeklyReflection": [
+          "Heti összegzés",
+          "Amikor elkészül a heti reflexió összefoglalód"
+        ],
+        "therapistReport": [
+          "Terapeuta-jelentés",
+          "Amikor új terápiás jelentés készül"
+        ],
+        "weekendReminders": [
+          "Hétvégi emlékeztetők",
+          "Kapj emlékeztetőket hétvégén is"
+        ],
+        "relationshipSupport": [
+          "Kapcsolati támogatás",
+          "Gyengéd szünetre emlékeztetők kapcsolati kiváltók esetén"
+        ],
+        "regulationFollowUps": [
+          "Szabályozási utókövetés",
+          "Bejelentkezés magas stresszű epizódok után"
+        ],
+        "calmFollowups": [
+          "Nyugalom utáni utókövetések",
+          "Gyengéd bejelentkezés, miután az intenzív pillanatok lecsillapodtak"
+        ],
+        "gentleNudges": [
+          "Gyengéd emlékeztetők",
+          "Támogató esti emlékeztetők"
+        ],
+        "reengagement": [
+          "Visszacsatlakozás",
+          "Támogató emlékeztető, ha egy ideje nem jártál itt"
+        ],
+        "membershipInsights": [
+          "Tagsági betekintés",
+          "Mélyebb érzelmi mintázatokról szóló értesítések"
+        ],
+        "featureReminders": [
+          "Funkcióemlékeztetők",
+          "Időnkénti emlékeztetők az általad felfedezett haladó funkciókról"
+        ],
+        "membershipReminders": [
+          "Tagsági emlékeztetők",
+          "Tiszteletben tartó emlékeztetők a tagsági előnyökről"
+        ],
+        "behaviorCheckIns": [
+          "Gyengéd bejelentkezések",
+          "Támogató emlékeztető, ha egy ideje nem jártál itt"
+        ],
+        "distressSupport": [
+          "Stressztámogatás",
+          "Támogató emlékeztetők, amikor az érzelmi mintázatok intenzívek"
+        ],
+        "reflectionPrompts": [
+          "Elmélkedési kérdések",
+          "Naplóírásra ösztönző kérdések intenzív üzenetváltások után"
+        ],
+        "progressCelebrations": [
+          "Haladás megünneplése",
+          "Ünnepeld meg a sorozatodat, a felismeréseidet és az érzelmi fejlődésedet"
+        ],
+        "quietHours": [
+          "Csendes időszak bekapcsolása",
+          "Ebben az időablakban nincs értesítés"
+        ]
+      },
+      "membershipNote": "A tagsági emlékeztetőket soha nem küldjük magas stressz vagy krízis idején.",
+      "smartNote": "Ezek az értesítések alkalmazkodnak a viselkedésedhez és érzelmi mintázataidhoz. Mindig tiszteletben tartják az aktuális érzelmi állapotodat.",
+      "safetyNote": "Soha nem küldünk bűntudatkeltő emlékeztetőket, nyomásgyakorló üzeneteket vagy tagsági felhívásokat magas distressz idején. Az érzelmi biztonságod az első."
+    },
+    "crisisSettings": {
+      "title": "Krízistámogatás",
+      "save": "Mentés",
+      "intro": "Ezek a beállítások segítenek az alkalmazásnak támogatni téged magas distressz idején. Minden privát marad az eszközödön.",
+      "emergencyContact": "Sürgősségi kontakt",
+      "phoneOrName": "Telefonszám vagy név",
+      "phonePlaceholder": "pl. 555-123-4567 vagy Anya",
+      "crisisLine": "Krízisvonal",
+      "preferredLine": "Előnyben részesített krízisvonal-szám",
+      "linePlaceholder": "pl. helyi krízisvonal",
+      "lineHelper": "A Biztonsági mód szükség esetén automatikusan regionális erőforrásokat is megjeleníthet, amikor elérhetők.",
+      "threshold": "Biztonsági mód küszöbértéke",
+      "thresholdDescription": "Amikor a distresszintenzitásod eléri ezt a szintet, az alkalmazás javasolni fogja a Biztonsági mód aktiválását.",
+      "reminder": "Biztonsági mód emlékeztető",
+      "reminderDescription": "Gyengéd emlékeztető megjelenítése, amikor magas a distressz",
+      "note": "Biztonsági háló kialakítása az önszeretet egyik formája. Megérdemled a támogatást a legnehezebb pillanataidban is."
+    },
+    "dataDeletion": {
+      "title": "Adatok törlése",
+      "warningTitle": "Az adatok törlése végleges",
+      "warningDescription": "A kiválasztott adatok véglegesen törlődnek erről az eszközről. Ez nem vonható vissza.",
+      "selectData": "Válaszd ki a törlendő adatokat",
+      "selectAll": "Összes kijelölése",
+      "deselectAll": "Összes kijelölés megszüntetése",
+      "deleted": "Törölve",
+      "deleteButton": "{{count}} kategória törlése",
+      "deleteButton_plural": "{{count}} kategória törlése",
+      "confirmAllTitle": "Törlöd az összes adatot?",
+      "confirmSomeTitle": "Törlöd a kiválasztott adatokat?",
+      "confirmAllMessage": "Ezzel az összes adatod véglegesen törlődik erről az eszközről. Ez a művelet nem vonható vissza.",
+      "confirmSomeMessage": "Ezzel {{count}} adat kategória véglegesen törlődik. Ez a művelet nem vonható vissza.",
+      "confirmSomeMessage_plural": "Ezzel {{count}} adat kategória véglegesen törlődik. Ez a művelet nem vonható vissza.",
+      "deletePermanently": "Végleges törlés",
+      "errorTitle": "Hiba",
+      "errorMessage": "Valami hiba történt az adataid törlése közben. Kérjük, próbáld újra.",
+      "needHelp": "Segítségre van szükséged?",
+      "helpText": "Ha szeretnéd teljesen törölni a fiókodat, beleértve az esetleges szerveroldali adatokat is, kérjük, vedd fel velünk a kapcsolatot itt:",
+      "email": "E-mail",
+      "processing": "A fióktörlési kérelmeket 30 napon belül feldolgozzuk. A folyamat befejezésekor megerősítő e-mailt kapsz.",
+      "categories": {
+        "journal": [
+          "Naplóbejegyzések",
+          "Minden naplóbejegyzés, vezetett napló és reflexiók"
+        ],
+        "messages": [
+          "Üzenetvázlatok és előzmények",
+          "Minden üzenetvázlat, átírás, eredmény és kommunikációs minta"
+        ],
+        "companion": [
+          "BPD Companion adatai",
+          "Beszélgetéstörténet, a BPD Companion memóriája és a tanult preferenciák"
+        ],
+        "emotions": [
+          "Érzelmi adatok",
+          "Bejelentkezések, érzelmi profilok, hangulattörténet és felismerések"
+        ],
+        "profile": [
+          "Profil és beállítások",
+          "A profilbeállításaid, bevezetési adatok és az összes alkalmazásbeállításaid"
+        ]
+      }
+    },
+    "support": {
+      "title": "Támogatás és visszajelzés",
+      "quickLinks": "GYORS LINKEK",
+      "emailSupport": "E-mailes támogatás",
+      "privacyDescription": "Hogyan védjük az adataidat",
+      "termsDescription": "Használati feltételek és kikötések",
+      "deleteDescription": "Személyes adataid törlése",
+      "sendFeedback": "VISSZAJELZÉS KÜLDÉSE",
+      "feedbackType": "Milyen típusú visszajelzésről van szó?",
+      "experience": "Hogyan értékelnéd az élményedet?",
+      "message": "Az üzeneted",
+      "messagePlaceholder": "Írd meg, mi foglalkoztat...",
+      "submit": "Visszajelzés küldése",
+      "missingTitle": "Hiányzó információ",
+      "missingMessage": "Kérjük, válassz egy visszajelzési típust, és írd meg az üzenetedet.",
+      "errorTitle": "Hiba",
+      "errorMessage": "Nem sikerült menteni a visszajelzésedet. Kérjük, próbáld újra.",
+      "thanks": "Köszönjük",
+      "thanksDescription": "A visszajelzésed segít nekünk, hogy a {{brand}} mindenki számára jobb legyen. Minden üzenetet elolvasunk.",
+      "sendMore": "További visszajelzés küldése",
+      "done": "Kész",
+      "faqTitle": "GYAKRAN ISMÉTELT KÉRDÉSEK",
+      "types": {
+        "bug": "Hibajelentés",
+        "feature": "Ötlet a funkcióhoz",
+        "general": "Általános visszajelzés",
+        "appreciation": "Elismerés"
+      },
+      "faq": [
+        [
+          "Biztonságban vannak az adataim?",
+          "Igen. Alapértelmezés szerint minden adat helyben, az eszközödön tárolódik. A részletekért lásd az Adatvédelmi szabályzatunkat."
+        ],
+        [
+          "Hogyan mondhatom le az előfizetésemet?",
+          "Az előfizetéseidet az eszközöd beállításaiban kezelheted (App Store vagy Google Play)."
+        ],
+        [
+          "Törölhetem az adataimat?",
+          "Igen. Lépj a Profil > Saját adatok törlése menüpontra, hogy töröld az egyes kategóriákat vagy az összes adatot."
+        ],
+        [
+          "Valódi terapeuta az AI?",
+          "Nem. Az AI-társ egy önsegítő eszköz, nem helyettesíti a professzionális mentális egészségügyi ellátást."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Mentális egészségre vonatkozó nyilatkozat",
+      "heroTitle": "Fontos információk",
+      "heroDescription": "Kérjük, figyelmesen olvasd el ezt a {{brand}} használata előtt",
+      "primaryWarning": "A {{brand}} egy önsegítő társalkalmazás. Nem helyettesíti a professzionális mentális egészségügyi ellátást, a terápiát, a diagnózist vagy a gyógyszeres kezelést.",
+      "whatItIs": "Mire való ez az alkalmazás",
+      "whatItIsNot": "Mire nem való ez az alkalmazás",
+      "aiTitle": "Mesterséges intelligencia által generált tartalom",
+      "aiIntro": "Az AI-társ, az üzenetelemzés és az insight funkciók mesterséges intelligenciát használnak válaszok létrehozásához. Ezek a válaszok:",
+      "aiFooter": "Klinikai döntésekhez mindig kérd ki képzett mentális egészségügyi szakemberek véleményét.",
+      "crisisTitle": "Krízisforrások",
+      "crisisDescription": "Ha te vagy valaki, akit ismersz, közvetlen veszélyben van vagy mentális egészségügyi krízist él át, kérjük, fordulj az alábbi források egyikéhez:",
+      "immediateDanger": "Ha közvetlen veszélyben vagy, hívd most a helyi segélyhívó számot.",
+      "footer": "Fontos számunkra a jólléted. Ha nehéz időszakon mész keresztül, kérjük, fordulj mentálhigiénés szakemberhez. Megérdemled a valódi, képzett támogatást.",
+      "isItems": [
+        "Eszköz az érzelmi tudatosság és az önreflexió fejlesztéséhez",
+        "Társ a kommunikációs készségek gyakorlásához",
+        "Naplózási és hangulatkövetési felület",
+        "Kiegészítője a professzionális kezelésnek",
+        "Tér a DBT-alapú megküzdési készségek gyakorlására"
+      ],
+      "notItems": [
+        "Nem terapeuta vagy mentálhigiénés szakember",
+        "Nem diagnosztikai eszköz",
+        "Nem helyettesíti a gyógyszeres kezelés kezelését",
+        "Nem sürgősségi vagy krízisszolgáltatás",
+        "Nem jogosult klinikai tanácsadásra"
+      ],
+      "aiItems": [
+        "Nem klinikai tanács",
+        "Nem mindig pontos vagy a helyzetedhez megfelelő",
+        "Minták alapján generálódik, nem szakmai értékelés alapján",
+        "Az önreflexió támogatására szolgál, nem helyettesíti a szakértői útmutatást"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "A BPD Companion nem krízistámogatás. Ha árthatnál magadnak vagy valaki másnak, azonnal vedd fel a kapcsolatot a helyi segélyszolgálattal vagy krízisvonallal.",
+    "notTherapy": "Ez az app az önreflexiót és a készségek gyakorlását támogatja. Nem helyettesíti a terápiát, az orvosi ellátást vagy a sürgősségi támogatást.",
+    "banner": {
+      "compactCrisis": "Fontos vagy. A támogatás a nap 24 órájában, a hét minden napján elérhető.",
+      "compactElevated": "Nehéz időszakon mész keresztül. Az eszközök itt vannak neked.",
+      "crisisHeader": "Most nem vagy egyedül",
+      "supportHeader": "Itt van számodra támogatás",
+      "dismiss": "Rendben",
+      "immediateDanger": "Ha közvetlen veszélyben vagy, hívd most a helyi segélyhívó számot.",
+      "calmTool": "Nyugtass meg",
+      "crisisMode": "Krízis mód",
+      "trustedContactPrompt": "Van olyan valaki, akiben megbízol, akit most fel tudnál hívni?"
+    },
+    "mode": {
+      "title": "Nehéz pillanatban vagy",
+      "subtitle": "Ez elmúlik. Maradjunk most biztonságban.",
+      "breathe": "Lélegezz velem",
+      "breathingInstruction": "Belégzés... 2... 3... 4... Tartás... Kilégzés... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Fordulj most segítséghez",
+      "grounding": "Próbálj ki egy földelési gyakorlatot",
+      "guided": "Irányított szabályozás",
+      "reminder": "Minden nehéz pillanatot túléltél ez előtt.\nEzt is túl fogod élni."
+    },
+    "crisisMode": {
+      "title": "Krízis mód",
+      "subtitle": "Lépésről lépésre. Itt biztonságban vagy.",
+      "breathHint": "Belégzés 4-re... Tartás 4-re... Kilégzés 6-ra...",
+      "continueGrounding": "Tovább a földeléshez",
+      "groundingTitle": "5-4-3-2-1 földelés",
+      "groundingSubtitle": "Kapcsolódj újra a jelenhez az érzékszerveiden keresztül",
+      "done": "Kész",
+      "progress": "{{done}} a {{total}} feladatból kész",
+      "previous": "Előző",
+      "next": "Következő",
+      "calmTitle": "Nyugodt támogatás",
+      "calmSubtitle": "Rövid, egyszerű útmutatás - egy lépés egyszerre",
+      "anotherThought": "Még egy gyengéd gondolat",
+      "openCompanion": "AI-társ megnyitása",
+      "delayTitle": "Szünet küldés előtt",
+      "delaySubtitle": "Adj magadnak egy kis teret. Később is elküldheted.",
+      "setPause": "Állíts be {{minutes}} perces szünetet",
+      "pauseSet": "Az üzenetszünet {{minutes}} percre beállítva",
+      "pauseHint": "Használd ezt az időt légzésre, földelésre, vagy egyszerűen csak maradj csendben.",
+      "crisisLines": "Krízisvonalak",
+      "contactReminder": "Ha közvetlen veszélyben vagy, hívd most a helyi segélyhívó számot.\n\nMinden nehéz pillanatot túléltél ez előtt.\nEzt is túl fogod élni.",
+      "phases": {
+        "breathing": "Lélegezz",
+        "grounding": "Földeld magad",
+        "ai_calm": "Támogatás",
+        "message_delay": "Szünet",
+        "contact_safe": "Fordulj segítséghez"
+      },
+      "breathLabels": {
+        "inhale": "Belégzés...",
+        "hold": "Tartás...",
+        "exhale": "Kilégzés..."
+      },
+      "senses": {
+        "sight": "Látvány",
+        "touch": "Érintés",
+        "sound": "Hang",
+        "smell": "Szag",
+        "taste": "Íz"
+      },
+      "groundingPrompts": {
+        "g1": "Nevezz meg 5 dolgot, amit most látsz",
+        "g2": "Nevezz meg 4 dolgot, amit meg tudsz érinteni vagy érezni",
+        "g3": "Nevezz meg 3 dolgot, amit hallasz",
+        "g4": "Nevezz meg 2 dolgot, amit érzel szagként",
+        "g5": "Nevezz meg 1 dolgot, amit meg tudsz ízlelni"
+      },
+      "calmResponses": [
+        "Most biztonságban vagy. Vegyük ezt egy pillanat egyszerre.",
+        "Ez az érzés intenzív, de elmúlik. Már korábban is túljutottál rajta.",
+        "Most nem kell döntened semmiről. Csak lélegezz.",
+        "Most semmire sem kell reagálnod. Ez a pillanat csak a tiéd.",
+        "Az érzéseid érvényesek. Lassítsunk le együtt.",
+        "Csak egy lélegzetvétel egyszerre. Most ennyi a dolgod.",
+        "Rendben van, ha túlterheltnek érzed magad. Már az is bátor tett, hogy itt vagy.",
+        "Most semmi sürgős nem igényel figyelmet. Csak légy itt."
+      ]
+    },
+    "regulation": {
+      "title": "Krízis szabályozás",
+      "subtitle": "Lépésről lépésre. Itt biztonságban vagy.",
+      "entryMessages": [
+        "Lehet, hogy most minden nagyon intenzívnek tűnik. Tegyük ezt egyszerűvé.",
+        "Nem kell most mindent megoldanod. Először csak egy apró lépés.",
+        "Lassítsunk le együtt. Itt biztonságban vagy."
+      ],
+      "startCalming": "Kezdd el a megnyugvást most",
+      "orChoose": "vagy válaszd ki, mire van szükséged",
+      "choosePace": "Válaszd meg a tempódat",
+      "durationQuestion": "Meddig szeretnél lélegezni?",
+      "beginBreathing": "Légzés indítása",
+      "breathHint": "Belégzés 4-re... Tartás 4-re... Kilégzés 6-ra...",
+      "continueGrounding": "Tovább a földeléshez",
+      "feelCalmer": "Most nyugodtabbnak érzem magam",
+      "groundTitle": "Földeld magad",
+      "groundSubtitle": "Kapcsolódj újra a jelenhez, egyszerre egy érzékszerven keresztül",
+      "done": "Kész",
+      "progress": "{{done}} / {{total}} kész",
+      "previous": "Előző",
+      "next": "Következő",
+      "nextStep": "Következő lépés",
+      "urgeTitle": "Vedd észre a késztetést",
+      "urgeSubtitle": "Melyik késztetés a legerősebb most?",
+      "intensity": "Mennyire intenzív ez?",
+      "breatheFirst": "Először lélegezz",
+      "groundMe": "Segíts lecsillapodni",
+      "delayAction": "Halaszd el a cselekvést",
+      "calmerNext": "Nézd meg a nyugodtabb következő lépéseket",
+      "helpNotTextTitle": "Segíts, hogy még ne írjak",
+      "helpNotTextSubtitle": "Elmenthetsz egy piszkozatot anélkül, hogy elküldenéd. Gyere vissza, amikor nyugodtabb vagy.",
+      "draftLabel": "Írd inkább ide (nem kötelező)",
+      "draftPlaceholder": "Mit szeretnél mondani? Írd ki ide biztonságosan...",
+      "saveDraft": "Piszkozat mentése biztonságosan",
+      "draftSaved": "A piszkozat mentve. Később visszatérhetsz hozzá.",
+      "pauseTitle": "Állíts be szünetet küldés előtt",
+      "pauseSubtitle": "Gyere vissza az időzítő után - a késztetés gyakran alábbhagy",
+      "breatheWaiting": "Lélegezz várakozás közben",
+      "otherOptions": "Nézd meg a többi lehetőséget",
+      "calmNextTitle": "Lelassultál. Ez valódi erőt igényel.",
+      "calmNextSubtitle": "Válassz egy nyugodtabb következő lépést, vagy zárd be ezt, amikor készen állsz.",
+      "feelBetter": "Most már jobban vagyok",
+      "entryChoices": {
+        "ec1": "Lélegezz velem",
+        "ec2": "Segíts lecsillapodni",
+        "ec3": "Segíts, hogy még ne írjak",
+        "ec4": "Erős késztetést érzek"
+      },
+      "urges": {
+        "ru1": "Írj nekik",
+        "ru2": "Hívd fel őket",
+        "ru3": "Magyarázz el mindent",
+        "ru4": "Tűnj el",
+        "ru5": "Támadj vissza",
+        "ru6": "Kérj megnyugtatást",
+        "ru7": "Zárkózz be",
+        "ru8": "Túl sokat kérj bocsánatot"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Nevezz meg 5 dolgot, amit most látsz",
+          "LÁTOM"
+        ],
+        "gs2": [
+          "Nevezz meg 4 dolgot, amit fizikailag érzel",
+          "ÉRZEM"
+        ],
+        "gs3": [
+          "Nevezz meg 3 dolgot, amit hallasz",
+          "HALLOM"
+        ],
+        "gs4": [
+          "Tájékozódj a szobában - nézz balra, aztán jobbra, lassan",
+          "TÁJÉKOZÓDJ"
+        ],
+        "gs5": [
+          "Érezd a lábad a padlón. Finoman nyomd lefelé.",
+          "HORGONY"
+        ]
+      },
+      "compassion": [
+        "Ennek a késztetésnek van értelme. Egy valós, belső szükségletből jön.",
+        "Érezheted ezt a késztetést anélkül, hogy engedelmeskednél neki. Elmúlik.",
+        "A késztetés elmúlhat anélkül, hogy engedelmeskednél neki.",
+        "A késztetések tetőznek, majd alábbhagynak. Neked csak várnod kell, nem cselekedni.",
+        "Az idegrendszered szól most. Meghallgathatod anélkül, hogy követnéd."
+      ],
+      "intensityLabels": {
+        "mild": "enyhe",
+        "moderate": "közepes",
+        "strong": "erős",
+        "very strong": "nagyon erős",
+        "overwhelming": "elsöprő"
+      },
+      "delayEncouragement": {
+        "2": "Két perc mindent megváltoztathat. Csak lélegezz.",
+        "5": "Öt percnyi tér ajándék önmagadnak.",
+        "10": "Tíz perc elég ahhoz, hogy a legtöbb késztetés enyhüljön."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Írj naplóba",
+          "Fogalmazd szavakba biztonságosan a gondolataidat"
+        ],
+        "cna2": [
+          "Beszélj az AI Társsal",
+          "Dolgozd fel nyugodt támogatással"
+        ],
+        "cna3": [
+          "Válaszok kipróbálása",
+          "Próbálj ki különböző kommunikációs lehetőségeket"
+        ],
+        "cna4": [
+          "Biztonságos átírás használata",
+          "Fogalmazz meg egy nyugodtabb üzenetet"
+        ],
+        "cna5": [
+          "Csinálj még egy földelő kört",
+          "Tartsd fenn a nyugalmat"
+        ],
+        "cna6": [
+          "Gyere vissza 10 perc múlva",
+          "Adj magadnak teret"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Már az első naptól minden fel van oldva: Társ, bejelentkezések, eszközök, Közösség, betekintések és haladáskövetés.",
+    "whatHelpsWith": "Miben segít a tagság",
+    "fullAccessIncludes": "A teljes hozzáférés tartalmazza",
+    "alsoIncluded": "Szintén tartalmazza",
+    "tryAgain": "Próbáld újra",
+    "restore": "Vásárlás visszaállítása",
+    "restoring": "Visszaállítás folyamatban...",
+    "processing": "Feldolgozás...",
+    "manageTitle": "Tagság kezelése",
+    "manageFallback": "Nyisd meg az App Store vagy a Google Play előfizetési beállításait a tagságod kezeléséhez.",
+    "loadingTitle": "Tagsági opciók betöltése",
+    "unavailableTitle": "A tagsági opciók nem érhetők el",
+    "loadingBody": "A tagsági opciók töltődnek. Kérjük, próbáld újra egy pillanat múlva. Egy meglévő előfizetést továbbra is visszaállíthatsz.",
+    "unavailableBody": "Kérjük, próbáld újra. Egy meglévő előfizetést továbbra is visszaállíthatsz.",
+    "loadingAlertTitle": "A tagsági opciók töltődnek",
+    "loadingAlertBody": "Kérjük, próbáld újra egy pillanat múlva.",
+    "closeRequiresTrial": "Indítsd el az ingyenes próbaidőszakot, hogy belépj a BPD Companionba.",
+    "restoreActive": "Az előfizetés visszaállítva. A tagsági hozzáférés aktív.",
+    "restoreNone": "Ehhez a store-fiókhoz nem találtunk aktív tagságot.",
+    "restoreFailed": "A visszaállítás nem sikerült. Kérjük, próbáld újra.",
+    "currentPlan": "Jelenlegi csomag",
+    "bestValue": "Legjobb ár-érték",
+    "scheduled": "Ütemezett",
+    "trialEligible": "{{trialLength}} próbaidőszak jogosult új előfizetőknek · Bármikor lemondható",
+    "cancelAnytime": "Bármikor lemondható",
+    "trialClarifier": "Lemondhatod bármikor, mielőtt a {{trialLength}} próbaidőszak lejár. A próbaidőszak végéig nem számítunk fel díjat.",
+    "settingsClarifier": "Bármikor lemondható az App Store vagy a Google Play előfizetési beállításaiban.",
+    "disclaimer": "A fizetés az Apple ID-dra vagy a Google Play-fiókodra kerül terhelésre a vásárlás megerősítésekor. Az előfizetés automatikusan megújul, hacsak nem mondod le a jelenlegi időszak vége előtt. Az előfizetésedet a store-fiókod beállításaiban kezelheted és mondhatod le. Ez egy társalkalmazás, nem helyettesíti a terápiát vagy az orvosi tanácsadást.",
+    "plans": {
+      "monthly": "Havi",
+      "yearly": "Éves"
+    },
+    "valueItems": {
+      "patternsTitle": "Értsd meg az érzelmi mintázatokat",
+      "patternsDescription": "Kapcsold össze a kiváltó okokat, érzelmeket, félelmeket, késztetéseket, cselekvéseket és következményeket.",
+      "pauseTitle": "Állítsd meg az impulzív reakciókat",
+      "pauseDescription": "Használd a Társat és a Ne küldd el eszközt üzenetek, konfliktus vagy megbánás előtt.",
+      "skillsTitle": "Fejleszd a szabályozási készségeidet",
+      "skillsDescription": "Gyakorolj nyugtató eszközöket, DBT-stílusú készségeket és rövid, valós életből vett leckéket."
+    },
+    "features": {
+      "companionTitle": "Korlátlan AI Társ",
+      "companionDescription": "Beszéld át a nehéz pillanatokat személyre szabott háttérrel és memóriával.",
+      "checkinsTitle": "Napi bejelentkezések és érzelmi követés",
+      "checkinsDescription": "Kövesd az intenzitást, az érzelmeket, a kiváltó okokat, a késztetéseket, a kapcsolatokat és a jegyzeteket.",
+      "insightsTitle": "Személyre szabott betekintések és érzelmi térkép",
+      "insightsDescription": "Nézd meg a mentett betekintéseket, az ismétlődő mintázatokat, a kiváltó okokat és az időbeli fejlődést.",
+      "cbtDbtTitle": "Kognitív viselkedésterápiás Gondolatnapló és DBT-eszközök",
+      "cbtDbtDescription": "Gyakorold a gondolatok újrakeretezését, a distressztűrést, a STOP-ot és megküzdési készségeket.",
+      "calmTitle": "Nyugtasd meg magad",
+      "calmDescription": "Használj vezetett szabályozó eszközöket, amikor az érzelmek intenzívek.",
+      "pauseTitle": "Állj meg, mielőtt elküldöd",
+      "pauseDescription": "Nézd át a reaktív üzeneteket, mielőtt írnál, e-maileznél vagy válaszolnál.",
+      "relationshipsTitle": "Kapcsolati támogatás és a kiváltó okok megértése",
+      "relationshipsDescription": "Értsd meg a konfliktust, az elhagyástól való félelmet, az elutasítást, a szégyent és a helyreállítást.",
+      "communityTitle": "Közösségi és önreflexiós eszközök",
+      "communityDescription": "Érezd magad kevésbé egyedül, miközben a krízis- és az orvosi támogatás határai világosak maradnak."
+    },
+    "includes": [
+      "Nincsenek napi korlátok",
+      "Korlátlan AI Companion",
+      "Korlátlan bejelentkezések és érzelmi követés",
+      "Korlátlan eszközök az önreflexióhoz, a KVT-hez, a DBT-hez, a megnyugváshoz és a kommunikációhoz",
+      "Személyre szabott betekintések, mentett mintázatok és érzelmi térkép",
+      "Közösség és krízishelyzetben is biztonságos támogató nyelvezet"
+    ],
+    "status": {
+      "yourMembership": "A tagságod",
+      "startTrialHero": "Indítsd el a {{trialLength}} próbaidőszakot.",
+      "startMembershipHero": "Indítsd el a tagságodat.",
+      "managePlan": "Terved kezelése",
+      "choosePlan": "Válaszd ki a csomagodat",
+      "checkingTitle": "A tagsági állapot ellenőrzése",
+      "checkingBody": "Betöltjük a jelenlegi tagságodat, mielőtt megmutatnánk a csomagváltozásokat.",
+      "membershipActive": "A tagság aktív",
+      "membershipExpired": "A tagság lejárt",
+      "billingIssue": "Számlázási probléma",
+      "renewalDate": "a megújítás dátuma",
+      "startTrialTitle": "Indítsd el a {{trialLength}} próbaidőszakot",
+      "startMembershipTitle": "Indítsd el a tagságodat",
+      "fullAccess": "Teljes hozzáférésed van minden funkcióhoz, beleértve a Companional, a bejelentkezéseket, az eszközöket, az elemzéseket és a Közösséget.",
+      "expired": "A korábbi tagságod ekkor járt le: {{date}}. Indítsd újra a tagságot, hogy az első naptól teljes hozzáférésed legyen.",
+      "trial": "Jelenlegi csomag: {{plan}}. A próbaidőszak ekkor vált fizetőssé: {{date}}. A boltban futó próbaidőszak alatt minden fel van oldva.",
+      "trialDays": "Jelenlegi csomag: {{plan}}. A próbaidőszak még {{count}} napig tart. A boltban futó próbaidőszak alatt minden fel van oldva.",
+      "trialOneDay": "Jelenlegi csomag: {{plan}}. A próbaidőszak 1 nap múlva ér véget. A boltban futó próbaidőszak alatt minden fel van oldva.",
+      "renews": "Jelenlegi csomag: {{plan}}. Megújítás dátuma: {{date}}. Teljes hozzáférésed van minden funkcióhoz, beleértve a Companional, a bejelentkezéseket, az eszközöket, az elemzéseket és a Közösséget.",
+      "activeNoDate": "Jelenlegi csomag: {{plan}}. Teljes hozzáférésed van minden funkcióhoz, beleértve a Companional, a bejelentkezéseket, az eszközöket, az elemzéseket és a Közösséget.",
+      "cancelled": "Jelenlegi csomag: {{plan}}. A hozzáférés ekkor ér véget: {{date}}. Bármikor kezelheted a számlázást, vagy választhatsz másik csomagot.",
+      "cancelledNoDate": "Jelenlegi csomag: {{plan}}. A hozzáférés a jelenlegi, kifizetett időszak végéig aktív marad.",
+      "billing": "Jelenlegi csomag: {{plan}}. Számlázási problémát észleltünk{{dateText}}. Az áruházi előfizetésed kezelése segít megőrizni az aktív hozzáférést.",
+      "pending": "Jelenlegi csomag: {{source}}. A jelenlegi csomag {{date}}-ig aktív marad. Ütemezett következő csomag: {{target}}. A {{target}} tagságod a jelenlegi {{source}} időszak lejárta után, {{date}}-n indul.",
+      "startTrialBody": "Indítsd el a {{trialLength}} próbaidőszakot a teljes hozzáféréshez az első naptól. Bármikor lemondhatod a próbaidőszak vége előtt.",
+      "startMembershipBody": "Indítsd el a tagságot a teljes hozzáféréshez az első naptól. Bármikor lemondhatod.",
+      "membershipActiveTitle": "{{plan}} tagság aktív",
+      "trialActiveTitle": "{{plan}} próbaidőszak aktív",
+      "membershipCancelledTitle": "{{plan}} tagság lemondva"
+    },
+    "actions": {
+      "continue": "Folytatás a BPD Companionnal",
+      "manage": "Meglévő előfizetés kezelése",
+      "scheduled": "{{plan}} váltás ütemezve",
+      "switch": "Váltás erre: {{plan}}",
+      "purchaseTrial": "{{trialLength}} próbaidőszak indítása",
+      "purchaseMembership": "Tagság indítása",
+      "loading": "Tagsági lehetőségek betöltése..."
+    },
+    "planChange": {
+      "androidDated": "Megmarad a {{source}} tagságod {{date}}-ig. A {{target}} tagságod ezután indul.",
+      "androidGeneric": "Megmarad a {{source}} tagságod a jelenlegi számlázási időszak végéig. A {{target}} tagságod ezután indul.",
+      "iosMonthlyToYearly": "Az éves tagságod akár azonnal is elkezdődhet. Az Apple a pontos díjat és az esetleges módosítást a megerősítés előtt megmutatja.",
+      "iosYearlyToMonthly": "A havi tagságod várhatóan a jelenlegi éves időszak lejárta után indul. Az Apple a pontos kezdési dátumot a megerősítés előtt megmutatja.",
+      "iosGeneric": "Az Apple a megerősítés előtt megmutatja, mikor indul az új csomag, valamint az esetleges számlázási korrekciót is."
+    },
+    "personalization": {
+      "relationship": "Úgy tűnik, mostanában erős a kapcsolati stressz. A tagság elérhetővé teszi a Társat, a Ne Küldd El és a kapcsolati támogatást.",
+      "intense": "Úgy tűnik, ez egy intenzív hét. A tagság elérhetővé teszi a megnyugtató eszközöket és a Companion támogatását, amikor szükséged van rájuk.",
+      "practice": "A tagság segít tovább gyakorolni: értsd meg a mintázatot, állítsd meg a reakciót, válaszd a következő lépést."
+    },
+    "anchors": {
+      "weekly_reflection": "Folytatás mélyebb heti önreflexiós betekintéssel",
+      "therapist_report": "Őrizd meg a terápiás jelentéseid teljes előzményeit",
+      "unlimited_ai": "Folytatás korlátlan AI Companion támogatással",
+      "relationship_analysis": "Folytatás kapcsolati mintázattámogatással",
+      "emotional_profile": "Fedezd fel az érzelmi mintázatok mélyebb elemzését",
+      "secure_rewrite": "Folytatás nyugodt, önbecsülést tiszteletben tartó átírásokkal",
+      "message_simulation": "Lásd a valószínű kimeneteleket, mielőtt elküldöd",
+      "message_health_scoring": "Részletes üzenet-egészség elemzést kapsz",
+      "communication_insights": "Fedezd fel a kommunikációs mintáidat",
+      "unlimited_rewrites": "Folytatás korlátlan üzenet-átírással",
+      "fallback": "Folytatás mélyebb támogató eszközökkel"
+    },
+    "trialReminder": {
+      "today": "Ma — Indítsd el a {{trialLength}} próbaidőszakot",
+      "reminder": "Mielőtt véget ér — emlékeztetni fogunk",
+      "day3": "A próbaidőszak után — a kiválasztott csomagod folytatódik, hacsak le nem mondod",
+      "reassurance": "Emlékeztetni fogunk, mielőtt véget ér a próbaidőszakod.",
+      "permissionNote": "Ha az értesítésekre a fizetés után engedélyt adsz, a BPD Companion egy emlékeztetőt küld körülbelül 24 órával a próbaidőszak vége előtt."
+    }
+  },
+  "today": {
+    "checkInToday": "Nézz be ma",
+    "complete": "A mai bejelentkezés kész",
+    "viewInsights": "Mai betekintések megtekintése",
+    "intensityQuestion": "Mennyire intenzívnek érzed ezt most?",
+    "intensityLow": "1 = nagyon jól kezelhető",
+    "intensityHigh": "10 = túlterhelő",
+    "custom": {
+      "trigger": "Írd le, mi váltotta ki",
+      "emotion": "Írd le, mit érzel",
+      "sensation": "Írd le, hol érzed",
+      "urge": "Írd le a késztetést",
+      "notes": "Amit csak szeretnél mondani..."
+    },
+    "actions": {
+      "back": "Vissza",
+      "done": "Kész",
+      "save": "Mentés",
+      "next": "Tovább",
+      "lastHint": "Koppints egy eszközre, hogy kipróbáld, vagy a Kész gombra a bezáráshoz",
+      "notesHint": "Ez el lesz mentve a naplódba",
+      "skipHint": "Kihagyhatod — válaszd azt, ami megfelelőnek tűnik",
+      "talkThrough": "Beszéld át",
+      "companionHigh": "Kérj nyugodtabb támogatást a Companiontól",
+      "companionProcess": "Dolgozd fel, amit érzel, a Companionnal"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Szorongó",
+        "e2": "Dühös",
+        "e3": "Szomorú",
+        "e4": "Üres",
+        "e5": "Szégyenlős",
+        "e6": "Magányos",
+        "e7": "Elutasítottnak érzed magad",
+        "e8": "Elhagyatottnak érzed magad",
+        "e9": "Féltékeny",
+        "e10": "Kábult",
+        "e11": "Túlterhelve",
+        "e12": "Nyugodt",
+        "e13": "Valami más"
+      },
+      "triggers": {
+        "t1": "Késve érkező válasz",
+        "t2": "Hangnemváltás",
+        "t3": "Az az érzés, hogy figyelmen kívül hagynak",
+        "t4": "Kritika",
+        "t5": "Konfliktus",
+        "t6": "Szégyen",
+        "t7": "Magány",
+        "t8": "Alvás",
+        "t9": "Munka/iskola",
+        "t10": "Család",
+        "t11": "Pénz",
+        "t12": "Valami más"
+      },
+      "body": {
+        "b1": "Mellkas",
+        "b2": "Gyomor",
+        "b3": "Torok",
+        "b4": "Fej",
+        "b5": "Állkapocs",
+        "b6": "Vállak",
+        "b7": "Kezek",
+        "b8": "Az egész test / mindenütt",
+        "b9": "Nem tudom",
+        "b10": "Valahol máshol"
+      },
+      "urges": {
+        "u1": "Írj újra",
+        "u2": "Ismételten hív",
+        "u3": "Vitázz",
+        "u4": "Zárkózz be",
+        "u5": "Túl sokat kérsz bocsánatot",
+        "u6": "Nézd meg a közösségi médiát",
+        "u7": "Biztosítékot kérj",
+        "u8": "Költs pénzt",
+        "u9": "Igyál/használj szereket",
+        "u10": "Szakíts a kapcsolattal",
+        "u11": "Mondj valami bántót",
+        "u12": "Nem tudom",
+        "u13": "Valami más"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Szülő",
+        "friend": "Barát",
+        "ex": "Volt partner",
+        "coworker": "Munkatárs",
+        "other": "Egyéb"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Mi váltotta ki ezt?",
+      "triggersSubtitle": "Jelöld be az összes releváns opciót. Itt nincs ítélkezés.",
+      "relationshipsTitle": "Kit érintett ez?",
+      "relationshipsSubtitle": "Opcionális. Ez segít, hogy a kapcsolati információk pontosabbak maradjanak.",
+      "emotionsTitle": "Mit érzel?",
+      "emotionsSubtitle": "Nevezd meg, hogy könnyebb legyen kezelni. Válaszd ki, ami illik.",
+      "bodyTitle": "Hol érzed a testedben?",
+      "bodySubtitle": "A tested hordozza a bölcsességet. Figyeld meg, hol érzed.",
+      "urgesTitle": "Milyen késztetések jelennek meg?",
+      "urgesSubtitle": "Rendben van, ha késztetéseid vannak. Ha megnevezed őket, az erőt ad.",
+      "intensityTitle": "Mennyire intenzív ez most?",
+      "intensitySubtitle": "1 = nagyon kezelhető · 10 = elsöprő",
+      "notesTitle": "Van még valami?",
+      "notesSubtitle": "Opcionális. Írj le mindent, amit ki kell adnod magadból.",
+      "suggestionsTitle": "Itt vagyunk neked",
+      "suggestionsSubtitle": "Az alapján, amit megosztottál, ezek most segíthetnek."
+    },
+    "intensityLabels": {
+      "manageable": "Kezelhető",
+      "difficult": "Nehéz",
+      "veryIntense": "Nagyon intenzív",
+      "overwhelming": "Elsöprő"
+    },
+    "home": {
+      "today": "Ma",
+      "subtitle": "Egy őszinte jel is elég a kezdéshez.",
+      "quickCheckIn": "Gyors állapotfelmérés",
+      "checkInTitle": "Hogy érzed magad most?",
+      "completedTitle": "A mai állapotfelmérés kész ✓",
+      "notesHeader": "Gyors mai állapotfelmérés",
+      "whatFeelsClosest": "Mi áll a legközelebb?",
+      "whatInfluenced": "Mi befolyásolta ezt?",
+      "optionalChoose": "Opcionális. Válassz bármit, ami illik.",
+      "customInfluence": "Írd le, mi befolyásolta ezt",
+      "anyoneInvolved": "Volt ebben valaki érintett?",
+      "contextHint": "Opcionális. Ez lehet csak te, egy másik személy vagy egy helyzet.",
+      "customContext": "Írd le, ki vagy mi volt a helyzet",
+      "recommendedNextStep": "Javasolt következő lépés",
+      "medicationDue": "Gyógyszered esedékes",
+      "appointmentToday": "Ma időpontod van",
+      "upcomingAppointment": "Közelgő időpont",
+      "quietWin": "Csendes siker",
+      "greetings": {
+        "stillUp": "Még fenn vagy?",
+        "morning": "Jó reggelt",
+        "afternoon": "Jó napot",
+        "evening": "Jó estét",
+        "windingDown": "Lefekvéshez készülsz?"
+      },
+      "saved": {
+        "created": "A mai ellenőrzés elmentve.",
+        "updated": "A mai ellenőrzés frissítve."
+      },
+      "actions": {
+        "calmMeDown": "Nyugtass meg",
+        "companion": "Társ",
+        "dontSendIt": "Ne küldd el",
+        "taken": "Elvéve",
+        "talkToCompanion": "Beszélj a Társsal",
+        "viewInsights": "Nézd meg az elemzéseket",
+        "editCheckIn": "Ellenőrzés szerkesztése",
+        "saveCheckIn": "Ellenőrzés mentése",
+        "saveFirst": "Előbb mentsd el az ellenőrzést",
+        "gotIt": "Értem",
+        "continue": "Folytatás"
+      },
+      "spiral": {
+        "kicker": "Spirál felismerése",
+        "title": "Már láttunk ehhez hasonló mintákat.",
+        "body": "Ez hasonlít egy olyan mintára, amely korábban szorongáshoz vezetett. Ez nem biztos, de ha most lassítasz, az segíthet.",
+        "evidence": "Jelek: {{signals}}. Bizonyosság: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Érzelem",
+        "strength": "Erősség",
+        "intensity": "Intenzitás",
+        "influence": "Hatás",
+        "context": "Kontextus",
+        "time": "Idő"
+      },
+      "empty": {
+        "notAdded": "Nincs hozzáadva",
+        "noInfluence": "Nincs rögzített befolyásoló tényező",
+        "noContext": "Nincs rögzített kontextus"
+      },
+      "intensityLabels": {
+        "slight": "Enyhe",
+        "noticeable": "Észrevehető",
+        "strong": "Erős",
+        "veryStrong": "Nagyon erős",
+        "mild": "Enyhe",
+        "moderate": "Mérsékelt",
+        "intense": "Intenzív",
+        "veryIntense": "Nagyon intenzív"
+      },
+      "emotions": {
+        "calm": "Nyugodt",
+        "hopeful": "Reményteljes",
+        "proud": "Büszke",
+        "grateful": "Hálás",
+        "happy": "Boldog",
+        "connected": "Kapcsolódó",
+        "motivated": "Motivált",
+        "okay": "Rendben",
+        "anxious": "Szorongó",
+        "angry": "Dühös",
+        "sad": "Szomorú",
+        "empty": "Üres",
+        "ashamed": "Szégyelli magát",
+        "rejected": "Elutasítva",
+        "abandoned": "Elhagyatott",
+        "overwhelmed": "Elárasztott",
+        "numb": "Tompa",
+        "lonely": "Magányos",
+        "triggered": "Kiváltott",
+        "other": "Egyéb/saját"
+      },
+      "triggers": {
+        "abandonment_fear": "Elhagyatástól való félelem",
+        "relationship_conflict": "Párkapcsolati konfliktus",
+        "delayed_reply": "Késve érkezett válasz",
+        "feeling_ignored": "Az érzés, hogy figyelmen kívül hagynak",
+        "criticism": "Kritika",
+        "loneliness": "Magány",
+        "shame": "Szégyen",
+        "work": "Munka/iskola",
+        "family": "Család",
+        "money": "Pénz",
+        "sleep": "Alvás",
+        "good_sleep": "Jó alvás",
+        "exercise": "Testmozgás",
+        "supportive_conversation": "Támogató beszélgetés",
+        "felt_connected": "Kapcsolódás érzése",
+        "completed_something": "Valaminek az elvégzése",
+        "time_outside": "Idő a szabadban",
+        "therapy_session": "Terápia/ülés",
+        "medication_routine": "Gyógyszerszedési rutin",
+        "self_care": "Öngondoskodás",
+        "work_progress": "Munkahelyi előrehaladás",
+        "proud_moment": "Valami, amire büszke vagyok",
+        "other": "Egyéb/saját"
+      },
+      "contexts": {
+        "none": "Senki / csak én",
+        "partner": "Partner",
+        "friend": "Barát",
+        "family": "Család",
+        "work_school": "Munka/iskola",
+        "community": "Közösség",
+        "other": "Egyéb/saját"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Szülő",
+        "friend": "Barát",
+        "ex": "Volt partner",
+        "coworker": "Munkatárs",
+        "other": "Egyéb"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Kezdd azzal, hogy megnyugtatod a tested",
+          "body": "Amikor az érzelmeid nagyon intenzívek, a BPD Companion egy földelő eszközt javasol az átgondolás előtt.",
+          "cta": "A Nyugodj meg eszköz megnyitása"
+        },
+        "pause": {
+          "title": "Állj meg, mielőtt reagálsz",
+          "body": "Ellenőrizd az üzenetet vagy a választ, mielőtt elküldöd.",
+          "cta": "Nyisd meg a Ne küldd el eszközt"
+        },
+        "reflect": {
+          "title": "Nevezd meg, mi van a felszín alatt",
+          "body": "Néhány szó segíthet a bizonytalan érzést olyasmivé alakítani, amivel foglalkozni tudsz.",
+          "cta": "Adj hozzá egy reflexiót"
+        },
+        "positive": {
+          "title": "Vedd észre, mi segített",
+          "savedBody": "Az ellenőrzésed elmentve. A pozitív és egyenletes pillanatok segítenek felismerni, mi támogat téged.",
+          "unsavedBody": "Mentsd el, mi befolyásolta ezt, hogy a jövőbeli felismeréseid észrevegyék, mi segített."
+        },
+        "default": {
+          "savedTitle": "A felismerésed épül",
+          "unsavedTitle": "Tartsd egyszerűen",
+          "savedBody": "Az ellenőrzésed elmentve. A kis bejegyzések azok, amelyek idővel kirajzolják a mintázatokat.",
+          "unsavedBody": "Mentsd el ezt a bejelentkezést. A kis, őszinte bejegyzések teszik hasznosabbá az appot idővel."
+        }
+      },
+      "smallInsight": {
+        "title": "Kis felismerés",
+        "moreCheckins": "Tölts ki több bejelentkezést az első érzelmi mintázatod feloldásához.",
+        "average": "A legutóbbi bejelentkezéseid átlagos intenzitása {{average}}/10. Folytasd a bejelentkezést, hogy ez a mintázat világosabb legyen."
+      },
+      "tutorial": {
+        "title": "Hogyan segít a BPD Companion",
+        "steps": [
+          "Ma: ments el egy gyors érzelmi ellenőrzést",
+          "Companion: beszéld át, mi történt",
+          "Eszközök: nyugodj meg, állj meg, vagy gondold át, mielőtt reagálsz",
+          "Felismerések: figyeld, ahogy a mintázatok világosabbá válnak",
+          "Közösség: kapcsolódj sorstársi támogatáshoz",
+          "Profil: tagság és beállítások kezelése"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Mire van most szükséged?",
+    "homeSubtitle": "Válaszd ki, melyik helyzetben vagy. A BPD Companion elvezet egy hasznos lépéshez.",
+    "suggested": "Javasolt",
+    "moreSupport": "További támogatás",
+    "secondary": {
+      "medications": {
+        "title": "Gyógyszerek",
+        "description": "Kövesd a gyógyszerbeosztásokat, adagokat, jegyzeteket és a mai bevett adagokat."
+      },
+      "appointments": {
+        "title": "Időpontok",
+        "description": "Tartsd rendben a terápia-, pszichiátriai, orvosi és csoportos időpontokat."
+      },
+      "community": {
+        "title": "Közösség",
+        "description": "Olvass és oszd meg másokkal, akik értik. Sorstársi támogatás, nem krízistámogatás és nem orvosi tanácsadás."
+      },
+      "skillLibrary": "Készségtár",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Akadémia",
+          "description": "Apró, 2-5 perces leckék valós helyzetekhez."
+        },
+        "relationshipSimulator": {
+          "title": "Kapcsolati szimulátor",
+          "description": "Gyakorold a nehéz beszélgetéseket biztonságosan"
+        },
+        "rewriteMessage": {
+          "title": "Üzenet átírása",
+          "description": "Gyakorold a nyugodt, világos kommunikációt"
+        },
+        "spotDistortion": {
+          "title": "Vedd észre a torzítást",
+          "description": "Ismerd fel a gondolatolvasást, katasztrofizálást és más torzításokat."
+        },
+        "emotionalDetective": {
+          "title": "Érzelmi nyomozó",
+          "description": "Gyakorold a kiváltó ok → következmény láncok felismerését."
+        },
+        "dbt": {
+          "title": "DBT készségek akadémiája",
+          "description": "Valós gyakorlási helyzetek."
+        },
+        "grounding": {
+          "title": "Nyugodj meg",
+          "description": "2 perces megnyugvási folyamat"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT gondolati napló",
+          "description": "Kérdőjelezd meg a fájdalmas automatikus gondolatot"
+        }
+      }
+    },
+    "calmTitle": "Nyugodj meg most",
+    "calmDescription": "Intenzív érzelmekhez, pánikhoz vagy túlterheltséghez. Indítsd el a Nyugodj meg eszközt.",
+    "calmAction": "Nyugodj meg",
+    "pauseTitle": "Állj meg, mielőtt reagálsz",
+    "pauseDescription": "Üzenetküldéshez, vitához vagy impulzív késztetéshez. Hozz létre egy kis szünetet a cselekvés előtt.",
+    "pauseAction": "Először állj meg",
+    "triggerTitle": "Értsd meg a kiváltó okot",
+    "triggerDescription": "Térképezd fel, mi történt: kiváltó ok, érzelem, félelem és késztetés.",
+    "triggerAction": "Fejtsd fel a láncot",
+    "reflectTitle": "Gondolkodj el és tanulj",
+    "reflectDescription": "Miután valami történt, vond le a tanulságot, és nézd meg, mit próbálj ki legközelebb.",
+    "reflectAction": "Találd meg a tanulságot",
+    "structured": {
+      "progress": "{{current}} / {{total}}",
+      "purposeLabel": "Ez az eszköz erre ad választ",
+      "completionThoughtTitle": "A gondolati napló elmentve.",
+      "completionReflectionTitle": "A reflexió elmentve.",
+      "completionBody": "Hozzáadva az érzelmi térképedhez, hogy a Companion és a Felismerések később használhassák.",
+      "savedSummary": "Elmentett összefoglaló",
+      "viewRecords": "Megtekintés a Felismerésekben / Bejegyzésekben",
+      "talkToCompanion": "Beszélj erről a Companionnal",
+      "backToTools": "Vissza az Eszközökhöz",
+      "startAgain": "Gondolkodj át valami mást",
+      "pastRecords": "Korábbi bejegyzések",
+      "thoughtRecord": "Gondolati napló",
+      "intensity": "intenzitás",
+      "askCompanion": "Kérd meg a Companoint, hogy segítsen ennél a lépésnél.",
+      "saved": "Elmentve",
+      "saveReflection": "Reflexió mentése",
+      "next": "Tovább",
+      "notRecorded": "Nincs rögzítve",
+      "notSure": "Még nem tudom."
+    },
+    "reflect": {
+      "eyebrow": "Elmélkedés és tanulás",
+      "title": "Tanulság levonása",
+      "subtitle": "Ez arra való, hogy valami megtörtént esemény után használd. Vedd észre, mi segített, mi nehezítette meg, és mit szeretnél legközelebb kipróbálni.",
+      "purpose": "Mit tanulhatok ebből?",
+      "steps": {
+        "event": {
+          "label": "Esemény",
+          "question": "Mi történt?",
+          "placeholder": "Röviden írd le a helyzetet..."
+        },
+        "lesson": {
+          "label": "Tanulság",
+          "question": "Mit tanultál?",
+          "placeholder": "Példa: Szünetet kell tartanom, mielőtt megnyugtatást kérek..."
+        },
+        "different": {
+          "label": "Legközelebb",
+          "question": "Mit csinálnál másképp legközelebb?",
+          "placeholder": "Példa: Várj 20 percet, használd a Ne küldd el eszközt, kérdezz rá közvetlenül..."
+        },
+        "helped": {
+          "label": "Segített",
+          "question": "Mi segített?",
+          "placeholder": "Példa: Légzés, elsétálás, beszélgetés a Kísérővel..."
+        },
+        "worse": {
+          "label": "Nehezebb",
+          "question": "Mi nehezítette meg?",
+          "placeholder": "Példa: Többször ellenőriztem a telefonomat, gyorsan küldtem üzeneteket..."
+        },
+        "emotion": {
+          "label": "Érzelem",
+          "question": "Melyik érzelem volt a legfontosabb ebben az átgondolásban?",
+          "placeholder": "Példa: Szorongás, szégyen, harag, szomorúság..."
+        },
+        "intensity": {
+          "label": "Intenzitás",
+          "question": "Mennyire volt intenzív a csúcsponton?",
+          "placeholder": "Válassz 1–10 között"
+        }
+      },
+      "summary": {
+        "whatHappened": "Mi történt: {{value}}",
+        "learned": "Amit megtanultam: {{value}}",
+        "different": "Legközelebb ezt szeretném kipróbálni: {{value}}",
+        "helped": "Mi segített: {{value}}",
+        "worse": "Mi nehezítette meg: {{value}}"
+      },
+      "companionPrompt": "Segíts ezt az átgondolást egy gyakorlati tanulsággá alakítani.\nMi történt: {{whatHappened}}\nAmit megtanultam: {{learned}}\nMit csinálnék másképp: {{different}}\nMi segített: {{helped}}\nMi nehezítette meg: {{worse}}\nKérlek, legyen rövid, és segíts kiválasztani egy következő kísérletet."
+    },
+    "trigger": {
+      "eyebrow": "A kiváltó ok megértése",
+      "title": "Fedezd fel az érzelmi láncot",
+      "subtitle": "Lassítsd le a pillanatot: kiváltó ok → jelentés → félelem → késztetés. Ez arra való, hogy megértsd, mi történt érzelmileg.",
+      "purpose": "Mit érintett meg bennem ez a pillanat?",
+      "steps": {
+        "whatHappened": {
+          "label": "Kiváltó ok",
+          "question": "Mi történt?",
+          "placeholder": "Példa: Egy szóval válaszoltak, miután egész nap vártam..."
+        },
+        "meaning": {
+          "label": "Jelentés",
+          "question": "Mit jelentett ez neked abban a pillanatban?",
+          "placeholder": "Példa: Olyan érzés volt, mintha valami rosszat tettem volna, vagy ők távolodnának..."
+        },
+        "fear": {
+          "label": "Félelem",
+          "question": "Mitől féltél?",
+          "placeholder": "Példa: Hogy elhagynak, elutasítanak, vagy abbahagyják a törődést..."
+        },
+        "emotion": {
+          "label": "Érzelem",
+          "question": "Milyen érzelem jelent meg?",
+          "placeholder": "Példa: Szorongás, harag, szégyen, szomorúság, üresség..."
+        },
+        "intensity": {
+          "label": "Intenzitás",
+          "question": "Mennyire volt intenzív az érzés?",
+          "placeholder": "Válassz 1–10 között"
+        },
+        "urge": {
+          "label": "Késztetés",
+          "question": "Milyen késztetés jelent meg?",
+          "placeholder": "Példa: Írjak újra, húzódjak vissza, veszekedjek, kérjek bocsánatot, nézzem meg a közösségi médiát..."
+        },
+        "action": {
+          "label": "Cselekvés",
+          "question": "Mit tettél?",
+          "placeholder": "Példa: Küldtem még egy üzenetet, csendben maradtam, eltereltem a figyelmemet..."
+        },
+        "outcome": {
+          "label": "Következmény",
+          "question": "Mi történt ezután?",
+          "placeholder": "Példa: Egy percre megkönnyebbültem, aztán még szorongóbb lettem..."
+        }
+      },
+      "summary": {
+        "trigger": "Kiváltó ok: {{value}}",
+        "meaning": "Jelentés: {{value}}",
+        "fear": "Félelem: {{value}}",
+        "emotion": "Érzelem: {{value}}",
+        "urge": "Késztetés: {{value}}",
+        "action": "Cselekvés: {{value}}",
+        "outcome": "Következmény: {{value}}",
+        "possiblePattern": "Lehetséges minta: {{value}}",
+        "patternWithFear": "{{trigger}} megérintette a(z) {{fear}} érzést.",
+        "patternFallback": "Továbbra is kövesd ezt, hogy tisztábban lásd a mintát.",
+        "suggestedNextStep": "Javasolt következő lépés: válassz egy megnyugtató vagy késleltető lépést, mielőtt tovább reagálnál."
+      },
+      "companionPrompt": "Segíts megérteni ezt a kiváltó okot az érzelmi idővonal segítségével.\nMi történt: {{whatHappened}}\nMit jelentett nekem: {{meaning}}\nFélelem: {{fear}}\nÉrzelem: {{emotion}}\nKésztetés: {{urge}}\nCselekvés: {{action}}\nKövetkezmény: {{outcome}}\nKérlek, foglald össze a lehetséges félelmet, a lehetséges mintát és egy következő lépést."
+    },
+    "calm": {
+      "headerTitle": "Nyugtasd meg magad",
+      "headerSubtitle": "Válassz egy rövid újrakezdést",
+      "kicker": "1, 2 vagy 5 perces újrakezdés",
+      "title": "Nyugtasd meg magad",
+      "body": "Lelassítjuk a légzésedet, lehorgonyozzuk az érzékeidet, és megnevezzük, mi hajthatja a sürgetettséget.",
+      "supportItems": [
+        "Irányított légzés",
+        "Irányított földelés",
+        "Nyugtasd meg magad folyamata"
+      ],
+      "chooseLength": "Válaszd ki az időtartamot",
+      "durationDescriptions": {
+        "60": "Gyors újrakezdés",
+        "120": "Ajánlott",
+        "300": "Mélyebb nyugalom"
+      },
+      "durationAccessibility": "Válaszd a(z) {{label}} Nyugtasd meg magad munkamenetet, {{description}}",
+      "intensityBefore": "Mennyire intenzív most?",
+      "intensityAfter": "Milyen most az intenzitása?",
+      "start": "A Nyugtasd meg magad indítása",
+      "steps": {
+        "breathe": "1/4. lépés · légzés",
+        "anchor": "2/4. lépés · földelés",
+        "pattern": "3/4. lépés · személyre szabás",
+        "after": "4/4. lépés · utána"
+      },
+      "breath": {
+        "inhale": "Belégzés",
+        "hold": "Visszatartás",
+        "exhale": "Kilégzés"
+      },
+      "cycle": "{{current}}. kör a(z) {{total}} közül. {{cue}}",
+      "exhaleCue": "Engedd, hogy a kilégzés lassú és teljes legyen.",
+      "followCue": "Kövesd az utasítást, és maradj gyengéd.",
+      "skipBreathing": "Légzés kihagyása",
+      "anchorTitle": "Térj vissza a jelenhez",
+      "anchors": [
+        "Nyomd a talpad a padlóba, és figyeld meg, mi tart meg téged.",
+        "Keress egy egyenes vonalat, egy lágy színt és egy olyan tárgyat, amely nem mozog.",
+        "Tegyél az egyik kezed valahová stabilra. Emlékeztesd a testedet, hogy ez a pillanat van itt, nem minden pillanat."
+      ],
+      "didThis": "Ezt megtettem",
+      "patternTitle": "Nevezd meg a hullámot anélkül, hogy engedelmeskednél neki",
+      "support": {
+        "relationship": "A kapcsolati stressz miatt a sürgetettség veszélyesnek tűnhet. Jelenleg az egyetlen feladatod, hogy lelassítsd a testedet.",
+        "abandonment": "Az elhagyástól való félelem azonnalinak és meggyőzőnek tűnhet. Nem kell ebben a percben megoldanod a kapcsolatot.",
+        "shame": "A szégyen miatt az egész éned tűnhet a problémának. Most elválasztjuk az érzést attól, aki vagy.",
+        "conflict": "A konfliktus miatt az idegrendszered készenléti állapotban maradhat az ütésre. Hagyd, hogy a tested megnyugodjon, mielőtt eldöntöd, mit tegyél.",
+        "default": "Ez egy hullám. Lehet intenzív anélkül, hogy tartós lenne. A következő két percben együtt haladunk át rajta."
+      },
+      "basedOnEntries": "A bejegyzéseid alapján",
+      "patternBoth": "A(z) {{emotion}} gyakran megjelenik a(z) {{trigger}} körül.",
+      "patternTrigger": "A(z) {{trigger}} megjelent a közelmúltbeli check-injeidben.",
+      "patternEmotion": "A(z) {{emotion}} megjelent a közelmúltbeli check-injeidben.",
+      "patternFallback": "Ezt egyre inkább személyre szabom, ahogy bejelentkezel és reflektálsz.",
+      "statement": "„Erősen érzem ezt, és mégis tudok várni, mielőtt cselekszem.”",
+      "checkIntensity": "Ellenőrizd az intenzitásomat",
+      "afterBody": "Nem kell tökéletesen nyugodtnak lenned. Egyetlen foknyi változás is számít.",
+      "finish": "Befejezés",
+      "completeShift_one": "{{count}} ponttal lejjebb kerültél.",
+      "completeShift_other": "{{count}} ponttal csökkentél.",
+      "completeNoShift": "A pillanatnál maradtál.",
+      "completeBody": "Ez a gyakorlás: lassítsd le a tested, nevezd meg a hullámot, és a következő lépést nyugodtabb helyről válaszd meg.",
+      "talkTitle": "Beszéld át",
+      "talkBody": "Engedd, hogy a Companion segítsen eldönteni, mi legyen a következő lépés.",
+      "pauseTitle": "Ne küldd el még",
+      "pauseBody": "Ellenőrizd az üzenetet, mielőtt reagálsz.",
+      "okay": "Most jól vagyok",
+      "intensityLabels": {
+        "calmer": "Kicsit nyugodtabb",
+        "activated": "Még mindig aktivált állapotban",
+        "intense": "Nagyon intenzív",
+        "overwhelming": "Elárasztó"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Ne küldd el",
+      "title": "Állj meg, mielőtt elküldöd",
+      "subtitle": "Illeszd be az üzenetet. Segítünk tisztázni, milyen eredményt szeretnél, és nyugodtabb helyről válaszolni.",
+      "inputTitle": "Illeszd be ide az üzenetet",
+      "placeholder": "Illeszd be ide az üzenetet...",
+      "recipientQuestion": "Kinek szól?",
+      "outcomeQuestion": "Valójában milyen eredményt szeretnél?",
+      "outcomeHint": "Először válaszd ki az eredményt, hogy az átírás érzelmileg szabályozott és hatékony legyen.",
+      "instructionQuestion": "Módosítsd az átírást (opcionális)",
+      "analyze": "Elemezd küldés előtt",
+      "noBlock": "Ez soha nem akadályoz meg abban, hogy elküldd. Ad egy szünetet, mintázatellenőrzést és egy nyugodtabb lehetőséget.",
+      "reactiveTitle": "Ez reaktív lehet",
+      "groundedTitle": "Ez többnyire földeltnek tűnik",
+      "scoreBody": "Valószínű érzelmi állapot: {{state}} · Impulzivitási kockázat: {{risk}}",
+      "sections": {
+        "hearing": "Amit észlelek",
+        "intensity": "Érzelmi intenzitás",
+        "risk": "Miért ez a kockázati szint",
+        "consequences": "Lehetséges következmények",
+        "pattern": "Mintázatellenőrzés",
+        "noticing": "Amit észlelek",
+        "rewrites": "Nyugodtabb változatok",
+        "waiting": "Várakozási javaslat"
+      },
+      "estimatedIntensity": "Becsült érték: {{intensity}}/10. Valószínű érzelmi állapot: {{state}}.",
+      "copied": "Másolva",
+      "copy": "Változat másolása",
+      "saved": "Mentve",
+      "saveDraft": "Mentett piszkozat",
+      "saveExplanation": "A mentett piszkozat megőrzi az eredeti szöveget és a kiválasztott átírást el nem küldöttként, hogy később meg tudd nézni az üzenettörténetben.",
+      "discuss": "Beszélj a Companionnal",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Szülő",
+        "friend": "Barát",
+        "ex": "Volt partner",
+        "coworker": "Munkatárs",
+        "other": "Egyéb"
+      },
+      "outcomes": {
+        "express_hurt": "Fájdalom kifejezése",
+        "set_boundary": "Határ kijelölése",
+        "start_conversation": "Beszélgetés kezdése",
+        "get_response": "Válasz kérése",
+        "end_relationship": "A kapcsolat lezárása",
+        "vent_only": "Csak kiírás"
+      },
+      "instructions": {
+        "more_direct": "Közvetlenebb",
+        "less_direct": "Kevésbé közvetlen",
+        "more_compassionate": "Empatikusabb",
+        "more_assertive": "Határozottabb",
+        "shorter": "Rövidebb",
+        "longer": "Hosszabb"
+      },
+      "risk": {
+        "low": "Alacsony",
+        "medium": "Közepes",
+        "high": "Magas",
+        "very_high": "Nagyon magas"
+      },
+      "signals": {
+        "threatening language": "fenyegető nyelvezet",
+        "personal attack": "személyes támadás",
+        "hostility": "ellenséges hangnem",
+        "repeated accusations": "ismételt vádaskodás",
+        "urgency or pressure": "sürgetés vagy nyomásgyakorlás",
+        "contempt or cutoff language": "megvető vagy lezáró nyelvezet",
+        "high activation in tone": "magas aktiváltság a hangnemben",
+        "emotional venting": "érzelmi kiírás"
+      },
+      "waiting": {
+        "5 min": "5 perc",
+        "20 min": "20 perc",
+        "1 hour": "1 óra",
+        "Tomorrow": "Holnap"
+      },
+      "companionPrompt": "Használtam a Ne küldd el eszközt, és szeretném ezt átbeszélni, mielőtt válaszolok.\n\nEredeti üzenet: {{message}}\n\nÉrzelmi intenzitás: {{intensity}}/10\nValószínű érzelmi állapot: {{state}}\nImpulzivitási kockázat: {{risk}}\nMiért: {{reason}}\nKinek szól: {{recipient}}\nKívánt eredmény: {{outcome}}\nMintázatellenőrzés: {{patterns}}\n\nÁtírási lehetőségek: {{rewrites}}\nVárakozási javaslat: {{waiting}}\n\nKérlek, segíts megérteni, mire van valójában szükségem, és hogy várjak-e, mielőtt bármit elküldök."
+    }
+  }
+}

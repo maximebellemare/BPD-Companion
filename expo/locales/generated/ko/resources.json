@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "비공개 계정",
+      "heroText": "감정 패턴을 이해하고, 충동적인 반응을 멈추며, 조절 기술을 연습하세요.",
+      "featurePatternsTitle": "내 패턴을 이해하기",
+      "featurePatternsBody": "감정, 유발 요인, 두려움, 충동, 결과를 기록하세요",
+      "featurePauseTitle": "반응하기 전에 멈추기",
+      "featurePauseBody": "힘든 순간에 Companion, 보내지 않기, 그리고 진정 도구를 사용하세요",
+      "createAccount": "계정 만들기",
+      "haveAccount": "이미 계정이 있어요"
+    },
+    "signIn": {
+      "title": "다시 오신 것을 환영합니다",
+      "subtitle": "Companion, 도구, 그리고 저장된 감정 지도를 계속 사용하세요.",
+      "missing": "이메일과 비밀번호를 입력해 주세요.",
+      "invalidEmail": "유효한 이메일을 입력해 주세요.",
+      "failed": "로그인에 실패했습니다",
+      "forgot": "비밀번호를 잊으셨나요?",
+      "submit": "로그인",
+      "switchPrefix": "처음이신가요?",
+      "switchAction": "계정 만들기"
+    },
+    "signUp": {
+      "title": "계정 만들기",
+      "subtitle": "패턴을 이해하고, 감정을 조절하고, 관계를 개선하고, 반응하기 전에 멈추는 데 도움이 되는 기술을 키우기 위해 비공개 공간을 시작하세요.",
+      "displayName": "이름",
+      "displayNamePlaceholder": "어떻게 불러드릴까요?",
+      "passwordPlaceholder": "최소 6자",
+      "termsPrefix": "계정을 만들면 다음 약관에 동의하는 것으로 간주됩니다",
+      "termsMiddle": "및",
+      "submit": "계정 만들기",
+      "switchPrefix": "이미 계정이 있으신가요?",
+      "switchAction": "로그인",
+      "validationName": "이름을 입력해 주세요.",
+      "validationEmail": "유효한 이메일을 입력해 주세요.",
+      "validationPassword": "비밀번호는 최소 6자여야 합니다.",
+      "errors": {
+        "duplicate": "이 이메일로 이미 계정이 있습니다. 대신 로그인해 보세요.",
+        "rateLimit": "가입 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+        "invalidEmail": "유효한 이메일 주소를 입력해 주세요.",
+        "weakPassword": "최소 6자의 더 강력한 비밀번호를 선택해 주세요.",
+        "network": "연결에 문제가 있습니다. 다시 시도해 주세요.",
+        "missingConfig": "계정 만들기를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+        "unknown": "가입이 완료되지 않았습니다. 다시 시도해 주세요."
+      }
+    },
+    "forgot": {
+      "title": "비밀번호 재설정",
+      "subtitle": "계정 이메일을 입력하시면 보안 재설정 링크를 보내드리겠습니다.",
+      "invalidEmail": "계정의 이메일 주소를 입력해 주세요.",
+      "success": "비밀번호 재설정 안내를 {{email}}로 보냈습니다.",
+      "alertTitle": "이메일을 확인하세요",
+      "failed": "재설정 안내를 보낼 수 없습니다.",
+      "submit": "재설정 링크 보내기",
+      "backToSignIn": "로그인 화면으로 돌아가기"
+    }
+  },
+  "common": {
+    "language": "언어",
+    "english": "영어",
+    "spanish": "스페인어",
+    "back": "뒤로",
+    "continue": "계속",
+    "save": "저장",
+    "saving": "저장 중",
+    "cancel": "취소",
+    "tryAgain": "다시 시도",
+    "loading": "불러오는 중...",
+    "email": "이메일",
+    "password": "비밀번호",
+    "name": "이름",
+    "privacyPolicy": "개인정보 처리방침",
+    "termsOfService": "서비스 약관",
+    "notTherapy": "BPD Companion은 교육용 지원 도구이며, 의료 조언, 위기 지원 또는 치료를 대체하는 수단이 아닙니다."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "무슨 일이 있었는지, 무엇을 느끼는지, 그리고 다음에 보통 어떤 일이 일어나는지 차분히 이해하는 공간입니다.",
+    "cardTitle": "지금 무슨 일이 있나요?",
+    "placeholderWithMic": "몇 마디 적거나 마이크를 사용하세요. 보내기 전에 수정할 수 있습니다.",
+    "placeholder": "몇 마디 적어 보세요. 보내기 전에 수정할 수 있습니다.",
+    "talkItThrough": "이야기해 보기",
+    "gps": "감정 GPS",
+    "learning": "당신에 대해 내가 배우고 있는 것",
+    "emptyMemory": "체크인하고 돌아볼수록 당신의 패턴을 배우게 됩니다.",
+    "pauseKicker": "보내기 전에 멈추기",
+    "pauseBody": "메시지를 먼저 붙여 넣으세요. Companion이 어조, 패턴, 그리고 더 차분한 버전을 확인하는 데 도움을 줍니다.",
+    "recent": "최근 대화",
+    "conversation": "대화",
+    "continueConversation": "이어서 계속하기",
+    "quickPrompts": "빠른 프롬프트",
+    "startVoice": "음성 입력 시작",
+    "stopVoice": "음성 입력 중지",
+    "promptOverwhelmed": "너무 벅차요",
+    "promptRejected": "거절당한 것 같아요",
+    "promptReact": "문자 보내거나 바로 반응하고 싶어요",
+    "promptCalm": "진정할 수 있게 도와주세요",
+    "promptMessages": {
+      "overwhelmed": "너무 벅차요. 무엇이 이 반응을 유발했는지, 그리고 제 몸이 무엇을 필요로 하는지 이해하도록 도와주세요.",
+      "rejected": "거절당한 것 같아요. 실제로 일어난 일과 제 생각이 의미한다고 말하는 것을 구분하도록 도와주세요.",
+      "react": "문자 보내거나 충동적으로 반응하고 싶어요. 무슨 일이 있었는지, 제가 무엇을 느끼는지, 그리고 보통 다음에 무엇을 하는지 이름 붙일 수 있게 도와주세요.",
+      "calm": "먼저 진정할 수 있게 도와주시고, 그다음 이 상황이 심해지기 직전에 무슨 일이 있었는지 이름 붙일 수 있게 도와주세요."
+    },
+    "memoryLabels": {
+      "commonTrigger": "흔한 유발 요인: {{value}}",
+      "recentEmotion": "최근 감정: {{value}}",
+      "recurringLoop": "반복되는 순환: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "최근에 {{emotion}}이(가) 떠올랐던 것을 기억합니다. 오늘도 그것과 연결된 느낌인가요, 아니면 다른 감정인가요?"
+    },
+    "greetingFallback": "안녕하세요. 무엇을 가장 먼저 이야기해 보면 좋을까요?",
+    "greetingWithName": "안녕하세요 {{name}}. {{question}}",
+    "aiLanguageInstruction": "언어 설정: 기본 응답 언어는 중립적인 라틴아메리카 스페인어로 합니다. 사용자의 텍스트는 그대로 유지하세요. 이전 대화 기록을 자동으로 번역하지 마세요. 내부 앱 문맥이 영어여도 사용자가 다른 언어를 명시적으로 요청하지 않는 한 스페인어로 계속하세요. 위기 및 안전 관련 동작은 그대로 유지하세요.",
+    "chat": {
+      "thinking": "Companion이 생각 중입니다...",
+      "saveInsight": "⭐ 인사이트 저장",
+      "savedInsight": "인사이트에 저장됨",
+      "saveInsightHint": "이 대화의 인사이트를 저장해 두면 나중에 인사이트에서 볼 수 있습니다.",
+      "feedback": "이 내용이 도움이 되었나요?",
+      "emptyTitle": "가장 급한 것부터 시작하기",
+      "emptySubtitle": "최근 체크인, 유발 요인, 목표를 바탕으로 속도를 늦추거나, 돌아보거나, 반응하기 전에 멈추는 데 도움을 드릴 수 있습니다.",
+      "orStartWith": "또는 다음으로 시작하기",
+      "newConversation": "새 대화",
+      "deleteConversation": "대화 삭제",
+      "chooseSupportStyle": "지원 스타일 선택",
+      "autoDetect": "자동 감지",
+      "memoryActive": "기억 기능 사용 중",
+      "safetyTitle": "즉각적인 도움이 필요할 수 있습니다",
+      "safetyText": "자해하거나 타인을 다치게 할 가능성이 있다면, 지금 지역 응급 서비스나 위기 상담전화에 연락하세요.",
+      "inputPlaceholder": "마음에 있는 것을 공유해 주세요...",
+      "privateHelper": "여기에 있는 모든 내용은 비공개이며 지지적입니다",
+      "voiceStart": "음성 입력 시작",
+      "voiceStop": "음성 입력 중지",
+      "quickActions": {
+        "Ground me": "마음을 진정시켜 주세요",
+        "Show coping tools": "대처 도구 보여주기",
+        "Journal this": "이 내용을 일기로 남기기",
+        "Help me rewrite a message": "메시지 다시 쓰기를 도와주세요",
+        "Don't Send It": "보내지 않기",
+        "Slow this down": "속도를 늦추기",
+        "Safety mode": "안전 모드",
+        "Reflection": "성찰",
+        "What pattern do you see?": "어떤 패턴이 보이나요?",
+        "Help me respond securely": "안전하게 답변하도록 도와줘"
+      },
+      "quickActionMessages": {
+        "Slow this down": "이걸 좀 천천히 하고 싶어요. 한 번에 아주 작은 단계로 해도 될까요?",
+        "Reflection": "지금 제가 느끼는 것을 돌아보고 싶어요. 이걸 함께 살펴보도록 도와줄 수 있나요?",
+        "What pattern do you see?": "당신이 저에 대해 알고 있는 것을 바탕으로, 여기서 어떤 패턴이 보이나요?",
+        "Help me respond securely": "안전한 마음에서 나온 답변을 만들도록 도와줘. 반응적으로 대응하지 않도록."
+      },
+      "contextLabels": {
+        "topic": "주제: {{value}}",
+        "sharing": "제가 나누고 있던 것: {{value}}",
+        "noted": "동반자 메모: {{value}}",
+        "prefill": "동반자 대화에서:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "무슨 일이 있었나요?",
+        "factsPrompt": "무슨 일이 있었는지 사실부터 시작하도록 도와줘.",
+        "emotionLabel": "감정 이름 붙이기",
+        "emotionPrompt": "지금 가장 강한 감정이 무엇인지 이름 붙이도록 도와줘.",
+        "urgeLabel": "내가 무엇을 하고 싶나요?",
+        "urgePrompt": "다음에 무엇을 하고 싶은지, 그 끌림을 이름 붙이도록 도와줘.",
+        "bodyFirstLabel": "먼저 몸을 진정시키기",
+        "bodyFirstPrompt": "말하거나 행동하기 전에 먼저 몸을 진정하도록 도와줘.",
+        "beforeAngerLabel": "먼저 무슨 일이 있었나요?",
+        "beforeAngerPrompt": "분노가 올라오기 바로 전에 무슨 일이 있었는지 알아내도록 도와줘.",
+        "waitLabel": "내가 무엇을 알아차렸나요?",
+        "waitPrompt": "감정이 더 강해지기 전에 제가 알아차린 구체적인 것을 이름 붙이도록 도와줘.",
+        "emptyTypeLabel": "어떤 종류의 공허함인가요?",
+        "emptyTypePrompt": "무감각함, 외로움, 단절감, 지루함, 절망감 중 어떤 느낌인가요?",
+        "whenStartedLabel": "언제 시작됐나요?",
+        "whenStartedPrompt": "이 감정이 언제 시작됐는지 알아내도록 도와줘.",
+        "rewriteLabel": "다시 쓰기 도와주기",
+        "rewritePrompt": "하고 싶은 말을 더 차분하고 분명하게 다시 쓰도록 도와줘.",
+        "patternLabel": "보통은 무슨 일이 일어나나요?",
+        "patternPrompt": "이것이 시작될 때 보통 무슨 일이 일어나는지 이름 붙이도록 도와줘."
+      },
+      "starterChips": [
+        [
+          "버림받았다고 느껴요",
+          "버림받았다고 느껴요. 천천히 하면서 이것이 제 안에서 무엇을 건드리는지 이해하도록 도와줘."
+        ],
+        [
+          "다시 그들에게 메시지를 보내고 싶어요",
+          "다시 그들에게 메시지를 보내고 싶어요. 무슨 일이 있었는지, 제가 무엇을 느끼는지, 그리고 보통 다음에 무엇을 하는지 이름 붙이도록 도와줘."
+        ],
+        [
+          "공허함을 느껴요",
+          "공허하고 단절된 느낌이 들어요. 함께 있어 주면서 무엇이 일어나고 있을 수 있는지 이름 붙이도록 도와줘."
+        ],
+        [
+          "후회할 말을 할지도 몰라요",
+          "화가 나 있고 후회할 말을 할지도 몰라요. 분노가 올라오기 바로 전에 무슨 일이 있었는지 알아내도록 도와줘."
+        ],
+        [
+          "이 촉발 요인을 이해하도록 도와줘",
+          "이 촉발 요인을 따라가 볼 수 있게 도와줘. 무슨 일이 있었는지, 그것이 저에게 무엇을 의미했는지, 어떤 두려움이 나타났는지, 그리고 다음에 어떤 충동이 왔는지."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "2026년 3월 14일",
+      "title": "개인정보 처리방침",
+      "heroTitle": "당신의 개인정보는 중요합니다",
+      "heroDescription": "{{brand}}는 정서적 안전과 데이터 프라이버시를 핵심으로 설계되었습니다. 의미 있는 경험을 제공하는 데 필요한 것만 수집합니다.",
+      "lastUpdatedLabel": "최종 업데이트: {{date}}",
+      "sections": [
+        {
+          "title": "수집하는 정보",
+          "body": [
+            "다음과 같이 사용자가 자발적으로 제공하는 정보를 수집합니다:",
+            "실명, 전화번호, 위치 정보, 또는 명시적으로 제공하지 않는 한 이 앱 밖의 어떤 데이터도 수집하지 않습니다."
+          ],
+          "bullets": [
+            "일기 항목 및 체크인 데이터",
+            "정서 상태 및 기분 정보",
+            "메시지 초안 및 의사소통 패턴",
+            "프로필 환경설정 및 설정",
+            "익명 사용 분석"
+          ]
+        },
+        {
+          "title": "데이터를 보호하는 방법",
+          "body": [
+            "모든 개인 데이터는 기본적으로 기기 내에 로컬로 저장됩니다. 클라우드 동기화를 사용하면 데이터는 전송 중과 저장 시 모두 암호화됩니다."
+          ],
+          "bullets": [
+            "동기화된 데이터에 대한 종단 간 암호화",
+            "제3자 광고나 데이터 판매 없음",
+            "앱 접근을 위한 선택적 생체 인증 잠금",
+            "기본적으로 익명으로 커뮤니티에 게시"
+          ]
+        },
+        {
+          "title": "AI 처리",
+          "body": [
+            "AI 기반 기능(동반자 채팅, 메시지 분석, 인사이트)을 사용할 때, 응답을 생성하기 위해 입력 내용이 AI 시스템에서 처리됩니다."
+          ],
+          "bullets": [
+            "AI 대화는 모델 학습에 사용되지 않습니다",
+            "처리는 암호화된 연결로 안전하게 이루어집니다",
+            "언제든지 AI 대화 기록을 삭제할 수 있습니다",
+            "프로필 설정에서 AI 기억을 지울 수 있습니다"
+          ]
+        },
+        {
+          "title": "데이터 삭제",
+          "body": [
+            "언제든지 자신의 데이터를 삭제할 권리가 있습니다. 다음이 가능합니다:",
+            "전체 데이터 삭제는 앱의 설정에서 요청하거나 지원팀에 연락해 요청할 수 있습니다. 삭제는 30일 이내에 처리됩니다."
+          ],
+          "bullets": [
+            "개별 항목 삭제(일기, 메시지 등)",
+            "AI 동반자 기억 지우기",
+            "전체 계정 및 데이터 삭제 요청",
+            "삭제 전에 데이터를 내보내기"
+          ]
+        },
+        {
+          "title": "문의하기",
+          "body": [
+            "이 개인정보 처리방침이나 데이터에 대해 궁금한 점이 있으면 다음으로 연락해 주세요:",
+            "개인정보 관련 문의에는 48시간 이내에 모두 답변드리기 위해 노력합니다."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "이메일",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "{{brand}}를 사용함으로써, 귀하는 본 정책에 따른 정보의 수집 및 사용에 동의하는 것입니다. 우리는 때때로 이 정책을 업데이트할 수 있으며, 중요한 변경 사항은 알려드립니다."
+    },
+    "terms": {
+      "lastUpdated": "2026년 3월 14일",
+      "title": "이용약관",
+      "heroDescription": "이 약관을 주의 깊게 읽어 주세요. {{brand}}를 사용하면 본 약관에 구속되는 데 동의하는 것입니다.",
+      "effectiveLabel": "시행일: {{date}}",
+      "sections": [
+        {
+          "title": "약관 동의",
+          "body": [
+            "{{brand}}(\"앱\")를 다운로드, 설치 또는 사용함으로써 귀하는 본 이용약관에 동의합니다. 이 약관에 동의하지 않으면 앱을 사용하지 마세요.",
+            "이 앱을 사용하려면 만 16세 이상이어야 합니다. 만 18세 미만인 경우, 보호자와 함께 이 약관을 검토해야 합니다."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "앱의 성격",
+          "warning": "{{brand}}는 자기 도움용 동반 도구입니다. 전문적인 정신건강 치료, 치료, 또는 의학적 조언을 대체하지 않습니다.",
+          "body": [
+            "이 앱은 정서적 자각, 일기 작성, 의사소통 지원, 자기 성찰을 위한 도구를 제공합니다. AI 기능이 생성한 콘텐츠는 정보 제공 및 성찰 목적으로만 사용됩니다.",
+            "위기 상황이거나 정신건강 응급상황을 겪고 있다면, 즉시 해당 지역의 응급 서비스나 자국의 위기 지원 전화로 연락하세요."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "사용자 계정 및 데이터",
+          "body": [
+            "계정의 비밀을 유지할 책임은 귀하에게 있습니다. 귀하가 앱에 입력하는 모든 데이터(일기 항목, 메시지, 체크인)는 귀하의 개인 데이터입니다."
+          ],
+          "bullets": [
+            "귀하는 자신의 콘텐츠에 대한 소유권을 유지합니다",
+            "우리는 개인정보 처리방침에 설명된 대로 데이터를 저장합니다",
+            "언제든지 데이터 삭제를 요청할 수 있습니다",
+            "우리는 귀하의 개인 데이터를 광고 목적으로 제3자와 공유하지 않습니다"
+          ]
+        },
+        {
+          "title": "구독 및 결제",
+          "label": "인앱 구매",
+          "body": [
+            "BPD Companion은 활성 멤버십이 필요합니다. 구독 요금은 App Store 또는 Google Play 계정을 통해 청구됩니다."
+          ],
+          "bullets": [
+            "구독은 현재 기간 종료 최소 24시간 전에 취소하지 않으면 자동 갱신됩니다.",
+            "기기 설정에서 구독을 관리할 수 있습니다",
+            "환불은 각 정책에 따라 Apple/Google이 처리합니다",
+            "위기 지원을 포함한 무료 기능은 항상 이용할 수 있습니다"
+          ]
+        },
+        {
+          "title": "허용되는 사용",
+          "body": [
+            "다음 행위를 하지 않기로 동의합니다:"
+          ],
+          "bullets": [
+            "앱을 사용해 타인에게 해를 끼치거나, 위협하거나, 괴롭히지 않기",
+            "커뮤니티 기능에 유해하거나, 학대적이거나, 불법적인 콘텐츠를 게시하지 않기",
+            "앱을 역공학하거나 악용하려고 시도하지 않기",
+            "AI 기능을 사용해 유해한 콘텐츠를 생성하지 않기",
+            "계정 정보를 다른 사람과 공유하지 않기"
+          ]
+        },
+        {
+          "title": "커뮤니티 가이드라인",
+          "body": [
+            "커뮤니티 기능은 상호 지원을 위해 설계되었습니다. 모든 커뮤니티 상호작용은 존중하고, 지지적이며, 건설적이어야 합니다.",
+            "이 가이드라인을 위반하는 콘텐츠를 삭제하거나 계정을 정지할 권리를 보유합니다."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "책임의 제한",
+          "label": "법적 고지",
+          "body": [
+            "앱은 어떠한 종류의 보증도 없이 \"있는 그대로\" 제공됩니다. 앱 콘텐츠, AI가 생성한 제안, 또는 커뮤니티 상호작용을 바탕으로 내린 어떤 결정에 대해서도 우리는 책임지지 않습니다.",
+            "법이 허용하는 최대 범위까지, 우리는 귀하의 앱 사용으로 인해 발생하는 간접적, 부수적, 또는 결과적 손해에 대해 책임지지 않습니다."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "약관 변경",
+          "body": [
+            "우리는 때때로 이 약관을 업데이트할 수 있습니다. 변경 후에도 앱을 계속 사용하면 업데이트된 약관에 동의한 것으로 간주됩니다. 중요한 변경 사항은 앱을 통해 알려드립니다."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "연락처",
+          "body": [
+            "이 약관에 대한 질문이 있으면:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "이메일",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "{{brand}}를 사용함으로써, 귀하는 본 이용약관을 읽고 이해했으며 이에 동의함을 인정합니다."
+    }
+  },
+  "navigation": {
+    "today": "오늘",
+    "companion": "동반자",
+    "insights": "인사이트",
+    "tools": "도구",
+    "profile": "프로필"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "지금 당신을 위한 잠시의 지원이 준비되어 있습니다.",
+    "daily_checkin": [
+      {
+        "title": "당신을 위한 잠시",
+        "body": "잠시 시간을 내어 자신을 살펴보세요."
+      },
+      {
+        "title": "오늘 기분이 어떠세요?",
+        "body": "간단히 살펴보면 오늘이 더 분명해질 수 있습니다."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "주간 성찰을 확인할 수 있습니다.",
+        "body": "이번 주를 자비와 호기심으로 돌아보세요."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "잠시 멈춤",
+        "body": "응답하기 전에 속도를 늦추는 것이 도움이 될 수 있습니다."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "지금 기분이 어떠세요?",
+        "body": "이전에 감정이 격해졌었어요. 필요할 때 더 차분한 공간이 여기 있습니다."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "개인 맞춤 설정을 저장하는 중",
+      "preparing": "멤버십 옵션을 준비하는 중입니다",
+      "secure": "답변이 안전하게 저장되고 있습니다.",
+      "errorTitle": "설정을 완료할 수 없습니다",
+      "errorBody": "연결을 확인하고 다시 시도해 주세요."
+    },
+    "welcome": {
+      "headline": "BPD Companion은 경계성 인격장애를 겪는 사람들을 위해 만들어졌습니다.",
+      "subtext": "2분도 안 되어 경험을 맞춤 설정해 드릴게요."
+    },
+    "steps": {
+      "personalize": "맞춤 설정",
+      "hardMoments": "힘든 순간",
+      "goals": "당신의 목표",
+      "focus": "맞춤 초점",
+      "howHelps": "앱이 어떻게 도움을 주는지",
+      "membership": "멤버십"
+    },
+    "questions": {
+      "reasonsTitle": "오늘 여기까지 오게 된 이유는 무엇인가요?",
+      "reasonsSubtitle": "맞는 것을 모두 선택하세요. 나중에 언제든 바꿀 수 있습니다.",
+      "reasonsOther": "여기까지 오게 된 이유를 알려 주세요",
+      "situationsTitle": "어떤 상황이 가장 힘든가요?",
+      "situationsSubtitle": "이 정보는 BPD Companion이 어떤 지원을 먼저 보여야 하는지 이해하는 데 도움이 됩니다.",
+      "situationsOther": "다른 상황 추가",
+      "successTitle": "3개월 후 어떤 모습이면 성공이라고 느낄까요?",
+      "successSubtitle": "의미 있다고 느껴질 변화를 선택하세요.",
+      "successOther": "자신만의 목표 추가",
+      "selectAtLeastOne": "하나 이상 선택해 주세요."
+    },
+    "options": {
+      "emotional_overwhelm": "감정적 압도감",
+      "fear_of_abandonment": "버림받을까 두려움",
+      "relationship_problems": "관계 문제",
+      "mood_swings": "기분 변화",
+      "anger": "분노",
+      "impulsive_behaviours": "충동적 행동",
+      "anxiety": "불안",
+      "depression": "우울",
+      "self_esteem": "자존감",
+      "recently_diagnosed": "최근 진단을 받았어요",
+      "understand_myself": "나 자신을 더 잘 이해하고 싶어요",
+      "arguments": "다툼",
+      "feeling_ignored": "무시당한다고 느낄 때",
+      "rejection": "거절",
+      "breakups": "이별",
+      "loneliness": "외로움",
+      "family": "가족",
+      "dating": "연애",
+      "work": "일",
+      "stress": "스트레스",
+      "better_emotional_control": "더 나은 감정 조절",
+      "healthier_relationships": "더 건강한 관계",
+      "less_anxiety": "불안 감소",
+      "fewer_emotional_crises": "감정적 위기 감소",
+      "better_communication": "더 나은 의사소통",
+      "feeling_calmer": "더 차분해지기",
+      "understanding_triggers": "내 유발 요인 이해하기",
+      "building_healthy_habits": "건강한 습관 만들기",
+      "other": "기타"
+    },
+    "focus": {
+      "intro": "답변을 바탕으로, 당신의 맞춤 초점은 다음과 같습니다:",
+      "relationship": "관계의 안정성",
+      "regulation": "감정 조절",
+      "pause": "반응하기 전에 멈추기",
+      "triggers": "유발 요인 이해하기",
+      "steadiness": "일상의 안정감",
+      "supportWith": "{{answer}}에 대한 지원",
+      "helps": "BPD Companion이 이 부분을 도와줄 수 있습니다.",
+      "primary": "주요 초점",
+      "secondary": "두 번째 초점",
+      "third": "세 번째 초점"
+    },
+    "helps": {
+      "headline": "BPD Companion이 {{items}}와 관련해 도움을 드릴 수 있습니다.",
+      "companion": "AI Companion은 어려운 순간이 위기로 커지기 전에 다룰 수 있도록 돕습니다.",
+      "checkins": "일일 체크인은 감정 패턴을 파악하는 데 도움이 됩니다.",
+      "tools": "가이드 도구는 반응하기 전에 잠시 멈추도록 도와줍니다.",
+      "insights": "인사이트는 유발 요인과 진행 상황을 이해하는 데 도움이 됩니다.",
+      "community": "커뮤니티는 사용자가 덜 혼자라고 느끼도록 돕습니다.",
+      "checkinsTitle": "일일 체크인",
+      "toolsTitle": "멈춤 도구",
+      "insightsTitle": "맞춤 인사이트"
+    },
+    "membership": {
+      "headline": "무료 체험을 시작하세요.",
+      "subheadline": "첫날부터 모든 기능을 이용할 수 있습니다.",
+      "transformTitle": "이런 느낌을 상상해 보세요:",
+      "includesTitle": "멤버십에는 다음이 포함됩니다:",
+      "trialNote": "체험이 끝나기 전에는 언제든지 취소할 수 있습니다. 체험이 끝나기 전까지는 요금이 청구되지 않습니다.",
+      "primary": "무료 체험 시작",
+      "marketingTitle": "BPD Companion 체험을 더 알차게 이용하세요",
+      "marketingDescription": "실용적인 BPD 도구, 새 기능 소식, 멤버 전용 혜택을 이메일로 받아보세요.",
+      "marketingSaveError": "이메일 수신 설정을 저장하지 못했습니다. 나중에 프로필에서 변경할 수 있습니다.",
+      "referralLabel": "추천 코드",
+      "referralDescription": "BPD Companion 크리에이터에게 받은 코드가 있나요? 여기에 입력하세요.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "그 크리에이터 코드는 활성 상태가 아닙니다. 코드를 확인하고 다시 시도해 주세요.",
+      "referralSelf": "크리에이터 코드는 크리에이터 본인의 계정에는 적용할 수 없습니다.",
+      "referralSaveError": "해당 크리에이터 코드를 적용하지 못했습니다. 코드 없이 계속 진행할 수 있습니다.",
+      "transformations": [
+        "다툴 때 바로 반응하지 않고 더 차분해지기",
+        "오늘 기분이 왜 바뀌었는지 이해할 수 있기",
+        "감정이 급격히 커지기 전에 유발 요인을 알아차리기",
+        "어려운 메시지를 보내기 전에 더 자신감 가지기",
+        "덜 외롭고 덜 판단받는 느낌",
+        "위기 순간뿐 아니라 매일도 지원받기"
+      ],
+      "benefits": [
+        "무제한 AI Companion",
+        "무제한 체크인",
+        "CBT 사고 기록",
+        "DBT 도구",
+        "진정하기 및 보내기 전에 멈추기",
+        "유발 요인 이해하기",
+        "감정 지도",
+        "관계 지원",
+        "성찰 도구",
+        "커뮤니티",
+        "진행 추적",
+        "향후 업데이트 포함"
+      ],
+      "marketingConsentLabel": "도움이 되는 이메일과 특별 혜택을 보내 주세요",
+      "marketingFooter": "선택 사항입니다. 언제든지 구독을 취소할 수 있습니다."
+    }
+  },
+  "profile": {
+    "notSignedIn": "로그인하지 않음",
+    "you": "나",
+    "sections": {
+      "subscription": "구독",
+      "account": "계정",
+      "communityProfile": "커뮤니티 프로필",
+      "notifications": "알림",
+      "appearance": "외관",
+      "privacySafety": "개인정보 및 안전",
+      "legalHelp": "법적 정보 및 도움말",
+      "accountControl": "계정 관리"
+    },
+    "header": {
+      "eyebrow": "계정",
+      "title": "프로필 및 설정",
+      "signedInAs": "다음 계정으로 로그인됨"
+    },
+    "membership": {
+      "expoLocalDescription": "월간 및 연간 멤버십 요금제를 확인하세요.",
+      "startTitle": "멤버십 시작하기",
+      "membershipTitle": "멤버십",
+      "manageTitle": "멤버십 관리",
+      "trialDescription": "3일 체험이 활성화되어 있습니다. 언제든지 멤버십을 관리할 수 있습니다.",
+      "activeDescription": "요금제, 갱신 정보, 멤버십 이용 권한을 확인하세요.",
+      "plansDescription": "월간 및 연간 멤버십 요금제를 확인하세요.",
+      "restoreTitle": "구매 복원",
+      "restoringTitle": "구매 복원 중...",
+      "restoreDescription": "활성화된 App Store 또는 Google Play 구독을 복원합니다.",
+      "restoreActive": "구독이 복원되었습니다. 멤버십이 활성화되어 있습니다.",
+      "restoreInactive": "활성 멤버십을 찾지 못했습니다.",
+      "restoreLoadingTitle": "구매 복원",
+      "restoreLoadingMessage": "멤버십 옵션을 불러오는 중입니다. 잠시 후 다시 시도해 주세요."
+    },
+    "account": {
+      "email": "이메일",
+      "changePassword": "비밀번호 변경",
+      "changePasswordDescription": "안전한 비밀번호 재설정 이메일을 보냅니다.",
+      "emailRequiredTitle": "이메일이 필요합니다",
+      "emailRequiredMessage": "비밀번호를 재설정하려면 이메일 주소로 가입한 계정에 로그인하세요.",
+      "resetSent": "{{email}}로 비밀번호 재설정 이메일을 보냈습니다.",
+      "resetFailedTitle": "재설정 실패",
+      "resetFailedMessage": "비밀번호 재설정 이메일을 보내지 못했습니다.",
+      "sendResetTitle": "비밀번호 재설정 이메일을 보내시겠습니까?",
+      "sendResetMessage": "{{email}}로 재설정 안내를 이메일로 보내드립니다.",
+      "send": "보내기"
+    },
+    "community": {
+      "setup": "커뮤니티 프로필 설정",
+      "description": "커뮤니티에는 이메일이 표시되지 않으며, 사용자 이름 또는 표시 이름만 표시됩니다.",
+      "username": "사용자 이름",
+      "usernamePlaceholder": "사용자 이름",
+      "usernameHelp": "3~20자. 글자, 숫자, 밑줄만 사용할 수 있습니다.",
+      "displayName": "표시 이름은 선택 사항입니다.",
+      "displayNamePlaceholder": "다른 사람들이 부를 이름",
+      "avatarColor": "아바타 색상",
+      "saving": "저장 중...",
+      "saved": "저장됨",
+      "save": "커뮤니티 프로필 저장하기",
+      "create": "커뮤니티 프로필 만들기",
+      "saveError": "커뮤니티 프로필을 저장하지 못했습니다.",
+      "errors": {
+        "tooShort": "사용자 이름은 최소 3자여야 합니다.",
+        "tooLong": "사용자 이름은 20자 이하여야 합니다.",
+        "invalidCharacters": "글자, 숫자, 밑줄만 사용하세요. 공백은 사용할 수 없습니다.",
+        "taken": "이미 사용 중인 사용자 이름입니다. 다른 이름을 시도해 보세요."
+      }
+    },
+    "notifications": {
+      "settings": "알림 설정",
+      "summary": "{{frequency}} · {{quietHours}}",
+      "quietOn": "방해 금지 시간 켜짐",
+      "quietOff": "방해 금지 시간 꺼짐",
+      "frequencies": {
+        "minimal": "최소한",
+        "balanced": "균형적",
+        "supportive": "지원적"
+      },
+      "dailyReminder": "일일 체크인 알림",
+      "dailyReminderDescription": "습관을 이어 가도록 부드럽게 알려 드립니다."
+    },
+    "appearance": {
+      "language": "언어",
+      "theme": "테마",
+      "themeDescription": "밝은 모드 또는 어두운 모드를 선택하세요.",
+      "light": "라이트",
+      "dark": "다크",
+      "replayTutorial": "앱 튜토리얼 다시 보기",
+      "replayTutorialDescription": "오늘, 동반자, 도구, 인사이트, 커뮤니티, 프로필 설정을 다시 살펴보세요.",
+      "tutorialReady": "앱 튜토리얼을 다시 볼 준비가 되었습니다.",
+      "tutorialFailedTitle": "튜토리얼을 다시 재생하지 못했습니다"
+    },
+    "privacy": {
+      "shareContext": "AI Companion과 맥락 공유",
+      "shareContextDescription": "AI가 저장된 패턴을 참고할 수 있도록 허용합니다.",
+      "medicalDisclaimer": "의료 면책 고지 / 위기 지원 자원",
+      "medicalDisclaimerDescription": "안전 안내를 읽고 긴급 지원 옵션을 찾아보세요.",
+      "crisisSettings": "위기 지원 설정",
+      "crisisSettingsDescription": "비상 연락처와 위기 지원 선호사항."
+    },
+    "legal": {
+      "privacyPolicy": "개인정보처리방침",
+      "privacyPolicyDescription": "정보가 어떻게 보호되고 사용되는지 안내합니다.",
+      "terms": "이용약관",
+      "termsDescription": "구독, 계정 및 앱 사용에 관한 약관.",
+      "support": "지원팀에 문의",
+      "supportDescription": "도움을 받거나 문제를 신고하거나 피드백을 보내세요.",
+      "rate": "BPD Companion 평가하기",
+      "rateDescription": "앱이 도움이 되었다면 솔직한 리뷰를 남겨 주세요."
+    },
+    "accountControl": {
+      "delete": "계정 삭제",
+      "deleteDescription": "계정 및 개인 데이터 삭제를 요청합니다.",
+      "logout": "로그아웃",
+      "logoutDescription": "이 기기에서 로그아웃합니다.",
+      "logoutFailedTitle": "로그아웃 실패",
+      "logoutConfirmWeb": "BPD Companion에서 로그아웃할까요?",
+      "logoutTitle": "로그아웃할까요?",
+      "logoutMessage": "언제든지 다시 로그인할 수 있습니다.",
+      "tryAgain": "다시 시도해 주세요."
+    },
+    "notificationPreferences": {
+      "title": "알림 환경설정",
+      "subtitle": "어떤 알림이 맞는지 선택하세요. 이 알림은 부담을 주기보다 지원하도록 설계되었습니다.",
+      "sections": {
+        "frequency": "알림 빈도",
+        "daily": "매일 알림",
+        "weekly": "매주 알림",
+        "contextual": "상황별 지원",
+        "membership": "멤버십",
+        "smart": "스마트 행동 알림",
+        "quiet": "방해 금지 시간"
+      },
+      "frequencyHints": {
+        "minimal": "일일 체크인과 주간 성찰처럼 꼭 필요한 알림만 제공합니다.",
+        "balanced": "핵심 알림과 부드러운 상황별 지원을 함께 제공합니다.",
+        "supportive": "연속 기록과 재참여 알림을 포함한 사용 가능한 모든 알림을 제공합니다."
+      },
+      "labels": {
+        "reminderTime": "알림 시간",
+        "morningTime": "아침 시간",
+        "eveningTime": "저녁 시간",
+        "preferredDay": "선호 요일",
+        "preferredTime": "선호 시간",
+        "start": "시작",
+        "end": "종료",
+        "to": "까지"
+      },
+      "weekdaysShort": [
+        "일",
+        "월",
+        "화",
+        "수",
+        "목",
+        "금",
+        "토"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "일일 체크인",
+          "자기 자신을 돌보도록 부드럽게 상기시켜 주는 알림"
+        ],
+        "morningRitual": [
+          "아침 루틴",
+          "감정 알아차림으로 하루를 시작하세요"
+        ],
+        "streakSupport": [
+          "연속 체크인 지원",
+          "체크인 리듬을 이어 가도록 격려"
+        ],
+        "weeklyReflection": [
+          "주간 성찰",
+          "주간 성찰 요약이 준비되면 알림"
+        ],
+        "therapistReport": [
+          "치료사 보고서",
+          "새 치료 보고서가 생성되면 알림"
+        ],
+        "weekendReminders": [
+          "주말 알림",
+          "주말에도 알림을 받아보세요"
+        ],
+        "relationshipSupport": [
+          "관계 지원",
+          "관계에서 자극을 받을 때 잠시 멈추도록 부드럽게 상기시켜 주는 알림"
+        ],
+        "regulationFollowUps": [
+          "조절 후속 알림",
+          "고도의 고통 에피소드 이후에 다시 확인"
+        ],
+        "calmFollowups": [
+          "차분해진 후속 알림",
+          "강렬한 순간이 가라앉은 뒤 부드럽게 다시 확인"
+        ],
+        "gentleNudges": [
+          "부드러운 알림",
+          "하루를 마무리할 때 받는 지지 알림"
+        ],
+        "reengagement": [
+          "재참여",
+          "한동안 방문하지 않았을 때 받는 지지 알림"
+        ],
+        "membershipInsights": [
+          "멤버십 인사이트",
+          "더 깊은 감정 패턴에 대한 알림"
+        ],
+        "featureReminders": [
+          "기능 알림",
+          "탐색한 고급 기능에 대한 가끔의 알림"
+        ],
+        "membershipReminders": [
+          "멤버십 알림",
+          "멤버십 혜택에 대한 정중한 알림"
+        ],
+        "behaviorCheckIns": [
+          "부드러운 점검",
+          "한동안 방문하지 않았을 때 받는 지지 알림"
+        ],
+        "distressSupport": [
+          "고통 지원",
+          "감정 패턴이 강할 때 받는 지지 알림"
+        ],
+        "reflectionPrompts": [
+          "성찰 프롬프트",
+          "강한 메시지 세션 후 저널 작성 프롬프트"
+        ],
+        "progressCelebrations": [
+          "진행 축하",
+          "연속 기록, 인사이트, 감정적 성장을 축하합니다"
+        ],
+        "quietHours": [
+          "방해 금지 시간 활성화",
+          "이 시간대에는 알림을 보내지 않습니다"
+        ]
+      },
+      "membershipNote": "멤버십 알림은 고도의 고통이나 위기 순간에는 전송되지 않습니다.",
+      "smartNote": "이 알림은 사용자의 행동과 감정 패턴에 맞춰 조정됩니다. 항상 현재의 감정 상태를 존중합니다.",
+      "safetyNote": "죄책감을 유발하는 알림, 압박감이 큰 문구, 또는 멤버십 안내는 고도의 고통 중에는 보내지 않습니다. 정서적 안전이 가장 중요합니다."
+    },
+    "crisisSettings": {
+      "title": "위기 지원",
+      "save": "저장",
+      "intro": "이 설정은 고도의 고통 순간에 앱이 사용자를 지원하도록 돕습니다. 모든 내용은 기기 안에만 비공개로 저장됩니다.",
+      "emergencyContact": "비상 연락처",
+      "phoneOrName": "전화번호 또는 이름",
+      "phonePlaceholder": "예: 555-123-4567 또는 엄마",
+      "crisisLine": "위기 연락처",
+      "preferredLine": "선호하는 위기 연락처 번호",
+      "linePlaceholder": "예: 지역 위기 상담 전화",
+      "lineHelper": "안전 모드는 사용 가능할 때 지역 자원도 자동으로 표시할 수 있습니다.",
+      "threshold": "안전 모드 기준",
+      "thresholdDescription": "고통 강도가 이 수준에 이르면 앱이 안전 모드 활성화를 제안합니다.",
+      "reminder": "안전 모드 알림",
+      "reminderDescription": "고통이 높을 때 부드럽게 알림 표시",
+      "note": "안전망을 마련하는 것은 자기애의 실천입니다. 가장 힘든 순간에도 당신은 지원받을 자격이 있습니다."
+    },
+    "dataDeletion": {
+      "title": "내 데이터 삭제",
+      "warningTitle": "데이터 삭제는 영구적입니다",
+      "warningDescription": "선택한 데이터는 이 기기에서 영구적으로 삭제됩니다. 이는 되돌릴 수 없습니다.",
+      "selectData": "삭제할 데이터 선택",
+      "selectAll": "전체 선택",
+      "deselectAll": "전체 선택 해제",
+      "deleted": "삭제됨",
+      "deleteButton": "카테고리 {{count}}개 삭제",
+      "deleteButton_plural": "카테고리 {{count}}개 삭제",
+      "confirmAllTitle": "모든 데이터를 삭제할까요?",
+      "confirmSomeTitle": "선택한 데이터를 삭제할까요?",
+      "confirmAllMessage": "이 작업은 이 기기에서 모든 데이터를 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+      "confirmSomeMessage": "이 작업은 데이터 카테고리 {{count}}개를 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+      "confirmSomeMessage_plural": "이 작업은 데이터 카테고리 {{count}}개를 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+      "deletePermanently": "영구 삭제",
+      "errorTitle": "오류",
+      "errorMessage": "데이터를 삭제하는 동안 문제가 발생했습니다. 다시 시도해 주세요.",
+      "needHelp": "도움이 필요하신가요?",
+      "helpText": "서버 측 데이터를 포함해 계정을 완전히 삭제하려면 다음으로 연락해 주세요:",
+      "email": "이메일",
+      "processing": "계정 삭제 요청은 30일 이내에 처리됩니다. 완료되면 확인 이메일을 받게 됩니다.",
+      "categories": {
+        "journal": [
+          "저널 항목",
+          "모든 저널 항목, 가이드 저널, 성찰 자료"
+        ],
+        "messages": [
+          "메시지 초안 및 기록",
+          "모든 메시지 초안, 재작성, 결과, 소통 패턴"
+        ],
+        "companion": [
+          "AI 동반자 데이터",
+          "대화 기록, BPD Companion 기억, 학습된 선호도"
+        ],
+        "emotions": [
+          "감정 데이터",
+          "체크인, 감정 프로필, 기분 기록, 인사이트"
+        ],
+        "profile": [
+          "프로필 및 설정",
+          "프로필 설정, 온보딩 데이터, 모든 앱 설정"
+        ]
+      }
+    },
+    "support": {
+      "title": "지원 및 피드백",
+      "quickLinks": "빠른 링크",
+      "emailSupport": "이메일 지원",
+      "privacyDescription": "데이터를 보호하는 방법",
+      "termsDescription": "이용 약관 및 조건",
+      "deleteDescription": "개인 데이터 삭제하기",
+      "sendFeedback": "피드백 보내기",
+      "feedbackType": "어떤 유형의 피드백인가요?",
+      "experience": "사용 경험을 어떻게 평가하시나요?",
+      "message": "메시지",
+      "messagePlaceholder": "마음에 있는 것을 들려주세요...",
+      "submit": "피드백 보내기",
+      "missingTitle": "정보가 없습니다",
+      "missingMessage": "피드백 유형을 선택하고 메시지를 작성해 주세요.",
+      "errorTitle": "오류",
+      "errorMessage": "피드백을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "thanks": "감사합니다",
+      "thanksDescription": "여러분의 피드백은 {{brand}}를 모두에게 더 나은 서비스로 만드는 데 도움이 됩니다. 모든 메시지를 읽습니다.",
+      "sendMore": "더 많은 피드백 보내기",
+      "done": "완료",
+      "faqTitle": "자주 묻는 질문",
+      "types": {
+        "bug": "버그 신고",
+        "feature": "기능 아이디어",
+        "general": "일반 피드백",
+        "appreciation": "감사"
+      },
+      "faq": [
+        [
+          "내 데이터는 비공개인가요?",
+          "네. 모든 데이터는 기본적으로 기기에 로컬로 저장됩니다. 자세한 내용은 개인정보 처리방침을 확인하세요."
+        ],
+        [
+          "구독은 어떻게 취소하나요?",
+          "기기 설정(App Store 또는 Google Play)에서 구독을 관리할 수 있습니다."
+        ],
+        [
+          "내 데이터를 삭제할 수 있나요?",
+          "네. 프로필 > 내 데이터 삭제에서 특정 범주 또는 모든 데이터를 삭제할 수 있습니다."
+        ],
+        [
+          "AI가 실제 치료사인가요?",
+          "아니요. AI 동반자는 자가 도움 도구이며, 전문적인 정신건강 치료를 대체하지 않습니다."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "정신건강 고지",
+      "heroTitle": "중요 안내",
+      "heroDescription": "{{brand}}를 사용하기 전에 이 내용을 주의 깊게 읽어 주세요",
+      "primaryWarning": "{{brand}}는 자가 도움용 동반 앱입니다. 전문적인 정신건강 치료, 상담, 진단 또는 약물의 대체재가 아닙니다.",
+      "whatItIs": "이 앱은 무엇인가요",
+      "whatItIsNot": "이 앱은 무엇이 아닌가요",
+      "aiTitle": "AI 생성 콘텐츠",
+      "aiIntro": "AI 동반자, 메시지 분석, 인사이트 기능은 인공지능을 사용해 응답을 생성합니다. 이 응답은:",
+      "aiFooter": "임상적 결정은 반드시 자격을 갖춘 정신건강 전문가와 상의하세요.",
+      "crisisTitle": "위기 지원 자원",
+      "crisisDescription": "본인 또는 아는 사람이 즉각적인 위험에 처해 있거나 정신건강 위기를 겪고 있다면, 다음 자원 중 한 곳에 연락해 주세요:",
+      "immediateDanger": "즉각적인 위험이 있다면 지금 지역 응급번호로 전화하세요.",
+      "footer": "당신의 안녕을 매우 중요하게 생각합니다. 힘들다면 정신건강 전문가에게 도움을 요청해 주세요. 당신은 진정으로 자격을 갖춘 지원을 받을 자격이 있습니다.",
+      "isItems": [
+        "정서적 인식과 자기 성찰을 위한 도구",
+        "의사소통 기술을 연습하는 동반자",
+        "기록과 기분 추적 공간",
+        "전문 치료를 보완하는 도구",
+        "DBT에서 영감을 받은 대처 기술을 연습하는 공간"
+      ],
+      "notItems": [
+        "치료사나 정신건강 전문가가 아님",
+        "진단 도구가 아님",
+        "약물 관리의 대체재가 아님",
+        "응급 또는 위기 서비스가 아님",
+        "임상적 조언을 제공할 자격이 없음"
+      ],
+      "aiItems": [
+        "임상적 조언 아님",
+        "항상 정확하거나 현재 상황에 적절한 것은 아님",
+        "전문적 평가가 아니라 패턴을 바탕으로 생성됨",
+        "전문가의 안내를 대체하지 않고 성찰을 돕기 위한 것임"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion은 위기 지원 서비스가 아닙니다. 자신이나 다른 사람을 해칠 수 있다면 지금 지역 응급 서비스나 위기 상담전화에 연락하세요.",
+    "notTherapy": "이 앱은 성찰과 기술 연습을 돕습니다. 치료, 의료, 응급 지원을 대체하지 않습니다.",
+    "banner": {
+      "compactCrisis": "당신은 소중합니다. 24시간 지원이 제공됩니다.",
+      "compactElevated": "지금 많이 힘든 시간을 보내고 있군요. 도와줄 도구들이 여기 있습니다.",
+      "crisisHeader": "지금 당신은 혼자가 아니에요",
+      "supportHeader": "여기서 당신을 돕고 있어요",
+      "dismiss": "확인",
+      "immediateDanger": "즉각적인 위험이 있다면 지금 지역 응급번호로 전화하세요.",
+      "calmTool": "마음을 진정시키기",
+      "crisisMode": "위기 모드",
+      "trustedContactPrompt": "지금 바로 믿을 수 있는 사람에게 연락할 수 있나요?"
+    },
+    "mode": {
+      "title": "지금 힘든 순간을 보내고 있군요",
+      "subtitle": "이 순간은 지나갈 거예요. 지금 안전을 지켜 봅시다.",
+      "breathe": "저와 함께 호흡해요",
+      "breathingInstruction": "숨을 들이마시며... 2... 3... 4... 멈추고... 내쉬며... 2... 3... 4... 5... 6",
+      "resourcesTitle": "지금 연락하기",
+      "grounding": "그라운딩 연습을 해보세요",
+      "guided": "안정화 안내 모드",
+      "reminder": "이전에도 수많은 힘든 순간을 견뎌냈어요.\n이번 순간도 견뎌낼 수 있어요."
+    },
+    "crisisMode": {
+      "title": "위기 모드",
+      "subtitle": "한 번에 한 걸음씩. 여기서는 안전합니다.",
+      "breathHint": "4초 들이마시기... 4초 멈추기... 6초 내쉬기...",
+      "continueGrounding": "접지 연습으로 계속하기",
+      "groundingTitle": "5-4-3-2-1 접지",
+      "groundingSubtitle": "감각을 통해 현재와 다시 연결하기",
+      "done": "완료",
+      "progress": "{{done}} / {{total}}개 완료",
+      "previous": "이전",
+      "next": "다음",
+      "calmTitle": "차분한 지원",
+      "calmSubtitle": "짧고 간단한 안내 - 한 번에 한 걸음씩",
+      "anotherThought": "또 다른 부드러운 생각",
+      "openCompanion": "AI 동반자 열기",
+      "delayTitle": "보내기 전에 잠깐 멈추기",
+      "delaySubtitle": "여유를 주세요. 나중에 언제든 보낼 수 있습니다.",
+      "setPause": "{{minutes}}분 멈춤 설정",
+      "pauseSet": "{{minutes}}분 동안 메시지 멈춤이 설정되었습니다",
+      "pauseHint": "이 시간에는 숨을 고르거나, 접지 연습을 하거나, 가만히 있어도 됩니다.",
+      "crisisLines": "위기 상담전화",
+      "contactReminder": "즉각적인 위험이 있다면 지금 지역 응급번호로 전화하세요.\n\n지금까지의 어떤 힘든 순간도 버텨냈어요.\n이번 순간도 견딜 수 있어요.",
+      "phases": {
+        "breathing": "숨쉬기",
+        "grounding": "접지",
+        "ai_calm": "지원받기",
+        "message_delay": "잠시 멈추기",
+        "contact_safe": "연락해 보기"
+      },
+      "breathLabels": {
+        "inhale": "숨 들이쉬기...",
+        "hold": "잠시 멈추기...",
+        "exhale": "숨 내쉬기..."
+      },
+      "senses": {
+        "sight": "시각",
+        "touch": "촉각",
+        "sound": "청각",
+        "smell": "후각",
+        "taste": "미각"
+      },
+      "groundingPrompts": {
+        "g1": "지금 보이는 것 5가지를 말해 보세요",
+        "g2": "만지거나 느낄 수 있는 것 4가지를 말해 보세요",
+        "g3": "들을 수 있는 것 3가지를 말해 보세요",
+        "g4": "맡을 수 있는 것 2가지를 말해 보세요",
+        "g5": "맛볼 수 있는 것 1가지를 말해 보세요"
+      },
+      "calmResponses": [
+        "지금은 안전합니다. 한 순간씩 천천히 가 봅시다.",
+        "이 감정은 아주 강하지만, 지나갈 거예요. 당신은 이전에도 이겨냈어요.",
+        "지금은 아무것도 결정할 필요가 없습니다. 그냥 숨 쉬세요.",
+        "지금은 아무것에도 답하지 않아도 돼요. 이 순간은 온전히 당신을 위한 시간입니다.",
+        "당신의 감정은 타당합니다. 함께 조금만 천천히 가 봅시다.",
+        "한 번에 한 호흡씩. 지금은 그것만 하면 됩니다.",
+        "벅차게 느끼는 건 괜찮아요. 여기 와 있는 것만으로도 이미 용기 있는 일을 하고 있어요.",
+        "지금 당장 급한 일은 없습니다. 그냥 여기에 있어요."
+      ]
+    },
+    "regulation": {
+      "title": "위기 조절",
+      "subtitle": "한 번에 한 걸음씩. 여기서는 안전합니다.",
+      "entryMessages": [
+        "지금은 너무 강하게 느껴질 수 있어요. 간단하게 해 봅시다.",
+        "지금 모든 것을 해결할 필요는 없어요. 먼저 작은 한 걸음만.",
+        "함께 속도를 늦춰 봅시다. 여기서는 안전합니다."
+      ],
+      "startCalming": "지금 진정 시작하기",
+      "orChoose": "또는 필요한 것을 선택하세요",
+      "choosePace": "당신의 속도를 선택하세요",
+      "durationQuestion": "얼마나 오래 호흡하고 싶으신가요?",
+      "beginBreathing": "호흡 시작",
+      "breathHint": "4초 들이마시기... 4초 멈추기... 6초 내쉬기...",
+      "continueGrounding": "접지로 계속하기",
+      "feelCalmer": "이제 좀 더 차분해졌어요",
+      "groundTitle": "스스로를 접지하기",
+      "groundSubtitle": "한 감각씩, 현재와 다시 연결하기",
+      "done": "완료",
+      "progress": "{{done}} / {{total}} 완료",
+      "previous": "이전",
+      "next": "다음",
+      "nextStep": "다음 단계",
+      "urgeTitle": "충동 알아차리기",
+      "urgeSubtitle": "지금 가장 강하게 느껴지는 충동은 무엇인가요?",
+      "intensity": "이 충동의 강도는 어느 정도인가요?",
+      "breatheFirst": "먼저 숨 쉬기",
+      "groundMe": "나를 안정시키기",
+      "delayAction": "행동 미루기",
+      "calmerNext": "더 차분해질 수 있는 다음 단계를 살펴보세요",
+      "helpNotTextTitle": "아직 문자하지 않도록 도와줘",
+      "helpNotTextSubtitle": "보내지 않고 초안으로 저장할 수 있어요. 마음이 더 차분해지면 다시 돌아오세요.",
+      "draftLabel": "여기에 대신 적기(선택)",
+      "draftPlaceholder": "무엇을 말하고 싶나요? 여기에서 안전하게 풀어내 보세요...",
+      "saveDraft": "안전하게 초안 저장",
+      "draftSaved": "초안이 저장됐어요. 나중에 다시 볼 수 있어요.",
+      "pauseTitle": "보내기 전에 잠시 멈추기",
+      "pauseSubtitle": "타이머가 끝난 뒤 다시 돌아오세요 - 충동은 종종 사라집니다",
+      "breatheWaiting": "기다리는 동안 숨 쉬기",
+      "otherOptions": "다른 방법 보기",
+      "calmNextTitle": "속도를 늦추셨어요. 그건 정말 큰 힘이 필요해요.",
+      "calmNextSubtitle": "더 차분한 다음 단계를 선택하거나, 준비되면 언제든 이 화면을 닫아도 돼요.",
+      "feelBetter": "지금은 좀 나아졌어요",
+      "entryChoices": {
+        "ec1": "저와 함께 숨 쉬기",
+        "ec2": "나를 안정시키기",
+        "ec3": "아직 문자하지 않도록 도와줘",
+        "ec4": "강한 충동이 있어요"
+      },
+      "urges": {
+        "ru1": "그들에게 문자하기",
+        "ru2": "그들에게 전화하기",
+        "ru3": "모든 걸 설명하기",
+        "ru4": "사라지기",
+        "ru5": "화를 터뜨리기",
+        "ru6": "안심시켜 달라고 요청하기",
+        "ru7": "혼자 고립되기",
+        "ru8": "지나치게 사과하기"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "지금 보이는 것 5가지를 말해 보세요",
+          "보기"
+        ],
+        "gs2": [
+          "몸으로 느껴지는 것 4가지를 말해 보세요",
+          "느끼기"
+        ],
+        "gs3": [
+          "들을 수 있는 것 3가지를 말해 보세요",
+          "듣기"
+        ],
+        "gs4": [
+          "방향을 잡아 보세요 - 왼쪽, 그다음 오른쪽을 천천히 보세요",
+          "방향 잡기"
+        ],
+        "gs5": [
+          "발이 바닥에 닿아 있는 걸 느껴 보세요. 부드럽게 눌러 보세요.",
+          "ANCHOR"
+        ]
+      },
+      "compassion": [
+        "이 충동은 이해가 돼요. 당신 안의 실제 필요에서 비롯된 거예요.",
+        "이 충동을 따르지 않으면서도 느낄 수 있어요. 이 충동은 지나갈 거예요.",
+        "충동은 따르지 않아도 지나갈 수 있어요.",
+        "충동은 최고조에 이르렀다가 사라져요. 행동하기보다 기다리기만 하면 돼요.",
+        "이건 당신의 신경계가 보내는 신호예요. 따르지 않아도 들을 수 있어요."
+      ],
+      "intensityLabels": {
+        "mild": "약한",
+        "moderate": "보통",
+        "strong": "강한",
+        "very strong": "매우 강한",
+        "overwhelming": "압도적인"
+      },
+      "delayEncouragement": {
+        "2": "2분이면 모든 것이 달라질 수 있어요. 그냥 숨 쉬세요.",
+        "5": "5분만 여유를 두는 건 스스로에게 주는 선물이에요.",
+        "10": "10분이면 대부분의 충동이 누그러지기에 충분해요."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "일기에 쓰기",
+          "생각을 안전하게 글로 옮기기"
+        ],
+        "cna2": [
+          "AI Companion과 대화하기",
+          "차분한 지원과 함께 정리하기"
+        ],
+        "cna3": [
+          "응답을 시뮬레이션하기",
+          "다른 소통 방법을 시도하기"
+        ],
+        "cna4": [
+          "안전하게 다시 쓰기",
+          "더 차분한 메시지 만들기"
+        ],
+        "cna5": [
+          "다시 한 번 안정화하기",
+          "차분함을 더 쌓아 가기"
+        ],
+        "cna6": [
+          "10분 뒤에 다시 오기",
+          "스스로에게 여유를 주세요"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "처음부터 모든 기능을 사용할 수 있어요: Companion, 체크인, 도구, Community, 인사이트, 진행 상황 추적.",
+    "whatHelpsWith": "멤버십이 도움이 되는 부분",
+    "fullAccessIncludes": "전체 이용에 포함되는 내용",
+    "alsoIncluded": "이것도 포함돼요",
+    "tryAgain": "다시 시도",
+    "restore": "구매 복원",
+    "restoring": "복원 중...",
+    "processing": "처리 중...",
+    "manageTitle": "멤버십 관리",
+    "manageFallback": "멤버십을 관리하려면 App Store 또는 Google Play 구독 설정을 여세요.",
+    "loadingTitle": "멤버십 옵션 불러오는 중",
+    "unavailableTitle": "멤버십 옵션을 사용할 수 없음",
+    "loadingBody": "멤버십 옵션을 불러오는 중입니다. 잠시 후 다시 시도해 주세요. 기존 구독은 계속 복원할 수 있습니다.",
+    "unavailableBody": "다시 시도해 주세요. 기존 구독은 계속 복원할 수 있습니다.",
+    "loadingAlertTitle": "멤버십 옵션을 불러오는 중입니다",
+    "loadingAlertBody": "잠시 후 다시 시도해 주세요.",
+    "closeRequiresTrial": "BPD Companion에 들어가려면 무료 체험을 시작하세요.",
+    "restoreActive": "구독이 복원되었습니다. 멤버십 이용이 활성화되었습니다.",
+    "restoreNone": "이 스토어 계정에서 활성 멤버십을 찾지 못했습니다.",
+    "restoreFailed": "복원을 완료할 수 없습니다. 다시 시도해 주세요.",
+    "currentPlan": "현재 요금제",
+    "bestValue": "가장 큰 혜택",
+    "scheduled": "예정됨",
+    "trialEligible": "자격이 있는 신규 구독자에게 {{trialLength}} 무료 체험 제공 · 언제든지 취소 가능",
+    "cancelAnytime": "언제든지 취소 가능",
+    "trialClarifier": "{{trialLength}} 무료 체험이 끝나기 전에 언제든지 취소할 수 있어요. 체험이 끝나기 전까지는 요금이 청구되지 않습니다.",
+    "settingsClarifier": "App Store 또는 Google Play 구독 설정에서 언제든지 취소할 수 있어요.",
+    "disclaimer": "구매가 확인되면 결제는 Apple ID 또는 Google Play 계정으로 청구됩니다. 구독은 현재 기간이 끝나기 전에 취소하지 않으면 자동으로 갱신됩니다. 스토어 계정 설정에서 구독을 관리하고 취소할 수 있습니다. 이 앱은 치료나 의학적 조언을 대체하지 않는 동반 앱입니다.",
+    "plans": {
+      "monthly": "월간",
+      "yearly": "연간"
+    },
+    "valueItems": {
+      "patternsTitle": "감정 패턴 이해",
+      "patternsDescription": "유발 요인, 감정, 두려움, 충동, 행동, 결과를 연결해 보세요.",
+      "pauseTitle": "충동적인 반응 멈추기",
+      "pauseDescription": "문자, 갈등, 후회가 생기기 전에 Companion과 Don't Send It을 사용하세요.",
+      "skillsTitle": "조절 기술 키우기",
+      "skillsDescription": "진정 도구, DBT 방식의 기술, 짧은 실생활 학습을 연습해 보세요."
+    },
+    "features": {
+      "companionTitle": "무제한 AI Companion",
+      "companionDescription": "개인화된 맥락과 기억을 바탕으로 힘든 순간을 함께 이야기해 보세요.",
+      "checkinsTitle": "매일 체크인과 감정 추적하기",
+      "checkinsDescription": "강도, 감정, 유발 요인, 충동, 관계, 메모를 추적하세요.",
+      "insightsTitle": "개인화된 인사이트와 감정 지도를 확인하세요",
+      "insightsDescription": "저장된 인사이트, 반복되는 패턴, 유발 요인, 시간에 따른 진행 상황을 확인하세요.",
+      "cbtDbtTitle": "CBT 사고 기록과 DBT 도구",
+      "cbtDbtDescription": "사고 재구성, 고통 감내, STOP, 대처 기술을 연습하세요.",
+      "calmTitle": "진정하기",
+      "calmDescription": "감정이 강하게 느껴질 때 안내형 조절 도구를 사용하세요.",
+      "pauseTitle": "보내기 전에 잠시 멈추기",
+      "pauseDescription": "문자, 이메일, 답장을 보내기 전에 반응적인 메시지를 검토하세요.",
+      "relationshipsTitle": "관계 지원과 유발 요인 이해하기",
+      "relationshipsDescription": "갈등, 버려질까 하는 두려움, 거절, 수치심, 그리고 회복을 이해합니다.",
+      "communityTitle": "커뮤니티 및 성찰 도구",
+      "communityDescription": "위기와 의료 지원의 경계를 분명히 유지하면서 덜 외롭게 느껴보세요."
+    },
+    "includes": [
+      "일일 제한 없음",
+      "무제한 AI 동반자",
+      "무제한 체크인 및 감정 추적",
+      "성찰, CBT, DBT, 진정, 의사소통을 위한 무제한 도구",
+      "맞춤형 인사이트, 저장된 패턴, 감정 지도",
+      "공동체와 위기 안전 지원 언어"
+    ],
+    "status": {
+      "yourMembership": "내 멤버십",
+      "startTrialHero": "{{trialLength}} 체험을 시작하세요.",
+      "startMembershipHero": "멤버십을 시작하세요.",
+      "managePlan": "요금제를 관리하세요",
+      "choosePlan": "요금제를 선택하세요",
+      "checkingTitle": "회원 상태 확인 중",
+      "checkingBody": "요금제 변경을 보여드리기 전에 현재 멤버십을 불러오는 중입니다.",
+      "membershipActive": "멤버십 활성화됨",
+      "membershipExpired": "멤버십 만료됨",
+      "billingIssue": "결제 문제",
+      "renewalDate": "갱신일",
+      "startTrialTitle": "{{trialLength}} 체험을 시작하세요",
+      "startMembershipTitle": "멤버십을 시작하세요",
+      "fullAccess": "Companion, 체크인, 도구, 인사이트, 커뮤니티를 포함해 모든 기능을 모두 이용할 수 있습니다.",
+      "expired": "이전 멤버십은 {{date}}에 만료되었습니다. 처음부터 전체 이용을 위해 멤버십을 다시 시작하세요.",
+      "trial": "현재 요금제: {{plan}}. 체험은 {{date}}에 정기결제로 전환됩니다. 스토어 체험 기간 동안은 모든 기능을 이용할 수 있습니다.",
+      "trialDays": "현재 요금제: {{plan}}. 체험이 {{count}}일 후에 종료됩니다. 스토어 체험 기간 동안은 모든 기능을 이용할 수 있습니다.",
+      "trialOneDay": "현재 요금제: {{plan}}. 체험이 1일 후에 종료됩니다. 스토어 체험 기간 동안은 모든 기능을 이용할 수 있습니다.",
+      "renews": "현재 요금제: {{plan}}. {{date}}에 갱신됩니다. Companion, 체크인, 도구, 인사이트, 커뮤니티를 포함해 모든 기능을 모두 이용할 수 있습니다.",
+      "activeNoDate": "현재 요금제: {{plan}}. Companion, 체크인, 도구, 인사이트, 커뮤니티를 포함해 모든 기능을 모두 이용할 수 있습니다.",
+      "cancelled": "현재 요금제: {{plan}}. {{date}}에 이용이 종료됩니다. 언제든지 결제를 관리하거나 다른 요금제를 선택할 수 있습니다.",
+      "cancelledNoDate": "현재 요금제: {{plan}}. 현재 결제 기간이 끝날 때까지 이용이 유지됩니다.",
+      "billing": "현재 요금제: {{plan}}. 결제 문제가 감지되었습니다{{dateText}}. 이용을 계속 유지하려면 스토어 구독을 관리하세요.",
+      "pending": "현재 요금제: {{source}}. 현재 요금제는 {{date}}까지 유지됩니다. 예정된 다음 요금제: {{target}}. 현재 {{source}} 기간이 {{date}}에 끝난 후 {{target}} 회원권이 시작됩니다.",
+      "startTrialBody": "첫날부터 전체 이용을 위해 {{trialLength}} 체험을 시작하세요. 체험이 끝나기 전 언제든지 취소할 수 있습니다.",
+      "startMembershipBody": "첫날부터 전체 이용을 위해 회원권을 시작하세요. 언제든지 취소할 수 있습니다.",
+      "membershipActiveTitle": "{{plan}} 멤버십 활성화됨",
+      "trialActiveTitle": "{{plan}} 체험 활성화됨",
+      "membershipCancelledTitle": "{{plan}} 멤버십 취소됨"
+    },
+    "actions": {
+      "continue": "BPD Companion으로 계속하기",
+      "manage": "기존 구독 관리",
+      "scheduled": "{{plan}} 전환 예약됨",
+      "switch": "{{plan}}으로 전환",
+      "purchaseTrial": "{{trialLength}} 체험 시작하기",
+      "purchaseMembership": "멤버십 시작",
+      "loading": "회원권 옵션 불러오는 중..."
+    },
+    "planChange": {
+      "androidDated": "{{date}}까지 {{source}} 멤버십이 유지됩니다. 그 이후에 {{target}} 멤버십이 시작됩니다.",
+      "androidGeneric": "현재 결제 기간이 끝날 때까지 {{source}} 멤버십이 유지됩니다. 그 이후에 {{target}} 멤버십이 시작됩니다.",
+      "iosMonthlyToYearly": "Yearly 멤버십은 즉시 시작될 수 있습니다. Apple은 확인 전에 정확한 요금과 적용 가능한 조정 금액을 표시합니다.",
+      "iosYearlyToMonthly": "현재 Yearly 기간이 끝난 후 Monthly 멤버십이 시작될 예정입니다. Apple이 확인 전에 적용 시점을 확인해 줍니다.",
+      "iosGeneric": "Apple은 확인 전에 새 요금제가 언제 시작되는지와 결제 조정을 표시합니다."
+    },
+    "personalization": {
+      "relationship": "최근 관계 스트레스가 활성화된 것 같습니다. 멤버십이 Companion, 보내지 않기, 관계 지원을 계속 사용할 수 있게 해줍니다.",
+      "intense": "이번 주가 꽤 힘들었던 것 같습니다. 멤버십이 필요할 때 진정 도구와 Companion 지원을 계속 사용할 수 있게 해줍니다.",
+      "practice": "멤버십은 계속 연습하도록 도와줍니다: 패턴을 이해하고, 반응을 멈추고, 다음 단계를 선택하세요."
+    },
+    "anchors": {
+      "weekly_reflection": "더 깊은 주간 성찰 인사이트로 계속하기",
+      "therapist_report": "치료 보고서의 전체 기록을 보관하세요",
+      "unlimited_ai": "무제한 AI 동반자 지원으로 계속하기",
+      "relationship_analysis": "관계 패턴 지원으로 계속하기",
+      "emotional_profile": "더 깊은 감정 패턴 인사이트를 확인하세요",
+      "secure_rewrite": "차분하고 자기 존중적인 다시 쓰기로 계속하기",
+      "message_simulation": "보내기 전에 예상 결과를 확인하세요",
+      "message_health_scoring": "상세한 메시지 건강 분석 보기",
+      "communication_insights": "내 의사소통 패턴을 확인하세요",
+      "unlimited_rewrites": "무제한 메시지 다시 쓰기로 계속하기",
+      "fallback": "더 깊은 지원 도구로 계속하기"
+    },
+    "trialReminder": {
+      "today": "오늘 — {{trialLength}} 체험을 시작하세요.",
+      "reminder": "끝나기 전에 — 저희가 알려드릴게요",
+      "day3": "체험 후 — 취소하지 않으면 선택한 요금제로 계속됩니다.",
+      "reassurance": "체험이 끝나기 전에 알려드릴게요.",
+      "permissionNote": "결제 후 알림을 허용하면, BPD Companion이 체험 종료 약 24시간 전에 한 번 알림을 보냅니다."
+    }
+  },
+  "today": {
+    "checkInToday": "오늘 체크인하기",
+    "complete": "오늘의 체크인 완료됨",
+    "viewInsights": "오늘의 인사이트 보기",
+    "intensityQuestion": "지금 이 감정은 얼마나 강하게 느껴지나요?",
+    "intensityLow": "1 = 아주 감당 가능",
+    "intensityHigh": "10 = 압도됨",
+    "custom": {
+      "trigger": "이것을 유발한 상황을 적어보세요",
+      "emotion": "느끼는 감정을 적어보세요",
+      "sensation": "몸의 어디에서 느끼는지 적어보세요",
+      "urge": "충동을 적어보세요",
+      "notes": "하고 싶은 말을 무엇이든 적어보세요…"
+    },
+    "actions": {
+      "back": "뒤로 가기",
+      "done": "완료",
+      "save": "저장",
+      "next": "다음",
+      "lastHint": "도구를 눌러 사용해 보거나, 완료를 눌러 닫으세요.",
+      "notesHint": "이 내용은 저널에 저장됩니다.",
+      "skipHint": "건너뛰셔도 됩니다 — 맞는 것을 선택하세요.",
+      "talkThrough": "이 내용을 함께 이야기해 보기",
+      "companionHigh": "AI Companion으로 더 차분한 지원 받기",
+      "companionProcess": "AI Companion과 함께 지금 느끼는 감정을 정리해 보기"
+    },
+    "options": {
+      "emotions": {
+        "e1": "불안함",
+        "e2": "화남",
+        "e3": "슬픔",
+        "e4": "공허함",
+        "e5": "수치심",
+        "e6": "외로움",
+        "e7": "거절당함",
+        "e8": "버려짐",
+        "e9": "질투심",
+        "e10": "무감각함",
+        "e11": "압도됨",
+        "e12": "차분함",
+        "e13": "다른 것"
+      },
+      "triggers": {
+        "t1": "답장이 늦음",
+        "t2": "어조 변화",
+        "t3": "무시당하는 느낌",
+        "t4": "비판",
+        "t5": "갈등",
+        "t6": "수치심",
+        "t7": "외로움",
+        "t8": "수면",
+        "t9": "일/학교",
+        "t10": "가족",
+        "t11": "돈",
+        "t12": "다른 것"
+      },
+      "body": {
+        "b1": "가슴",
+        "b2": "배",
+        "b3": "목",
+        "b4": "머리",
+        "b5": "턱",
+        "b6": "어깨",
+        "b7": "손",
+        "b8": "온몸 / 전체",
+        "b9": "모르겠어요",
+        "b10": "다른 곳"
+      },
+      "urges": {
+        "u1": "다시 문자하기",
+        "u2": "반복해서 전화하기",
+        "u3": "말다툼하기",
+        "u4": "물러나기",
+        "u5": "과하게 사과하기",
+        "u6": "소셜 미디어 확인하기",
+        "u7": "안심을 요청하기",
+        "u8": "돈 쓰기",
+        "u9": "술/약물 사용하기",
+        "u10": "관계를 끝내기",
+        "u11": "상처 주는 말 하기",
+        "u12": "모르겠어요",
+        "u13": "다른 것"
+      },
+      "relationships": {
+        "partner": "파트너",
+        "parent": "부모",
+        "friend": "친구",
+        "ex": "전 연인",
+        "coworker": "동료",
+        "other": "기타"
+      }
+    },
+    "steps": {
+      "triggersTitle": "무엇이 이것을 촉발했나요?",
+      "triggersSubtitle": "해당되는 것을 모두 선택하세요. 여기서는 판단하지 않아요.",
+      "relationshipsTitle": "누가 관련되어 있나요?",
+      "relationshipsSubtitle": "선택 사항입니다. 관계 인사이트를 더 구체적으로 만드는 데 도움이 됩니다.",
+      "emotionsTitle": "무슨 감정이 드나요?",
+      "emotionsSubtitle": "이름 붙이면 다루기 쉬워져요. 맞는 것을 고르세요.",
+      "bodyTitle": "몸의 어디에서 느껴지나요?",
+      "bodySubtitle": "몸은 지혜를 담고 있어요. 어디인지 알아차려 보세요.",
+      "urgesTitle": "어떤 충동이 올라오나요?",
+      "urgesSubtitle": "충동이 드는 건 괜찮아요. 이름 붙이면 힘이 생깁니다.",
+      "intensityTitle": "지금 이 느낌은 어느 정도로 강한가요?",
+      "intensitySubtitle": "1 = 아주 감당 가능 · 10 = 압도적",
+      "notesTitle": "또 다른 것이 있나요?",
+      "notesSubtitle": "선택 사항입니다. 꺼내고 싶은 것을 무엇이든 적어 보세요.",
+      "suggestionsTitle": "당신을 위해 여기 있어요",
+      "suggestionsSubtitle": "공유해 주신 내용을 바탕으로, 지금 도움이 될 수 있는 것들입니다."
+    },
+    "intensityLabels": {
+      "manageable": "감당 가능",
+      "difficult": "어려움",
+      "veryIntense": "매우 강함",
+      "overwhelming": "압도적"
+    },
+    "home": {
+      "today": "오늘",
+      "subtitle": "정직한 신호 하나면 시작하기에 충분해요.",
+      "quickCheckIn": "간단 체크인",
+      "checkInTitle": "지금 기분이 어떠신가요?",
+      "completedTitle": "오늘 체크인 완료 ✓",
+      "notesHeader": "오늘의 간단 체크인",
+      "whatFeelsClosest": "무엇과 가장 비슷한가요?",
+      "whatInfluenced": "무엇이 이것에 영향을 주었나요?",
+      "optionalChoose": "선택 사항입니다. 맞는 것을 무엇이든 고르세요.",
+      "customInfluence": "이것에 영향을 준 내용을 적어 주세요",
+      "anyoneInvolved": "누군가 관련되어 있었나요?",
+      "contextHint": "선택 사항입니다. 나 자신만, 다른 사람, 또는 상황일 수 있어요.",
+      "customContext": "사람 또는 상황을 적어 주세요",
+      "recommendedNextStep": "추천 다음 단계",
+      "medicationDue": "복용할 약이 있어요",
+      "appointmentToday": "오늘 예약이 있어요",
+      "upcomingAppointment": "예정된 예약",
+      "quietWin": "조용한 성취",
+      "greetings": {
+        "stillUp": "아직 깨어 있나요?",
+        "morning": "좋은 아침입니다",
+        "afternoon": "좋은 오후입니다",
+        "evening": "좋은 저녁입니다",
+        "windingDown": "하루를 마무리하는 중인가요?"
+      },
+      "saved": {
+        "created": "오늘 체크인이 저장되었습니다.",
+        "updated": "오늘 체크인이 업데이트되었습니다."
+      },
+      "actions": {
+        "calmMeDown": "진정하기",
+        "companion": "컴패니언",
+        "dontSendIt": "보내지 않기",
+        "taken": "복용함",
+        "talkToCompanion": "동반자와 대화하기",
+        "viewInsights": "인사이트 보기",
+        "editCheckIn": "체크인 수정",
+        "saveCheckIn": "체크인 저장",
+        "saveFirst": "먼저 체크인을 저장하세요",
+        "gotIt": "알겠어요",
+        "continue": "계속하기"
+      },
+      "spiral": {
+        "kicker": "회전 감지",
+        "title": "비슷한 패턴이 이전에도 보였어요.",
+        "body": "이것은 전에 고통으로 이어졌던 패턴과 비슷합니다. 확실한 것은 아니지만, 지금 속도를 늦추면 도움이 될 수 있어요.",
+        "evidence": "신호: {{signals}}. 신뢰도: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "감정",
+        "strength": "강도",
+        "intensity": "강도",
+        "influence": "영향",
+        "context": "상황",
+        "time": "시간"
+      },
+      "empty": {
+        "notAdded": "추가되지 않음",
+        "noInfluence": "기록된 영향 없음",
+        "noContext": "기록된 상황 없음"
+      },
+      "intensityLabels": {
+        "slight": "약간",
+        "noticeable": "눈에 띔",
+        "strong": "강함",
+        "veryStrong": "매우 강함",
+        "mild": "가벼움",
+        "moderate": "보통",
+        "intense": "강렬함",
+        "veryIntense": "매우 강렬함"
+      },
+      "emotions": {
+        "calm": "차분함",
+        "hopeful": "희망적임",
+        "proud": "자랑스러움",
+        "grateful": "감사함",
+        "happy": "행복함",
+        "connected": "연결됨",
+        "motivated": "의욕적임",
+        "okay": "괜찮음",
+        "anxious": "불안함",
+        "angry": "화남",
+        "sad": "슬픔",
+        "empty": "공허함",
+        "ashamed": "부끄러움",
+        "rejected": "거절당함",
+        "abandoned": "버려짐",
+        "overwhelmed": "압도됨",
+        "numb": "무감각함",
+        "lonely": "외로움",
+        "triggered": "촉발됨",
+        "other": "기타/사용자 지정"
+      },
+      "triggers": {
+        "abandonment_fear": "버려질까 봐 두려움",
+        "relationship_conflict": "관계 갈등",
+        "delayed_reply": "답장 지연",
+        "feeling_ignored": "무시당하는 느낌",
+        "criticism": "비판",
+        "loneliness": "외로움",
+        "shame": "수치심",
+        "work": "직장/학교",
+        "family": "가족",
+        "money": "돈",
+        "sleep": "수면",
+        "good_sleep": "푹 잠",
+        "exercise": "운동",
+        "supportive_conversation": "지지적인 대화",
+        "felt_connected": "연결감을 느낌",
+        "completed_something": "무언가를 해냄",
+        "time_outside": "밖에서 보낸 시간",
+        "therapy_session": "치료/상담",
+        "medication_routine": "약 복용 루틴",
+        "self_care": "자기돌봄",
+        "work_progress": "업무 진행",
+        "proud_moment": "자랑스러운 일",
+        "other": "기타/사용자 지정"
+      },
+      "contexts": {
+        "none": "아무도 없음 / 나만",
+        "partner": "파트너",
+        "friend": "친구",
+        "family": "가족",
+        "work_school": "직장/학교",
+        "community": "지역사회",
+        "other": "기타/사용자 지정"
+      },
+      "relationships": {
+        "partner": "파트너",
+        "parent": "부모",
+        "friend": "친구",
+        "ex": "전 연인",
+        "coworker": "직장 동료",
+        "other": "기타"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "먼저 몸을 진정시키세요",
+          "body": "감정이 강하게 느껴질 때, BPD Companion은 되돌아보기 전에 그라운딩 도구를 제안합니다.",
+          "cta": "진정시키기 시작"
+        },
+        "pause": {
+          "title": "반응하기 전에 잠시 멈추세요",
+          "body": "보내기 전에 메시지나 답장을 확인하세요.",
+          "cta": "보내지 않기 열기"
+        },
+        "reflect": {
+          "title": "그 아래에 있는 감정을 이름 붙이기",
+          "body": "몇 마디만으로도 막연한 감정을 돌볼 수 있는 것으로 바꾸는 데 도움이 됩니다.",
+          "cta": "되돌아보기 추가"
+        },
+        "positive": {
+          "title": "무엇이 도움이 되었는지 알아차리기",
+          "savedBody": "체크인이 저장되었습니다. 긍정적이고 안정적인 순간은 무엇이 도움이 되는지 드러내는 데 도움이 됩니다.",
+          "unsavedBody": "미래의 인사이트가 무엇이 도움이 되는지 찾을 수 있도록, 이 일에 영향을 준 것을 저장하세요."
+        },
+        "default": {
+          "savedTitle": "당신의 인사이트가 쌓이고 있습니다",
+          "unsavedTitle": "간단하게 유지하기",
+          "savedBody": "체크인이 저장되었습니다. 작은 기록들이 시간이 지나며 패턴을 드러냅니다.",
+          "unsavedBody": "이 체크인을 저장하세요. 작고 솔직한 기록이 쌓일수록 앱이 시간이 지날수록 더 유용해집니다."
+        }
+      },
+      "smallInsight": {
+        "title": "작은 인사이트",
+        "moreCheckins": "첫 감정 패턴을 잠금 해제하려면 체크인을 더 완료하세요.",
+        "average": "최근 체크인의 평균 강도는 {{average}}/10입니다. 계속 체크인하면 이 패턴이 더 분명해집니다."
+      },
+      "tutorial": {
+        "title": "BPD Companion이 도움이 되는 방법",
+        "steps": [
+          "오늘: 짧은 감정 체크인 하나 저장하기",
+          "Companion: 무슨 일이 있었는지 함께 이야기하기",
+          "도구: 반응하기 전에 진정하기, 멈추기, 되돌아보기",
+          "인사이트: 패턴이 더 분명해지는 것을 보기",
+          "커뮤니티: 또래 지원과 연결하기",
+          "프로필: 멤버십과 설정 관리하기"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "지금 무엇이 필요하신가요?",
+    "homeSubtitle": "지금 있는 순간을 선택하세요. BPD Companion이 유용한 한 가지 행동으로 안내합니다.",
+    "suggested": "추천",
+    "moreSupport": "더 많은 지원",
+    "secondary": {
+      "medications": {
+        "title": "약물",
+        "description": "복용 일정, 용량, 메모, 오늘 복용한 용량을 추적하세요."
+      },
+      "appointments": {
+        "title": "진료 예약",
+        "description": "치료, 정신과, 의사, 그룹 진료 예약을 정리해 두세요."
+      },
+      "community": {
+        "title": "커뮤니티",
+        "description": "이해하는 사람들과 읽고 공유하세요. 또래 지원이며, 위기 지원이나 의학적 조언은 아닙니다."
+      },
+      "skillLibrary": "기술 라이브러리",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD 아카데미",
+          "description": "실제 순간을 위한 2~5분짜리 짧은 학습"
+        },
+        "relationshipSimulator": {
+          "title": "관계 시뮬레이터",
+          "description": "어려운 대화를 안전하게 연습하기"
+        },
+        "rewriteMessage": {
+          "title": "메시지 다시 쓰기",
+          "description": "차분하고 분명한 의사소통 연습"
+        },
+        "spotDistortion": {
+          "title": "왜곡 찾기",
+          "description": "마음 읽기, 파국화 등 알아보기"
+        },
+        "emotionalDetective": {
+          "title": "감정 탐정",
+          "description": "유발 요인 → 결과 연결 고리 찾기 연습"
+        },
+        "dbt": {
+          "title": "DBT 기술 아카데미",
+          "description": "현실적인 연습 시나리오"
+        },
+        "grounding": {
+          "title": "진정시키기",
+          "description": "2분 완화 흐름"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT 생각 기록",
+          "description": "고통스러운 자동적 생각에 도전하기"
+        }
+      }
+    },
+    "calmTitle": "지금 진정하기",
+    "calmDescription": "강한 감정, 공황, 또는 압도감이 있을 때. Calm Me Down을 시작하세요.",
+    "calmAction": "진정시키기",
+    "pauseTitle": "반응하기 전에 멈추기",
+    "pauseDescription": "문자 보내기, 다투기, 또는 충동적 충동이 있을 때. 행동 전에 작은 간격을 만드세요.",
+    "pauseAction": "먼저 멈추기",
+    "triggerTitle": "유발 요인 이해하기",
+    "triggerDescription": "일어난 일을 유발 요인, 감정, 두려움, 충동으로 정리하세요.",
+    "triggerAction": "연결 고리 파악하기",
+    "reflectTitle": "되돌아보고 배우기",
+    "reflectDescription": "무언가가 일어난 뒤, 배운 점과 다음에 시도할 것을 정리하세요.",
+    "reflectAction": "배운 점 찾기",
+    "structured": {
+      "progress": "{{current}}/{{total}}",
+      "purposeLabel": "이 도구가 답하는 것",
+      "completionThoughtTitle": "생각 기록이 저장되었습니다.",
+      "completionReflectionTitle": "되돌아보기가 저장되었습니다.",
+      "completionBody": "이것은 당신의 감정 지도에 추가되어, 나중에 Companion과 Insights가 사용할 수 있습니다.",
+      "savedSummary": "저장된 요약",
+      "viewRecords": "인사이트 / 기록에서 보기",
+      "talkToCompanion": "이에 대해 Companion과 이야기하기",
+      "backToTools": "도구로 돌아가기",
+      "startAgain": "다른 것을 되돌아보기",
+      "pastRecords": "지난 기록",
+      "thoughtRecord": "생각 기록",
+      "intensity": "강도",
+      "askCompanion": "이 단계에서 Companion의 도움을 요청하세요",
+      "saved": "저장됨",
+      "saveReflection": "되돌아보기 저장",
+      "next": "다음",
+      "notRecorded": "기록되지 않음",
+      "notSure": "아직 잘 모르겠어요."
+    },
+    "reflect": {
+      "eyebrow": "성찰하고 배우기",
+      "title": "교훈을 뽑아내기",
+      "subtitle": "이건 무언가가 일어난 뒤에 사용하는 내용입니다. 무엇이 도움이 되었는지, 무엇이 더 어렵게 만들었는지, 다음번에 무엇을 해보고 싶은지 살펴보세요.",
+      "purpose": "이것에서 무엇을 배울 수 있을까요?",
+      "steps": {
+        "event": {
+          "label": "사건",
+          "question": "무슨 일이 있었나요?",
+          "placeholder": "상황을 간단히 설명하세요..."
+        },
+        "lesson": {
+          "label": "교훈",
+          "question": "무엇을 배웠나요?",
+          "placeholder": "예: 안심을 구하기 전에 잠깐 멈춰야 해요..."
+        },
+        "different": {
+          "label": "다음번",
+          "question": "다음번에는 무엇을 다르게 하겠어요?",
+          "placeholder": "예: 20분 기다리기, 보내지 않기 기능 쓰기, 직접 묻기..."
+        },
+        "helped": {
+          "label": "도움이 됨",
+          "question": "무엇이 도움이 되었나요?",
+          "placeholder": "예: 호흡하기, 자리를 뜨기, Companion과 이야기하기..."
+        },
+        "worse": {
+          "label": "더 어려움",
+          "question": "무엇이 상황을 더 어렵게 만들었나요?",
+          "placeholder": "예: 휴대폰을 계속 확인하기, 빠르게 메시지 보내기..."
+        },
+        "emotion": {
+          "label": "감정",
+          "question": "이번 성찰에서 가장 중요했던 감정은 무엇인가요?",
+          "placeholder": "예: 불안, 수치심, 분노, 슬픔..."
+        },
+        "intensity": {
+          "label": "강도",
+          "question": "최고조였을 때 얼마나 강했나요?",
+          "placeholder": "1-10 중에서 선택"
+        }
+      },
+      "summary": {
+        "whatHappened": "무슨 일이 있었는지: {{value}}",
+        "learned": "내가 배운 것: {{value}}",
+        "different": "다음번에 해보고 싶은 것: {{value}}",
+        "helped": "도움이 된 것: {{value}}",
+        "worse": "상황을 더 어렵게 만든 것: {{value}}"
+      },
+      "companionPrompt": "이 성찰을 하나의 실용적인 교훈으로 바꾸는 데 도와주세요.\n무슨 일이 있었는지: {{whatHappened}}\n내가 배운 것: {{learned}}\n다음에 다르게 할 것: {{different}}\n도움이 된 것: {{helped}}\n상황을 더 어렵게 만든 것: {{worse}}\n짧게 정리하고, 다음에 해볼 한 가지를 고를 수 있게 도와주세요."
+    },
+    "trigger": {
+      "eyebrow": "촉발 이해하기",
+      "title": "감정의 연결고리 찾기",
+      "subtitle": "그 순간을 천천히 살펴봅니다: 촉발 → 의미 → 두려움 → 충동. 이건 감정적으로 무슨 일이 일어났는지 이해하기 위한 것입니다.",
+      "purpose": "이 순간이 내 안에서 무엇을 건드렸나요?",
+      "steps": {
+        "whatHappened": {
+          "label": "촉발",
+          "question": "무슨 일이 있었나요?",
+          "placeholder": "예: 하루 종일 기다린 뒤, 상대가 한 단어로 답했어요..."
+        },
+        "meaning": {
+          "label": "의미",
+          "question": "그 순간 당신에게는 무엇을 의미했나요?",
+          "placeholder": "예: 내가 뭔가 잘못했거나 상대가 멀어지는 것 같았어요..."
+        },
+        "fear": {
+          "label": "두려움",
+          "question": "무엇이 두려웠나요?",
+          "placeholder": "예: 상대가 떠나거나, 거절하거나, 더 이상 신경 쓰지 않을까 봐요..."
+        },
+        "emotion": {
+          "label": "감정",
+          "question": "어떤 감정이 나타났나요?",
+          "placeholder": "예: 불안, 분노, 수치심, 슬픔, 공허감..."
+        },
+        "intensity": {
+          "label": "강도",
+          "question": "얼마나 강하게 느껴졌나요?",
+          "placeholder": "1-10 중에서 선택"
+        },
+        "urge": {
+          "label": "충동",
+          "question": "어떤 충동이 생겼나요?",
+          "placeholder": "예: 다시 메시지 보내기, 물러서기, 다투기, 사과하기, 소셜 미디어 확인하기..."
+        },
+        "action": {
+          "label": "행동",
+          "question": "무엇을 했나요?",
+          "placeholder": "예: 메시지를 하나 더 보냈어요, 조용히 있었어요, 다른 일에 주의를 돌렸어요..."
+        },
+        "outcome": {
+          "label": "결과",
+          "question": "그다음에는 무슨 일이 일어났나요?",
+          "placeholder": "예: 잠깐 안도했지만, 곧 더 불안해졌어요..."
+        }
+      },
+      "summary": {
+        "trigger": "촉발: {{value}}",
+        "meaning": "의미: {{value}}",
+        "fear": "두려움: {{value}}",
+        "emotion": "감정: {{value}}",
+        "urge": "충동: {{value}}",
+        "action": "행동: {{value}}",
+        "outcome": "결과: {{value}}",
+        "possiblePattern": "가능한 패턴: {{value}}",
+        "patternWithFear": "{{trigger}}가 {{fear}}을/를 건드렸습니다.",
+        "patternFallback": "이 패턴을 더 분명히 보기 위해 계속 기록해 보세요.",
+        "suggestedNextStep": "제안하는 다음 단계: 더 반응하기 전에 마음을 진정시키거나 시간을 늦추는 행동 하나를 선택하세요."
+      },
+      "companionPrompt": "감정의 시간순 흐름을 사용해 이 촉발을 이해하도록 도와주세요.\n무슨 일이 있었는지: {{whatHappened}}\n그것이 내게 어떤 의미였는지: {{meaning}}\n두려움: {{fear}}\n감정: {{emotion}}\n충동: {{urge}}\n행동: {{action}}\n결과: {{outcome}}\n가능한 두려움, 가능한 패턴, 그리고 다음 단계 하나를 요약해 주세요."
+    },
+    "calm": {
+      "headerTitle": "진정시키기",
+      "headerSubtitle": "짧게 리셋하기",
+      "kicker": "1분, 2분, 또는 5분 리셋",
+      "title": "진정시키기",
+      "body": "호흡을 천천히 하고, 감각을 붙잡고, 그 급한 마음을 밀어 올리는 것이 무엇인지 이름 붙여 보겠습니다.",
+      "supportItems": [
+        "안내 호흡",
+        "안내 그라운딩",
+        "진정시키기 흐름"
+      ],
+      "chooseLength": "길이를 선택하세요",
+      "durationDescriptions": {
+        "60": "빠른 리셋",
+        "120": "권장",
+        "300": "더 깊은 안정감"
+      },
+      "durationAccessibility": "{{label}} 진정시키기 세션 선택, {{description}}",
+      "intensityBefore": "지금 강도는 어느 정도인가요?",
+      "intensityAfter": "지금 강도는 어디쯤인가요?",
+      "start": "진정시키기 시작",
+      "steps": {
+        "breathe": "1/4단계 · 호흡",
+        "anchor": "2/4단계 · 기반 잡기",
+        "pattern": "3/4단계 · 개인화",
+        "after": "4/4단계 · 이후"
+      },
+      "breath": {
+        "inhale": "들이마시기",
+        "hold": "멈추기",
+        "exhale": "내쉬기"
+      },
+      "cycle": "{{current}}/{{total}} 사이클. {{cue}}",
+      "exhaleCue": "내쉬는 숨은 천천히, 끝까지 내보내세요.",
+      "followCue": "안내에 따라 부드럽게 따라가세요.",
+      "skipBreathing": "호흡 건너뛰기",
+      "anchorTitle": "지금 이곳으로 돌아오기",
+      "anchors": [
+        "발바닥을 바닥에 꾹 누르고, 나를 받치고 있는 것을 느껴 보세요.",
+        "하나의 곧은 선, 하나의 부드러운 색, 그리고 움직이지 않는 물건 하나를 찾아보세요.",
+        "한 손을 안정된 곳에 올려두세요. 이것이 모든 순간이 아니라 지금 이 순간임을 몸에게 알려 주세요."
+      ],
+      "didThis": "해봤어요",
+      "patternTitle": "파도에 이름 붙이되 따르지는 않기",
+      "support": {
+        "relationship": "관계 스트레스는 급한 마음을 위험처럼 느끼게 할 수 있습니다. 지금은 몸을 먼저 천천히 가라앉히는 것만 하면 됩니다.",
+        "abandonment": "버려질 것 같은 두려움은 아주 즉각적이고 그럴듯하게 느껴질 수 있습니다. 지금 이 순간 관계를 해결해야 할 필요는 없습니다.",
+        "shame": "수치심은 온전한 나 자신이 문제인 것처럼 느끼게 할 수 있습니다. 지금은 감정과 당신 자신을 분리해 보고 있습니다.",
+        "conflict": "갈등은 신경계를 계속 충격을 대비하게 만들 수 있습니다. 무엇을 할지 결정하기 전에 몸을 먼저 가라앉히세요.",
+        "default": "이건 파도입니다. 강하게 느껴져도 영원하지 않을 수 있습니다. 다음 2분을 함께 지나가겠습니다."
+      },
+      "basedOnEntries": "입력한 내용 기반",
+      "patternBoth": "{{emotion}}은/는 종종 {{trigger}}와 함께 나타납니다.",
+      "patternTrigger": "최근 체크인에서 {{trigger}}가 나타났습니다.",
+      "patternEmotion": "최근 체크인에서 {{emotion}}이/가 나타났습니다.",
+      "patternFallback": "체크인하고 성찰할수록 더 맞춤화해 드리겠습니다.",
+      "statement": "“나는 이렇게 강하게 느끼면서도 행동하기 전에 기다릴 수 있어.”",
+      "checkIntensity": "내 강도 확인하기",
+      "afterBody": "완전히 차분할 필요는 없습니다. 1점만 낮아져도 충분합니다.",
+      "finish": "완료",
+      "completeShift_one": "{{count}}점 내려갔어요.",
+      "completeShift_other": "{{count}}점 내려갔어요.",
+      "completeNoShift": "지금 이 순간에 머물렀어요.",
+      "completeBody": "그게 바로 연습이에요. 몸을 천천히 가라앉히고, 파도를 이름 붙이고, 더 안정된 곳에서 다음 단계를 선택하는 것.",
+      "talkTitle": "이야기해 보기",
+      "talkBody": "다음에 무엇을 할지 Companion이 결정하도록 도와드릴게요.",
+      "pauseTitle": "아직 보내지 마세요",
+      "pauseBody": "반응하기 전에 메시지를 확인해 보세요.",
+      "okay": "저는 지금 괜찮아요",
+      "intensityLabels": {
+        "calmer": "조금 더 차분함",
+        "activated": "아직 활성화된 상태",
+        "intense": "매우 강함",
+        "overwhelming": "압도적임"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "보내지 않기",
+      "title": "보내기 전에 잠시 멈추기",
+      "subtitle": "메시지를 붙여넣으세요. 원하는 결과를 분명히 하고, 더 안정된 상태에서 답장할 수 있도록 도와드릴게요.",
+      "inputTitle": "여기에 메시지를 붙여넣으세요",
+      "placeholder": "여기에 메시지를 붙여넣으세요...",
+      "recipientQuestion": "이 메시지는 누구에게 보내는 건가요?",
+      "outcomeQuestion": "실제로 어떤 결과를 원하시나요?",
+      "outcomeHint": "먼저 원하는 결과를 정하면, 감정적으로 더 안정된 상태에서 효과적으로 다시 쓸 수 있어요.",
+      "instructionQuestion": "다시 쓸 방향 조정하기(선택 사항)",
+      "analyze": "보내기 전에 분석하기",
+      "noBlock": "이 기능은 절대 보내기를 막지 않습니다. 잠깐 멈추게 하고, 패턴을 확인하고, 더 차분한 선택지를 보여줍니다.",
+      "reactiveTitle": "이 반응은 충동적일 수 있어요",
+      "groundedTitle": "대체로 안정적으로 보여요",
+      "scoreBody": "예상 감정 상태: {{state}} · 충동성 위험: {{risk}}",
+      "sections": {
+        "hearing": "제가 알아차린 점",
+        "intensity": "감정 강도",
+        "risk": "이 위험 수준인 이유",
+        "consequences": "가능한 결과",
+        "pattern": "패턴 확인",
+        "noticing": "제가 알아차린 점",
+        "rewrites": "더 차분한 버전",
+        "waiting": "기다려 보라는 제안"
+      },
+      "estimatedIntensity": "강도 {{intensity}}/10으로 추정됩니다. 예상 감정 상태: {{state}}.",
+      "copied": "복사됨",
+      "copy": "버전 복사",
+      "saved": "저장됨",
+      "saveDraft": "멈춰둔 초안 저장",
+      "saveExplanation": "멈춰둔 초안을 저장하면 원본과 선택한 수정본이 '보내지 않음'으로 저장되어, 나중에 메시지 기록에서 검토할 수 있어요.",
+      "discuss": "Companion과 함께 이야기하기",
+      "recipients": {
+        "partner": "파트너",
+        "parent": "부모",
+        "friend": "친구",
+        "ex": "전 연인",
+        "coworker": "동료",
+        "other": "기타"
+      },
+      "outcomes": {
+        "express_hurt": "상처 표현",
+        "set_boundary": "경계 설정",
+        "start_conversation": "대화 시작",
+        "get_response": "답장 받기",
+        "end_relationship": "관계 끝내기",
+        "vent_only": "불만만 털어놓기"
+      },
+      "instructions": {
+        "more_direct": "더 직접적으로",
+        "less_direct": "덜 직접적으로",
+        "more_compassionate": "더 공감적으로",
+        "more_assertive": "더 단호하게",
+        "shorter": "더 짧게",
+        "longer": "더 길게"
+      },
+      "risk": {
+        "low": "낮음",
+        "medium": "중간",
+        "high": "높음",
+        "very_high": "매우 높음"
+      },
+      "signals": {
+        "threatening language": "위협적인 표현",
+        "personal attack": "개인적인 공격",
+        "hostility": "적대감",
+        "repeated accusations": "반복된 비난",
+        "urgency or pressure": "긴박감 또는 압박",
+        "contempt or cutoff language": "경멸 또는 관계 단절을 암시하는 표현",
+        "high activation in tone": "말투가 매우 격해 보임",
+        "emotional venting": "감정적 분출"
+      },
+      "waiting": {
+        "5 min": "5분",
+        "20 min": "20분",
+        "1 hour": "1시간",
+        "Tomorrow": "내일"
+      },
+      "companionPrompt": "저는 '보내지 않기'를 사용했고, 답장하기 전에 이 내용을 함께 이야기하고 싶어요.\n\n원래 메시지: {{message}}\n\n감정 강도: {{intensity}}/10\n예상 감정 상태: {{state}}\n충동성 위험: {{risk}}\n이유: {{reason}}\n대상: {{recipient}}\n원하는 결과: {{outcome}}\n패턴 확인: {{patterns}}\n\n다시 쓴 버전: {{rewrites}}\n기다려 보라는 제안: {{waiting}}\n\n제가 실제로 무엇이 필요한지, 그리고 아무것도 보내기 전에 기다려야 하는지 이해하도록 도와주세요."
+    }
+  }
+}

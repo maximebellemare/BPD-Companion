@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Tài khoản riêng tư",
+      "heroText": "Hiểu các khuôn mẫu cảm xúc, tạm dừng phản ứng bốc đồng và luyện tập kỹ năng điều hòa.",
+      "featurePatternsTitle": "Hiểu các khuôn mẫu của bạn",
+      "featurePatternsBody": "Theo dõi cảm xúc, tác nhân kích hoạt, nỗi sợ, thôi thúc và kết quả",
+      "featurePauseTitle": "Tạm dừng trước khi phản ứng",
+      "featurePauseBody": "Dùng Companion, Đừng gửi nó, và các công cụ làm dịu trong những lúc khó khăn",
+      "createAccount": "Tạo tài khoản",
+      "haveAccount": "Tôi đã có tài khoản"
+    },
+    "signIn": {
+      "title": "Chào mừng bạn quay lại",
+      "subtitle": "Tiếp tục với Companion, các công cụ và bản đồ cảm xúc đã lưu của bạn.",
+      "missing": "Vui lòng nhập email và mật khẩu của bạn.",
+      "invalidEmail": "Vui lòng nhập email hợp lệ.",
+      "failed": "Đăng nhập thất bại",
+      "forgot": "Quên mật khẩu?",
+      "submit": "Đăng nhập",
+      "switchPrefix": "Mới ở đây?",
+      "switchAction": "Tạo tài khoản"
+    },
+    "signUp": {
+      "title": "Tạo tài khoản của bạn",
+      "subtitle": "Bắt đầu một không gian riêng tư để hiểu các khuôn mẫu của bạn, điều hòa cảm xúc, cải thiện các mối quan hệ và xây dựng các kỹ năng giúp bạn tạm dừng trước khi phản ứng.",
+      "displayName": "Tên của bạn",
+      "displayNamePlaceholder": "Chúng tôi nên gọi bạn là gì?",
+      "passwordPlaceholder": "Ít nhất 6 ký tự",
+      "termsPrefix": "Khi tạo tài khoản, bạn đồng ý với",
+      "termsMiddle": "và",
+      "submit": "Tạo tài khoản",
+      "switchPrefix": "Đã có tài khoản?",
+      "switchAction": "Đăng nhập",
+      "validationName": "Vui lòng nhập tên của bạn.",
+      "validationEmail": "Vui lòng nhập email hợp lệ.",
+      "validationPassword": "Mật khẩu phải có ít nhất 6 ký tự.",
+      "errors": {
+        "duplicate": "Đã có tài khoản cho email này. Hãy thử đăng nhập thay thế.",
+        "rateLimit": "Quá nhiều lần thử đăng ký. Vui lòng đợi một lát rồi thử lại.",
+        "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+        "weakPassword": "Vui lòng chọn mật khẩu mạnh hơn, có ít nhất 6 ký tự.",
+        "network": "Có sự cố kết nối. Vui lòng thử lại.",
+        "missingConfig": "Việc tạo tài khoản hiện tạm thời không khả dụng. Vui lòng thử lại sau.",
+        "unknown": "Đăng ký chưa hoàn tất. Vui lòng thử lại."
+      }
+    },
+    "forgot": {
+      "title": "Đặt lại mật khẩu",
+      "subtitle": "Nhập email tài khoản của bạn và chúng tôi sẽ gửi một liên kết đặt lại an toàn.",
+      "invalidEmail": "Nhập địa chỉ email của tài khoản của bạn.",
+      "success": "Hướng dẫn đặt lại mật khẩu đã được gửi tới {{email}}.",
+      "alertTitle": "Kiểm tra email của bạn",
+      "failed": "Không thể gửi hướng dẫn đặt lại.",
+      "submit": "Gửi liên kết đặt lại",
+      "backToSignIn": "Quay lại đăng nhập"
+    }
+  },
+  "common": {
+    "language": "Ngôn ngữ",
+    "english": "Tiếng Anh",
+    "spanish": "Tiếng Tây Ban Nha",
+    "back": "Quay lại",
+    "continue": "Tiếp tục",
+    "save": "Lưu",
+    "saving": "Đang lưu",
+    "cancel": "Hủy",
+    "tryAgain": "Thử lại",
+    "loading": "Đang tải...",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Tên",
+    "privacyPolicy": "Chính sách quyền riêng tư",
+    "termsOfService": "Điều khoản dịch vụ",
+    "notTherapy": "BPD Companion là nội dung hỗ trợ giáo dục, không phải lời khuyên y tế, hỗ trợ khủng hoảng, hoặc thay thế cho trị liệu."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Một nơi bình tĩnh để hiểu điều đã xảy ra, bạn đang cảm thấy gì, và điều gì thường xảy ra tiếp theo.",
+    "cardTitle": "Chuyện gì đang xảy ra lúc này?",
+    "placeholderWithMic": "Viết vài từ hoặc dùng mic. Bạn có thể chỉnh sửa trước khi gửi.",
+    "placeholder": "Viết vài từ. Bạn có thể chỉnh sửa trước khi gửi.",
+    "talkItThrough": "Nói ra để cùng gỡ",
+    "gps": "Điểm chỉ dẫn cảm xúc",
+    "learning": "Điều tôi đang học về bạn",
+    "emptyMemory": "Tôi sẽ học các khuôn mẫu của bạn khi bạn đăng nhập và suy ngẫm.",
+    "pauseKicker": "Tạm dừng trước khi gửi",
+    "pauseBody": "Hãy dán tin nhắn trước. Companion sẽ giúp kiểm tra giọng điệu, khuôn mẫu và một phiên bản bình tĩnh hơn.",
+    "recent": "Các cuộc trò chuyện gần đây",
+    "conversation": "Cuộc trò chuyện",
+    "continueConversation": "Tiếp tục từ chỗ bạn đã dừng",
+    "quickPrompts": "Gợi ý nhanh",
+    "startVoice": "Bắt đầu nhập bằng giọng nói",
+    "stopVoice": "Dừng nhập bằng giọng nói",
+    "promptOverwhelmed": "Tôi thấy choáng ngợp",
+    "promptRejected": "Tôi cảm thấy bị từ chối",
+    "promptReact": "Tôi muốn nhắn tin/phản ứng",
+    "promptCalm": "Giúp tôi bình tĩnh lại",
+    "promptMessages": {
+      "overwhelmed": "Tôi thấy choáng ngợp. Hãy giúp tôi hiểu điều gì đã kích hoạt việc này và cơ thể tôi đang cần gì.",
+      "rejected": "Tôi cảm thấy bị từ chối. Hãy giúp tôi tách điều đã xảy ra khỏi điều mà tâm trí tôi nói rằng nó có nghĩa là gì.",
+      "react": "Tôi muốn nhắn tin hoặc phản ứng bốc đồng. Hãy giúp tôi gọi tên điều đã xảy ra, điều tôi cảm thấy, và điều tôi thường làm tiếp theo.",
+      "calm": "Hãy giúp tôi bình tĩnh trước, rồi giúp tôi gọi tên điều đã xảy ra ngay trước khi chuyện này trở nên căng lên."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Tác nhân kích hoạt thường gặp: {{value}}",
+      "recentEmotion": "Cảm xúc gần đây: {{value}}",
+      "recurringLoop": "Vòng lặp lặp lại: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Tôi nhớ rằng {{emotion}} đã xuất hiện gần đây. Hôm nay có thấy liên quan đến điều đó không, hay đây là một cảm xúc khác?"
+    },
+    "greetingFallback": "Chào bạn. Điều gì là quan trọng nhất để cùng nói rõ?",
+    "greetingWithName": "Chào {{name}}. {{question}}",
+    "aiLanguageInstruction": "Sở thích ngôn ngữ: trả lời mặc định bằng tiếng Tây Ban Nha Mỹ Latinh trung tính. Giữ nguyên nguyên văn nội dung của người dùng. Không tự động dịch lịch sử hội thoại trước đó. Tiếp tục bằng tiếng Tây Ban Nha ngay cả khi ngữ cảnh nội bộ của ứng dụng là tiếng Anh, trừ khi người dùng yêu cầu ngôn ngữ khác. Giữ nguyên toàn bộ hành vi về khủng hoảng và an toàn.",
+    "chat": {
+      "thinking": "Companion đang suy nghĩ...",
+      "saveInsight": "⭐ Lưu ghi nhận",
+      "savedInsight": "Ghi nhận đã được lưu vào Insights",
+      "saveInsightHint": "Lưu ghi nhận này của cuộc trò chuyện để nó xuất hiện trong phần Ghi nhận sau này.",
+      "feedback": "Điều này có hữu ích không?",
+      "emptyTitle": "Bắt đầu với điều đang khẩn cấp nhất",
+      "emptySubtitle": "Tôi có thể dùng các lần kiểm tra gần đây, tác nhân kích hoạt và mục tiêu của bạn để giúp bạn chậm lại, suy ngẫm hoặc tạm dừng trước khi phản ứng.",
+      "orStartWith": "hoặc bắt đầu với",
+      "newConversation": "Cuộc trò chuyện mới",
+      "deleteConversation": "Xóa cuộc trò chuyện",
+      "chooseSupportStyle": "Chọn kiểu hỗ trợ",
+      "autoDetect": "Tự động nhận diện",
+      "memoryActive": "Bộ nhớ đang bật",
+      "safetyTitle": "Có thể cần hỗ trợ ngay",
+      "safetyText": "Nếu bạn có thể làm hại bản thân hoặc người khác, hãy liên hệ ngay với dịch vụ khẩn cấp địa phương hoặc đường dây khủng hoảng.",
+      "inputPlaceholder": "Chia sẻ điều đang trong đầu bạn...",
+      "privateHelper": "Mọi thứ ở đây đều riêng tư và hỗ trợ",
+      "voiceStart": "Bắt đầu nhập giọng nói",
+      "voiceStop": "Dừng nhập giọng nói",
+      "quickActions": {
+        "Ground me": "Giữ tôi ổn định",
+        "Show coping tools": "Hiển thị công cụ đối phó",
+        "Journal this": "Ghi vào nhật ký",
+        "Help me rewrite a message": "Giúp tôi viết lại một tin nhắn",
+        "Don't Send It": "Đừng gửi nó",
+        "Slow this down": "Làm chậm lại",
+        "Safety mode": "Chế độ an toàn",
+        "Reflection": "Suy ngẫm",
+        "What pattern do you see?": "Bạn thấy mẫu nào?",
+        "Help me respond securely": "Giúp tôi phản hồi an toàn"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Tôi cần chậm lại. Chúng ta có thể đi từng bước nhỏ một không?",
+        "Reflection": "Tôi muốn nhìn lại điều mình đang cảm thấy ngay lúc này. Bạn có thể giúp tôi khám phá điều này không?",
+        "What pattern do you see?": "Dựa trên những gì bạn biết về tôi, bạn nhận thấy những mẫu nào ở đây?",
+        "Help me respond securely": "Giúp tôi soạn một phản hồi xuất phát từ cảm giác an toàn, không phải phản ứng bộc phát."
+      },
+      "contextLabels": {
+        "topic": "Chủ đề: {{value}}",
+        "sharing": "Điều tôi đang chia sẻ: {{value}}",
+        "noted": "Người đồng hành ghi nhận: {{value}}",
+        "prefill": "Từ cuộc trò chuyện với người đồng hành:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Điều gì đã xảy ra?",
+        "factsPrompt": "Giúp tôi bắt đầu bằng những факт của điều đã xảy ra.",
+        "emotionLabel": "Gọi tên cảm xúc",
+        "emotionPrompt": "Giúp tôi gọi tên cảm xúc mạnh nhất lúc này.",
+        "urgeLabel": "Tôi muốn làm gì?",
+        "urgePrompt": "Giúp tôi gọi tên điều tôi cảm thấy thôi thúc muốn làm tiếp theo.",
+        "bodyFirstLabel": "Bình tĩnh cơ thể trước",
+        "bodyFirstPrompt": "Giúp tôi làm dịu cơ thể trước khi quyết định sẽ nói hay làm gì.",
+        "beforeAngerLabel": "Điều gì đã xảy ra trước đó?",
+        "beforeAngerPrompt": "Giúp tôi xác định điều đã xảy ra ngay trước cơn giận.",
+        "waitLabel": "Tôi nhận thấy điều gì?",
+        "waitPrompt": "Giúp tôi gọi tên điều cụ thể mà tôi nhận thấy trước khi cảm xúc mạnh lên.",
+        "emptyTypeLabel": "Cảm thấy trống rỗng kiểu gì?",
+        "emptyTypePrompt": "Giúp tôi xem đây là tê bì, cô đơn, mất kết nối, chán nản hay tuyệt vọng.",
+        "whenStartedLabel": "Nó bắt đầu khi nào?",
+        "whenStartedPrompt": "Giúp tôi xác định khi cảm giác này bắt đầu.",
+        "rewriteLabel": "Giúp tôi viết lại",
+        "rewritePrompt": "Giúp tôi viết lại điều tôi muốn nói theo cách bình tĩnh và rõ ràng hơn.",
+        "patternLabel": "Điều gì thường xảy ra?",
+        "patternPrompt": "Giúp tôi gọi tên điều thường xảy ra khi chuyện này bắt đầu."
+      },
+      "starterChips": [
+        [
+          "Tôi thấy bị bỏ rơi",
+          "Tôi thấy bị bỏ rơi. Giúp tôi chậm lại và hiểu điều này đang chạm vào phần nào trong tôi."
+        ],
+        [
+          "Tôi muốn nhắn lại cho họ",
+          "Tôi muốn nhắn lại cho họ. Giúp tôi gọi tên điều đã xảy ra, điều tôi cảm thấy và điều tôi thường làm tiếp theo."
+        ],
+        [
+          "Tôi thấy trống rỗng",
+          "Tôi thấy trống rỗng và tách rời. Hãy ở đây với tôi và giúp tôi gọi tên điều có thể đang xảy ra."
+        ],
+        [
+          "Tôi có thể nói điều mình sẽ hối tiếc",
+          "Tôi đang tức giận và có thể nói điều mình sẽ hối tiếc. Giúp tôi xác định điều đã xảy ra ngay trước cơn giận."
+        ],
+        [
+          "Giúp tôi hiểu tác nhân kích hoạt này",
+          "Giúp tôi lần theo tác nhân kích hoạt này: điều gì đã xảy ra, nó có ý nghĩa gì với tôi, nỗi sợ nào xuất hiện, và thôi thúc nào đến tiếp theo."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 tháng 3, 2026",
+      "title": "Chính sách quyền riêng tư",
+      "heroTitle": "Quyền riêng tư của bạn rất quan trọng",
+      "heroDescription": "{{brand}} được thiết kế với trọng tâm là an toàn cảm xúc và quyền riêng tư dữ liệu của bạn. Chúng tôi chỉ thu thập những gì cần thiết để mang đến cho bạn một trải nghiệm có ý nghĩa.",
+      "lastUpdatedLabel": "Cập nhật lần cuối: {{date}}",
+      "sections": [
+        {
+          "title": "Những gì chúng tôi thu thập",
+          "body": [
+            "Chúng tôi thu thập thông tin bạn tự nguyện cung cấp, bao gồm:",
+            "Chúng tôi không thu thập tên thật, danh bạ điện thoại, vị trí, hay bất kỳ dữ liệu nào từ bên ngoài ứng dụng này, trừ khi bạn chủ động cung cấp."
+          ],
+          "bullets": [
+            "Mục nhật ký và dữ liệu check-in",
+            "Thông tin về trạng thái cảm xúc và tâm trạng",
+            "Bản nháp tin nhắn và các mẫu giao tiếp",
+            "Tùy chọn và cài đặt hồ sơ",
+            "Phân tích sử dụng ẩn danh"
+          ]
+        },
+        {
+          "title": "Cách chúng tôi bảo vệ dữ liệu của bạn",
+          "body": [
+            "Theo mặc định, tất cả dữ liệu cá nhân được lưu cục bộ trên thiết bị của bạn. Nếu bật đồng bộ đám mây, dữ liệu được mã hóa khi truyền và khi lưu trữ."
+          ],
+          "bullets": [
+            "Mã hóa đầu cuối cho dữ liệu đã đồng bộ",
+            "Không có quảng cáo của bên thứ ba hoặc bán dữ liệu",
+            "Khóa sinh trắc học tùy chọn để truy cập ứng dụng",
+            "Đăng bài cộng đồng ẩn danh theo mặc định"
+          ]
+        },
+        {
+          "title": "Xử lý bằng AI",
+          "body": [
+            "Khi bạn dùng các tính năng có hỗ trợ AI (trò chuyện với người đồng hành, phân tích tin nhắn, thông tin chi tiết), đầu vào của bạn sẽ được các hệ thống AI của chúng tôi xử lý để tạo phản hồi."
+          ],
+          "bullets": [
+            "Các cuộc trò chuyện với AI không được dùng để huấn luyện mô hình",
+            "Việc xử lý được thực hiện an toàn qua kết nối được mã hóa",
+            "Bạn có thể xóa lịch sử trò chuyện với AI bất cứ lúc nào",
+            "Bộ nhớ AI có thể được xóa trong phần cài đặt hồ sơ của bạn"
+          ]
+        },
+        {
+          "title": "Xóa dữ liệu",
+          "body": [
+            "Bạn có quyền xóa dữ liệu của mình bất cứ lúc nào. Bạn có thể:",
+            "Bạn có thể yêu cầu xóa toàn bộ dữ liệu qua phần Cài đặt trong ứng dụng hoặc bằng cách liên hệ bộ phận hỗ trợ. Việc xóa sẽ được xử lý trong vòng 30 ngày."
+          ],
+          "bullets": [
+            "Xóa từng mục riêng lẻ (nhật ký, tin nhắn, v.v.)",
+            "Xóa bộ nhớ của AI companion",
+            "Yêu cầu xóa toàn bộ tài khoản và dữ liệu",
+            "Xuất dữ liệu của bạn trước khi xóa"
+          ]
+        },
+        {
+          "title": "Liên hệ với chúng tôi",
+          "body": [
+            "Nếu bạn có câu hỏi về chính sách quyền riêng tư này hoặc dữ liệu của bạn, vui lòng liên hệ:",
+            "Chúng tôi cố gắng phản hồi mọi yêu cầu về quyền riêng tư trong vòng 48 giờ."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Khi sử dụng {{brand}}, bạn đồng ý với việc thu thập và sử dụng thông tin theo chính sách này. Chúng tôi có thể cập nhật chính sách này theo thời gian và sẽ thông báo cho bạn về những thay đổi quan trọng."
+    },
+    "terms": {
+      "lastUpdated": "14 tháng 3, 2026",
+      "title": "Điều khoản dịch vụ",
+      "heroDescription": "Vui lòng đọc kỹ các điều khoản này. Khi sử dụng {{brand}}, bạn đồng ý bị ràng buộc bởi các điều khoản này.",
+      "effectiveLabel": "Có hiệu lực: {{date}}",
+      "sections": [
+        {
+          "title": "Chấp nhận Điều khoản",
+          "body": [
+            "Bằng cách tải xuống, cài đặt hoặc sử dụng {{brand}} (\"Ứng dụng\"), bạn đồng ý với các Điều khoản Dịch vụ này. Nếu bạn không đồng ý với các điều khoản này, vui lòng không sử dụng Ứng dụng.",
+            "Bạn phải từ 16 tuổi trở lên để sử dụng Ứng dụng này. Nếu bạn dưới 18 tuổi, bạn nên có cha mẹ hoặc người giám hộ xem các điều khoản này cùng bạn."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Bản chất của Ứng dụng",
+          "warning": "{{brand}} là một công cụ đồng hành tự trợ giúp. Đây không phải là sự thay thế cho điều trị sức khỏe tâm thần chuyên nghiệp, trị liệu, hay lời khuyên y khoa.",
+          "body": [
+            "Ứng dụng cung cấp các công cụ giúp nhận biết cảm xúc, ghi nhật ký, hỗ trợ giao tiếp và tự phản tư. Nội dung do các tính năng AI tạo ra chỉ nhằm mục đích cung cấp thông tin và hỗ trợ suy ngẫm.",
+            "Nếu bạn đang trong khủng hoảng hoặc đang trải qua tình trạng khẩn cấp về sức khỏe tâm thần, vui lòng liên hệ ngay với dịch vụ cấp cứu tại địa phương hoặc đường dây hỗ trợ khủng hoảng tại quốc gia của bạn."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Tài khoản người dùng & dữ liệu",
+          "body": [
+            "Bạn có trách nhiệm giữ bí mật thông tin tài khoản của mình. Mọi dữ liệu bạn nhập vào Ứng dụng (mục nhật ký, tin nhắn, check-in) đều là dữ liệu cá nhân của bạn."
+          ],
+          "bullets": [
+            "Bạn giữ quyền sở hữu đối với nội dung của mình",
+            "Chúng tôi lưu trữ dữ liệu như mô tả trong Chính sách Quyền riêng tư của mình",
+            "Bạn có thể yêu cầu xóa dữ liệu bất cứ lúc nào",
+            "Chúng tôi sẽ không chia sẻ dữ liệu cá nhân của bạn với bên thứ ba cho mục đích quảng cáo"
+          ]
+        },
+        {
+          "title": "Gói đăng ký & Thanh toán",
+          "label": "Mua hàng trong ứng dụng",
+          "body": [
+            "BPD Companion yêu cầu phải có gói thành viên đang hoạt động. Gói đăng ký được tính phí qua tài khoản App Store hoặc Google Play của bạn."
+          ],
+          "bullets": [
+            "Gói đăng ký tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc",
+            "Bạn có thể quản lý gói đăng ký trong phần cài đặt của thiết bị",
+            "Việc hoàn tiền do Apple/Google xử lý theo chính sách của họ",
+            "Các tính năng miễn phí, bao gồm hỗ trợ khủng hoảng, luôn có thể truy cập"
+          ]
+        },
+        {
+          "title": "Sử dụng được chấp nhận",
+          "body": [
+            "Bạn đồng ý không:"
+          ],
+          "bullets": [
+            "Dùng Ứng dụng để gây hại, đe dọa hoặc quấy rối người khác",
+            "Đăng nội dung gây hại, lạm dụng hoặc bất hợp pháp trong các tính năng cộng đồng",
+            "Cố gắng đảo ngược mã nguồn hoặc khai thác Ứng dụng",
+            "Dùng các tính năng AI để tạo nội dung gây hại",
+            "Chia sẻ thông tin đăng nhập tài khoản của bạn với người khác"
+          ]
+        },
+        {
+          "title": "Nguyên tắc cộng đồng",
+          "body": [
+            "Các tính năng cộng đồng được thiết kế để hỗ trợ ngang hàng. Mọi tương tác cộng đồng phải tôn trọng, hỗ trợ và mang tính xây dựng.",
+            "Chúng tôi có quyền gỡ nội dung hoặc tạm ngưng tài khoản vi phạm các nguyên tắc này."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Giới hạn trách nhiệm",
+          "label": "Tuyên bố miễn trừ trách nhiệm pháp lý",
+          "body": [
+            "Ứng dụng được cung cấp \"nguyên trạng\" mà không có bất kỳ bảo đảm nào. Chúng tôi không chịu trách nhiệm đối với bất kỳ quyết định nào được đưa ra dựa trên nội dung của Ứng dụng, các gợi ý do AI tạo ra hoặc các tương tác cộng đồng.",
+            "Trong phạm vi tối đa pháp luật cho phép, chúng tôi sẽ không chịu trách nhiệm đối với bất kỳ thiệt hại gián tiếp, ngẫu nhiên hoặc hệ quả nào phát sinh từ việc bạn sử dụng Ứng dụng."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Thay đổi Điều khoản",
+          "body": [
+            "Chúng tôi có thể cập nhật các điều khoản này theo thời gian. Việc tiếp tục sử dụng Ứng dụng sau khi có thay đổi đồng nghĩa với việc chấp nhận các điều khoản đã cập nhật. Chúng tôi sẽ thông báo cho bạn về những thay đổi quan trọng thông qua Ứng dụng."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Liên hệ",
+          "body": [
+            "Nếu có câu hỏi về các điều khoản này:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Bằng việc sử dụng {{brand}}, bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý với các Điều khoản Dịch vụ này."
+    }
+  },
+  "navigation": {
+    "today": "Hôm nay",
+    "companion": "Người đồng hành",
+    "insights": "Thông tin chi tiết",
+    "tools": "Công cụ",
+    "profile": "Hồ sơ"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Một khoảnh khắc hỗ trợ đang ở đây dành cho bạn.",
+    "daily_checkin": [
+      {
+        "title": "Một khoảnh khắc dành cho bạn",
+        "body": "Dừng lại một chút để nhìn lại bản thân."
+      },
+      {
+        "title": "Hôm nay bạn thế nào?",
+        "body": "Một lần tự kiểm tra nhanh có thể giúp ngày của bạn rõ ràng hơn."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Bản phản ánh hằng tuần của bạn đã sẵn sàng",
+        "body": "Hãy nhìn lại tuần này với sự thấu cảm và tò mò."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Một khoảng dừng nhẹ nhàng",
+        "body": "Bạn có thể sẽ thấy hữu ích nếu chậm lại trước khi phản hồi."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Bây giờ bạn thế nào?",
+        "body": "Trước đó mọi thứ đã rất căng. Một không gian bình tĩnh hơn đang ở đây khi bạn cần."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Đang lưu tùy chỉnh của bạn",
+      "preparing": "Đang chuẩn bị các lựa chọn gói thành viên của bạn",
+      "secure": "Câu trả lời của bạn đang được lưu an toàn.",
+      "errorTitle": "Không thể hoàn tất thiết lập",
+      "errorBody": "Vui lòng kiểm tra kết nối và thử lại."
+    },
+    "welcome": {
+      "headline": "BPD Companion được tạo ra cho những người đang sống chung với Rối loạn nhân cách ranh giới.",
+      "subtext": "Chúng tôi sẽ cá nhân hóa trải nghiệm của bạn trong chưa đến 2 phút."
+    },
+    "steps": {
+      "personalize": "Cá nhân hóa",
+      "hardMoments": "Những lúc khó khăn",
+      "goals": "Mục tiêu của bạn",
+      "focus": "Trọng tâm được cá nhân hóa",
+      "howHelps": "Ứng dụng hỗ trợ như thế nào",
+      "membership": "Tư cách thành viên"
+    },
+    "questions": {
+      "reasonsTitle": "Điều gì đưa bạn đến đây hôm nay?",
+      "reasonsSubtitle": "Chọn bất cứ điều gì phù hợp. Bạn có thể đổi hướng sau.",
+      "reasonsOther": "Hãy cho chúng tôi biết điều gì đã đưa bạn đến đây",
+      "situationsTitle": "Những tình huống nào là khó nhất với bạn?",
+      "situationsSubtitle": "Điều này giúp BPD Companion hiểu nơi cần ưu tiên hiển thị hỗ trợ trước tiên.",
+      "situationsOther": "Thêm một tình huống nữa",
+      "successTitle": "Trong 3 tháng nữa, thành công sẽ trông như thế nào?",
+      "successSubtitle": "Hãy chọn những thay đổi mà bạn thấy có ý nghĩa.",
+      "successOther": "Thêm mục tiêu của riêng bạn",
+      "selectAtLeastOne": "Chọn ít nhất một mục."
+    },
+    "options": {
+      "emotional_overwhelm": "Quá tải cảm xúc",
+      "fear_of_abandonment": "Sợ bị bỏ rơi",
+      "relationship_problems": "Vấn đề trong mối quan hệ",
+      "mood_swings": "Thay đổi tâm trạng",
+      "anger": "Cơn giận",
+      "impulsive_behaviours": "Hành vi bốc đồng",
+      "anxiety": "Lo âu",
+      "depression": "Trầm cảm",
+      "self_esteem": "Tự tôn",
+      "recently_diagnosed": "Tôi mới được chẩn đoán gần đây",
+      "understand_myself": "Tôi muốn hiểu bản thân mình hơn",
+      "arguments": "Cãi vã",
+      "feeling_ignored": "Cảm giác bị bỏ qua",
+      "rejection": "Bị từ chối",
+      "breakups": "Chia tay",
+      "loneliness": "Cô đơn",
+      "family": "Gia đình",
+      "dating": "Hẹn hò",
+      "work": "Công việc",
+      "stress": "Căng thẳng",
+      "better_emotional_control": "Kiểm soát cảm xúc tốt hơn",
+      "healthier_relationships": "Các mối quan hệ lành mạnh hơn",
+      "less_anxiety": "Ít lo âu hơn",
+      "fewer_emotional_crises": "Ít khủng hoảng cảm xúc hơn",
+      "better_communication": "Giao tiếp tốt hơn",
+      "feeling_calmer": "Cảm thấy bình tĩnh hơn",
+      "understanding_triggers": "Hiểu các yếu tố kích hoạt của mình",
+      "building_healthy_habits": "Xây dựng thói quen lành mạnh",
+      "other": "Khác"
+    },
+    "focus": {
+      "intro": "Dựa trên câu trả lời của bạn, trọng tâm được cá nhân hóa của bạn là:",
+      "relationship": "Ổn định trong mối quan hệ",
+      "regulation": "Điều hòa cảm xúc",
+      "pause": "Dừng lại trước khi phản ứng",
+      "triggers": "Hiểu các yếu tố kích hoạt",
+      "steadiness": "Sự ổn định hằng ngày",
+      "supportWith": "Hỗ trợ với {{answer}}",
+      "helps": "BPD Companion có thể giúp bạn với điều này.",
+      "primary": "Trọng tâm chính",
+      "secondary": "Trọng tâm phụ",
+      "third": "Trọng tâm thứ ba"
+    },
+    "helps": {
+      "headline": "BPD Companion có thể giúp bạn với {{items}}.",
+      "companion": "Trợ lý AI giúp xử lý những khoảnh khắc khó khăn trước khi chúng trở thành khủng hoảng.",
+      "checkins": "Các lượt tự kiểm tra hằng ngày giúp nhận ra các khuôn mẫu cảm xúc.",
+      "tools": "Các công cụ có hướng dẫn giúp bạn dừng lại trước khi phản ứng.",
+      "insights": "Thông tin chi tiết giúp bạn hiểu các yếu tố kích hoạt và sự tiến bộ.",
+      "community": "Cộng đồng giúp người dùng cảm thấy bớt cô đơn.",
+      "checkinsTitle": "Kiểm tra hằng ngày",
+      "toolsTitle": "Công cụ dừng lại",
+      "insightsTitle": "Thông tin chi tiết được cá nhân hóa"
+    },
+    "membership": {
+      "headline": "Bắt đầu dùng thử miễn phí.",
+      "subheadline": "Mọi thứ đều được mở khóa ngay từ ngày đầu.",
+      "transformTitle": "Hãy hình dung bạn đang cảm thấy:",
+      "includesTitle": "Gói thành viên của bạn bao gồm:",
+      "trialNote": "Hủy bất kỳ lúc nào trước khi thời gian dùng thử kết thúc. Bạn sẽ không bị tính phí cho đến khi thời gian dùng thử kết thúc.",
+      "primary": "Bắt đầu dùng thử miễn phí",
+      "marketingTitle": "Nhận nhiều hơn từ thời gian dùng thử BPD Companion của bạn",
+      "marketingDescription": "Nhận các công cụ thực tế về BPD, cập nhật tính năng mới và ưu đãi dành riêng cho thành viên qua email.",
+      "marketingSaveError": "Không thể lưu tùy chọn email của bạn. Bạn có thể cập nhật sau trong mục Hồ sơ.",
+      "referralLabel": "Mã giới thiệu",
+      "referralDescription": "Bạn có mã từ một nhà sáng tạo của BPD Companion không? Nhập mã ở đây.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Mã nhà sáng tạo đó không hoạt động. Hãy kiểm tra mã và thử lại.",
+      "referralSelf": "Không thể áp dụng mã của nhà sáng tạo cho chính tài khoản của nhà sáng tạo đó.",
+      "referralSaveError": "Không thể áp dụng mã nhà sáng tạo đó. Bạn có thể tiếp tục mà không cần mã.",
+      "transformations": [
+        "Bình tĩnh hơn khi tranh cãi thay vì phản ứng ngay lập tức",
+        "Có thể hiểu vì sao tâm trạng của bạn thay đổi hôm nay",
+        "Nhận biết yếu tố kích hoạt trước khi mọi thứ leo thang",
+        "Tự tin hơn trước khi gửi những tin nhắn khó",
+        "Ít cô đơn hơn và ít bị phán xét hơn",
+        "Được hỗ trợ mỗi ngày, không chỉ trong những lúc khủng hoảng"
+      ],
+      "benefits": [
+        "Trợ lý AI không giới hạn",
+        "Số lần kiểm tra không giới hạn",
+        "Nhật ký suy nghĩ CBT",
+        "Công cụ DBT",
+        "Bình tĩnh lại và Dừng trước khi bạn gửi",
+        "Hiểu yếu tố kích hoạt",
+        "Bản đồ cảm xúc",
+        "Hỗ trợ mối quan hệ",
+        "Công cụ tự phản chiếu",
+        "Cộng đồng",
+        "Theo dõi tiến trình",
+        "Bao gồm các cập nhật trong tương lai"
+      ],
+      "marketingConsentLabel": "Gửi cho tôi email hữu ích và các ưu đãi đặc biệt",
+      "marketingFooter": "Không bắt buộc. Hủy đăng ký bất cứ lúc nào."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Chưa đăng nhập",
+    "you": "Bạn",
+    "sections": {
+      "subscription": "ĐĂNG KÝ",
+      "account": "TÀI KHOẢN",
+      "communityProfile": "HỒ SƠ CỘNG ĐỒNG",
+      "notifications": "THÔNG BÁO",
+      "appearance": "GIAO DIỆN",
+      "privacySafety": "QUYỀN RIÊNG TƯ & AN TOÀN",
+      "legalHelp": "PHÁP LÝ & TRỢ GIÚP",
+      "accountControl": "QUẢN LÝ TÀI KHOẢN"
+    },
+    "header": {
+      "eyebrow": "Tài khoản",
+      "title": "Hồ sơ và cài đặt",
+      "signedInAs": "Đã đăng nhập với tên"
+    },
+    "membership": {
+      "expoLocalDescription": "Xem các gói thành viên theo tháng và theo năm.",
+      "startTitle": "Bắt đầu gói thành viên của bạn",
+      "membershipTitle": "Gói thành viên",
+      "manageTitle": "Quản lý gói thành viên",
+      "trialDescription": "Dùng thử 3 ngày của bạn đang hoạt động. Bạn có thể quản lý gói thành viên bất cứ lúc nào.",
+      "activeDescription": "Xem các gói, chi tiết gia hạn và quyền truy cập thành viên.",
+      "plansDescription": "Xem các gói thành viên theo tháng và theo năm.",
+      "restoreTitle": "Khôi phục giao dịch mua",
+      "restoringTitle": "Đang khôi phục giao dịch mua...",
+      "restoreDescription": "Khôi phục gói đăng ký đang hoạt động từ App Store hoặc Google Play.",
+      "restoreActive": "Đã khôi phục gói đăng ký. Gói thành viên đang hoạt động.",
+      "restoreInactive": "Không tìm thấy gói thành viên đang hoạt động nào.",
+      "restoreLoadingTitle": "Khôi phục giao dịch mua",
+      "restoreLoadingMessage": "Đang tải các tùy chọn gói thành viên. Vui lòng thử lại sau một lúc."
+    },
+    "account": {
+      "email": "Email",
+      "changePassword": "Đổi mật khẩu",
+      "changePasswordDescription": "Gửi email đặt lại mật khẩu an toàn.",
+      "emailRequiredTitle": "Cần có email",
+      "emailRequiredMessage": "Đăng nhập bằng địa chỉ email để đặt lại mật khẩu.",
+      "resetSent": "Email đặt lại mật khẩu đã được gửi đến {{email}}.",
+      "resetFailedTitle": "Đặt lại không thành công",
+      "resetFailedMessage": "Chúng tôi không thể gửi email đặt lại mật khẩu.",
+      "sendResetTitle": "Gửi email đặt lại mật khẩu?",
+      "sendResetMessage": "Chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu tới {{email}} qua email.",
+      "send": "Gửi"
+    },
+    "community": {
+      "setup": "Thiết lập hồ sơ cộng đồng",
+      "description": "Cộng đồng hiển thị tên người dùng hoặc tên hiển thị của bạn, không bao giờ hiển thị email.",
+      "username": "Tên người dùng",
+      "usernamePlaceholder": "tên người dùng",
+      "usernameHelp": "3–20 ký tự. Chỉ dùng chữ cái, số và dấu gạch dưới.",
+      "displayName": "Tên hiển thị không bắt buộc",
+      "displayNamePlaceholder": "Tên mọi người có thể gọi bạn",
+      "avatarColor": "Màu ảnh đại diện",
+      "saving": "Đang lưu...",
+      "saved": "Đã lưu",
+      "save": "Lưu hồ sơ cộng đồng",
+      "create": "Tạo hồ sơ cộng đồng",
+      "saveError": "Không thể lưu hồ sơ cộng đồng.",
+      "errors": {
+        "tooShort": "Tên người dùng phải có ít nhất 3 ký tự.",
+        "tooLong": "Tên người dùng phải có tối đa 20 ký tự.",
+        "invalidCharacters": "Chỉ dùng chữ cái, số và dấu gạch dưới. Không có khoảng trắng.",
+        "taken": "Tên người dùng này đã được dùng. Hãy thử tên khác."
+      }
+    },
+    "notifications": {
+      "settings": "Cài đặt thông báo",
+      "summary": "{{frequency}} · {{quietHours}}",
+      "quietOn": "Đang bật giờ yên tĩnh",
+      "quietOff": "Đang tắt giờ yên tĩnh",
+      "frequencies": {
+        "minimal": "Tối thiểu",
+        "balanced": "Cân bằng",
+        "supportive": "Hỗ trợ"
+      },
+      "dailyReminder": "Nhắc nhở check-in hằng ngày",
+      "dailyReminderDescription": "Một lời nhắc nhẹ nhàng để duy trì thói quen."
+    },
+    "appearance": {
+      "language": "Ngôn ngữ",
+      "theme": "Giao diện",
+      "themeDescription": "Chọn giao diện sáng hoặc tối.",
+      "light": "Sáng",
+      "dark": "Tối",
+      "replayTutorial": "Phát lại hướng dẫn ứng dụng",
+      "replayTutorialDescription": "Xem lại Today, Companion, Tools, Insights, Community và cài đặt Profile.",
+      "tutorialReady": "Hướng dẫn ứng dụng đã sẵn sàng để phát lại.",
+      "tutorialFailedTitle": "Không thể phát lại hướng dẫn"
+    },
+    "privacy": {
+      "shareContext": "Chia sẻ ngữ cảnh với AI Companion",
+      "shareContextDescription": "Cho phép AI tham chiếu các mẫu đã lưu của bạn.",
+      "medicalDisclaimer": "Tuyên bố miễn trừ trách nhiệm y tế / tài nguyên khủng hoảng",
+      "medicalDisclaimerDescription": "Đọc hướng dẫn an toàn và tìm các lựa chọn hỗ trợ khẩn cấp.",
+      "crisisSettings": "Cài đặt hỗ trợ khủng hoảng",
+      "crisisSettingsDescription": "Danh bạ khẩn cấp và tùy chọn hỗ trợ khủng hoảng."
+    },
+    "legal": {
+      "privacyPolicy": "Chính sách bảo mật",
+      "privacyPolicyDescription": "Thông tin của bạn được bảo vệ và sử dụng như thế nào.",
+      "terms": "Điều khoản sử dụng",
+      "termsDescription": "Điều khoản về đăng ký, tài khoản và cách sử dụng ứng dụng.",
+      "support": "Liên hệ hỗ trợ",
+      "supportDescription": "Nhận trợ giúp, báo lỗi hoặc gửi phản hồi.",
+      "rate": "Đánh giá BPD Companion",
+      "rateDescription": "Chia sẻ đánh giá trung thực nếu ứng dụng hữu ích với bạn."
+    },
+    "accountControl": {
+      "delete": "Xóa tài khoản",
+      "deleteDescription": "Yêu cầu xóa tài khoản và dữ liệu cá nhân.",
+      "logout": "Đăng xuất",
+      "logoutDescription": "Đăng xuất khỏi thiết bị này.",
+      "logoutFailedTitle": "Đăng xuất không thành công",
+      "logoutConfirmWeb": "Đăng xuất khỏi BPD Companion?",
+      "logoutTitle": "Đăng xuất?",
+      "logoutMessage": "Bạn có thể đăng nhập lại bất cứ lúc nào.",
+      "tryAgain": "Vui lòng thử lại."
+    },
+    "notificationPreferences": {
+      "title": "Tùy chọn thông báo",
+      "subtitle": "Chọn loại nhắc nhở phù hợp với bạn. Các nhắc nhở này nhằm hỗ trợ, không gây áp lực.",
+      "sections": {
+        "frequency": "TẦN SUẤT NHẮC NHỞ",
+        "daily": "NHẮC NHỞ HẰNG NGÀY",
+        "weekly": "NHẮC NHỞ HẰNG TUẦN",
+        "contextual": "HỖ TRỢ THEO NGỮ CẢNH",
+        "membership": "THÀNH VIÊN",
+        "smart": "THÔNG BÁO HÀNH VI THÔNG MINH",
+        "quiet": "GIỜ YÊN TĨNH"
+      },
+      "frequencyHints": {
+        "minimal": "Chỉ các nhắc nhở thiết yếu như check-in hằng ngày và suy ngẫm hằng tuần.",
+        "balanced": "Các nhắc nhở cốt lõi cùng hỗ trợ theo ngữ cảnh nhẹ nhàng.",
+        "supportive": "Tất cả nhắc nhở có sẵn, bao gồm gợi ý duy trì chuỗi và nhắc quay lại tương tác."
+      },
+      "labels": {
+        "reminderTime": "Thời gian nhắc nhở",
+        "morningTime": "Khung giờ buổi sáng",
+        "eveningTime": "Khung giờ buổi tối",
+        "preferredDay": "Ngày bạn thích",
+        "preferredTime": "Thời gian ưu tiên",
+        "start": "Bắt đầu",
+        "end": "Kết thúc",
+        "to": "đến"
+      },
+      "weekdaysShort": [
+        "CN",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Điểm danh hằng ngày",
+          "Nhắc nhở nhẹ nhàng để tự kiểm tra với chính mình"
+        ],
+        "morningRitual": [
+          "Nghi thức buổi sáng",
+          "Bắt đầu ngày mới với nhận thức về cảm xúc"
+        ],
+        "streakSupport": [
+          "Hỗ trợ duy trì chuỗi",
+          "Khuyến khích bạn giữ nhịp điểm danh"
+        ],
+        "weeklyReflection": [
+          "Suy ngẫm hằng tuần",
+          "Khi bản tóm tắt suy ngẫm hằng tuần của bạn sẵn sàng"
+        ],
+        "therapistReport": [
+          "Báo cáo cho nhà trị liệu",
+          "Khi một báo cáo trị liệu mới được tạo"
+        ],
+        "weekendReminders": [
+          "Nhắc nhở cuối tuần",
+          "Nhận nhắc nhở cả vào cuối tuần"
+        ],
+        "relationshipSupport": [
+          "Hỗ trợ mối quan hệ",
+          "Nhắc nhở nhẹ nhàng tạm dừng khi có tác nhân kích hoạt trong mối quan hệ"
+        ],
+        "regulationFollowUps": [
+          "Theo dõi điều chỉnh cảm xúc",
+          "Kiểm tra lại sau những giai đoạn chịu nhiều căng thẳng"
+        ],
+        "calmFollowups": [
+          "Theo dõi bình tĩnh",
+          "Một lời kiểm tra nhẹ nhàng sau khi những khoảnh khắc căng thẳng lắng xuống"
+        ],
+        "gentleNudges": [
+          "Nhắc nhở dịu dàng",
+          "Nhắc nhở hỗ trợ vào cuối ngày"
+        ],
+        "reengagement": [
+          "Kết nối lại",
+          "Nhắc nhở hỗ trợ nếu bạn đã lâu chưa truy cập"
+        ],
+        "membershipInsights": [
+          "Thông tin chuyên sâu về gói thành viên",
+          "Thông báo chuyên sâu hơn về các mô thức cảm xúc"
+        ],
+        "featureReminders": [
+          "Nhắc nhở về tính năng",
+          "Nhắc nhở thỉnh thoảng về các tính năng nâng cao bạn đã khám phá"
+        ],
+        "membershipReminders": [
+          "Nhắc nhở về gói thành viên",
+          "Nhắc nhở tôn trọng về quyền lợi thành viên"
+        ],
+        "behaviorCheckIns": [
+          "Kiểm tra nhẹ nhàng",
+          "Nhắc nhở hỗ trợ nếu bạn đã lâu chưa truy cập"
+        ],
+        "distressSupport": [
+          "Hỗ trợ khi căng thẳng",
+          "Nhắc nhở hỗ trợ khi các mô thức cảm xúc trở nên mạnh mẽ"
+        ],
+        "reflectionPrompts": [
+          "Gợi ý suy ngẫm",
+          "Gợi ý viết nhật ký sau các phiên nhắn tin nhiều căng thẳng"
+        ],
+        "progressCelebrations": [
+          "Ăn mừng tiến bộ",
+          "Ăn mừng chuỗi duy trì, những hiểu biết và sự trưởng thành về mặt cảm xúc"
+        ],
+        "quietHours": [
+          "Bật giờ yên tĩnh",
+          "Không có thông báo trong khung thời gian này"
+        ]
+      },
+      "membershipNote": "Nhắc nhở về gói thành viên sẽ không bao giờ được gửi trong các lúc căng thẳng cao hoặc khủng hoảng.",
+      "smartNote": "Những thông báo này điều chỉnh theo hành vi và mô thức cảm xúc của bạn. Chúng luôn tôn trọng trạng thái cảm xúc hiện tại của bạn.",
+      "safetyNote": "Chúng tôi không bao giờ gửi nhắc nhở dựa trên cảm giác tội lỗi, câu từ gây áp lực, hay lời nhắc về gói thành viên trong lúc căng thẳng cao. Sự an toàn về cảm xúc của bạn luôn được ưu tiên."
+    },
+    "crisisSettings": {
+      "title": "Hỗ trợ khủng hoảng",
+      "save": "Lưu",
+      "intro": "Những cài đặt này giúp ứng dụng hỗ trợ bạn trong những lúc căng thẳng cao. Mọi thứ đều được giữ riêng tư trên thiết bị của bạn.",
+      "emergencyContact": "Liên hệ khẩn cấp",
+      "phoneOrName": "Số điện thoại hoặc tên",
+      "phonePlaceholder": "ví dụ: 555-123-4567 hoặc Mẹ",
+      "crisisLine": "Đường dây khủng hoảng",
+      "preferredLine": "Số đường dây khủng hoảng ưu tiên",
+      "linePlaceholder": "ví dụ: đường dây khủng hoảng tại địa phương",
+      "lineHelper": "Chế độ An toàn cũng có thể tự động hiển thị các nguồn hỗ trợ theo khu vực khi có sẵn.",
+      "threshold": "Ngưỡng của Chế độ An toàn",
+      "thresholdDescription": "Khi mức độ căng thẳng của bạn đạt đến mức này, ứng dụng sẽ đề xuất bật Chế độ An toàn.",
+      "reminder": "Nhắc nhở về Chế độ An toàn",
+      "reminderDescription": "Hiển thị nhắc nhở nhẹ nhàng khi mức độ căng thẳng cao",
+      "note": "Thiết lập một mạng lưới an toàn là một hành động yêu thương bản thân. Bạn xứng đáng nhận được sự hỗ trợ trong những khoảnh khắc khó khăn nhất."
+    },
+    "dataDeletion": {
+      "title": "Xóa dữ liệu của tôi",
+      "warningTitle": "Xóa dữ liệu là vĩnh viễn",
+      "warningDescription": "Dữ liệu đã chọn sẽ bị xóa vĩnh viễn khỏi thiết bị này. Không thể hoàn tác.",
+      "selectData": "Chọn dữ liệu để xóa",
+      "selectAll": "Chọn tất cả",
+      "deselectAll": "Bỏ chọn tất cả",
+      "deleted": "Đã xóa",
+      "deleteButton": "Xóa {{count}} danh mục",
+      "deleteButton_plural": "Xóa {{count}} danh mục",
+      "confirmAllTitle": "Xóa toàn bộ dữ liệu?",
+      "confirmSomeTitle": "Xóa dữ liệu đã chọn?",
+      "confirmAllMessage": "Thao tác này sẽ xóa vĩnh viễn toàn bộ dữ liệu của bạn khỏi thiết bị này. Không thể hoàn tác.",
+      "confirmSomeMessage": "Thao tác này sẽ xóa vĩnh viễn {{count}} danh mục dữ liệu. Không thể hoàn tác.",
+      "confirmSomeMessage_plural": "Thao tác này sẽ xóa vĩnh viễn {{count}} danh mục dữ liệu. Không thể hoàn tác.",
+      "deletePermanently": "Xóa vĩnh viễn",
+      "errorTitle": "Lỗi",
+      "errorMessage": "Đã xảy ra lỗi khi xóa dữ liệu của bạn. Vui lòng thử lại.",
+      "needHelp": "Cần trợ giúp?",
+      "helpText": "Nếu bạn muốn xóa hoàn toàn tài khoản của mình, bao gồm mọi dữ liệu trên máy chủ, vui lòng liên hệ với chúng tôi tại:",
+      "email": "Email",
+      "processing": "Yêu cầu xóa tài khoản sẽ được xử lý trong vòng 30 ngày. Bạn sẽ nhận được email xác nhận khi hoàn tất.",
+      "categories": {
+        "journal": [
+          "Nhật ký",
+          "Tất cả mục nhật ký, nhật ký có hướng dẫn và phần suy ngẫm"
+        ],
+        "messages": [
+          "Bản nháp & lịch sử tin nhắn",
+          "Tất cả bản nháp tin nhắn, bản viết lại, kết quả và mô thức giao tiếp"
+        ],
+        "companion": [
+          "Dữ liệu Người bạn đồng hành AI",
+          "Lịch sử cuộc trò chuyện, bộ nhớ của người bạn đồng hành và các tùy chọn đã học"
+        ],
+        "emotions": [
+          "Dữ liệu cảm xúc",
+          "Điểm danh, hồ sơ cảm xúc, lịch sử tâm trạng và các thông tin chuyên sâu"
+        ],
+        "profile": [
+          "Hồ sơ & tùy chọn",
+          "Cài đặt hồ sơ, dữ liệu giới thiệu ban đầu và tất cả tùy chọn của ứng dụng"
+        ]
+      }
+    },
+    "support": {
+      "title": "Hỗ trợ & phản hồi",
+      "quickLinks": "LIÊN KẾT NHANH",
+      "emailSupport": "Hỗ trợ qua email",
+      "privacyDescription": "Cách chúng tôi bảo vệ dữ liệu của bạn",
+      "termsDescription": "Điều khoản và điều kiện sử dụng",
+      "deleteDescription": "Xóa dữ liệu cá nhân của bạn",
+      "sendFeedback": "GỬI PHẢN HỒI",
+      "feedbackType": "Bạn muốn phản hồi về điều gì?",
+      "experience": "Bạn đánh giá trải nghiệm của mình thế nào?",
+      "message": "Tin nhắn của bạn",
+      "messagePlaceholder": "Hãy cho chúng tôi biết điều bạn đang nghĩ...",
+      "submit": "Gửi phản hồi",
+      "missingTitle": "Thiếu thông tin",
+      "missingMessage": "Vui lòng chọn loại phản hồi và viết tin nhắn của bạn.",
+      "errorTitle": "Lỗi",
+      "errorMessage": "Không thể lưu phản hồi của bạn. Vui lòng thử lại.",
+      "thanks": "Cảm ơn bạn",
+      "thanksDescription": "Phản hồi của bạn giúp chúng tôi làm cho {{brand}} tốt hơn cho mọi người. Chúng tôi đọc mọi tin nhắn.",
+      "sendMore": "Gửi thêm phản hồi",
+      "done": "Xong",
+      "faqTitle": "CÂU HỎI THƯỜNG GẶP",
+      "types": {
+        "bug": "Báo cáo lỗi",
+        "feature": "Ý tưởng về tính năng",
+        "general": "Phản hồi chung",
+        "appreciation": "Lời cảm ơn"
+      },
+      "faq": [
+        [
+          "Dữ liệu của tôi có được giữ riêng tư không?",
+          "Có. Theo mặc định, tất cả dữ liệu được lưu cục bộ trên thiết bị của bạn. Xem Chính sách Quyền riêng tư của chúng tôi để biết chi tiết."
+        ],
+        [
+          "Làm sao để hủy gói đăng ký?",
+          "Bạn có thể quản lý các gói đăng ký trong cài đặt thiết bị của mình (App Store hoặc Google Play)."
+        ],
+        [
+          "Tôi có thể xóa dữ liệu của mình không?",
+          "Có. Vào Hồ sơ > Xóa dữ liệu của tôi để xóa các danh mục cụ thể hoặc toàn bộ dữ liệu."
+        ],
+        [
+          "AI có phải là nhà trị liệu thật không?",
+          "Không. Người bạn đồng hành AI là một công cụ tự trợ giúp, không thay thế cho chăm sóc sức khỏe tâm thần chuyên nghiệp."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Tuyên bố miễn trừ trách nhiệm về sức khỏe tâm thần",
+      "heroTitle": "Thông tin quan trọng",
+      "heroDescription": "Vui lòng đọc kỹ điều này trước khi dùng {{brand}}",
+      "primaryWarning": "{{brand}} là một ứng dụng người bạn đồng hành tự trợ giúp. Ứng dụng này không thay thế cho chăm sóc sức khỏe tâm thần chuyên nghiệp, trị liệu, chẩn đoán hoặc thuốc.",
+      "whatItIs": "Ứng dụng này là gì",
+      "whatItIsNot": "Ứng dụng này không phải là gì",
+      "aiTitle": "Nội dung do AI tạo",
+      "aiIntro": "Người bạn đồng hành AI, phân tích tin nhắn và các tính năng nhận định sử dụng trí tuệ nhân tạo để tạo phản hồi. Những phản hồi này là:",
+      "aiFooter": "Luôn tham khảo ý kiến của các chuyên gia sức khỏe tâm thần đủ chuyên môn trước khi đưa ra các quyết định lâm sàng.",
+      "crisisTitle": "Tài nguyên khi khủng hoảng",
+      "crisisDescription": "Nếu bạn hoặc người quen đang gặp nguy hiểm ngay lập tức hoặc đang trải qua khủng hoảng sức khỏe tâm thần, vui lòng liên hệ một trong các nguồn lực sau:",
+      "immediateDanger": "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi số khẩn cấp tại địa phương của bạn ngay bây giờ.",
+      "footer": "Chúng tôi thực sự quan tâm đến sức khỏe của bạn. Nếu bạn đang gặp khó khăn, vui lòng liên hệ với một chuyên gia sức khỏe tâm thần. Bạn xứng đáng nhận được sự hỗ trợ thực sự, đủ chuyên môn.",
+      "isItems": [
+        "Một công cụ giúp nâng cao nhận thức cảm xúc và tự phản tư",
+        "Một người bạn đồng hành để luyện tập kỹ năng giao tiếp",
+        "Một không gian ghi chép và theo dõi tâm trạng",
+        "Một phần hỗ trợ cho quá trình điều trị chuyên môn",
+        "Một không gian để luyện tập các kỹ năng đối phó lấy cảm hứng từ DBT"
+      ],
+      "notItems": [
+        "Không phải nhà trị liệu hoặc chuyên gia sức khỏe tâm thần",
+        "Không phải công cụ chẩn đoán",
+        "Không thay thế việc quản lý thuốc",
+        "Không phải dịch vụ khẩn cấp hoặc khủng hoảng",
+        "Không đủ chuyên môn để đưa ra lời khuyên lâm sàng"
+      ],
+      "aiItems": [
+        "Không phải lời khuyên lâm sàng",
+        "Không phải lúc nào cũng chính xác hoặc phù hợp với hoàn cảnh của bạn",
+        "Được tạo dựa trên các mẫu, không phải đánh giá chuyên môn",
+        "Được dùng để hỗ trợ tự phản tư, không thay thế hướng dẫn từ chuyên gia"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion không phải là hỗ trợ khủng hoảng. Nếu bạn có thể làm hại bản thân hoặc người khác, hãy liên hệ ngay với dịch vụ khẩn cấp tại địa phương hoặc đường dây khủng hoảng.",
+    "notTherapy": "Ứng dụng này hỗ trợ tự phản tư và luyện tập kỹ năng. Nó không thay thế trị liệu, chăm sóc y tế hoặc hỗ trợ khẩn cấp.",
+    "banner": {
+      "compactCrisis": "Bạn rất quan trọng. Có hỗ trợ 24/7.",
+      "compactElevated": "Bạn đang trải qua một điều gì đó rất nặng nề. Các công cụ luôn ở đây cho bạn.",
+      "crisisHeader": "Bạn không đơn độc lúc này",
+      "supportHeader": "Hỗ trợ luôn ở đây cho bạn",
+      "dismiss": "Được",
+      "immediateDanger": "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi số khẩn cấp tại địa phương ngay bây giờ.",
+      "calmTool": "Làm dịu tôi",
+      "crisisMode": "Chế độ khủng hoảng",
+      "trustedContactPrompt": "Có ai bạn tin tưởng mà bạn có thể liên hệ ngay bây giờ không?"
+    },
+    "mode": {
+      "title": "Bạn đang ở trong một khoảnh khắc khó khăn",
+      "subtitle": "Điều này rồi sẽ qua. Hãy giữ an toàn cho bạn ngay lúc này.",
+      "breathe": "Thở cùng tôi",
+      "breathingInstruction": "Hít vào... 2... 3... 4... Giữ... Thở ra... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Liên hệ ngay",
+      "grounding": "Thử một bài tập grounding",
+      "guided": "Chế độ điều chỉnh có hướng dẫn",
+      "reminder": "Bạn đã vượt qua mọi khoảnh khắc khó khăn trước đây.\nBạn cũng sẽ vượt qua khoảnh khắc này."
+    },
+    "crisisMode": {
+      "title": "Chế độ khủng hoảng",
+      "subtitle": "Từng bước một. Bạn đang an toàn ở đây.",
+      "breathHint": "Hít vào 4... Giữ 4... Thở ra 6...",
+      "continueGrounding": "Tiếp tục sang bài tập grounding",
+      "groundingTitle": "Tiếp đất 5-4-3-2-1",
+      "groundingSubtitle": "Kết nối lại với hiện tại qua các giác quan",
+      "done": "Xong",
+      "progress": "Đã hoàn thành {{done}}/{{total}}",
+      "previous": "Trước đó",
+      "next": "Tiếp",
+      "calmTitle": "Hỗ trợ làm dịu",
+      "calmSubtitle": "Hướng dẫn ngắn gọn, đơn giản - từng bước một",
+      "anotherThought": "Một suy nghĩ nhẹ nhàng khác",
+      "openCompanion": "Mở BPD Companion",
+      "delayTitle": "Tạm dừng trước khi gửi",
+      "delaySubtitle": "Hãy cho bản thân một khoảng dừng. Bạn luôn có thể gửi sau.",
+      "setPause": "Đặt thời gian tạm dừng {{minutes}} phút",
+      "pauseSet": "Đã đặt tạm dừng tin nhắn trong {{minutes}} phút",
+      "pauseHint": "Hãy dùng khoảng thời gian này để thở, grounding hoặc chỉ ngồi yên.",
+      "crisisLines": "Các đường dây khủng hoảng",
+      "contactReminder": "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi số khẩn cấp tại địa phương ngay bây giờ.\n\nBạn đã vượt qua mọi khoảnh khắc khó khăn trước đây.\nBạn cũng sẽ vượt qua khoảnh khắc này.",
+      "phases": {
+        "breathing": "Thở",
+        "grounding": "Tiếp đất",
+        "ai_calm": "Hỗ trợ",
+        "message_delay": "Tạm dừng",
+        "contact_safe": "Liên hệ ngay"
+      },
+      "breathLabels": {
+        "inhale": "Hít vào...",
+        "hold": "Giữ...",
+        "exhale": "Thở ra..."
+      },
+      "senses": {
+        "sight": "Thị giác",
+        "touch": "Xúc giác",
+        "sound": "Thính giác",
+        "smell": "Khứu giác",
+        "taste": "Vị giác"
+      },
+      "groundingPrompts": {
+        "g1": "Hãy kể tên 5 thứ bạn có thể nhìn thấy ngay bây giờ",
+        "g2": "Hãy kể tên 4 thứ bạn có thể chạm vào hoặc cảm nhận",
+        "g3": "Hãy kể tên 3 thứ bạn có thể nghe thấy",
+        "g4": "Hãy kể tên 2 thứ bạn có thể ngửi thấy",
+        "g5": "Hãy kể tên 1 thứ bạn có thể nếm"
+      },
+      "calmResponses": [
+        "Bạn đang an toàn ngay lúc này. Hãy cùng đi qua từng khoảnh khắc một.",
+        "Cảm giác này rất mạnh, nhưng nó sẽ qua. Bạn đã vượt qua điều đó trước đây.",
+        "Ngay lúc này, không cần quyết định gì cả. Chỉ cần thở.",
+        "Bạn không cần phản hồi bất cứ điều gì ngay lúc này. Khoảnh khắc này chỉ dành cho bạn.",
+        "Cảm xúc của bạn là hợp lệ. Hãy cùng chậm lại với nhau.",
+        "Từng hơi thở một. Hiện giờ, chỉ cần như vậy là đủ.",
+        "Cảm thấy quá tải là điều ổn. Việc bạn có mặt ở đây đã là rất can đảm.",
+        "Ngay lúc này không có gì khẩn cấp cần bạn chú ý. Chỉ cần ở đây thôi."
+      ]
+    },
+    "regulation": {
+      "title": "Điều chỉnh trong khủng hoảng",
+      "subtitle": "Từng bước một. Bạn an toàn ở đây.",
+      "entryMessages": [
+        "Có vẻ như mọi thứ có thể đang rất căng thẳng lúc này. Hãy làm mọi thứ thật đơn giản.",
+        "Bạn không cần giải quyết mọi thứ ngay bây giờ. Trước hết chỉ cần một bước nhỏ.",
+        "Hãy cùng làm chậm lại. Bạn an toàn ở đây."
+      ],
+      "startCalming": "Bắt đầu làm dịu ngay",
+      "orChoose": "hoặc chọn điều bạn cần",
+      "choosePace": "Chọn nhịp độ của bạn",
+      "durationQuestion": "Bạn muốn thở trong bao lâu?",
+      "beginBreathing": "Bắt đầu thở",
+      "breathHint": "Hít vào 4... Giữ 4... Thở ra 6...",
+      "continueGrounding": "Tiếp tục sang bài tập grounding",
+      "feelCalmer": "Tôi thấy bình tĩnh hơn rồi",
+      "groundTitle": "Tự ổn định",
+      "groundSubtitle": "Kết nối lại với hiện tại, từng giác quan một",
+      "done": "Xong",
+      "progress": "{{done}} trên {{total}} đã hoàn tất",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "nextStep": "Bước tiếp theo",
+      "urgeTitle": "Nhận ra thôi thúc",
+      "urgeSubtitle": "Ngay lúc này thôi thúc nào mạnh nhất?",
+      "intensity": "Mức độ mạnh đến đâu?",
+      "breatheFirst": "Hít thở trước",
+      "groundMe": "Giúp tôi ổn định lại",
+      "delayAction": "Hoãn hành động",
+      "calmerNext": "Xem các bước tiếp theo bình tĩnh hơn",
+      "helpNotTextTitle": "Giúp tôi chưa nhắn vội",
+      "helpNotTextSubtitle": "Bạn có thể lưu bản nháp mà không gửi. Hãy quay lại khi bạn bình tĩnh hơn.",
+      "draftLabel": "Viết ở đây thay vào đó (tùy chọn)",
+      "draftPlaceholder": "Bạn muốn nói gì? Hãy trút ra an toàn ở đây...",
+      "saveDraft": "Lưu bản nháp an toàn",
+      "draftSaved": "Đã lưu bản nháp. Bạn có thể quay lại sau.",
+      "pauseTitle": "Đặt một khoảng dừng trước khi gửi",
+      "pauseSubtitle": "Quay lại sau khi hết thời gian - thôi thúc thường sẽ giảm đi",
+      "breatheWaiting": "Hít thở trong lúc chờ",
+      "otherOptions": "Xem các lựa chọn khác",
+      "calmNextTitle": "Bạn đã chậm lại. Điều đó cần sức mạnh thật sự.",
+      "calmNextSubtitle": "Chọn một bước tiếp theo bình tĩnh hơn, hoặc đóng màn hình này khi bạn sẵn sàng.",
+      "feelBetter": "Tôi thấy khá hơn rồi",
+      "entryChoices": {
+        "ec1": "Hít thở cùng tôi",
+        "ec2": "Giúp tôi ổn định lại",
+        "ec3": "Giúp tôi chưa nhắn vội",
+        "ec4": "Tôi đang có thôi thúc rất mạnh"
+      },
+      "urges": {
+        "ru1": "Nhắn cho họ",
+        "ru2": "Gọi cho họ",
+        "ru3": "Giải thích mọi thứ",
+        "ru4": "Biến mất",
+        "ru5": "Trút giận",
+        "ru6": "Xin được trấn an",
+        "ru7": "Tự cô lập",
+        "ru8": "Xin lỗi quá mức"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Nêu tên 5 thứ bạn có thể nhìn thấy ngay lúc này",
+          "NHÌN THẤY"
+        ],
+        "gs2": [
+          "Nêu tên 4 thứ bạn có thể cảm nhận bằng cơ thể",
+          "CẢM NHẬN"
+        ],
+        "gs3": [
+          "Nêu tên 3 thứ bạn có thể nghe thấy",
+          "NGHE THẤY"
+        ],
+        "gs4": [
+          "Định hướng lại với căn phòng - nhìn sang trái, rồi sang phải, thật chậm",
+          "ĐỊNH HƯỚNG"
+        ],
+        "gs5": [
+          "Cảm nhận bàn chân chạm sàn. Ấn nhẹ xuống.",
+          "NỀN"
+        ]
+      },
+      "compassion": [
+        "Thôi thúc này có lý. Nó đến từ một nhu cầu thật bên trong bạn.",
+        "Bạn có thể cảm nhận thôi thúc này mà không cần làm theo nó. Nó sẽ qua đi.",
+        "Thôi thúc có thể qua đi mà bạn không cần làm theo nó.",
+        "Thôi thúc sẽ lên đỉnh rồi dịu xuống. Bạn chỉ cần chờ, không cần hành động.",
+        "Đây là hệ thần kinh của bạn đang lên tiếng. Bạn có thể lắng nghe mà không cần làm theo."
+      ],
+      "intensityLabels": {
+        "mild": "nhẹ",
+        "moderate": "vừa",
+        "strong": "mạnh",
+        "very strong": "rất mạnh",
+        "overwhelming": "quá mức"
+      },
+      "delayEncouragement": {
+        "2": "Hai phút có thể thay đổi mọi thứ. Chỉ cần hít thở.",
+        "5": "Năm phút khoảng lặng là một món quà cho chính bạn.",
+        "10": "Mười phút là đủ để hầu hết các thôi thúc dịu xuống."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Viết nhật ký",
+          "Chuyển suy nghĩ thành lời một cách an toàn"
+        ],
+        "cna2": [
+          "Nói chuyện với Trợ lý AI",
+          "Xử lý cùng sự hỗ trợ bình tĩnh"
+        ],
+        "cna3": [
+          "Mô phỏng phản hồi",
+          "Thử các lựa chọn giao tiếp khác nhau"
+        ],
+        "cna4": [
+          "Dùng viết lại an toàn",
+          "Soạn một tin nhắn bình tĩnh hơn"
+        ],
+        "cna5": [
+          "Làm thêm một vòng ổn định",
+          "Tiếp tục xây dựng sự bình tĩnh"
+        ],
+        "cna6": [
+          "Quay lại sau 10 phút",
+          "Cho mình thêm khoảng trống"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Tất cả đều được mở khóa ngay từ ngày đầu: Companion, check-in, công cụ, Cộng đồng, thông tin chuyên sâu và theo dõi tiến trình.",
+    "whatHelpsWith": "Mở khóa giúp gì cho bạn",
+    "fullAccessIncludes": "Quyền truy cập đầy đủ bao gồm",
+    "alsoIncluded": "Cũng bao gồm",
+    "tryAgain": "Thử lại",
+    "restore": "Khôi phục mua hàng",
+    "restoring": "Đang khôi phục...",
+    "processing": "Đang xử lý...",
+    "manageTitle": "Quản lý gói đăng ký",
+    "manageFallback": "Mở phần cài đặt đăng ký của App Store hoặc Google Play để quản lý gói thành viên của bạn.",
+    "loadingTitle": "Đang tải các lựa chọn thành viên",
+    "unavailableTitle": "Không thể tải các lựa chọn thành viên",
+    "loadingBody": "Các lựa chọn thành viên đang tải. Vui lòng thử lại sau ít phút. Bạn vẫn có thể khôi phục gói đăng ký hiện có.",
+    "unavailableBody": "Vui lòng thử lại. Bạn vẫn có thể khôi phục gói đăng ký hiện có.",
+    "loadingAlertTitle": "Các lựa chọn thành viên đang tải",
+    "loadingAlertBody": "Vui lòng thử lại sau ít phút.",
+    "closeRequiresTrial": "Bắt đầu dùng thử miễn phí để vào BPD Companion.",
+    "restoreActive": "Đã khôi phục gói đăng ký. Quyền truy cập thành viên đang hoạt động.",
+    "restoreNone": "Không tìm thấy gói thành viên đang hoạt động cho tài khoản cửa hàng này.",
+    "restoreFailed": "Không thể hoàn tất khôi phục. Vui lòng thử lại.",
+    "currentPlan": "Gói hiện tại",
+    "bestValue": "Giá trị tốt nhất",
+    "scheduled": "Đã lên lịch",
+    "trialEligible": "Dùng thử {{trialLength}} cho người đăng ký mới đủ điều kiện · Hủy bất cứ lúc nào",
+    "cancelAnytime": "Hủy bất cứ lúc nào",
+    "trialClarifier": "Hủy bất cứ lúc nào trước khi thời gian dùng thử {{trialLength}} kết thúc. Bạn sẽ không bị tính phí cho đến khi hết dùng thử.",
+    "settingsClarifier": "Có thể hủy bất cứ lúc nào trong phần cài đặt đăng ký của App Store hoặc Google Play.",
+    "disclaimer": "Thanh toán sẽ được tính vào Apple ID hoặc tài khoản Google Play của bạn khi xác nhận mua. Gói đăng ký sẽ tự động gia hạn trừ khi bị hủy trước khi kỳ hiện tại kết thúc. Bạn có thể quản lý và hủy gói đăng ký trong phần cài đặt tài khoản cửa hàng của mình. Đây là ứng dụng đồng hành, không thay thế trị liệu hoặc lời khuyên y khoa.",
+    "plans": {
+      "monthly": "Hàng tháng",
+      "yearly": "Hàng năm"
+    },
+    "valueItems": {
+      "patternsTitle": "Hiểu các mô thức cảm xúc",
+      "patternsDescription": "Kết nối tác nhân kích hoạt, cảm xúc, nỗi sợ, thôi thúc, hành động và kết quả.",
+      "pauseTitle": "Tạm dừng phản ứng bốc đồng",
+      "pauseDescription": "Dùng Companion và Don't Send It trước khi nhắn tin, xung đột hoặc hối tiếc.",
+      "skillsTitle": "Rèn luyện kỹ năng điều hòa",
+      "skillsDescription": "Thực hành các công cụ làm dịu, kỹ năng theo phong cách DBT và các bài học ngắn trong đời thực."
+    },
+    "features": {
+      "companionTitle": "Trợ lý AI không giới hạn",
+      "companionDescription": "Trò chuyện qua những lúc khó khăn với ngữ cảnh và trí nhớ được cá nhân hóa.",
+      "checkinsTitle": "Check-in hằng ngày và theo dõi cảm xúc",
+      "checkinsDescription": "Theo dõi cường độ, cảm xúc, tác nhân kích hoạt, thôi thúc, mối quan hệ và ghi chú.",
+      "insightsTitle": "Thông tin chuyên sâu cá nhân hóa và bản đồ cảm xúc",
+      "insightsDescription": "Xem các thông tin chuyên sâu đã lưu, các mô thức lặp lại, tác nhân kích hoạt và tiến triển theo thời gian.",
+      "cbtDbtTitle": "Nhật ký suy nghĩ CBT và công cụ DBT",
+      "cbtDbtDescription": "Thực hành tái cấu trúc suy nghĩ, chịu đựng đau khổ, STOP và kỹ năng đối phó.",
+      "calmTitle": "Làm tôi bình tĩnh lại",
+      "calmDescription": "Dùng các công cụ điều hòa có hướng dẫn khi cảm xúc trở nên dữ dội.",
+      "pauseTitle": "Dừng trước khi gửi",
+      "pauseDescription": "Xem lại các tin nhắn bốc đồng trước khi nhắn tin, gửi email hoặc trả lời.",
+      "relationshipsTitle": "Hỗ trợ mối quan hệ và hiểu tác nhân kích hoạt",
+      "relationshipsDescription": "Hiểu xung đột, nỗi sợ bị bỏ rơi, cảm giác bị từ chối, xấu hổ và sự hàn gắn.",
+      "communityTitle": "Công cụ cộng đồng và chiêm nghiệm",
+      "communityDescription": "Bớt cảm thấy cô đơn hơn trong khi vẫn giữ ranh giới hỗ trợ khủng hoảng và y tế rõ ràng."
+    },
+    "includes": [
+      "Không giới hạn hằng ngày",
+      "Bạn đồng hành AI không giới hạn",
+      "Không giới hạn lượt check-in và theo dõi cảm xúc",
+      "Không giới hạn công cụ để suy ngẫm, CBT, DBT, làm dịu và giao tiếp",
+      "Thông tin chi tiết cá nhân hóa, các mẫu đã lưu và bản đồ cảm xúc",
+      "Ngôn ngữ hỗ trợ an toàn cho cộng đồng và khủng hoảng"
+    ],
+    "status": {
+      "yourMembership": "Gói thành viên của bạn",
+      "startTrialHero": "Bắt đầu dùng thử {{trialLength}}.",
+      "startMembershipHero": "Bắt đầu gói thành viên của bạn.",
+      "managePlan": "Quản lý gói của bạn",
+      "choosePlan": "Chọn gói của bạn",
+      "checkingTitle": "Đang kiểm tra trạng thái gói thành viên",
+      "checkingBody": "Đang tải gói thành viên hiện tại của bạn trước khi hiển thị các thay đổi gói.",
+      "membershipActive": "Gói thành viên đang hoạt động",
+      "membershipExpired": "Gói thành viên đã hết hạn",
+      "billingIssue": "Sự cố thanh toán",
+      "renewalDate": "ngày gia hạn của bạn",
+      "startTrialTitle": "Bắt đầu dùng thử {{trialLength}}",
+      "startMembershipTitle": "Bắt đầu gói thành viên của bạn",
+      "fullAccess": "Bạn có quyền truy cập đầy đủ vào mọi tính năng, bao gồm Companion, check-in, công cụ, thông tin chi tiết và Cộng đồng.",
+      "expired": "Gói thành viên trước đây của bạn đã hết hạn vào {{date}}. Hãy bắt đầu lại gói thành viên để có quyền truy cập đầy đủ từ ngày đầu tiên.",
+      "trial": "Gói hiện tại: {{plan}}. Dùng thử sẽ chuyển đổi vào {{date}}. Mọi thứ đều được mở khóa trong thời gian dùng thử trên cửa hàng của bạn.",
+      "trialDays": "Gói hiện tại: {{plan}}. Dùng thử sẽ kết thúc sau {{count}} ngày. Mọi thứ đều được mở khóa trong thời gian dùng thử trên cửa hàng của bạn.",
+      "trialOneDay": "Gói hiện tại: {{plan}}. Dùng thử sẽ kết thúc sau 1 ngày. Mọi thứ đều được mở khóa trong thời gian dùng thử trên cửa hàng của bạn.",
+      "renews": "Gói hiện tại: {{plan}}. Gia hạn vào {{date}}. Bạn có quyền truy cập đầy đủ vào mọi tính năng, bao gồm Companion, check-in, công cụ, thông tin chi tiết và Cộng đồng.",
+      "activeNoDate": "Gói hiện tại: {{plan}}. Bạn có quyền truy cập đầy đủ vào mọi tính năng, bao gồm Companion, check-in, công cụ, thông tin chi tiết và Cộng đồng.",
+      "cancelled": "Gói hiện tại: {{plan}}. Quyền truy cập sẽ kết thúc vào {{date}}. Bạn có thể quản lý thanh toán hoặc chọn gói khác bất cứ lúc nào.",
+      "cancelledNoDate": "Gói hiện tại: {{plan}}. Quyền truy cập vẫn hoạt động cho đến khi kỳ đã thanh toán hiện tại kết thúc.",
+      "billing": "Gói hiện tại: {{plan}}. Chúng tôi phát hiện sự cố thanh toán{{dateText}}. Hãy quản lý gói đăng ký trên cửa hàng của bạn để giữ quyền truy cập hoạt động.",
+      "pending": "Gói hiện tại: {{source}}. Gói hiện tại vẫn hoạt động cho đến {{date}}. Gói tiếp theo đã lên lịch: {{target}}. Gói thành viên {{target}} của bạn sẽ bắt đầu sau khi kỳ {{source}} hiện tại của bạn kết thúc vào {{date}}.",
+      "startTrialBody": "Bắt đầu dùng thử {{trialLength}} để có quyền truy cập đầy đủ từ ngày đầu tiên. Bạn có thể hủy bất cứ lúc nào trước khi dùng thử kết thúc.",
+      "startMembershipBody": "Bắt đầu gói thành viên để có quyền truy cập đầy đủ từ ngày đầu tiên. Bạn có thể hủy bất cứ lúc nào.",
+      "membershipActiveTitle": "Gói thành viên {{plan}} đang hoạt động",
+      "trialActiveTitle": "Dùng thử {{plan}} đang hoạt động",
+      "membershipCancelledTitle": "Gói thành viên {{plan}} đã hủy"
+    },
+    "actions": {
+      "continue": "Tiếp tục đến BPD Companion",
+      "manage": "Quản lý gói đăng ký hiện có",
+      "scheduled": "Đã lên lịch chuyển sang {{plan}}",
+      "switch": "Chuyển sang {{plan}}",
+      "purchaseTrial": "Bắt đầu dùng thử {{trialLength}}",
+      "purchaseMembership": "Bắt đầu gói thành viên",
+      "loading": "Đang tải các lựa chọn gói thành viên..."
+    },
+    "planChange": {
+      "androidDated": "Bạn sẽ giữ gói thành viên {{source}} cho đến {{date}}. Gói thành viên {{target}} của bạn sẽ bắt đầu sau đó.",
+      "androidGeneric": "Bạn sẽ giữ gói thành viên {{source}} cho đến khi kỳ thanh toán hiện tại kết thúc. Gói thành viên {{target}} của bạn sẽ bắt đầu sau đó.",
+      "iosMonthlyToYearly": "Gói thành viên Hằng năm của bạn có thể bắt đầu ngay lập tức. Apple sẽ hiển thị khoản phí chính xác và mọi điều chỉnh áp dụng trước khi bạn xác nhận.",
+      "iosYearlyToMonthly": "Gói thành viên Hằng tháng của bạn dự kiến sẽ bắt đầu sau khi kỳ Hằng năm hiện tại của bạn kết thúc. Apple sẽ xác nhận ngày có hiệu lực trước khi bạn xác nhận.",
+      "iosGeneric": "Apple sẽ hiển thị thời điểm gói mới bắt đầu và mọi điều chỉnh thanh toán trước khi bạn xác nhận."
+    },
+    "personalization": {
+      "relationship": "Căng thẳng trong mối quan hệ dường như đang diễn ra gần đây. Gói thành viên giúp Companion, Don't Send It và hỗ trợ về mối quan hệ luôn sẵn sàng.",
+      "intense": "Có vẻ như đây là một tuần nhiều căng thẳng. Gói thành viên giúp các công cụ làm dịu và hỗ trợ Companion luôn sẵn sàng khi bạn cần.",
+      "practice": "Gói thành viên giúp bạn tiếp tục thực hành: hiểu mẫu này, tạm dừng phản ứng, chọn bước tiếp theo."
+    },
+    "anchors": {
+      "weekly_reflection": "Tiếp tục với các thông tin chiêm nghiệm hằng tuần sâu hơn",
+      "therapist_report": "Giữ toàn bộ lịch sử báo cáo trị liệu của bạn",
+      "unlimited_ai": "Tiếp tục với hỗ trợ bạn đồng hành AI không giới hạn",
+      "relationship_analysis": "Tiếp tục với hỗ trợ phân tích mẫu quan hệ",
+      "emotional_profile": "Khám phá hiểu biết sâu hơn về các mẫu cảm xúc của bạn",
+      "secure_rewrite": "Tiếp tục với các bản viết lại bình tĩnh, tôn trọng bản thân",
+      "message_simulation": "Xem khả năng xảy ra trước khi bạn gửi",
+      "message_health_scoring": "Nhận phân tích chi tiết về mức độ lành mạnh của tin nhắn",
+      "communication_insights": "Khám phá các mẫu giao tiếp của bạn",
+      "unlimited_rewrites": "Tiếp tục với việc viết lại tin nhắn không giới hạn",
+      "fallback": "Tiếp tục với các công cụ hỗ trợ sâu hơn"
+    },
+    "trialReminder": {
+      "today": "Hôm nay — Bắt đầu dùng thử {{trialLength}} của bạn",
+      "reminder": "Trước khi kết thúc — Chúng tôi sẽ nhắc bạn",
+      "day3": "Sau khi dùng thử kết thúc — Tiếp tục với gói bạn đã chọn nếu bạn không hủy",
+      "reassurance": "Chúng tôi sẽ nhắc bạn trước khi dùng thử kết thúc.",
+      "permissionNote": "Nếu bạn cho phép thông báo sau khi thanh toán, BPD Companion sẽ gửi một lời nhắc khoảng 24 giờ trước khi dùng thử của bạn kết thúc."
+    }
+  },
+  "today": {
+    "checkInToday": "Check-in hôm nay",
+    "complete": "Check-in hôm nay đã hoàn tất",
+    "viewInsights": "Xem thông tin chi tiết hôm nay",
+    "intensityQuestion": "Hiện tại điều này cảm thấy dữ dội đến mức nào?",
+    "intensityLow": "1 = rất dễ kiểm soát",
+    "intensityHigh": "10 = quá sức",
+    "custom": {
+      "trigger": "Viết điều đã khơi gợi cảm xúc này",
+      "emotion": "Viết điều bạn đang cảm thấy",
+      "sensation": "Viết nơi bạn cảm thấy điều đó trên cơ thể",
+      "urge": "Viết thôi thúc của bạn",
+      "notes": "Bất cứ điều gì bạn cần nói..."
+    },
+    "actions": {
+      "back": "Quay lại",
+      "done": "Xong",
+      "save": "Lưu",
+      "next": "Tiếp theo",
+      "lastHint": "Chạm vào một công cụ để thử, hoặc chạm Xong để đóng",
+      "notesHint": "Điều này sẽ được lưu vào nhật ký của bạn",
+      "skipHint": "Bạn có thể bỏ qua — hãy chọn điều thấy phù hợp",
+      "talkThrough": "Nói chuyện về điều này",
+      "companionHigh": "Nhận hỗ trợ bình tĩnh hơn với AI Companion",
+      "companionProcess": "Xử lý điều bạn đang cảm thấy cùng AI Companion"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Lo âu",
+        "e2": "Tức giận",
+        "e3": "Buồn",
+        "e4": "Trống rỗng",
+        "e5": "Xấu hổ",
+        "e6": "Cô đơn",
+        "e7": "Bị từ chối",
+        "e8": "Bị bỏ rơi",
+        "e9": "Ghen",
+        "e10": "Tê cóng",
+        "e11": "Quá tải",
+        "e12": "Bình tĩnh",
+        "e13": "Điều gì khác"
+      },
+      "triggers": {
+        "t1": "Trả lời chậm",
+        "t2": "Thay đổi giọng điệu",
+        "t3": "Cảm thấy bị phớt lờ",
+        "t4": "Chỉ trích",
+        "t5": "Xung đột",
+        "t6": "Xấu hổ",
+        "t7": "Cô đơn",
+        "t8": "Giấc ngủ",
+        "t9": "Công việc/trường học",
+        "t10": "Gia đình",
+        "t11": "Tiền",
+        "t12": "Điều gì khác"
+      },
+      "body": {
+        "b1": "Ngực",
+        "b2": "Dạ dày",
+        "b3": "Cổ họng",
+        "b4": "Đầu",
+        "b5": "Hàm",
+        "b6": "Vai",
+        "b7": "Bàn tay",
+        "b8": "Toàn thân / khắp nơi",
+        "b9": "Tôi không biết",
+        "b10": "Nơi khác"
+      },
+      "urges": {
+        "u1": "Nhắn lại lần nữa",
+        "u2": "Gọi liên tục",
+        "u3": "Tranh cãi",
+        "u4": "Rút lui",
+        "u5": "Xin lỗi quá nhiều",
+        "u6": "Kiểm tra mạng xã hội",
+        "u7": "Xin được trấn an",
+        "u8": "Tiêu tiền",
+        "u9": "Uống / dùng chất",
+        "u10": "Kết thúc mối quan hệ",
+        "u11": "Nói điều làm tổn thương",
+        "u12": "Tôi không biết",
+        "u13": "Điều khác"
+      },
+      "relationships": {
+        "partner": "Bạn đời",
+        "parent": "Cha mẹ",
+        "friend": "Bạn bè",
+        "ex": "Người yêu cũ",
+        "coworker": "Đồng nghiệp",
+        "other": "Khác"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Điều gì đã kích hoạt chuyện này?",
+      "triggersSubtitle": "Chọn tất cả những gì phù hợp. Không phán xét ở đây.",
+      "relationshipsTitle": "Điều này liên quan đến ai?",
+      "relationshipsSubtitle": "Không bắt buộc. Điều này giúp thông tin về mối quan hệ cụ thể hơn.",
+      "emotionsTitle": "Bạn đang cảm thấy gì?",
+      "emotionsSubtitle": "Đặt tên cho nó để dễ xoa dịu hơn. Chọn điều phù hợp.",
+      "bodyTitle": "Bạn cảm thấy ở đâu trên cơ thể?",
+      "bodySubtitle": "Cơ thể bạn chứa đựng sự khôn ngoan. Hãy chú ý xem ở đâu.",
+      "urgesTitle": "Những thôi thúc nào đang xuất hiện?",
+      "urgesSubtitle": "Có thôi thúc là bình thường. Gọi tên chúng giúp bạn có thêm sức mạnh.",
+      "intensityTitle": "Cảm giác này hiện giờ mạnh đến mức nào?",
+      "intensitySubtitle": "1 = rất dễ kiểm soát · 10 = quá sức",
+      "notesTitle": "Còn điều gì khác không?",
+      "notesSubtitle": "Không bắt buộc. Viết ra bất cứ điều gì bạn cần giải tỏa.",
+      "suggestionsTitle": "Có mặt cho bạn",
+      "suggestionsSubtitle": "Dựa trên những gì bạn chia sẻ, những điều này có thể hữu ích ngay lúc này."
+    },
+    "intensityLabels": {
+      "manageable": "Có thể kiểm soát",
+      "difficult": "Khó khăn",
+      "veryIntense": "Rất mạnh",
+      "overwhelming": "Quá sức"
+    },
+    "home": {
+      "today": "Hôm nay",
+      "subtitle": "Chỉ cần một tín hiệu thành thật là đủ để bắt đầu.",
+      "quickCheckIn": "Kiểm tra nhanh",
+      "checkInTitle": "Bạn đang cảm thấy thế nào ngay lúc này?",
+      "completedTitle": "Đã hoàn thành check-in hôm nay ✓",
+      "notesHeader": "Check-in nhanh hôm nay",
+      "whatFeelsClosest": "Điều gì là gần nhất?",
+      "whatInfluenced": "Điều gì đã ảnh hưởng đến điều này?",
+      "optionalChoose": "Không bắt buộc. Chọn bất cứ điều gì phù hợp.",
+      "customInfluence": "Viết điều đã ảnh hưởng đến chuyện này",
+      "anyoneInvolved": "Có ai liên quan không?",
+      "contextHint": "Không bắt buộc. Điều này có thể chỉ là bạn, một người khác, hoặc một bối cảnh.",
+      "customContext": "Viết ai hoặc bối cảnh nào",
+      "recommendedNextStep": "Bước tiếp theo được khuyến nghị",
+      "medicationDue": "Đến giờ uống thuốc",
+      "appointmentToday": "Hôm nay có hẹn",
+      "upcomingAppointment": "Cuộc hẹn sắp tới",
+      "quietWin": "Một thành công thầm lặng",
+      "greetings": {
+        "stillUp": "Vẫn còn thức à?",
+        "morning": "Chào buổi sáng",
+        "afternoon": "Chào buổi chiều",
+        "evening": "Chào buổi tối",
+        "windingDown": "Đang chuẩn bị đi ngủ à?"
+      },
+      "saved": {
+        "created": "Đã lưu check-in hôm nay.",
+        "updated": "Đã cập nhật check-in hôm nay."
+      },
+      "actions": {
+        "calmMeDown": "Giúp tôi bình tĩnh lại",
+        "companion": "Người đồng hành",
+        "dontSendIt": "Đừng gửi nó đi",
+        "taken": "Đã thực hiện",
+        "talkToCompanion": "Nói chuyện với BPD Companion",
+        "viewInsights": "Xem thông tin chi tiết",
+        "editCheckIn": "Chỉnh sửa check-in",
+        "saveCheckIn": "Lưu check-in",
+        "saveFirst": "Trước tiên hãy lưu check-in",
+        "gotIt": "Hiểu rồi",
+        "continue": "Tiếp tục"
+      },
+      "spiral": {
+        "kicker": "Phát hiện vòng xoáy",
+        "title": "Chúng tôi đã thấy những mẫu tương tự trước đây.",
+        "body": "Điều này giống một mẫu trước đây đã dẫn đến đau khổ. Điều này không chắc chắn, nhưng chậm lại lúc này có thể giúp.",
+        "evidence": "Tín hiệu: {{signals}}. Độ tin cậy: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Cảm xúc",
+        "strength": "Cường độ",
+        "intensity": "Mức độ",
+        "influence": "Ảnh hưởng",
+        "context": "Bối cảnh",
+        "time": "Thời gian"
+      },
+      "empty": {
+        "notAdded": "Chưa thêm",
+        "noInfluence": "Chưa ghi nhận ảnh hưởng nào",
+        "noContext": "Chưa ghi nhận bối cảnh nào"
+      },
+      "intensityLabels": {
+        "slight": "Nhẹ",
+        "noticeable": "Đáng chú ý",
+        "strong": "Mạnh",
+        "veryStrong": "Rất mạnh",
+        "mild": "Nhẹ",
+        "moderate": "Vừa phải",
+        "intense": "Mạnh",
+        "veryIntense": "Rất mạnh"
+      },
+      "emotions": {
+        "calm": "Bình tĩnh",
+        "hopeful": "Hy vọng",
+        "proud": "Tự hào",
+        "grateful": "Biết ơn",
+        "happy": "Vui vẻ",
+        "connected": "Kết nối",
+        "motivated": "Có động lực",
+        "okay": "Ổn",
+        "anxious": "Lo lắng",
+        "angry": "Giận dữ",
+        "sad": "Buồn",
+        "empty": "Trống rỗng",
+        "ashamed": "Xấu hổ",
+        "rejected": "Bị từ chối",
+        "abandoned": "Bị bỏ rơi",
+        "overwhelmed": "Quá tải",
+        "numb": "Tê cảm xúc",
+        "lonely": "Cô đơn",
+        "triggered": "Bị kích hoạt",
+        "other": "Khác/tùy chỉnh"
+      },
+      "triggers": {
+        "abandonment_fear": "Nỗi sợ bị bỏ rơi",
+        "relationship_conflict": "Xung đột trong mối quan hệ",
+        "delayed_reply": "Trả lời chậm",
+        "feeling_ignored": "Cảm thấy bị phớt lờ",
+        "criticism": "Bị chỉ trích",
+        "loneliness": "Cô đơn",
+        "shame": "Xấu hổ",
+        "work": "Công việc/trường học",
+        "family": "Gia đình",
+        "money": "Tiền bạc",
+        "sleep": "Giấc ngủ",
+        "good_sleep": "Ngủ ngon",
+        "exercise": "Tập thể dục",
+        "supportive_conversation": "Cuộc trò chuyện hỗ trợ",
+        "felt_connected": "Cảm thấy được kết nối",
+        "completed_something": "Hoàn thành được điều gì đó",
+        "time_outside": "Ra ngoài trời",
+        "therapy_session": "Trị liệu/buổi gặp",
+        "medication_routine": "Thói quen dùng thuốc",
+        "self_care": "Tự chăm sóc",
+        "work_progress": "Tiến độ công việc",
+        "proud_moment": "Điều tôi tự hào",
+        "other": "Khác/tùy chỉnh"
+      },
+      "contexts": {
+        "none": "Không có ai / chỉ có tôi",
+        "partner": "Bạn đời",
+        "friend": "Bạn bè",
+        "family": "Gia đình",
+        "work_school": "Công việc/trường học",
+        "community": "Cộng đồng",
+        "other": "Khác/tùy chỉnh"
+      },
+      "relationships": {
+        "partner": "Bạn đời",
+        "parent": "Cha/mẹ",
+        "friend": "Bạn bè",
+        "ex": "Người yêu cũ",
+        "coworker": "Đồng nghiệp",
+        "other": "Khác"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Bắt đầu bằng cách làm dịu cơ thể bạn",
+          "body": "Khi cảm xúc trở nên dữ dội, BPD Companion gợi ý một công cụ grounding trước khi suy ngẫm.",
+          "cta": "Bắt đầu Làm dịu tôi"
+        },
+        "pause": {
+          "title": "Tạm dừng trước khi phản ứng",
+          "body": "Kiểm tra tin nhắn hoặc câu trả lời trước khi gửi.",
+          "cta": "Mở Đừng gửi nó đi"
+        },
+        "reflect": {
+          "title": "Gọi tên điều ẩn bên dưới",
+          "body": "Vài từ có thể giúp biến một cảm giác mơ hồ thành điều bạn có thể chăm sóc.",
+          "cta": "Thêm một suy ngẫm"
+        },
+        "positive": {
+          "title": "Nhận ra điều đã giúp",
+          "savedBody": "Lượt ghi nhận của bạn đã được lưu. Những khoảnh khắc tích cực và ổn định giúp cho thấy điều gì đang hỗ trợ bạn.",
+          "unsavedBody": "Lưu điều đã ảnh hưởng đến điều này để các hiểu biết sau này có thể nhận ra điều hữu ích."
+        },
+        "default": {
+          "savedTitle": "Hiểu biết của bạn đang được hình thành",
+          "unsavedTitle": "Giữ mọi thứ đơn giản",
+          "savedBody": "Lượt ghi nhận của bạn đã được lưu. Những mục ghi ngắn giúp làm lộ ra các mẫu theo thời gian.",
+          "unsavedBody": "Lưu lượt ghi nhận này. Những mục ngắn gọn, trung thực giúp ứng dụng hữu ích hơn theo thời gian."
+        }
+      },
+      "smallInsight": {
+        "title": "Điểm sáng nhỏ",
+        "moreCheckins": "Hoàn thành thêm lượt kiểm tra để mở khóa mẫu cảm xúc đầu tiên của bạn.",
+        "average": "Các lượt ghi nhận gần đây của bạn có mức cường độ trung bình {{average}}/10. Hãy tiếp tục ghi nhận để mẫu này rõ hơn."
+      },
+      "tutorial": {
+        "title": "BPD Companion giúp như thế nào",
+        "steps": [
+          "Hôm nay: lưu một lượt kiểm tra cảm xúc nhanh",
+          "Companion: cùng nói về điều đã xảy ra",
+          "Công cụ: làm dịu, tạm dừng, hoặc suy ngẫm trước khi phản ứng",
+          "Hiểu biết: xem các mẫu trở nên rõ hơn",
+          "Cộng đồng: kết nối với hỗ trợ từ những người đồng cảnh",
+          "Hồ sơ: quản lý hội viên và cài đặt"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Bây giờ bạn cần gì?",
+    "homeSubtitle": "Chọn đúng thời điểm bạn đang ở. BPD Companion sẽ đưa bạn đến một hành động hữu ích.",
+    "suggested": "Được gợi ý",
+    "moreSupport": "Hỗ trợ thêm",
+    "secondary": {
+      "medications": {
+        "title": "Thuốc",
+        "description": "Theo dõi lịch dùng thuốc, liều lượng, ghi chú và các liều đã dùng hôm nay."
+      },
+      "appointments": {
+        "title": "Cuộc hẹn",
+        "description": "Sắp xếp các cuộc hẹn trị liệu, tâm thần, bác sĩ và nhóm."
+      },
+      "community": {
+        "title": "Cộng đồng",
+        "description": "Đọc và chia sẻ với những người hiểu bạn. Hỗ trợ từ bạn bè đồng cảnh, không phải hỗ trợ khủng hoảng hay lời khuyên y khoa."
+      },
+      "skillLibrary": "Thư viện kỹ năng",
+      "library": {
+        "bpdAcademy": {
+          "title": "Học viện BPD",
+          "description": "Bài học ngắn 2-5 phút cho những tình huống thực tế"
+        },
+        "relationshipSimulator": {
+          "title": "Bộ mô phỏng mối quan hệ",
+          "description": "Luyện tập các cuộc trò chuyện khó một cách an toàn"
+        },
+        "rewriteMessage": {
+          "title": "Viết lại tin nhắn",
+          "description": "Luyện tập giao tiếp bình tĩnh, rõ ràng"
+        },
+        "spotDistortion": {
+          "title": "Nhận diện méo mó nhận thức",
+          "description": "Nhận biết đọc ý nghĩ, thảm họa hóa và hơn thế nữa"
+        },
+        "emotionalDetective": {
+          "title": "Thám tử cảm xúc",
+          "description": "Luyện tập tìm chuỗi kích hoạt → kết quả"
+        },
+        "dbt": {
+          "title": "Học viện kỹ năng DBT",
+          "description": "Các tình huống thực hành trong đời thực"
+        },
+        "grounding": {
+          "title": "Làm dịu tôi",
+          "description": "Luồng giảm căng thẳng trong 2 phút"
+        },
+        "cbtThoughtRecord": {
+          "title": "Bảng ghi nhận suy nghĩ CBT",
+          "description": "Thách thức một suy nghĩ tự động đau đớn"
+        }
+      }
+    },
+    "calmTitle": "Bình tĩnh ngay bây giờ",
+    "calmDescription": "Dành cho cảm xúc dữ dội, hoảng loạn hoặc quá tải. Bắt đầu Làm dịu tôi.",
+    "calmAction": "Làm dịu tôi",
+    "pauseTitle": "Tạm dừng trước khi phản ứng",
+    "pauseDescription": "Dành cho nhắn tin, cãi nhau, hoặc thôi thúc bốc đồng. Tạo một khoảng ngắt nhỏ trước khi hành động.",
+    "pauseAction": "Tạm dừng trước",
+    "triggerTitle": "Hiểu một yếu tố kích hoạt",
+    "triggerDescription": "Lập bản đồ những gì đã xảy ra thành tác nhân kích hoạt, cảm xúc, nỗi sợ và thôi thúc.",
+    "triggerAction": "Làm rõ chuỗi liên kết",
+    "reflectTitle": "Suy ngẫm và học hỏi",
+    "reflectDescription": "Sau khi điều gì đó đã xảy ra, rút ra bài học và điều cần thử tiếp theo.",
+    "reflectAction": "Tìm bài học",
+    "structured": {
+      "progress": "{{current}} trong {{total}}",
+      "purposeLabel": "Công cụ này trả lời cho",
+      "completionThoughtTitle": "Đã lưu bảng ghi suy nghĩ.",
+      "completionReflectionTitle": "Đã lưu phần suy ngẫm.",
+      "completionBody": "Nó đã được thêm vào bản đồ cảm xúc của bạn để Companion và Insights có thể dùng sau này.",
+      "savedSummary": "Tóm tắt đã lưu",
+      "viewRecords": "Xem trong Thông tin chi tiết / Bản ghi chép",
+      "talkToCompanion": "Trao đổi với Companion về điều này",
+      "backToTools": "Quay lại Công cụ",
+      "startAgain": "Suy ngẫm về điều khác",
+      "pastRecords": "Các bản ghi trước đây",
+      "thoughtRecord": "Bảng ghi suy nghĩ",
+      "intensity": "cường độ",
+      "askCompanion": "Nhờ Companion giúp ở bước này",
+      "saved": "Đã lưu",
+      "saveReflection": "Lưu phần suy ngẫm",
+      "next": "Tiếp theo",
+      "notRecorded": "Chưa ghi lại",
+      "notSure": "Chưa chắc."
+    },
+    "reflect": {
+      "eyebrow": "Suy ngẫm & Học hỏi",
+      "title": "Rút ra bài học",
+      "subtitle": "Phần này dành cho sau khi chuyện gì đó đã xảy ra. Hãy nhận ra điều gì đã giúp, điều gì làm mọi thứ khó hơn, và bạn muốn thử gì vào lần sau.",
+      "purpose": "Tôi có thể học được gì từ việc này?",
+      "steps": {
+        "event": {
+          "label": "Sự việc",
+          "question": "Chuyện gì đã xảy ra?",
+          "placeholder": "Mô tả ngắn gọn tình huống..."
+        },
+        "lesson": {
+          "label": "Bài học",
+          "question": "Tôi đã học được gì?",
+          "placeholder": "Ví dụ: Tôi cần dừng lại trước khi xin trấn an..."
+        },
+        "different": {
+          "label": "Lần sau",
+          "question": "Lần sau bạn sẽ làm khác thế nào?",
+          "placeholder": "Ví dụ: Chờ 20 phút, dùng Đừng Gửi, hỏi thẳng..."
+        },
+        "helped": {
+          "label": "Đã giúp",
+          "question": "Điều gì đã giúp?",
+          "placeholder": "Ví dụ: Thở, đi chỗ khác, nói chuyện với Companion..."
+        },
+        "worse": {
+          "label": "Khó hơn",
+          "question": "Điều gì làm mọi thứ tệ hơn?",
+          "placeholder": "Ví dụ: Kiểm tra điện thoại liên tục, nhắn tin quá nhanh..."
+        },
+        "emotion": {
+          "label": "Cảm xúc",
+          "question": "Cảm xúc nào quan trọng nhất trong lần nhìn lại này?",
+          "placeholder": "Ví dụ: Lo âu, xấu hổ, tức giận, buồn bã..."
+        },
+        "intensity": {
+          "label": "Cường độ",
+          "question": "Nó dữ dội nhất ở mức nào?",
+          "placeholder": "Chọn 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Chuyện đã xảy ra: {{value}}",
+        "learned": "Điều tôi học được: {{value}}",
+        "different": "Lần sau tôi muốn thử: {{value}}",
+        "helped": "Điều đã giúp: {{value}}",
+        "worse": "Điều làm mọi thứ tệ hơn: {{value}}"
+      },
+      "companionPrompt": "Hãy giúp tôi biến phần nhìn lại này thành một bài học thực tế.\nChuyện đã xảy ra: {{whatHappened}}\nĐiều tôi học được: {{learned}}\nĐiều tôi sẽ làm khác đi: {{different}}\nĐiều đã giúp: {{helped}}\nĐiều làm tệ hơn: {{worse}}\nHãy giữ ngắn gọn và giúp tôi chọn một thử nghiệm tiếp theo."
+    },
+    "trigger": {
+      "eyebrow": "Hiểu điều kích hoạt",
+      "title": "Khám phá chuỗi cảm xúc",
+      "subtitle": "Làm chậm lại khoảnh khắc này: kích hoạt → ý nghĩa → nỗi sợ → thôi thúc. Phần này để hiểu chuyện gì đã xảy ra về mặt cảm xúc.",
+      "purpose": "Khoảnh khắc này chạm vào điều gì trong tôi?",
+      "steps": {
+        "whatHappened": {
+          "label": "Kích hoạt",
+          "question": "Chuyện gì đã xảy ra?",
+          "placeholder": "Ví dụ: Họ chỉ trả lời một chữ sau khi tôi chờ cả ngày..."
+        },
+        "meaning": {
+          "label": "Ý nghĩa",
+          "question": "Trong khoảnh khắc đó, điều này có ý nghĩa gì với bạn?",
+          "placeholder": "Ví dụ: Tôi thấy như mình đã làm sai điều gì đó hoặc họ đang xa ra..."
+        },
+        "fear": {
+          "label": "Nỗi sợ",
+          "question": "Bạn đã sợ điều gì?",
+          "placeholder": "Ví dụ: Rằng họ sẽ rời đi, từ chối tôi, hoặc ngừng quan tâm..."
+        },
+        "emotion": {
+          "label": "Cảm xúc",
+          "question": "Cảm xúc nào xuất hiện?",
+          "placeholder": "Ví dụ: Lo âu, tức giận, xấu hổ, buồn bã, trống rỗng..."
+        },
+        "intensity": {
+          "label": "Cường độ",
+          "question": "Nó cảm thấy dữ dội đến mức nào?",
+          "placeholder": "Chọn 1-10"
+        },
+        "urge": {
+          "label": "Thôi thúc",
+          "question": "Thôi thúc nào xuất hiện?",
+          "placeholder": "Ví dụ: Nhắn lại, rút lui, cãi nhau, xin lỗi, kiểm tra mạng xã hội..."
+        },
+        "action": {
+          "label": "Hành động",
+          "question": "Bạn đã làm gì?",
+          "placeholder": "Ví dụ: Tôi nhắn thêm một tin, im lặng, tự làm mình phân tâm..."
+        },
+        "outcome": {
+          "label": "Kết quả",
+          "question": "Điều gì xảy ra tiếp theo?",
+          "placeholder": "Ví dụ: Tôi thấy nhẹ nhõm trong một phút, rồi lo hơn..."
+        }
+      },
+      "summary": {
+        "trigger": "Kích hoạt: {{value}}",
+        "meaning": "Ý nghĩa: {{value}}",
+        "fear": "Nỗi sợ: {{value}}",
+        "emotion": "Cảm xúc: {{value}}",
+        "urge": "Thôi thúc: {{value}}",
+        "action": "Hành động: {{value}}",
+        "outcome": "Kết quả: {{value}}",
+        "possiblePattern": "Mẫu có thể có: {{value}}",
+        "patternWithFear": "{{trigger}} đã chạm vào {{fear}}.",
+        "patternFallback": "Tiếp tục theo dõi điều này để thấy mẫu rõ hơn.",
+        "suggestedNextStep": "Bước tiếp theo gợi ý: chọn một hành động làm dịu hoặc trì hoãn trước khi phản ứng tiếp."
+      },
+      "companionPrompt": "Hãy giúp tôi hiểu kích hoạt này bằng dòng thời gian cảm xúc.\nChuyện đã xảy ra: {{whatHappened}}\nĐiều đó có nghĩa gì với tôi: {{meaning}}\nNỗi sợ: {{fear}}\nCảm xúc: {{emotion}}\nThôi thúc: {{urge}}\nHành động: {{action}}\nKết quả: {{outcome}}\nHãy tóm tắt nỗi sợ có thể có, mẫu có thể có, và một bước tiếp theo."
+    },
+    "calm": {
+      "headerTitle": "Làm Tôi Bình Tĩnh Lại",
+      "headerSubtitle": "Chọn một cách đặt lại ngắn",
+      "kicker": "Đặt lại trong 1, 2 hoặc 5 phút",
+      "title": "Làm Tôi Bình Tĩnh Lại",
+      "body": "Chúng tôi sẽ làm chậm nhịp thở của bạn, neo vào các giác quan, và gọi tên điều có thể đang thúc đẩy sự gấp gáp.",
+      "supportItems": [
+        "Thở có hướng dẫn",
+        "Neo giữ hiện diện có hướng dẫn",
+        "Quy trình Làm Tôi Bình Tĩnh Lại"
+      ],
+      "chooseLength": "Chọn độ dài",
+      "durationDescriptions": {
+        "60": "Đặt lại nhanh",
+        "120": "Được khuyên dùng",
+        "300": "Bình tĩnh sâu hơn"
+      },
+      "durationAccessibility": "Chọn phiên Làm Tôi Bình Tĩnh Lại {{label}}, {{description}}",
+      "intensityBefore": "Cường độ của bạn lúc này là bao nhiêu?",
+      "intensityAfter": "Mức độ căng thẳng của bạn bây giờ là bao nhiêu?",
+      "start": "Bắt đầu Làm Tôi Bình Tĩnh Lại",
+      "steps": {
+        "breathe": "Bước 1/4 · thở",
+        "anchor": "Bước 2/4 · neo giữ",
+        "pattern": "Bước 3/4 · cá nhân hóa",
+        "after": "Bước 4/4 · sau đó"
+      },
+      "breath": {
+        "inhale": "Hít vào",
+        "hold": "Giữ",
+        "exhale": "Thở ra"
+      },
+      "cycle": "Vòng {{current}} trên {{total}}. {{cue}}",
+      "exhaleCue": "Hãy để hơi thở ra chậm và trọn vẹn.",
+      "followCue": "Làm theo gợi ý và giữ thật nhẹ nhàng.",
+      "skipBreathing": "Bỏ qua phần thở",
+      "anchorTitle": "Quay lại với hiện tại",
+      "anchors": [
+        "Ấn bàn chân xuống sàn và nhận biết điều đang đỡ bạn.",
+        "Hãy tìm một đường thẳng, một màu dịu, và một vật không chuyển động.",
+        "Đặt một tay ở chỗ nào đó vững chắc. Hãy để cơ thể biết đây là khoảnh khắc này, không phải mọi khoảnh khắc."
+      ],
+      "didThis": "Tôi đã làm việc này",
+      "patternTitle": "Gọi tên làn sóng mà không làm theo nó",
+      "support": {
+        "relationship": "Căng thẳng trong quan hệ có thể khiến sự gấp gáp trông như nguy hiểm. Lúc này, việc duy nhất của bạn là làm chậm cơ thể lại.",
+        "abandonment": "Nỗi sợ bị bỏ rơi có thể cảm thấy ngay lập tức và rất thuyết phục. Bạn không cần phải giải quyết mối quan hệ ngay lúc này.",
+        "shame": "Xấu hổ có thể khiến bạn cảm thấy cả con người mình là vấn đề. Lúc này, chúng ta đang tách cảm xúc ra khỏi con người bạn.",
+        "conflict": "Xung đột có thể khiến hệ thần kinh của bạn luôn trong tư thế chuẩn bị chịu va đập. Hãy để cơ thể hạ xuống trước khi quyết định làm gì.",
+        "default": "Đây là một làn sóng. Nó có thể rất dữ dội mà không phải là vĩnh viễn. Chúng ta sẽ đi qua hai phút tiếp theo cùng nhau."
+      },
+      "basedOnEntries": "Dựa trên các mục bạn đã nhập",
+      "patternBoth": "{{emotion}} thường xuất hiện quanh {{trigger}}.",
+      "patternTrigger": "{{trigger}} đã xuất hiện trong các lần kiểm tra gần đây của bạn.",
+      "patternEmotion": "{{emotion}} đã xuất hiện trong các lần kiểm tra gần đây của bạn.",
+      "patternFallback": "Tôi sẽ cá nhân hóa điều này hơn khi bạn tiếp tục kiểm tra và nhìn lại.",
+      "statement": "“Tôi có thể cảm thấy điều này rất mạnh mà vẫn chờ trước khi hành động.”",
+      "checkIntensity": "Kiểm tra cường độ của tôi",
+      "afterBody": "Bạn không cần phải bình tĩnh hoàn hảo. Chỉ cần giảm đi một mức cũng đã tính.",
+      "finish": "Hoàn tất",
+      "completeShift_one": "Bạn đã hạ xuống {{count}} điểm.",
+      "completeShift_other": "Bạn đã giảm {{count}} điểm.",
+      "completeNoShift": "Bạn đã ở với khoảnh khắc này.",
+      "completeBody": "Đó chính là cách thực hành: làm chậm cơ thể, gọi tên làn sóng cảm xúc, chọn bước tiếp theo từ một nơi vững hơn.",
+      "talkTitle": "Nói chuyện kỹ hơn",
+      "talkBody": "Để Companion giúp bạn quyết định việc nên làm tiếp theo.",
+      "pauseTitle": "Chưa gửi vội",
+      "pauseBody": "Kiểm tra một tin nhắn trước khi phản ứng.",
+      "okay": "Tôi ổn lúc này",
+      "intensityLabels": {
+        "calmer": "Bớt căng hơn một chút",
+        "activated": "Vẫn đang bị kích hoạt mạnh",
+        "intense": "Rất mãnh liệt",
+        "overwhelming": "Choáng ngợp"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Đừng gửi",
+      "title": "Tạm dừng trước khi gửi",
+      "subtitle": "Dán tin nhắn vào đây. Chúng tôi sẽ giúp bạn làm rõ kết quả bạn muốn và phản hồi từ một nơi vững hơn.",
+      "inputTitle": "Dán tin nhắn vào đây",
+      "placeholder": "Dán tin nhắn vào đây...",
+      "recipientQuestion": "Tin nhắn này gửi cho ai?",
+      "outcomeQuestion": "Thực ra bạn muốn kết quả nào?",
+      "outcomeHint": "Hãy chọn kết quả trước để bản viết lại có thể điều chỉnh cảm xúc và hiệu quả hơn.",
+      "instructionQuestion": "Điều chỉnh bản viết lại (không bắt buộc)",
+      "analyze": "Phân tích trước khi gửi",
+      "noBlock": "Điều này sẽ không bao giờ chặn bạn gửi. Nó chỉ cho bạn một khoảng dừng, kiểm tra mẫu phản ứng và một lựa chọn bình tĩnh hơn.",
+      "reactiveTitle": "Có vẻ là đang phản ứng",
+      "groundedTitle": "Có vẻ khá vững vàng",
+      "scoreBody": "Trạng thái cảm xúc có thể: {{state}} · Nguy cơ bốc đồng: {{risk}}",
+      "sections": {
+        "hearing": "Điều tôi nhận thấy",
+        "intensity": "Mức độ cảm xúc",
+        "risk": "Vì sao ở mức rủi ro này",
+        "consequences": "Hệ quả có thể xảy ra",
+        "pattern": "Kiểm tra khuôn mẫu",
+        "noticing": "Điều tôi nhận thấy",
+        "rewrites": "Các phiên bản bình tĩnh hơn",
+        "waiting": "Gợi ý chờ"
+      },
+      "estimatedIntensity": "Ước tính ở mức {{intensity}}/10. Trạng thái cảm xúc có thể: {{state}}.",
+      "copied": "Đã sao chép",
+      "copy": "Sao chép phiên bản này",
+      "saved": "Đã lưu",
+      "saveDraft": "Lưu bản nháp đã tạm dừng",
+      "saveExplanation": "Lưu bản nháp tạm dừng sẽ lưu bản gốc và bản viết lại đã chọn dưới dạng chưa gửi để bạn có thể xem lại sau trong lịch sử tin nhắn.",
+      "discuss": "Trao đổi với Companion",
+      "recipients": {
+        "partner": "Bạn đời",
+        "parent": "Cha/mẹ",
+        "friend": "Bạn bè",
+        "ex": "Người yêu cũ",
+        "coworker": "Đồng nghiệp",
+        "other": "Khác"
+      },
+      "outcomes": {
+        "express_hurt": "Bày tỏ bị tổn thương",
+        "set_boundary": "Đặt ranh giới",
+        "start_conversation": "Bắt đầu một cuộc trò chuyện",
+        "get_response": "Nhận phản hồi",
+        "end_relationship": "Kết thúc mối quan hệ",
+        "vent_only": "Chỉ để xả cảm xúc"
+      },
+      "instructions": {
+        "more_direct": "Trực tiếp hơn",
+        "less_direct": "Ít trực tiếp hơn",
+        "more_compassionate": "Thấu cảm hơn",
+        "more_assertive": "Quyết đoán hơn",
+        "shorter": "Ngắn hơn",
+        "longer": "Dài hơn"
+      },
+      "risk": {
+        "low": "Thấp",
+        "medium": "Trung bình",
+        "high": "Cao",
+        "very_high": "Rất cao"
+      },
+      "signals": {
+        "threatening language": "ngôn ngữ đe dọa",
+        "personal attack": "công kích cá nhân",
+        "hostility": "thái độ thù địch",
+        "repeated accusations": "lời buộc tội lặp lại",
+        "urgency or pressure": "sự gấp gáp hoặc gây áp lực",
+        "contempt or cutoff language": "ngôn ngữ khinh miệt hoặc cắt đứt quan hệ",
+        "high activation in tone": "mức kích hoạt cao trong giọng điệu",
+        "emotional venting": "xả cảm xúc"
+      },
+      "waiting": {
+        "5 min": "5 phút",
+        "20 min": "20 phút",
+        "1 hour": "1 giờ",
+        "Tomorrow": "Ngày mai"
+      },
+      "companionPrompt": "Tôi đã dùng Đừng Gửi và muốn trao đổi về việc này trước khi phản hồi.\n\nTin nhắn gốc: {{message}}\n\nCường độ cảm xúc: {{intensity}}/10\nTrạng thái cảm xúc có thể: {{state}}\nNguy cơ bốc đồng: {{risk}}\nLý do: {{reason}}\nTin nhắn này gửi cho ai: {{recipient}}\nKết quả mong muốn: {{outcome}}\nKiểm tra khuôn mẫu: {{patterns}}\n\nCác lựa chọn viết lại: {{rewrites}}\nGợi ý chờ: {{waiting}}\n\nXin hãy giúp tôi hiểu tôi thực sự cần gì và liệu tôi có nên chờ trước khi gửi bất cứ điều gì không."
+    }
+  }
+}

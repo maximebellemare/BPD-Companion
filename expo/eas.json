@@ -56,6 +56,11 @@
         "track": "internal",
         "releaseStatus": "completed"
       }
+    },
+    "localization-testflight": {
+      "ios": {
+        "ascAppId": "6762558536"
+      }
     }
   }
 }

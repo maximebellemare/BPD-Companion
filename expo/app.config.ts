@@ -1,6 +1,6 @@
 import type { ConfigContext } from 'expo/config';
 import appJsonSource from './app.json';
-import { RELEASE_LANGUAGES } from './lib/i18n/releaseLanguages';
+import RELEASE_LANGUAGES from './lib/i18n/releaseLanguages.json';
 
 const META_APP_ID = '1546153426837970';
 const META_CLIENT_TOKEN = process.env.META_CLIENT_TOKEN;

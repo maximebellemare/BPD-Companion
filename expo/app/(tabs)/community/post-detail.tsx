@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
@@ -699,10 +700,7 @@ export default function PostDetailScreen() {
           <View style={styles.repliesSection}>
             <Text style={styles.repliesTitle}>
               {replies.length > 0
-                ? localizedText(
-                  `${replies.length} ${replies.length === 1 ? 'Reply' : 'Replies'}`,
-                  `${replies.length} ${replies.length === 1 ? 'respuesta' : 'respuestas'}`,
-                )
+                ? localizedNeutral("Replies: {{v0}}", [replies.length], `${replies.length} ${replies.length === 1 ? 'Reply' : 'Replies'}`, `${replies.length} ${replies.length === 1 ? 'respuesta' : 'respuestas'}`)
                 : localizedText('No replies yet', 'Aún no hay respuestas')}
             </Text>
 

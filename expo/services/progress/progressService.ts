@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
@@ -435,10 +436,7 @@ function generateEncouragingMessage(comparison: WeekComparison, metrics: Progres
     return localizedTemplate(["You've used coping tools "," times. Every small step counts."], [metrics.copingExercisesUsed], `Has usado herramientas de afrontamiento ${metrics.copingExercisesUsed} veces. Cada pequeño paso cuenta.`);
   }
   if (metrics.successfulMessagePauses > 0) {
-    return localizedText(
-      `You paused before sending ${metrics.successfulMessagePauses} message${metrics.successfulMessagePauses !== 1 ? 's' : ''}. That takes real strength.`,
-      `Pausaste antes de enviar ${metrics.successfulMessagePauses} mensaje${metrics.successfulMessagePauses !== 1 ? 's' : ''}. Eso requiere fortaleza real.`,
-    );
+    return localizedNeutral("Messages you paused before sending: {{v0}}. That takes real strength.", [metrics.successfulMessagePauses], `You paused before sending ${metrics.successfulMessagePauses} message${metrics.successfulMessagePauses !== 1 ? 's' : ''}. That takes real strength.`, `Pausaste antes de enviar ${metrics.successfulMessagePauses} mensaje${metrics.successfulMessagePauses !== 1 ? 's' : ''}. Eso requiere fortaleza real.`);
   }
   if (metrics.totalCheckIns > 0) {
     return localizedText(

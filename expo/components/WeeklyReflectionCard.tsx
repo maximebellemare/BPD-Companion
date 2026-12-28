@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -95,10 +96,7 @@ function WeeklyReflectionCardComponent({
       {hasEnoughData && improvementCount > 0 && (
         <View style={styles.growthBadge}>
           <Text style={styles.growthBadgeText}>
-            {improvementCount} {localizedText(
-              `growth signal${improvementCount !== 1 ? 's' : ''} detected`,
-              `señal${improvementCount !== 1 ? 'es' : ''} de crecimiento detectada${improvementCount !== 1 ? 's' : ''}`,
-            )}
+            {improvementCount} {localizedNeutral("Growth signals detected", [], `growth signal${improvementCount !== 1 ? 's' : ''} detected`, `señal${improvementCount !== 1 ? 'es' : ''} de crecimiento detectada${improvementCount !== 1 ? 's' : ''}`)}
           </Text>
         </View>
       )}

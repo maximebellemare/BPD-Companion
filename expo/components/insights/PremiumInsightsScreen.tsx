@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedArray } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
@@ -213,7 +214,7 @@ function buildPatternSentences(params: {
   }
 
   if (signalCounts.rejected > 0) {
-    patterns.push(localizedText(`Feeling rejected has appeared in ${signalCounts.rejected} recent entr${signalCounts.rejected === 1 ? 'y' : 'ies'}.`, `Sentirte rechazado/a aparecio en ${signalCounts.rejected} entrada${signalCounts.rejected === 1 ? '' : 's'} reciente${signalCounts.rejected === 1 ? '' : 's'}.`));
+    patterns.push(localizedNeutral("Recent entries mentioning rejection: {{v0}}.", [signalCounts.rejected], `Feeling rejected has appeared in ${signalCounts.rejected} recent entr${signalCounts.rejected === 1 ? 'y' : 'ies'}.`, `Sentirte rechazado/a aparecio en ${signalCounts.rejected} entrada${signalCounts.rejected === 1 ? '' : 's'} reciente${signalCounts.rejected === 1 ? '' : 's'}.`));
   }
   if (signalCounts.relationship >= 2) {
     patterns.push(localizedTemplate(["Relationship stress appears in "," recent check-ins."], [signalCounts.relationship], `El estres relacional aparece en ${signalCounts.relationship} check-ins recientes.`));
@@ -526,7 +527,7 @@ function EmotionalStabilityScoreCard({
   const { colors } = useAppTheme();
   const changeLabel = report.weeklyChange === null
     ? localizedText('Building baseline', 'Creando base')
-    : localizedText(`${report.weeklyChange >= 0 ? '+' : ''}${report.weeklyChange} this week`, `${report.weeklyChange >= 0 ? '+' : ''}${report.weeklyChange} esta semana`);
+    : localizedNeutral("Change this week: {{v0}}", [(report.weeklyChange >= 0 ? '+' : '') + report.weeklyChange], `${report.weeklyChange >= 0 ? '+' : ''}${report.weeklyChange} this week`, `${report.weeklyChange >= 0 ? '+' : ''}${report.weeklyChange} esta semana`);
   const changeColor = report.trend === 'up'
     ? colors.success
     : report.trend === 'down'
@@ -780,7 +781,7 @@ export default function PremiumInsightsScreen() {
       const education = getEmotionEducation(topEmotion.label);
       cards.push({
         title: localizedText('Most common emotion', 'Emocion mas comun'),
-        value: localizedText(`${topEmotion.label} appeared in ${topEmotion.count} recent check-in${topEmotion.count === 1 ? '' : 's'}.`, `${topEmotion.label} aparecio en ${topEmotion.count} check-in${topEmotion.count === 1 ? '' : 's'} reciente${topEmotion.count === 1 ? '' : 's'}.`),
+        value: localizedNeutral("Recent check-ins mentioning {{v0}}: {{v1}}.", [topEmotion.label, topEmotion.count], `${topEmotion.label} appeared in ${topEmotion.count} recent check-in${topEmotion.count === 1 ? '' : 's'}.`, `${topEmotion.label} aparecio en ${topEmotion.count} check-in${topEmotion.count === 1 ? '' : 's'} reciente${topEmotion.count === 1 ? '' : 's'}.`),
         icon: <Heart size={19} color={colors.brandTeal} />,
         ...education,
       });
@@ -789,7 +790,7 @@ export default function PremiumInsightsScreen() {
       const education = getTriggerEducation(topTrigger.label);
       cards.push({
         title: hasPositivePattern ? localizedText('Most common influence', 'Influencia mas comun') : localizedText('Most common trigger', 'Disparador mas comun'),
-        value: localizedText(`${topTrigger.label} appeared in ${topTrigger.count} recent check-in${topTrigger.count === 1 ? '' : 's'}.`, `${topTrigger.label} aparecio en ${topTrigger.count} check-in${topTrigger.count === 1 ? '' : 's'} reciente${topTrigger.count === 1 ? '' : 's'}.`),
+        value: localizedNeutral("Recent check-ins mentioning {{v0}}: {{v1}}.", [topTrigger.label, topTrigger.count], `${topTrigger.label} appeared in ${topTrigger.count} recent check-in${topTrigger.count === 1 ? '' : 's'}.`, `${topTrigger.label} aparecio en ${topTrigger.count} check-in${topTrigger.count === 1 ? '' : 's'} reciente${topTrigger.count === 1 ? '' : 's'}.`),
         icon: <Target size={19} color={colors.accent} />,
         ...education,
       });
@@ -919,7 +920,7 @@ export default function PremiumInsightsScreen() {
             <Text style={[styles.formingText, { color: colors.textSecondary }]}>
               {todaysCheckIn
                 ? localizedText('Your entry is saved for today. Keep checking in to unlock your first emotional pattern.', 'Tu entrada de hoy esta guardada. Sigue haciendo check-ins para desbloquear tu primer patron emocional.')
-                : localizedText(`Complete ${remainingForFirstInsight} more check-in${remainingForFirstInsight === 1 ? '' : 's'} to unlock your first insight.`, `Completa ${remainingForFirstInsight} check-in${remainingForFirstInsight === 1 ? '' : 's'} mas para desbloquear tu primer insight.`)}
+                : localizedNeutral("To unlock your first insight, complete the remaining check-ins: {{v0}}.", [remainingForFirstInsight], `Complete ${remainingForFirstInsight} more check-in${remainingForFirstInsight === 1 ? '' : 's'} to unlock your first insight.`, `Completa ${remainingForFirstInsight} check-in${remainingForFirstInsight === 1 ? '' : 's'} mas para desbloquear tu primer insight.`)}
             </Text>
             <TouchableOpacity
               style={[styles.checkInButton, { backgroundColor: colors.primary }]}
@@ -977,7 +978,7 @@ export default function PremiumInsightsScreen() {
             <CareInsightsCard
               title={localizedText('Medication consistency', 'Consistencia con medicamentos')}
               body={medicationConsistency.activeMedicationCount > 0
-                ? localizedText(`You added ${medicationConsistency.activeMedicationCount} active medication${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`, `Agregaste ${medicationConsistency.activeMedicationCount} medicamento${medicationConsistency.activeMedicationCount === 1 ? '' : 's'} activo${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`)
+                ? localizedNeutral("Active medications added: {{v0}}.", [medicationConsistency.activeMedicationCount], `You added ${medicationConsistency.activeMedicationCount} active medication${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`, `Agregaste ${medicationConsistency.activeMedicationCount} medicamento${medicationConsistency.activeMedicationCount === 1 ? '' : 's'} activo${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`)
                 : localizedText('No medications added yet.', 'Aun no agregaste medicamentos.')}
               detail={medicationConsistency.total > 0
                 ? localizedTemplate(["Last 7 days: you marked "," as taken and "," as missed."], [medicationConsistency.taken, medicationConsistency.missed], `Ultimos 7 dias: marcaste ${medicationConsistency.taken} como tomados y ${medicationConsistency.missed} como omitidos.`)
@@ -1227,7 +1228,7 @@ export default function PremiumInsightsScreen() {
               <View style={styles.reportTextWrap}>
                 <Text style={[styles.reportTitle, { color: colors.text }]}>{localizedText('Unlocks after 7 check-ins', 'Se desbloquea despues de 7 check-ins')}</Text>
                 <Text style={[styles.reportText, { color: colors.textSecondary }]}>
-                  {localizedText(`Complete ${remainingForFullReport} more check-in${remainingForFullReport === 1 ? '' : 's'} to unlock your first week report.`, `Completa ${remainingForFullReport} check-in${remainingForFullReport === 1 ? '' : 's'} mas para desbloquear el reporte de tu primera semana.`)}
+                  {localizedNeutral("To unlock your first weekly report, complete the remaining check-ins: {{v0}}.", [remainingForFullReport], `Complete ${remainingForFullReport} more check-in${remainingForFullReport === 1 ? '' : 's'} to unlock your first week report.`, `Completa ${remainingForFullReport} check-in${remainingForFullReport === 1 ? '' : 's'} mas para desbloquear el reporte de tu primera semana.`)}
                 </Text>
               </View>
             </View>

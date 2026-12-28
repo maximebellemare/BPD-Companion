@@ -37,6 +37,16 @@
       "android": {
         "buildType": "app-bundle"
       }
+    },
+    "localization-testflight": {
+      "extends": "production",
+      "channel": "localization-testflight",
+      "environment": "production",
+      "distribution": "store",
+      "autoIncrement": true,
+      "env": {
+        "BPD_LOCALIZATION_QA_LOCAL": "1"
+      }
     }
   },
   "submit": {

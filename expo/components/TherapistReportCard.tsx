@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -101,20 +102,14 @@ function TherapistReportCardComponent({
           {checkInCount > 0 && (
             <View style={styles.metaChip}>
               <Text style={styles.metaChipText}>
-                {checkInCount} {localizedText(
-                  `check-in${checkInCount !== 1 ? 's' : ''}`,
-                  `registro${checkInCount !== 1 ? 's' : ''}`,
-                )}
+                {checkInCount} {localizedNeutral("Check-ins", [], `check-in${checkInCount !== 1 ? 's' : ''}`, `registro${checkInCount !== 1 ? 's' : ''}`)}
               </Text>
             </View>
           )}
           {discussionPromptCount > 0 && (
             <View style={[styles.metaChip, styles.metaChipAccent]}>
               <Text style={[styles.metaChipText, styles.metaChipTextAccent]}>
-                {discussionPromptCount} {localizedText(
-                  `discussion topic${discussionPromptCount !== 1 ? 's' : ''}`,
-                  `tema${discussionPromptCount !== 1 ? 's' : ''} para conversar`,
-                )}
+                {discussionPromptCount} {localizedNeutral("Discussion topics", [], `discussion topic${discussionPromptCount !== 1 ? 's' : ''}`, `tema${discussionPromptCount !== 1 ? 's' : ''} para conversar`)}
               </Text>
             </View>
           )}

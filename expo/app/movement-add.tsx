@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useState, useCallback, useRef } from 'react';
 import {
   View,
@@ -268,10 +269,7 @@ export default function MovementAddScreen() {
           <View style={styles.moodCompare}>
             <Text style={styles.moodCompareText}>
               {moodAfter > moodBefore
-                ? localizedText(
-                  `Movement helped — you went from ${MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji} to ${MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji}`,
-                  `El movimiento ayudó: pasaste de ${MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji} a ${MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji}`,
-                )
+                ? localizedNeutral("Movement helped — you went from {{v0}} to {{v1}}", [MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji, MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji], `Movement helped — you went from ${MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji} to ${MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji}`, `El movimiento ayudó: pasaste de ${MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji} a ${MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji}`)
                 : localizedText("That's okay — not every session shifts things", 'Está bien; no toda sesión cambia las cosas')}
             </Text>
           </View>

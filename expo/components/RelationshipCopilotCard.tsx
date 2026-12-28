@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
@@ -63,10 +64,7 @@ export default React.memo(function RelationshipCopilotCard({
   if (!shouldShow) return null;
 
   const contextLine = relationshipTriggerCount > 0
-    ? localizedText(
-      `${relationshipTriggerCount} relationship trigger${relationshipTriggerCount !== 1 ? 's' : ''} this week`,
-      `${relationshipTriggerCount} disparador${relationshipTriggerCount !== 1 ? 'es' : ''} relacional${relationshipTriggerCount !== 1 ? 'es' : ''} esta semana`,
-    )
+    ? localizedNeutral("Relationship triggers this week: {{v0}}", [relationshipTriggerCount], `${relationshipTriggerCount} relationship trigger${relationshipTriggerCount !== 1 ? 's' : ''} this week`, `${relationshipTriggerCount} disparador${relationshipTriggerCount !== 1 ? 'es' : ''} relacional${relationshipTriggerCount !== 1 ? 'es' : ''} esta semana`)
     : recentDraftCount >= 2
       ? localizedTemplate([""," messages drafted recently"], [recentDraftCount], `${recentDraftCount} mensajes redactados recientemente`)
       : localizedText('Get support for a relationship moment', 'Recibe apoyo para un momento relacional');

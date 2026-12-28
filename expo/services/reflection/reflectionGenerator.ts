@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
@@ -413,10 +414,7 @@ export function generateOpeningReflection(
   }
 
   if (pauseCount > 0) {
-    parts.push(localizedText(
-      `You paused before responding ${pauseCount} time${pauseCount !== 1 ? 's' : ''} — that takes real strength.`,
-      `Pausaste antes de responder ${pauseCount} ${pauseCount !== 1 ? 'veces' : 'vez'}; eso requiere fortaleza real.`,
-    ));
+    parts.push(localizedNeutral("Times you paused before responding: {{v0}}. That takes real strength.", [pauseCount], `You paused before responding ${pauseCount} time${pauseCount !== 1 ? 's' : ''} — that takes real strength.`, `Pausaste antes de responder ${pauseCount} ${pauseCount !== 1 ? 'veces' : 'vez'}; eso requiere fortaleza real.`));
   }
 
   return parts.join(' ');

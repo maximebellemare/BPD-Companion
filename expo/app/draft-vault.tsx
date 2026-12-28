@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback } from 'react';
@@ -157,15 +158,9 @@ export default function DraftVaultScreen() {
           <View style={styles.insightCard}>
             <Text style={styles.insightEmoji}>💡</Text>
             <Text style={styles.insightText}>
-              {localizedText(
-                `You have ${entries.length} saved ${entries.length === 1 ? 'draft' : 'drafts'}.`,
-                `Tienes ${entries.length} ${entries.length === 1 ? 'borrador guardado' : 'borradores guardados'}.`,
-              )}
+              {localizedNeutral("Saved drafts: {{v0}}", [entries.length], `You have ${entries.length} saved ${entries.length === 1 ? 'draft' : 'drafts'}.`, `Tienes ${entries.length} ${entries.length === 1 ? 'borrador guardado' : 'borradores guardados'}.`)}
               {entries.filter(e => e.notSendingHelped === true).length > 0 &&
-                localizedText(
-                  ` Not sending helped ${entries.filter(e => e.notSendingHelped === true).length} time${entries.filter(e => e.notSendingHelped === true).length === 1 ? '' : 's'}.`,
-                  ` No enviarlo ayudó ${entries.filter(e => e.notSendingHelped === true).length} ${entries.filter(e => e.notSendingHelped === true).length === 1 ? 'vez' : 'veces'}.`,
-                )
+                localizedNeutral(" Not sending helped on these occasions: {{v0}}.", [entries.filter(e => e.notSendingHelped === true).length], ` Not sending helped ${entries.filter(e => e.notSendingHelped === true).length} time${entries.filter(e => e.notSendingHelped === true).length === 1 ? '' : 's'}.`, ` No enviarlo ayudó ${entries.filter(e => e.notSendingHelped === true).length} ${entries.filter(e => e.notSendingHelped === true).length === 1 ? 'vez' : 'veces'}.`)
               }
             </Text>
           </View>

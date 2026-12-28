@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { AIConversation } from '@/types/ai';
@@ -198,10 +199,7 @@ export function generateInsightsForProfile(
       profileId: profile.id,
       type: 'emotional',
       title: localizedTemplate([""," often appears"], [topEmotion], `${topEmotion} aparece con frecuencia`),
-      description: localizedText(
-        `You seem to feel ${topEmotion.toLowerCase()} around ${profile.name} frequently (${count} time${count !== 1 ? 's' : ''} recently). This awareness may help you prepare.`,
-        `Parece que sientes ${topEmotion.toLowerCase()} cerca de ${profile.name} con frecuencia (${count} ${count !== 1 ? 'veces' : 'vez'} recientemente). Esta conciencia puede ayudarte a prepararte.`,
-      ),
+      description: localizedNeutral("You seem to feel {{v0}} around {{v1}} frequently (recent occurrences: {{v2}}). This awareness may help you prepare.", [topEmotion.toLowerCase(), profile.name, count], `You seem to feel ${topEmotion.toLowerCase()} around ${profile.name} frequently (${count} time${count !== 1 ? 's' : ''} recently). This awareness may help you prepare.`, `Parece que sientes ${topEmotion.toLowerCase()} cerca de ${profile.name} con frecuencia (${count} ${count !== 1 ? 'veces' : 'vez'} recientemente). Esta conciencia puede ayudarte a prepararte.`),
       emoji: '💭',
       severity: count >= 5 ? 'important' : 'info',
       frequency: count,
@@ -245,10 +243,7 @@ export function generateInsightsForProfile(
         profileId: profile.id,
         type: 'growth',
         title: localizedText('Pausing before responding', 'Pausar antes de responder'),
-        description: localizedText(
-          `You paused before sending ${pausedCount} time${pausedCount !== 1 ? 's' : ''} with ${profile.name}. That takes real self-awareness and strength.`,
-          `Pausaste antes de enviar ${pausedCount} ${pausedCount !== 1 ? 'veces' : 'vez'} con ${profile.name}. Eso requiere autoconciencia y fortaleza reales.`,
-        ),
+        description: localizedNeutral("Times you paused before sending to {{v0}}: {{v1}}. That takes real self-awareness and strength.", [profile.name, pausedCount], `You paused before sending ${pausedCount} time${pausedCount !== 1 ? 's' : ''} with ${profile.name}. That takes real self-awareness and strength.`, `Pausaste antes de enviar ${pausedCount} ${pausedCount !== 1 ? 'veces' : 'vez'} con ${profile.name}. Eso requiere autoconciencia y fortaleza reales.`),
         emoji: '🌱',
         severity: 'info',
         frequency: pausedCount,
@@ -260,10 +255,7 @@ export function generateInsightsForProfile(
       profileId: profile.id,
       type: 'communication',
       title: localizedText('Active message support usage', 'Uso activo del apoyo para mensajes'),
-      description: localizedText(
-        `You've used message support ${rewriteEvents.length} time${rewriteEvents.length !== 1 ? 's' : ''} for messages related to ${profile.name}. This shows you're being thoughtful about communication.`,
-        `Has usado apoyo para mensajes ${rewriteEvents.length} ${rewriteEvents.length !== 1 ? 'veces' : 'vez'} en mensajes relacionados con ${profile.name}. Esto muestra que estás cuidando tu comunicación.`,
-      ),
+      description: localizedNeutral("Uses of message support related to {{v0}}: {{v1}}. This shows you are being thoughtful about communication.", [profile.name, rewriteEvents.length], `You've used message support ${rewriteEvents.length} time${rewriteEvents.length !== 1 ? 's' : ''} for messages related to ${profile.name}. This shows you're being thoughtful about communication.`, `Has usado apoyo para mensajes ${rewriteEvents.length} ${rewriteEvents.length !== 1 ? 'veces' : 'vez'} en mensajes relacionados con ${profile.name}. Esto muestra que estás cuidando tu comunicación.`),
       emoji: '✏️',
       severity: 'info',
       frequency: rewriteEvents.length,
@@ -278,10 +270,7 @@ export function generateInsightsForProfile(
       profileId: profile.id,
       type: 'coping',
       title: localizedTemplate([""," seems to help"], [topCoping], `${topCoping} parece ayudar`),
-      description: localizedText(
-        `You've used "${topCoping}" ${count} time${count !== 1 ? 's' : ''} around situations involving ${profile.name}. It may be worth keeping this tool close.`,
-        `Has usado "${topCoping}" ${count} ${count !== 1 ? 'veces' : 'vez'} en situaciones relacionadas con ${profile.name}. Puede valer la pena tener esta herramienta cerca.`,
-      ),
+      description: localizedNeutral("Uses of “{{v0}}” around situations involving {{v1}}: {{v2}}. It may be worth keeping this tool close.", [topCoping, profile.name, count], `You've used "${topCoping}" ${count} time${count !== 1 ? 's' : ''} around situations involving ${profile.name}. It may be worth keeping this tool close.`, `Has usado "${topCoping}" ${count} ${count !== 1 ? 'veces' : 'vez'} en situaciones relacionadas con ${profile.name}. Puede valer la pena tener esta herramienta cerca.`),
       emoji: '💚',
       severity: 'info',
       frequency: count,
@@ -294,10 +283,7 @@ export function generateInsightsForProfile(
       profileId: profile.id,
       type: 'growth',
       title: localizedText('Positive moments noted', 'Momentos positivos registrados'),
-      description: localizedText(
-        `You've recorded ${profile.positiveInteractions.length} positive interaction${profile.positiveInteractions.length !== 1 ? 's' : ''} with ${profile.name}. Holding onto these may help during harder moments.`,
-        `Has registrado ${profile.positiveInteractions.length} interacción${profile.positiveInteractions.length !== 1 ? 'es' : ''} positiva${profile.positiveInteractions.length !== 1 ? 's' : ''} con ${profile.name}. Recordarlas puede ayudar en momentos más difíciles.`,
-      ),
+      description: localizedNeutral("Positive interactions recorded with {{v0}}: {{v1}}. Holding onto these may help during harder moments.", [profile.name, profile.positiveInteractions.length], `You've recorded ${profile.positiveInteractions.length} positive interaction${profile.positiveInteractions.length !== 1 ? 's' : ''} with ${profile.name}. Holding onto these may help during harder moments.`, `Has registrado ${profile.positiveInteractions.length} interacción${profile.positiveInteractions.length !== 1 ? 'es' : ''} positiva${profile.positiveInteractions.length !== 1 ? 's' : ''} con ${profile.name}. Recordarlas puede ayudar en momentos más difíciles.`),
       emoji: '☀️',
       severity: 'info',
       frequency: profile.positiveInteractions.length,

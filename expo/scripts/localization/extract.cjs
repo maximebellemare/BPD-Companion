@@ -34,7 +34,7 @@ function parse(p){
  function visit(n){
  if(ts.isCallExpression(n)){
   const name=n.expression.getText(src);
-  if(['localizedText','translateCopy','translatePaywallCopy','localizedArray','localizedArrayProxy'].includes(name))literalOrArray(n.arguments[0],where(n));
+  if(['localizedText','localizedNeutral','translateCopy','translatePaywallCopy','localizedArray','localizedArrayProxy'].includes(name))literalOrArray(n.arguments[0],where(n));
   if(['localizedTemplate','translatePaywallTemplate'].includes(name)&&n.arguments[0]&&ts.isArrayLiteralExpression(n.arguments[0])) {const parts=n.arguments[0].elements.map(textNode);if(parts.every(v=>v!=null))add(parts.reduce((a,v,i)=>a+(i?'{{v'+(i-1)+'}}':'')+v,''),where(n));}
   if(name==='localizedField')literalOrArray(n.arguments[2],where(n));
   if(name==='localizedFields'&&n.arguments[1]&&ts.isObjectLiteralExpression(n.arguments[1])) for(const prop of n.arguments[1].properties) if(ts.isPropertyAssignment(prop)&&ts.isObjectLiteralExpression(prop.initializer)) for(const sub of prop.initializer.properties) if(ts.isPropertyAssignment(sub)&&sub.name.getText(src).replace(/['"]/g,'')==='en') literalOrArray(sub.initializer,where(sub));

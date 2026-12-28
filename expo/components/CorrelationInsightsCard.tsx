@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -45,10 +46,7 @@ export default React.memo(function CorrelationInsightsCard() {
         <View style={styles.headerText}>
           <Text style={styles.title}>{localizedText('Correlation Insights', 'Insights de correlación')}</Text>
           <Text style={styles.subtitle}>
-            {insights.length} {localizedText(
-              `pattern${insights.length !== 1 ? 's' : ''} detected`,
-              `patrón${insights.length !== 1 ? 'es' : ''} detectado${insights.length !== 1 ? 's' : ''}`,
-            )}
+            {insights.length} {localizedNeutral("Patterns detected", [], `pattern${insights.length !== 1 ? 's' : ''} detected`, `patrón${insights.length !== 1 ? 'es' : ''} detectado${insights.length !== 1 ? 's' : ''}`)}
           </Text>
         </View>
         {unviewedCount > 0 && (

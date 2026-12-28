@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import {
@@ -233,7 +234,7 @@ export default function DBTSkillScreen() {
             activeOpacity={0.7}
             testID="distress-before-continue"
           >
-            <Text style={styles.distressContinueText}>{localizedText(`Start ${practiceMode === 'quick' ? 'Quick' : 'Full'} Practice`, `Iniciar practica ${practiceMode === 'quick' ? 'rapida' : 'completa'}`)}</Text>
+            <Text style={styles.distressContinueText}>{localizedNeutral("Start practice: {{v0}}", [practiceMode === 'quick' ? localizedText('Quick', 'Rápida') : localizedText('Full', 'Completa')], `Start ${practiceMode === 'quick' ? 'Quick' : 'Full'} Practice`, `Iniciar practica ${practiceMode === 'quick' ? 'rapida' : 'completa'}`)}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -275,7 +276,7 @@ export default function DBTSkillScreen() {
             <View style={styles.distressReductionCard}>
               <TrendingDown size={16} color={Colors.success} />
               <Text style={styles.distressReductionText}>
-                {localizedText(`Distress reduced by ${distressBefore - distressAfter} point${distressBefore - distressAfter > 1 ? 's' : ''}`, `El malestar bajo ${distressBefore - distressAfter} punto${distressBefore - distressAfter > 1 ? 's' : ''}`)}
+                {localizedNeutral("Distress reduction (points): {{v0}}", [distressBefore - distressAfter], `Distress reduced by ${distressBefore - distressAfter} point${distressBefore - distressAfter > 1 ? 's' : ''}`, `El malestar bajo ${distressBefore - distressAfter} punto${distressBefore - distressAfter > 1 ? 's' : ''}`)}
               </Text>
             </View>
           )}
@@ -343,13 +344,13 @@ export default function DBTSkillScreen() {
             <View style={styles.completedStatCard}>
               <TrendingDown size={18} color={Colors.success} />
               <Text style={styles.completedStatText}>
-                {localizedText(`Distress went from ${distressBefore} to ${distressAfter} (${reduction > 0 ? '-' : ''}${reduction})`, `El malestar paso de ${distressBefore} a ${distressAfter} (${reduction > 0 ? '-' : ''}${reduction})`)}
+                {localizedNeutral("Distress went from {{v0}} to {{v1}} ({{v2}})", [distressBefore, distressAfter, (reduction > 0 ? '-' : '') + reduction], `Distress went from ${distressBefore} to ${distressAfter} (${reduction > 0 ? '-' : ''}${reduction})`, `El malestar paso de ${distressBefore} a ${distressAfter} (${reduction > 0 ? '-' : ''}${reduction})`)}
               </Text>
             </View>
           )}
 
           <Text style={styles.completedCount}>
-            {localizedText(`Practiced ${practiceCount + 1} time${practiceCount !== 0 ? 's' : ''} total`, `Practicado ${practiceCount + 1} vez${practiceCount !== 0 ? 'ces' : ''} en total`)}
+            {localizedNeutral("Total practice sessions: {{v0}}", [practiceCount + 1], `Practiced ${practiceCount + 1} time${practiceCount !== 0 ? 's' : ''} total`, `Practicado ${practiceCount + 1} vez${practiceCount !== 0 ? 'ces' : ''} en total`)}
           </Text>
 
           <View style={styles.completedActions}>
@@ -521,7 +522,7 @@ export default function DBTSkillScreen() {
                 <Text style={styles.insightTitle}>{localizedText('Your Stats', 'Tus estadisticas')}</Text>
               </View>
               <Text style={styles.insightText}>
-                {localizedText(`Avg distress reduction: ${insightData.avgDistressReduction > 0 ? '-' : ''}${insightData.avgDistressReduction} points across ${insightData.totalUses} practices`, `Reduccion promedio de malestar: ${insightData.avgDistressReduction > 0 ? '-' : ''}${insightData.avgDistressReduction} puntos en ${insightData.totalUses} practicas`)}
+                {localizedNeutral("Average distress reduction (points): {{v0}}. Practice sessions: {{v1}}", [(insightData.avgDistressReduction > 0 ? '-' : '') + insightData.avgDistressReduction, insightData.totalUses], `Avg distress reduction: ${insightData.avgDistressReduction > 0 ? '-' : ''}${insightData.avgDistressReduction} points across ${insightData.totalUses} practices`, `Reduccion promedio de malestar: ${insightData.avgDistressReduction > 0 ? '-' : ''}${insightData.avgDistressReduction} puntos en ${insightData.totalUses} practicas`)}
               </Text>
             </View>
           )}

@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -33,10 +34,7 @@ export default React.memo(function EmotionalTimelineCard({ replayState }: Props)
           <Text style={styles.title}>{localizedText('Emotional Timeline', 'Línea emocional')}</Text>
           <Text style={styles.subtitle}>
             {hasEpisodes
-              ? localizedText(
-                `${replayState.episodes.length} episode${replayState.episodes.length !== 1 ? 's' : ''} recorded`,
-                `${replayState.episodes.length} episodio${replayState.episodes.length !== 1 ? 's' : ''} registrado${replayState.episodes.length !== 1 ? 's' : ''}`,
-              )
+              ? localizedNeutral("Episodes recorded: {{v0}}", [replayState.episodes.length], `${replayState.episodes.length} episode${replayState.episodes.length !== 1 ? 's' : ''} recorded`, `${replayState.episodes.length} episodio${replayState.episodes.length !== 1 ? 's' : ''} registrado${replayState.episodes.length !== 1 ? 's' : ''}`)
               : localizedText('Replay emotional episodes step-by-step', 'Repasa episodios emocionales paso a paso')}
           </Text>
         </View>

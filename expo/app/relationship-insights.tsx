@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -104,7 +105,7 @@ function RelationshipCard({ pattern, index }: { pattern: RelationshipPattern; in
             <View>
               <Text style={styles.relCardName}>{relOption?.label ?? localizedText('Unknown', 'Desconocido')}</Text>
               <Text style={styles.relCardCount}>
-                {localizedText(`${pattern.totalInteractions} message${pattern.totalInteractions !== 1 ? 's' : ''} analyzed`, `${pattern.totalInteractions} mensaje${pattern.totalInteractions !== 1 ? 's' : ''} analizado${pattern.totalInteractions !== 1 ? 's' : ''}`)}
+                {localizedNeutral("Messages analyzed: {{v0}}", [pattern.totalInteractions], `${pattern.totalInteractions} message${pattern.totalInteractions !== 1 ? 's' : ''} analyzed`, `${pattern.totalInteractions} mensaje${pattern.totalInteractions !== 1 ? 's' : ''} analizado${pattern.totalInteractions !== 1 ? 's' : ''}`)}
               </Text>
             </View>
           </View>
@@ -532,7 +533,7 @@ export default function RelationshipInsightsScreen() {
                       <View style={styles.pauseCardContent}>
                         <Text style={styles.pauseCardTitle}>{localizedText('Pause usage', 'Uso de pausa')}</Text>
                         <Text style={styles.pauseCardDesc}>
-                          {localizedText(`You chose to pause or not send ${pauseCount} time${pauseCount !== 1 ? 's' : ''}. That takes real self-awareness.`, `Elegiste pausar o no enviar ${pauseCount} vez${pauseCount !== 1 ? 'ces' : ''}. Eso requiere mucha conciencia.`)}
+                          {localizedNeutral("Times you chose to pause or not send: {{v0}}. That takes real self-awareness.", [pauseCount], `You chose to pause or not send ${pauseCount} time${pauseCount !== 1 ? 's' : ''}. That takes real self-awareness.`, `Elegiste pausar o no enviar ${pauseCount} vez${pauseCount !== 1 ? 'ces' : ''}. Eso requiere mucha conciencia.`)}
                         </Text>
                       </View>
                     </View>

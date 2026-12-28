@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import {
@@ -183,10 +184,7 @@ function generateInsight(analysis: ReturnType<typeof analyzePatterns>, focus: Th
     ));
   }
   if (analysis.pausedMessages > 0) {
-    insights.push(localizedText(
-      `You've paused ${analysis.pausedMessages} message${analysis.pausedMessages > 1 ? 's' : ''} recently — that takes real strength.`,
-      `Has pausado ${analysis.pausedMessages} mensaje${analysis.pausedMessages > 1 ? 's' : ''} recientemente; eso requiere mucha fuerza.`,
-    ));
+    insights.push(localizedNeutral("Messages you paused recently: {{v0}}. That takes real strength.", [analysis.pausedMessages], `You've paused ${analysis.pausedMessages} message${analysis.pausedMessages > 1 ? 's' : ''} recently — that takes real strength.`, `Has pausado ${analysis.pausedMessages} mensaje${analysis.pausedMessages > 1 ? 's' : ''} recientemente; eso requiere mucha fuerza.`));
   }
 
   return insights.length > 0

@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -125,10 +126,7 @@ export default React.memo(function CrisisModeCard({ detection }: Props) {
 
         <View style={styles.signalCount}>
           <Text style={styles.signalCountText}>
-            {signals.length} {localizedText(
-              `signal${signals.length !== 1 ? 's' : ''} detected`,
-              `señal${signals.length !== 1 ? 'es' : ''} detectada${signals.length !== 1 ? 's' : ''}`,
-            )}
+            {signals.length} {localizedNeutral("Signals detected", [], `signal${signals.length !== 1 ? 's' : ''} detected`, `señal${signals.length !== 1 ? 'es' : ''} detectada${signals.length !== 1 ? 's' : ''}`)}
           </Text>
         </View>
       </TouchableOpacity>

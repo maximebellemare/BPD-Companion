@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
@@ -77,10 +78,7 @@ export default React.memo(function RelationshipHubCard() {
             </View>
             <Text style={styles.subtitle}>
               {hasProfiles
-                ? localizedText(
-                  `${profiles.length} profile${profiles.length !== 1 ? 's' : ''} · ${totalEvents} data points`,
-                  `${profiles.length} perfil${profiles.length !== 1 ? 'es' : ''} · ${totalEvents} datos`,
-                )
+                ? localizedNeutral("Profiles: {{v0}} · Data points: {{v1}}", [profiles.length, totalEvents], `${profiles.length} profile${profiles.length !== 1 ? 's' : ''} · ${totalEvents} data points`, `${profiles.length} perfil${profiles.length !== 1 ? 'es' : ''} · ${totalEvents} datos`)
                 : localizedText(
                   'Track patterns and get support in relationships',
                   'Registra patrones y recibe apoyo en tus relaciones',

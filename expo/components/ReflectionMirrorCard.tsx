@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect } from 'react';
 import {
@@ -61,10 +62,7 @@ export default function ReflectionMirrorCard({
     );
 
   const detail = hasEnoughData && growthCount > 0
-    ? localizedText(
-      `${growthCount} growth signal${growthCount !== 1 ? 's' : ''} detected`,
-      `${growthCount} señal${growthCount !== 1 ? 'es' : ''} de crecimiento detectada${growthCount !== 1 ? 's' : ''}`,
-    )
+    ? localizedNeutral("Growth signals detected: {{v0}}", [growthCount], `${growthCount} growth signal${growthCount !== 1 ? 's' : ''} detected`, `${growthCount} señal${growthCount !== 1 ? 'es' : ''} de crecimiento detectada${growthCount !== 1 ? 's' : ''}`)
     : null;
 
   return (

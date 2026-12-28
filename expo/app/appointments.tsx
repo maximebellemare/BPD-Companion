@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useEffect, useCallback, useRef } from 'react';
 import {
   View,
@@ -94,10 +95,7 @@ function AppointmentCard({ appointment, onPress }: { appointment: Appointment; o
           <View style={styles.topicsRow}>
             <FileText size={11} color={Colors.primary} />
             <Text style={styles.topicsText}>
-              {localizedText(
-                `${appointment.topicsToDiscuss.length} topic${appointment.topicsToDiscuss.length !== 1 ? 's' : ''} to discuss`,
-                `${appointment.topicsToDiscuss.length} tema${appointment.topicsToDiscuss.length !== 1 ? 's' : ''} para hablar`,
-              )}
+              {localizedNeutral("Topics to discuss: {{v0}}", [appointment.topicsToDiscuss.length], `${appointment.topicsToDiscuss.length} topic${appointment.topicsToDiscuss.length !== 1 ? 's' : ''} to discuss`, `${appointment.topicsToDiscuss.length} tema${appointment.topicsToDiscuss.length !== 1 ? 's' : ''} para hablar`)}
             </Text>
           </View>
         )}
@@ -177,10 +175,7 @@ export default function AppointmentsScreen() {
               </View>
               <View style={styles.reflectionBannerContent}>
                 <Text style={styles.reflectionBannerTitle}>
-                  {localizedText(
-                    `${needsPostSession.length} session${needsPostSession.length !== 1 ? 's' : ''} awaiting reflection`,
-                    `${needsPostSession.length} sesión${needsPostSession.length !== 1 ? 'es' : ''} pendiente${needsPostSession.length !== 1 ? 's' : ''} de reflexión`,
-                  )}
+                  {localizedNeutral("Sessions awaiting reflection: {{v0}}", [needsPostSession.length], `${needsPostSession.length} session${needsPostSession.length !== 1 ? 's' : ''} awaiting reflection`, `${needsPostSession.length} sesión${needsPostSession.length !== 1 ? 'es' : ''} pendiente${needsPostSession.length !== 1 ? 's' : ''} de reflexión`)}
                 </Text>
                 <Text style={styles.reflectionBannerText}>
                   {localizedText("Capture your takeaways while they're fresh", 'Registra tus aprendizajes mientras están frescos')}

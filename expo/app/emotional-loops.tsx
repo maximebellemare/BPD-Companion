@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -176,10 +177,7 @@ export default function EmotionalLoopsScreen() {
                 <Text style={styles.plansTitle}>{localizedText('Interrupt Plans', 'Planes de interrupción')}</Text>
                 <Text style={styles.plansSubtitle}>
                   {plans.length > 0
-                    ? localizedText(
-                      `${plans.length} plan${plans.length !== 1 ? 's' : ''} saved${favoritePlans.length > 0 ? ` · ${favoritePlans.length} favorite${favoritePlans.length !== 1 ? 's' : ''}` : ''}`,
-                      `${plans.length} plan${plans.length === 1 ? '' : 'es'} guardado${plans.length === 1 ? '' : 's'}${favoritePlans.length > 0 ? ` · ${favoritePlans.length} favorito${favoritePlans.length === 1 ? '' : 's'}` : ''}`,
-                    )
+                    ? localizedNeutral("Saved plans: {{v0}} · Favorites: {{v1}}", [plans.length, favoritePlans.length], `${plans.length} plan${plans.length !== 1 ? 's' : ''} saved${favoritePlans.length > 0 ? ` · ${favoritePlans.length} favorite${favoritePlans.length !== 1 ? 's' : ''}` : ''}`, `${plans.length} plan${plans.length === 1 ? '' : 'es'} guardado${plans.length === 1 ? '' : 's'}${favoritePlans.length > 0 ? ` · ${favoritePlans.length} favorito${favoritePlans.length === 1 ? '' : 's'}` : ''}`)
                     : localizedText('Create your first interrupt plan', 'Crea tu primer plan de interrupción')}
                 </Text>
               </View>
@@ -323,10 +321,7 @@ const LoopCard = React.memo(function LoopCard({ loop, onPress }: { loop: Emotion
       <View style={styles.loopFooter}>
         <View style={styles.loopMeta}>
           <Text style={styles.loopMetaText}>
-            {localizedText(
-              `Seen ${loop.occurrences} time${loop.occurrences !== 1 ? 's' : ''}`,
-              `Visto ${loop.occurrences} vez${loop.occurrences === 1 ? '' : 'es'}`,
-            )}
+            {localizedNeutral("Occurrences: {{v0}}", [loop.occurrences], `Seen ${loop.occurrences} time${loop.occurrences !== 1 ? 's' : ''}`, `Visto ${loop.occurrences} vez${loop.occurrences === 1 ? '' : 'es'}`)}
           </Text>
           {loop.averageDistress > 0 && (
             <Text style={styles.loopMetaText}>{localizedText('Avg. intensity:', 'Intensidad prom.:')} {loop.averageDistress}/10</Text>

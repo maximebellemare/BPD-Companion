@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
@@ -305,7 +306,7 @@ export default function RelationshipProfilesScreen() {
                 <View style={styles.profileFooter}>
                   <Text style={styles.profileFooterText}>
                     {eventCount > 0
-                      ? localizedText(`${eventCount} data point${eventCount !== 1 ? 's' : ''}`, `${eventCount} dato${eventCount !== 1 ? 's' : ''}`)
+                      ? localizedNeutral("Data points: {{v0}}", [eventCount], `${eventCount} data point${eventCount !== 1 ? 's' : ''}`, `${eventCount} dato${eventCount !== 1 ? 's' : ''}`)
                       : localizedText('No data yet — use check-ins and messages to build patterns', 'Aún no hay datos: usa check-ins y mensajes para construir patrones')}
                   </Text>
                 </View>

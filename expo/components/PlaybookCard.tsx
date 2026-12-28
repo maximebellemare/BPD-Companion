@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect } from 'react';
 import {
   View,
@@ -73,10 +74,7 @@ export default React.memo(function PlaybookCard({ playbook }: PlaybookCardProps)
           <Text style={styles.title}>{localizedText('My Emotional Playbook', 'Mi guía emocional')}</Text>
           <Text style={styles.subtitle}>
             {strategyCount > 0
-              ? localizedText(
-                `${strategyCount} strateg${strategyCount === 1 ? 'y' : 'ies'} personalized for you`,
-                `${strategyCount} estrategia${strategyCount === 1 ? '' : 's'} personalizada${strategyCount === 1 ? '' : 's'} para ti`,
-              )
+              ? localizedNeutral("Personalized strategies: {{v0}}", [strategyCount], `${strategyCount} strateg${strategyCount === 1 ? 'y' : 'ies'} personalized for you`, `${strategyCount} estrategia${strategyCount === 1 ? '' : 's'} personalizada${strategyCount === 1 ? '' : 's'} para ti`)
               : localizedText('Building your personal coping guide', 'Construyendo tu guía personal de afrontamiento')}
           </Text>
         </View>

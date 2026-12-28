@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import { i18n } from '@/lib/i18n';
 import { localizedTemplate } from '@/lib/i18n/staticText';
@@ -517,7 +518,7 @@ export default function DailyRitualsScreen() {
         ].map((step) => (
           <View key={step.sense} style={styles.groundingStep}>
             <Text style={styles.groundingEmoji}>{step.emoji}</Text>
-            <Text style={styles.groundingText}>{localizedText(`${step.count} thing${step.count > 1 ? 's' : ''} you can ${step.sense}`, `${step.count} cosa${step.count > 1 ? 's' : ''} que puedes ${step.sense}`)}</Text>
+            <Text style={styles.groundingText}>{localizedNeutral("Things you can {{v0}}: {{v1}}", [step.sense, step.count], `${step.count} thing${step.count > 1 ? 's' : ''} you can ${step.sense}`, `${step.count} cosa${step.count > 1 ? 's' : ''} que puedes ${step.sense}`)}</Text>
           </View>
         ))}
       </View>

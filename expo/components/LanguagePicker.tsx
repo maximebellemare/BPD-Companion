@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useAppTheme } from '@/providers/ThemeProvider';
 import { SELECTABLE_LANGUAGES } from '@/lib/i18n/languageStorage';
+import { LOCALIZATION_QA } from '@/lib/i18n/releaseLanguages';
 import { getLanguageLabel } from '@/lib/i18n/languages';
 
 export default function LanguagePicker() {
@@ -29,6 +30,7 @@ export default function LanguagePicker() {
             <Text style={[styles.label,{color:colors.textSecondary}]}>{t('cancel')}</Text>
           </Pressable>
         </View>
+        {LOCALIZATION_QA && <Text style={[styles.qa, { color: colors.textSecondary }]}>Internal localization QA · translations and safety checks are not approved for public use.</Text>}
         <FlatList data={SELECTABLE_LANGUAGES} keyExtractor={item=>item}
           renderItem={({item})=><Pressable accessibilityRole="button" accessibilityState={{selected:language===item}}
             testID={'language-'+item} style={[styles.option,{borderColor:colors.border}]}
@@ -46,5 +48,6 @@ const styles=StyleSheet.create({
   sheet:{flex:1,paddingHorizontal:20},
   header:{paddingVertical:18,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16},
   title:{fontSize:24,fontWeight:'700'},
+  qa:{fontSize:13,lineHeight:19,marginBottom:10},
   option:{minHeight:56,borderBottomWidth:StyleSheet.hairlineWidth,flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingVertical:10,gap:12},
 });

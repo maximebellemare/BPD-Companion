@@ -73,3 +73,13 @@ export function localizedTemplate(parts: string[], values: unknown[], spanish: s
   }
   return language === 'es' ? spanish : english;
 }
+
+/** Preserve current English/Spanish fallbacks; use independently translated count-neutral copy
+ * for other languages rather than English plural suffixes. Runtime values never leave device. */
+export function localizedNeutral(pattern: string, values: unknown[], english: string, spanish: string): string {
+  const language = normalizeLanguageTag(i18n.language) ?? 'en';
+  const translated = getGeneratedStatic(language, pattern);
+  if (!translated) return language === 'es' ? spanish : english;
+  return translated.replace(/\{\{v(\d+)\}\}/g, (token, index: string) =>
+    Number(index) < values.length ? String(values[Number(index)]) : token);
+}

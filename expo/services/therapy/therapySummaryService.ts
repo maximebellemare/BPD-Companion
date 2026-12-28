@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
@@ -170,10 +171,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '⏸️',
       title: localizedText('Mindful Pausing', 'Pausas conscientes'),
-      description: localizedText(
-        `You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}. That shows real self-regulation.`,
-        `Pausaste antes de enviar ${pauseCount} mensaje${pauseCount !== 1 ? 's' : ''}. Eso muestra autorregulación real.`,
-      ),
+      description: localizedNeutral("Messages you paused before sending: {{v0}}. That shows real self-regulation.", [pauseCount], `You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}. That shows real self-regulation.`, `Pausaste antes de enviar ${pauseCount} mensaje${pauseCount !== 1 ? 's' : ''}. Eso muestra autorregulación real.`),
       type: 'skill',
     });
   }
@@ -184,10 +182,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '🧰',
       title: localizedText('Active Coping', 'Afrontamiento activo'),
-      description: localizedText(
-        `You used coping tools ${copingCount} time${copingCount !== 1 ? 's' : ''} recently. Reaching for support is a strength.`,
-        `Usaste herramientas de afrontamiento ${copingCount} ${copingCount !== 1 ? 'veces' : 'vez'} recientemente. Buscar apoyo es una fortaleza.`,
-      ),
+      description: localizedNeutral("Recent uses of coping tools: {{v0}}. Reaching for support is a strength.", [copingCount], `You used coping tools ${copingCount} time${copingCount !== 1 ? 's' : ''} recently. Reaching for support is a strength.`, `Usaste herramientas de afrontamiento ${copingCount} ${copingCount !== 1 ? 'veces' : 'vez'} recientemente. Buscar apoyo es una fortaleza.`),
       type: 'skill',
     });
   }
@@ -197,10 +192,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '📋',
       title: localizedText('Consistent Check-Ins', 'Registros constantes'),
-      description: localizedText(
-        `You completed ${recent.length} check-in${recent.length !== 1 ? 's' : ''} recently. Showing up for yourself matters.`,
-        `Completaste ${recent.length} registro${recent.length !== 1 ? 's' : ''} recientemente. Estar presente para ti importa.`,
-      ),
+      description: localizedNeutral("Recent check-ins completed: {{v0}}. Showing up for yourself matters.", [recent.length], `You completed ${recent.length} check-in${recent.length !== 1 ? 's' : ''} recently. Showing up for yourself matters.`, `Completaste ${recent.length} registro${recent.length !== 1 ? 's' : ''} recientemente. Estar presente para ti importa.`),
       type: 'consistency',
     });
   }
@@ -222,10 +214,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '✍️',
       title: localizedText('Clearer Communication', 'Comunicación más clara'),
-      description: localizedText(
-        `You rewrote ${rewriteCount} message${rewriteCount !== 1 ? 's' : ''} for clarity. That takes intentional effort.`,
-        `Reescribiste ${rewriteCount} mensaje${rewriteCount !== 1 ? 's' : ''} para ganar claridad. Eso requiere intención.`,
-      ),
+      description: localizedNeutral("Messages rewritten for clarity: {{v0}}. That takes intentional effort.", [rewriteCount], `You rewrote ${rewriteCount} message${rewriteCount !== 1 ? 's' : ''} for clarity. That takes intentional effort.`, `Reescribiste ${rewriteCount} mensaje${rewriteCount !== 1 ? 's' : ''} para ganar claridad. Eso requiere intención.`),
       type: 'skill',
     });
   }
@@ -435,10 +424,7 @@ function generateOverallNarrative(
   }
 
   if (pauseCount > 0) {
-    parts.push(localizedText(
-      `You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}, showing increasing awareness in communication.`,
-      `Pausaste antes de enviar ${pauseCount} mensaje${pauseCount !== 1 ? 's' : ''}, mostrando más conciencia en tu comunicación.`,
-    ));
+    parts.push(localizedNeutral("Messages you paused before sending: {{v0}}, showing increasing awareness in communication.", [pauseCount], `You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}, showing increasing awareness in communication.`, `Pausaste antes de enviar ${pauseCount} mensaje${pauseCount !== 1 ? 's' : ''}, mostrando más conciencia en tu comunicación.`));
   }
 
   if (parts.length === 0) {

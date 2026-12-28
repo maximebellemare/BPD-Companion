@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import {
   Modal,
@@ -99,9 +100,9 @@ export function ReviewPromptProvider({ children }: { children: React.ReactNode }
             <View style={[styles.iconWrap, { backgroundColor: colors.surface }]}>
               <Star size={24} color={Colors.brandTeal} />
             </View>
-            <Text style={[styles.title, { color: colors.text }]}>Enjoying BPD Companion?</Text>
+            <Text style={[styles.title, { color: colors.text }]}><StaticCopy english={"Enjoying BPD Companion?"} lookup={"Enjoying BPD Companion?"} /></Text>
             <Text style={[styles.body, { color: colors.textSecondary }]}>
-              If the app is helping you, a quick review would mean a lot and helps more people find it.
+              <StaticCopy english={"If the app is helping you, a quick review would mean a lot and helps more people find it."} lookup={"If the app is helping you, a quick review would mean a lot and helps more people find it."} />
             </Text>
 
             <TouchableOpacity
@@ -110,7 +111,7 @@ export function ReviewPromptProvider({ children }: { children: React.ReactNode }
               activeOpacity={0.84}
               testID="review-rate-app-btn"
             >
-              <Text style={styles.primaryButtonText}>Rate the app</Text>
+              <Text style={styles.primaryButtonText}><StaticCopy english={"Rate the app"} lookup={"Rate the app"} /></Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -119,7 +120,7 @@ export function ReviewPromptProvider({ children }: { children: React.ReactNode }
               activeOpacity={0.78}
               testID="review-maybe-later-btn"
             >
-              <Text style={[styles.secondaryButtonText, { color: colors.text }]}>Maybe later</Text>
+              <Text style={[styles.secondaryButtonText, { color: colors.text }]}><StaticCopy english={"Maybe later"} lookup={"Maybe later"} /></Text>
             </TouchableOpacity>
 
             <View style={styles.textButtonRow}>
@@ -128,14 +129,14 @@ export function ReviewPromptProvider({ children }: { children: React.ReactNode }
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 testID="review-already-reviewed-btn"
               >
-                <Text style={[styles.textButton, { color: colors.primary }]}>I already reviewed</Text>
+                <Text style={[styles.textButton, { color: colors.primary }]}><StaticCopy english={"I already reviewed"} lookup={"I already reviewed"} /></Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => void handleNeverAskAgain()}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 testID="review-never-ask-btn"
               >
-                <Text style={[styles.textButton, { color: colors.textMuted }]}>Don’t ask again</Text>
+                <Text style={[styles.textButton, { color: colors.textMuted }]}><StaticCopy english={"Don’t ask again"} lookup={"Don’t ask again"} /></Text>
               </TouchableOpacity>
             </View>
           </View>

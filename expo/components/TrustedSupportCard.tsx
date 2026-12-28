@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -188,10 +189,7 @@ const TrustedSupportCard = React.memo(function TrustedSupportCard({
 
       {displayContacts.length > maxContacts && (
         <Text style={styles.moreText}>
-          {localizedText(
-            `+${displayContacts.length - maxContacts} more contact${displayContacts.length - maxContacts !== 1 ? 's' : ''}`,
-            `+${displayContacts.length - maxContacts} contacto${displayContacts.length - maxContacts !== 1 ? 's' : ''} más`,
-          )}
+          {localizedNeutral("Additional contacts: {{v0}}", [displayContacts.length - maxContacts], `+${displayContacts.length - maxContacts} more contact${displayContacts.length - maxContacts !== 1 ? 's' : ''}`, `+${displayContacts.length - maxContacts} contacto${displayContacts.length - maxContacts !== 1 ? 's' : ''} más`)}
         </Text>
       )}
 

@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect } from 'react';
 import {
   View,
@@ -157,10 +158,7 @@ export default React.memo(function EmotionalTrendsCard({ trend, warningLevel, on
               />
             </View>
             <Text style={styles.footerText}>
-              {localizedText('Avg distress:', 'Malestar prom.:')} {trend.averageDistressThisWeek}/10 · {trend.checkInsThisWeek} {localizedText(
-                `check-in${trend.checkInsThisWeek !== 1 ? 's' : ''} this week`,
-                `registro${trend.checkInsThisWeek !== 1 ? 's' : ''} esta semana`,
-              )}
+              {localizedText('Avg distress:', 'Malestar prom.:')} {trend.averageDistressThisWeek}/10 · {trend.checkInsThisWeek} {localizedNeutral("Check-ins this week", [], `check-in${trend.checkInsThisWeek !== 1 ? 's' : ''} this week`, `registro${trend.checkInsThisWeek !== 1 ? 's' : ''} esta semana`)}
             </Text>
           </View>
         )}

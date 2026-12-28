@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback } from 'react';
 import {
@@ -81,10 +82,7 @@ export default function SavedConversationsScreen() {
         <View style={styles.cardContent}>
           <Text style={styles.cardTitle} numberOfLines={1}>{item.title}</Text>
           <Text style={styles.cardMeta}>
-            {localizedText(
-              `${messageCount} message${messageCount !== 1 ? 's' : ''}`,
-              `${messageCount} mensaje${messageCount === 1 ? '' : 's'}`,
-            )} · {formatDate(item.updatedAt)}
+            {localizedNeutral("Messages: {{v0}}", [messageCount], `${messageCount} message${messageCount !== 1 ? 's' : ''}`, `${messageCount} mensaje${messageCount === 1 ? '' : 's'}`)} · {formatDate(item.updatedAt)}
           </Text>
           {item.preview ? (
             <Text style={styles.cardPreview} numberOfLines={2}>{item.preview}</Text>

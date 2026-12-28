@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { MemoryProfile } from '@/types/memory';
 import { GraphPatternSummary, TriggerChain, CalmingPattern } from '@/types/memoryGraph';
@@ -57,10 +58,7 @@ export function buildCommunicationNudges(
       id: makeId('comm-pause'),
       category: 'pause_training',
       title: localizedText('Pausing is working for you', 'Pausar te está ayudando'),
-      message: localizedText(
-        `When you pause before sending, it seems to help — you chose not to send ${messageUsage.notSentAfterPause} time${messageUsage.notSentAfterPause !== 1 ? 's' : ''} after pausing. That's real emotional regulation.`,
-        `Cuando pausas antes de enviar, parece ayudarte: elegiste no enviar ${messageUsage.notSentAfterPause} vez${messageUsage.notSentAfterPause !== 1 ? 'es' : ''} después de pausar. Eso es regulación emocional real.`,
-      ),
+      message: localizedNeutral("Pausing before sending seems to help. Times you chose not to send after pausing: {{v0}}. That is real emotional regulation.", [messageUsage.notSentAfterPause], `When you pause before sending, it seems to help — you chose not to send ${messageUsage.notSentAfterPause} time${messageUsage.notSentAfterPause !== 1 ? 's' : ''} after pausing. That's real emotional regulation.`, `Cuando pausas antes de enviar, parece ayudarte: elegiste no enviar ${messageUsage.notSentAfterPause} vez${messageUsage.notSentAfterPause !== 1 ? 'es' : ''} después de pausar. Eso es regulación emocional real.`),
       suggestedAction: pickAction('pause_training'),
       intensity: 'gentle',
       relevanceScore: 0.8,
@@ -143,10 +141,7 @@ export function buildRegulationNudges(
       category: 'emotional_regulation',
       title: localizedText('What seems to help most', 'Lo que parece ayudarte más'),
       message: localizedTemplate([""," appears to be especially helpful when you feel ","."], [best.copingTool, best.emotion.toLowerCase()], `${best.copingTool} parece ayudarte especialmente en ese tipo de emoción.`),
-      supportingDetail: localizedText(
-        `You've used it ${best.timesUsed} time${best.timesUsed !== 1 ? 's' : ''}. Leaning into what works is a form of self-knowledge.`,
-        `Lo has usado ${best.timesUsed} vez${best.timesUsed !== 1 ? 'es' : ''}. Volver a lo que funciona también es autoconocimiento.`,
-      ),
+      supportingDetail: localizedNeutral("Times you used this tool: {{v0}}. Leaning into what works is a form of self-knowledge.", [best.timesUsed], `You've used it ${best.timesUsed} time${best.timesUsed !== 1 ? 's' : ''}. Leaning into what works is a form of self-knowledge.`, `Lo has usado ${best.timesUsed} vez${best.timesUsed !== 1 ? 'es' : ''}. Volver a lo que funciona también es autoconocimiento.`),
       suggestedAction: pickAction('emotional_regulation'),
       intensity: 'gentle',
       relevanceScore: 0.7,
@@ -214,10 +209,7 @@ export function buildReassuranceNudges(
       id: makeId('reassure-abandon'),
       category: 'reassurance_seeking',
       title: localizedText('When abandonment fear rises', 'Cuando sube el miedo al abandono'),
-      message: localizedText(
-        `"${abandonmentChain.trigger.label}" tends to bring up ${emotions.join(' and ')}. ${copingTools.length > 0 ? `${copingTools[0]} may help in those moments.` : 'A grounding exercise may help before acting.'}`,
-        `"${abandonmentChain.trigger.label}" suele activar emociones intensas. ${copingTools.length > 0 ? `${copingTools[0]} puede ayudar en esos momentos.` : 'Un ejercicio de anclaje puede ayudar antes de actuar.'}`,
-      ),
+      message: localizedNeutral("“{{v0}}” tends to bring up these emotions: {{v1}}. {{v2}}", [abandonmentChain.trigger.label, emotions.join(', '), copingTools.length > 0 ? localizedTemplate(['', ' may help in those moments.'], [copingTools[0]], copingTools[0] + ' puede ayudar en esos momentos.') : localizedText('A grounding exercise may help before acting.', 'Un ejercicio de anclaje puede ayudar antes de actuar.')], `"${abandonmentChain.trigger.label}" tends to bring up ${emotions.join(' and ')}. ${copingTools.length > 0 ? `${copingTools[0]} may help in those moments.` : 'A grounding exercise may help before acting.'}`, `"${abandonmentChain.trigger.label}" suele activar emociones intensas. ${copingTools.length > 0 ? `${copingTools[0]} puede ayudar en esos momentos.` : 'Un ejercicio de anclaje puede ayudar antes de actuar.'}`),
       suggestedAction: pickAction('reassurance_seeking'),
       intensity: 'moderate',
       relevanceScore: 0.9,
@@ -389,10 +381,7 @@ export function buildCoachingWins(
   if (profile.messageUsage.totalPauses > 0) {
     wins.push({
       id: makeId('win-pause'),
-      description: localizedText(
-        `You've paused before reacting ${profile.messageUsage.totalPauses} time${profile.messageUsage.totalPauses !== 1 ? 's' : ''}. That takes real strength.`,
-        `Has pausado antes de reaccionar ${profile.messageUsage.totalPauses} vez${profile.messageUsage.totalPauses !== 1 ? 'es' : ''}. Eso requiere mucha fuerza.`,
-      ),
+      description: localizedNeutral("Times you paused before reacting: {{v0}}. That takes real strength.", [profile.messageUsage.totalPauses], `You've paused before reacting ${profile.messageUsage.totalPauses} time${profile.messageUsage.totalPauses !== 1 ? 's' : ''}. That takes real strength.`, `Has pausado antes de reaccionar ${profile.messageUsage.totalPauses} vez${profile.messageUsage.totalPauses !== 1 ? 'es' : ''}. Eso requiere mucha fuerza.`),
       metric: 'pause_count',
       changeDirection: 'positive',
       category: 'pause_training',

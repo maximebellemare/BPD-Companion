@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -98,10 +99,7 @@ function MilestoneHomeCard() {
         </View>
         <View style={styles.compactContent}>
           <Text style={styles.compactTitle}>
-            {totalUnlocked} {localizedText(
-              `Milestone${totalUnlocked !== 1 ? 's' : ''} Earned`,
-              `hito${totalUnlocked !== 1 ? 's' : ''} logrado${totalUnlocked !== 1 ? 's' : ''}`,
-            )}
+            {totalUnlocked} {localizedNeutral("Milestones earned", [], `Milestone${totalUnlocked !== 1 ? 's' : ''} Earned`, `hito${totalUnlocked !== 1 ? 's' : ''} logrado${totalUnlocked !== 1 ? 's' : ''}`)}
           </Text>
           <Text style={styles.compactDesc}>{localizedText('View your consistency progress', 'Ver tu progreso de constancia')}</Text>
         </View>

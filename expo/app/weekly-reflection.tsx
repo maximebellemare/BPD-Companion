@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect, useCallback, useState } from 'react';
@@ -264,10 +265,7 @@ export default function WeeklyReflectionScreen() {
             <View style={styles.discoveryHeaderText}>
               <Text style={styles.sectionTitle}>{localizedText('Weekly Discoveries', 'Descubrimientos semanales')}</Text>
               <Text style={styles.discoverySubtitle}>
-                {localizedText(
-                  `Generated from ${weeklyDiscoveries.weekEntryCount} check-in${weeklyDiscoveries.weekEntryCount === 1 ? '' : 's'} and ${weeklyDiscoveries.weekDraftCount} message moment${weeklyDiscoveries.weekDraftCount === 1 ? '' : 's'} this week.`,
-                  `Generado a partir de ${weeklyDiscoveries.weekEntryCount} check-in${weeklyDiscoveries.weekEntryCount === 1 ? '' : 's'} y ${weeklyDiscoveries.weekDraftCount} momento${weeklyDiscoveries.weekDraftCount === 1 ? '' : 's'} de mensajes esta semana.`,
-                )}
+                {localizedNeutral("Based on this week’s check-ins ({{v0}}) and messaging moments ({{v1}}).", [weeklyDiscoveries.weekEntryCount, weeklyDiscoveries.weekDraftCount], `Generated from ${weeklyDiscoveries.weekEntryCount} check-in${weeklyDiscoveries.weekEntryCount === 1 ? '' : 's'} and ${weeklyDiscoveries.weekDraftCount} message moment${weeklyDiscoveries.weekDraftCount === 1 ? '' : 's'} this week.`, `Generado a partir de ${weeklyDiscoveries.weekEntryCount} check-in${weeklyDiscoveries.weekEntryCount === 1 ? '' : 's'} y ${weeklyDiscoveries.weekDraftCount} momento${weeklyDiscoveries.weekDraftCount === 1 ? '' : 's'} de mensajes esta semana.`)}
               </Text>
             </View>
           </View>

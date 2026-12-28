@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import {
   SmartRecommendation,
@@ -177,10 +178,7 @@ function matchTherapyContext(ctx: UserContextSnapshot): ToolCandidate[] {
         'Your appointment is coming up. Preparing can make it more productive.',
         'Tu cita se acerca. Prepararte puede hacerla más útil.',
       ),
-      reason: localizedText(
-        `Appointment within ${ctx.appointmentWithinHours <= 4 ? 'a few hours' : '24 hours'}`,
-        `Cita dentro de ${ctx.appointmentWithinHours <= 4 ? 'unas horas' : '24 horas'}`,
-      ),
+      reason: localizedNeutral("Appointment within {{v0}}", [ctx.appointmentWithinHours <= 4 ? localizedText('a few hours','unas horas') : localizedText('24 hours','24 horas')], `Appointment within ${ctx.appointmentWithinHours <= 4 ? 'a few hours' : '24 hours'}`, `Cita dentro de ${ctx.appointmentWithinHours <= 4 ? 'unas horas' : '24 horas'}`),
       baseScore: ctx.appointmentWithinHours <= 4 ? 88 : 68,
       contextTags: ['therapy', 'preparation'],
     });

@@ -1,6 +1,9 @@
 import type { ConfigContext } from 'expo/config';
 import appJsonSource from './app.json';
 import RELEASE_LANGUAGES from './lib/i18n/releaseLanguages.json';
+import QA_LANGUAGES from './lib/i18n/qaLanguages.json';
+
+const localizationQA = process.env.EAS_BUILD_PROFILE === 'localization-testflight' || process.env.BPD_LOCALIZATION_QA_LOCAL === '1';
 
 const META_APP_ID = '1546153426837970';
 const META_CLIENT_TOKEN = process.env.META_CLIENT_TOKEN;
@@ -41,6 +44,7 @@ export default ({ config }: ConfigContext) => {
     extra: {
       ...(configLike.extra || {}),
       ...(appJson.expo.extra || {}),
+      localizationQA,
     },
   };
   const configuredPlugins = [
@@ -56,9 +60,10 @@ export default ({ config }: ConfigContext) => {
 
   return {
     ...expo,
+    ...(localizationQA ? { version: '1.1.20', updates: { enabled: false } } : {}),
     plugins: [
       ...configuredPlugins,
-      ['expo-localization', { supportedLocales: [...RELEASE_LANGUAGES] }],
+      ['expo-localization', { supportedLocales: localizationQA ? QA_LANGUAGES : RELEASE_LANGUAGES, supportsRTL: localizationQA }],
       [
         'expo-build-properties',
         {

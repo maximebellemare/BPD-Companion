@@ -1,5 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { i18n, ensureLanguageResources, SupportedLanguage } from '@/lib/i18n';
+import { Alert, I18nManager, Platform } from 'react-native';
+import { isRtlLanguage } from '@/lib/i18n/languages';
+import { LOCALIZATION_QA } from '@/lib/i18n/releaseLanguages';
 import {
   DEFAULT_LANGUAGE,
   isLanguageSelectable,
@@ -15,6 +18,14 @@ type LocalizationContextValue = {
   setLanguage: (language: SupportedLanguage) => Promise<void>;
 };
 
+function syncQADirection(language: SupportedLanguage): boolean {
+  if (!LOCALIZATION_QA || Platform.OS === 'web') return false;
+  const rtl = isRtlLanguage(language);
+  I18nManager.allowRTL(rtl);
+  I18nManager.forceRTL(rtl);
+  return I18nManager.isRTL !== rtl;
+}
+
 const LocalizationContext = createContext<LocalizationContextValue | null>(null);
 
 export function LocalizationProvider({ children }: { children: React.ReactNode }) {
@@ -28,6 +39,7 @@ export function LocalizationProvider({ children }: { children: React.ReactNode }
       .then(async (resolved) => {
         const usable = ensureLanguageResources(resolved.language) ? resolved.language : DEFAULT_LANGUAGE;
         await i18n.changeLanguage(usable);
+        syncQADirection(usable);
         if (!mounted) return;
         setLanguageState(usable);
         setSource(usable === resolved.language ? resolved.source : 'fallback');
@@ -45,7 +57,10 @@ export function LocalizationProvider({ children }: { children: React.ReactNode }
     await i18n.changeLanguage(selectableLanguage);
     setLanguageState(selectableLanguage);
     setSource('manual');
-    void setStoredLanguageOverride(selectableLanguage);
+    await setStoredLanguageOverride(selectableLanguage);
+    if (syncQADirection(selectableLanguage)) {
+      Alert.alert('Localization QA', 'Close and reopen this test app to apply the layout direction.');
+    }
   }, []);
 
   const value = useMemo<LocalizationContextValue>(() => ({

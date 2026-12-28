@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -197,10 +198,7 @@ export default function DBTAcademyScreen() {
             <View style={[styles.progressBarFill, { backgroundColor: colors.brandTeal, width: `${completionPercent}%` }]} />
           </View>
           <Text style={[styles.progressHint, { color: colors.textMuted }]}>
-            {localizedText(
-              `Best streak: ${progress.longestStreak} day${progress.longestStreak === 1 ? '' : 's'}`,
-              `Mejor racha: ${progress.longestStreak} día${progress.longestStreak === 1 ? '' : 's'}`,
-            )}
+            {localizedNeutral("Best streak (days): {{v0}}", [progress.longestStreak], `Best streak: ${progress.longestStreak} day${progress.longestStreak === 1 ? '' : 's'}`, `Mejor racha: ${progress.longestStreak} día${progress.longestStreak === 1 ? '' : 's'}`)}
           </Text>
         </View>
 

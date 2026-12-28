@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import {
@@ -396,7 +397,7 @@ export default function NewPostScreen() {
             onPress={() => setShowEmotions(!showEmotions)}
           >
             <Text style={styles.emotionToggleText}>
-              {showEmotions ? localizedText('Hide emotions', 'Ocultar emociones') : localizedText(`Add emotions${selectedEmotions.length > 0 ? ` (${selectedEmotions.length})` : ''}`, `Agregar emociones${selectedEmotions.length > 0 ? ` (${selectedEmotions.length})` : ''}`)}
+              {showEmotions ? localizedText('Hide emotions', 'Ocultar emociones') : localizedNeutral("Add emotions{{v0}}", [selectedEmotions.length > 0 ? ' (' + selectedEmotions.length + ')' : ''], `Add emotions${selectedEmotions.length > 0 ? ` (${selectedEmotions.length})` : ''}`, `Agregar emociones${selectedEmotions.length > 0 ? ` (${selectedEmotions.length})` : ''}`)}
             </Text>
           </TouchableOpacity>
 

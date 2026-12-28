@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
@@ -121,10 +122,7 @@ export function generateRecommendations(
         route: '/exercise?id=c1',
         icon: 'Wind',
         priority: 'high',
-        reason: localizedText(
-          `Your distress has been elevated (${latestDistress >= 7 ? 'latest: ' + latestDistress : 'avg: ' + avgDistress.toFixed(1)}/10)`,
-          `Tu malestar ha estado elevado (${latestDistress >= 7 ? 'último: ' + latestDistress : 'promedio: ' + avgDistress.toFixed(1)}/10)`,
-        ),
+        reason: localizedNeutral("Your distress has been elevated ({{v0}}: {{v1}}/10).", [latestDistress >= 7 ? localizedText('Latest', 'Último') : localizedText('Average', 'Promedio'), latestDistress >= 7 ? latestDistress : avgDistress.toFixed(1)], `Your distress has been elevated (${latestDistress >= 7 ? 'latest: ' + latestDistress : 'avg: ' + avgDistress.toFixed(1)}/10)`, `Tu malestar ha estado elevado (${latestDistress >= 7 ? 'último: ' + latestDistress : 'promedio: ' + avgDistress.toFixed(1)}/10)`),
       });
       addedCategories.add('breathing');
     }

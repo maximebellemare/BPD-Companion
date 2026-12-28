@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
@@ -222,7 +223,7 @@ const EpisodeCard = React.memo(function EpisodeCard({
       <View style={styles.episodeMetaRow}>
         <View style={styles.episodeMetaItem}>
           <Zap size={12} color="#3B82F6" />
-          <Text style={styles.episodeMetaText}>{localizedText(`${episode.triggers.length} trigger${episode.triggers.length !== 1 ? 's' : ''}`, `${episode.triggers.length} disparador${episode.triggers.length !== 1 ? 'es' : ''}`)}</Text>
+          <Text style={styles.episodeMetaText}>{localizedNeutral("Triggers: {{v0}}", [episode.triggers.length], `${episode.triggers.length} trigger${episode.triggers.length !== 1 ? 's' : ''}`, `${episode.triggers.length} disparador${episode.triggers.length !== 1 ? 'es' : ''}`)}</Text>
         </View>
         <View style={[styles.episodeIntensityPill, { backgroundColor: intensityColor + '18' }]}>
           <Text style={[styles.episodeIntensityText, { color: intensityColor }]}>

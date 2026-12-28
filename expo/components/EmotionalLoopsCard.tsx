@@ -1,3 +1,4 @@
+import { localizedNeutral } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -53,10 +54,7 @@ export default React.memo(function EmotionalLoopsCard({ report }: Props) {
           <Text style={styles.title}>{localizedText('Emotional Loops', 'Bucles emocionales')}</Text>
           <Text style={styles.subtitle}>
             {report.totalPatternsDetected > 0
-              ? localizedText(
-                `${report.totalPatternsDetected} pattern${report.totalPatternsDetected !== 1 ? 's' : ''} detected`,
-                `${report.totalPatternsDetected} patrón${report.totalPatternsDetected !== 1 ? 'es' : ''} detectado${report.totalPatternsDetected !== 1 ? 's' : ''}`,
-              )
+              ? localizedNeutral("Patterns detected: {{v0}}", [report.totalPatternsDetected], `${report.totalPatternsDetected} pattern${report.totalPatternsDetected !== 1 ? 's' : ''} detected`, `${report.totalPatternsDetected} patrón${report.totalPatternsDetected !== 1 ? 'es' : ''} detectado${report.totalPatternsDetected !== 1 ? 's' : ''}`)
               : localizedText('Discover your patterns', 'Descubre tus patrones')}
           </Text>
         </View>

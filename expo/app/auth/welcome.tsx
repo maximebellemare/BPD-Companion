@@ -15,14 +15,12 @@ import Colors from '@/constants/colors';
 import { BRAND } from '@/constants/branding';
 import BrandLogo from '@/components/branding/BrandLogo';
 import { useAppTheme } from '@/providers/ThemeProvider';
-import { useLanguage } from '@/hooks/useLanguage';
 import { useTranslation } from 'react-i18next';
-import { SELECTABLE_LANGUAGES, SPANISH_LANGUAGE_SELECTION_ENABLED } from '@/lib/i18n/languageStorage';
+import LanguagePicker from '@/components/LanguagePicker';
 
 export default function WelcomeScreen() {
   const router = useRouter();
   const { colors } = useAppTheme();
-  const { language, setLanguage } = useLanguage();
   const { t } = useTranslation(['auth', 'common']);
 
   const handleSignUp = useCallback(() => {
@@ -47,25 +45,7 @@ export default function WelcomeScreen() {
             <Shield size={14} color={Colors.brandTeal} />
             <Text style={styles.badgeText} testID="auth-badge">{t('auth:welcome.badge')}</Text>
           </View>
-          {SPANISH_LANGUAGE_SELECTION_ENABLED && (
-            <View style={styles.languageRow}>
-              {SELECTABLE_LANGUAGES.map((option) => (
-                <TouchableOpacity
-                  key={option}
-                  style={[styles.languageChip, language === option && styles.languageChipActive]}
-                  onPress={() => void setLanguage(option)}
-                  activeOpacity={0.75}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: language === option }}
-                  testID={`language-${option}`}
-                >
-                  <Text style={[styles.languageChipText, language === option && styles.languageChipTextActive]}>
-                    {option === 'es' ? t('common:spanish') : t('common:english')}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
+          <LanguagePicker />
           <Text style={[styles.title, { color: colors.text }]}>{BRAND.name}</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{BRAND.tagline}</Text>
 
@@ -163,33 +143,6 @@ const styles = StyleSheet.create({
     fontWeight: '600' as const,
     color: Colors.brandTeal,
     letterSpacing: 0.2,
-  },
-  languageRow: {
-    flexDirection: 'row',
-    alignSelf: 'flex-start',
-    backgroundColor: Colors.card,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: 3,
-    marginBottom: 16,
-    gap: 4,
-  },
-  languageChip: {
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  languageChipActive: {
-    backgroundColor: Colors.brandTealSoft,
-  },
-  languageChipText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: Colors.textMuted,
-  },
-  languageChipTextActive: {
-    color: Colors.brandTeal,
   },
   title: {
     fontSize: 36,

@@ -59,7 +59,9 @@ import {
 } from '@/services/community/communityProfileService';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useTranslation } from 'react-i18next';
-import { SELECTABLE_LANGUAGES, SPANISH_LANGUAGE_SELECTION_ENABLED } from '@/lib/i18n/languageStorage';
+import { LANGUAGE_SELECTION_ENABLED } from '@/lib/i18n/languageStorage';
+import { getLanguageLabel } from '@/lib/i18n/languages';
+import LanguagePicker from '@/components/LanguagePicker';
 
 const OWNER_QA_EMAIL = 'valmontmarketing@gmail.com';
 const AVATAR_COLORS = ['#2E2A72', '#3B82F6', '#14B8A6', '#67E8F9', '#059669'];
@@ -102,7 +104,7 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { profile, updateNotifications, updatePrivacy } = useProfile();
   const { theme, colors: palette, setTheme } = useAppTheme();
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const { t } = useTranslation(['common', 'navigation', 'profile', 'subscription']);
   const { openManualReviewPrompt } = useReviewPrompt();
   const {
@@ -670,7 +672,7 @@ export default function ProfileScreen() {
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
           <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.appearance')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
-            {SPANISH_LANGUAGE_SELECTION_ENABLED && (
+            {LANGUAGE_SELECTION_ENABLED && (
               <>
                 <View style={styles.themeHeader}>
                   <View style={styles.rowIcon}>
@@ -679,33 +681,11 @@ export default function ProfileScreen() {
                   <View style={styles.rowText}>
                     <Text style={[styles.rowTitle, { color: palette.text }]}>{t('profile:appearance.language')}</Text>
                     <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>
-                      {language === 'es' ? t('common:spanish') : t('common:english')}
+                      {getLanguageLabel(language)}
                     </Text>
                   </View>
                 </View>
-                <View style={[styles.segmentedControl, { backgroundColor: palette.surface }]}>
-                  {SELECTABLE_LANGUAGES.map((option) => {
-                    const active = language === option;
-                    return (
-                      <TouchableOpacity
-                        key={option}
-                        style={[styles.segmentButton, { backgroundColor: palette.surface, borderColor: palette.border }, active && { backgroundColor: palette.primary, borderColor: palette.primary }]}
-                        onPress={() => {
-                          handleHaptic();
-                          void setLanguage(option);
-                        }}
-                        activeOpacity={0.8}
-                        accessibilityRole="button"
-                        accessibilityState={{ selected: active }}
-                        testID={`profile-language-${option}`}
-                      >
-                        <Text style={[styles.segmentText, { color: palette.textSecondary }, active && { color: palette.white }]}>
-                          {option === 'es' ? t('common:spanish') : t('common:english')}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
+                <View style={{ paddingHorizontal: 14 }}><LanguagePicker /></View>
                 <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
               </>
             )}

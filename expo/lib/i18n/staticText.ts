@@ -1,27 +1,32 @@
 import { i18n } from './index';
 import { normalizeLanguageTag } from './languageStorage';
+import { staticTranslations } from './generatedResources';
 
 export function localizedText(english: string, spanish: string): string {
-  return normalizeLanguageTag(i18n.language) === 'es' ? spanish : english;
+  const lang = normalizeLanguageTag(i18n.language) ?? 'en';
+  if (english === 'en' && spanish === 'es') return lang === 'es' ? 'es' : 'en';
+  return staticTranslations[lang]?.[english] ?? (lang === 'es' ? spanish : english);
 }
 
 export function localizedArray(english: string[], spanish: string[]): string[] {
-  return normalizeLanguageTag(i18n.language) === 'es' ? spanish : english;
+  const lang = normalizeLanguageTag(i18n.language) ?? 'en';
+  if (lang === 'es' && !staticTranslations.es) return spanish;
+  return english.map((value, index) => localizedText(value, spanish[index] ?? value));
 }
 
 export function localizedArrayProxy(english: string[], spanish: string[]): string[] {
   return new Proxy(english, {
     get(_target, prop, receiver) {
-      const source = normalizeLanguageTag(i18n.language) === 'es' ? spanish : english;
+      const source = localizedArray(english, spanish);
       const value = Reflect.get(source, prop, receiver);
       return typeof value === 'function' ? value.bind(source) : value;
     },
     ownKeys() {
-      return Reflect.ownKeys(normalizeLanguageTag(i18n.language) === 'es' ? spanish : english);
+      return Reflect.ownKeys(localizedArray(english, spanish));
     },
     getOwnPropertyDescriptor(_target, prop) {
       return Object.getOwnPropertyDescriptor(
-        normalizeLanguageTag(i18n.language) === 'es' ? spanish : english,
+        localizedArray(english, spanish),
         prop,
       );
     },

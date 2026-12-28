@@ -4,7 +4,7 @@ import {
   isLanguageSelectable,
   normalizeLanguageTag,
   resolveLanguage,
-  SPANISH_LANGUAGE_SELECTION_ENABLED,
+  LANGUAGE_SELECTION_ENABLED,
 } from './languageStorage';
 
 async function run() {
@@ -14,9 +14,9 @@ async function run() {
   assert.equal(normalizeLanguageTag('es-CO'), 'es');
   assert.equal(normalizeLanguageTag('es-ES'), 'es');
   assert.equal(normalizeLanguageTag('en-US'), 'en');
-  assert.equal(normalizeLanguageTag('fr-CA'), null);
+  assert.equal(normalizeLanguageTag('fr-CA'), 'fr');
 
-  assert.equal(SPANISH_LANGUAGE_SELECTION_ENABLED, false);
+  assert.equal(LANGUAGE_SELECTION_ENABLED, false);
   assert.equal(isLanguageSelectable('en'), true);
   assert.equal(isLanguageSelectable('es'), false);
   assert.deepEqual(resolveLanguage({ manualOverride: 'es-MX' }), { language: 'en', source: 'fallback' });

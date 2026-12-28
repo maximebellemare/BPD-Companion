@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { DEFAULT_LANGUAGE } from './languageStorage';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languageStorage';
+import { getLanguageInfo, getIntlLocale } from './languages';
 import { i18nNamespaces, i18nResources, SupportedLanguage } from './resources';
 
 void i18n
@@ -9,7 +10,7 @@ void i18n
     resources: i18nResources,
     lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
-    supportedLngs: ['en', 'es'],
+    supportedLngs: SUPPORTED_LANGUAGES,
     ns: i18nNamespaces,
     defaultNS: 'common',
     interpolation: {
@@ -34,8 +35,9 @@ export function isSpanish(language: SupportedLanguage): boolean {
 }
 
 export function getAiLanguageInstruction(language: SupportedLanguage): string | null {
-  if (language !== 'es') return null;
-  return i18n.t('companion:aiLanguageInstruction');
+  if (language === 'en') return null;
+  if (language === 'es') return i18n.t('companion:aiLanguageInstruction', { lng: 'es' });
+  return 'Respond naturally in ' + getLanguageInfo(language)[2] + '. Keep the same safety boundaries. Do not diagnose or replace professional care. Use region-appropriate crisis guidance only when verified.';
 }
 
 export function formatDateForLanguage(
@@ -46,5 +48,5 @@ export function formatDateForLanguage(
   if (!timestamp) return null;
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat(language === 'es' ? 'es' : 'en', options).format(date);
+  return new Intl.DateTimeFormat(getIntlLocale(language), options).format(date);
 }

@@ -1,13 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Localization from 'expo-localization';
-import type { SupportedLanguage } from './resources';
+import { normalizeLanguageTag, SUPPORTED_LANGUAGES, type SupportedLanguage } from './languages';
+import { RELEASE_LANGUAGES } from './releaseLanguages';
+export { normalizeLanguageTag, SUPPORTED_LANGUAGES };
 
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
-export const SUPPORTED_LANGUAGES: SupportedLanguage[] = ['en', 'es'];
-export const SPANISH_LANGUAGE_SELECTION_ENABLED = false;
-export const SELECTABLE_LANGUAGES: SupportedLanguage[] = SPANISH_LANGUAGE_SELECTION_ENABLED
-  ? SUPPORTED_LANGUAGES
-  : [DEFAULT_LANGUAGE];
+export const SELECTABLE_LANGUAGES = [...RELEASE_LANGUAGES];
+export const LANGUAGE_SELECTION_ENABLED = SELECTABLE_LANGUAGES.length > 1;
 export const LANGUAGE_STORAGE_KEY = 'bpd_app_language';
 
 export type LanguageSource = 'manual' | 'device' | 'fallback';
@@ -16,15 +15,6 @@ export type ResolvedLanguage = {
   language: SupportedLanguage;
   source: LanguageSource;
 };
-
-export function normalizeLanguageTag(tag: string | null | undefined): SupportedLanguage | null {
-  if (!tag) return null;
-  const normalized = tag.trim().toLowerCase();
-  if (!normalized) return null;
-  if (normalized === 'es' || normalized.startsWith('es-') || normalized.startsWith('es_')) return 'es';
-  if (normalized === 'en' || normalized.startsWith('en-') || normalized.startsWith('en_')) return 'en';
-  return null;
-}
 
 export function isLanguageSelectable(language: SupportedLanguage): boolean {
   return SELECTABLE_LANGUAGES.includes(language);

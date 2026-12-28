@@ -19,7 +19,10 @@ def main():
     sources=json.loads((WORK/'source.json').read_text())
     reviewed=json.loads(a.reviewed.read_text())
     expected={x['id']:x for x in sources}
-    imports=[]; bundles=[]; statics=[]
+    loaders=[]
+    keys={e['source']:key for key,e in expected.items() if e['type']=='static'}
+    dest=ROOT/'locales/generated';dest.mkdir(parents=True,exist_ok=True)
+    (dest/'static-keys.json').write_text(json.dumps(keys,ensure_ascii=False,separators=(',',':'))+'\n')
     for lang in a.locale:
         if not re.fullmatch(r'[a-z]{2}(?:-[A-Za-z]{4})?',lang) or lang=='en':raise ValueError('Invalid locale '+lang)
         catalog=reviewed[lang]
@@ -31,14 +34,38 @@ def main():
         ns={f.stem:json.loads(f.read_text()) for f in sorted((ROOT/'locales/en').glob('*.json'))}
         static={}
         for key,e in expected.items():
-            if e['type']=='static':static[e['source']]=catalog[key]
+            if e['type']=='static':static[key]=catalog[key]
             else:
                 namespace,p=key[2:].split(':',1);update(ns[namespace],p.split('.'),catalog[key])
         dest=ROOT/'locales/generated'/lang;dest.mkdir(parents=True,exist_ok=True)
         for name,val in [('resources',ns),('static',static)]: (dest/(name+'.json')).write_text(json.dumps(val,ensure_ascii=False,indent=2)+'\n')
-        var=lang.replace('-','_')
-        imports.extend([f"import {var}Resources from '@/locales/generated/{lang}/resources.json';",f"import {var}Static from '@/locales/generated/{lang}/static.json';"])
-        bundles.append(f"  '{lang}': {var}Resources,");statics.append(f"  '{lang}': {var}Static,")
-    (ROOT/'lib/i18n/generatedResources.ts').write_text('// Generated from explicitly reviewed catalogs; release list remains independent.\n'+'\n'.join(imports)+'\nexport const generatedResources: Record<string, Record<string, Record<string, unknown>>> = {\n'+'\n'.join(bundles)+'\n};\nexport const staticTranslations: Record<string, Record<string, string>> = {\n'+'\n'.join(statics)+'\n};\n')
+        loaders.append(f"  '{lang}': () => ({{ resources: require('@/locales/generated/{lang}/resources.json'), static: require('@/locales/generated/{lang}/static.json') }}),")
+    header = """// Generated from explicitly reviewed catalogs; release list remains independent.
+export type GeneratedLocale = {
+  resources: Record<string, Record<string, unknown>>;
+  static: Record<string, string>;
+};
+const loaders: Record<string, () => GeneratedLocale> = {
+"""
+    footer = """};
+const cache = new Map<string, GeneratedLocale>();
+export function loadGeneratedLocale(language: string): GeneratedLocale | undefined {
+  if (!Object.prototype.hasOwnProperty.call(loaders, language)) return undefined;
+  const cached = cache.get(language);
+  if (cached) return cached;
+  const locale = loaders[language]();
+  cache.set(language, locale);
+  return locale;
+}
+let keys: Record<string, string> | undefined;
+export function getGeneratedStatic(language: string, english: string): string | undefined {
+  const locale = loadGeneratedLocale(language);
+  if (!locale) return undefined;
+  const dictionary = keys ?? (keys = require('@/locales/generated/static-keys.json'));
+  if (!Object.prototype.hasOwnProperty.call(dictionary, english)) return undefined;
+  return locale.static[dictionary[english]];
+}
+"""
+    (ROOT/'lib/i18n/generatedResources.ts').write_text(header+'\n'.join(loaders)+'\n'+footer)
     print('Materialized',len(a.locale),'reviewed locales. No release settings changed.')
 if __name__=='__main__':main()

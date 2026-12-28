@@ -1,3 +1,4 @@
+import { localizedText as translatePaywallCopy, localizedTemplate as translatePaywallTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -234,10 +235,11 @@ function getPlanCadenceLabel(
 }
 
 function getLocalizedTrialLengthLabel(language: string, trialDays: number | null | undefined): string {
-  if (language === 'es') {
-    return trialDays && Number.isFinite(trialDays) && trialDays > 0 ? `${trialDays} días gratis` : 'gratis';
+  if (language === 'en') return getTrialLengthLabel(trialDays);
+  if (trialDays && Number.isFinite(trialDays) && trialDays > 0) {
+    return translatePaywallTemplate(['', '-day free'], [trialDays], `${trialDays} días gratis`);
   }
-  return getTrialLengthLabel(trialDays);
+  return translatePaywallCopy('free', 'gratis');
 }
 
 function getMembershipFeatureTranslationKey(id: string): string {
@@ -1037,7 +1039,10 @@ export default function UpgradeScreen() {
     inputRange: [0, 1],
     outputRange: [0.7, 1],
   });
-  const visibleTestimonials = language === 'es' ? TESTIMONIALS_ES : TESTIMONIALS;
+  const visibleTestimonials = language === 'en' ? TESTIMONIALS : TESTIMONIALS.map((item, index) => ({
+    text: translatePaywallCopy(item.text, TESTIMONIALS_ES[index].text),
+    label: translatePaywallCopy(item.label, TESTIMONIALS_ES[index].label),
+  }));
   const primaryActionLabel = getLocalizedPrimaryActionLabel(t, primaryAction, selectedPlan, shouldShowTrialCopy, selectedTrialLengthLabel);
   const visiblePrimaryActionLabel = inactiveBillingIssueRecovery
     ? t('billingRecovery.fixPayment')

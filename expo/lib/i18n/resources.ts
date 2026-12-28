@@ -23,7 +23,6 @@ import profileEs from '@/locales/es/profile.json';
 import legalEn from '@/locales/en/legal.json';
 import legalEs from '@/locales/es/legal.json';
 
-import { generatedResources } from './generatedResources';
 
 export const i18nResources = {
   en: {
@@ -54,7 +53,6 @@ export const i18nResources = {
     profile: profileEs,
     legal: legalEs,
   },
-  ...generatedResources,
 } as const;
 
 export const i18nNamespaces = Object.keys(i18nResources.en);

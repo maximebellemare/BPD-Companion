@@ -1,3 +1,4 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -83,7 +84,7 @@ function getMarkerLabel(marker: TimelineMarker): string {
 
 function formatEventDate(ts: number, language: string): string {
   const d = new Date(ts);
-  return d.toLocaleDateString(language === 'es' ? 'es' : 'en-US', {
+  return d.toLocaleDateString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
@@ -91,10 +92,10 @@ function formatEventDate(ts: number, language: string): string {
 }
 
 function formatEventTime(ts: number, language: string): string {
-  return new Date(ts).toLocaleTimeString(language === 'es' ? 'es' : 'en-US', {
+  return new Date(ts).toLocaleTimeString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: language !== 'es',
+    hour12: language === 'en' ? true : language === 'es' ? false : undefined,
   });
 }
 

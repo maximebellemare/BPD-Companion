@@ -1,3 +1,4 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -94,7 +95,7 @@ function formatMembershipDate(timestamp: number | null | undefined, language?: s
   if (!timestamp) return null;
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString(language === 'es' ? 'es' : undefined, {
+  return date.toLocaleDateString(language === 'en' || !language ? undefined : getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

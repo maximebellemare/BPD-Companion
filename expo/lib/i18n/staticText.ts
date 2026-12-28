@@ -1,17 +1,17 @@
 import { i18n } from './index';
 import { normalizeLanguageTag } from './languageStorage';
-import { staticTranslations } from './generatedResources';
+import { getGeneratedStatic, loadGeneratedLocale } from './generatedResources';
 
 export function localizedText(english: string, spanish: string): string {
   const lang = normalizeLanguageTag(i18n.language) ?? 'en';
   if (english === 'en' && spanish === 'es') return lang === 'es' ? 'es' : 'en';
-  return staticTranslations[lang]?.[english] ?? (lang === 'es' ? spanish : english);
+  return getGeneratedStatic(lang, english) ?? (lang === 'es' ? spanish : english);
 }
 
 export function localizedArray(english: string[], spanish: string[]): string[] {
   const lang = normalizeLanguageTag(i18n.language) ?? 'en';
   if (lang === 'en') return english;
-  if (lang === 'es' && !staticTranslations.es) return spanish;
+  if (lang === 'es' && !loadGeneratedLocale('es')) return spanish;
   return english.map((value, index) => localizedText(value, spanish[index] ?? value));
 }
 
@@ -66,7 +66,7 @@ export function localizedTemplate(parts: string[], values: unknown[], spanish: s
     pattern += '{{v' + i + '}}' + (parts[i + 1] ?? '');
   }
   const language = normalizeLanguageTag(i18n.language) ?? 'en';
-  const translation = staticTranslations[language]?.[pattern];
+  const translation = getGeneratedStatic(language, pattern);
   if (translation) {
     return translation.replace(/\{\{v(\d+)\}\}/g, (match, index: string) =>
       Number(index) < values.length ? String(values[Number(index)]) : match);

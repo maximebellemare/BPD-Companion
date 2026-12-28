@@ -20,6 +20,7 @@ import { useAppTheme } from '@/providers/ThemeProvider';
 import { useAnalytics } from '@/providers/AnalyticsProvider';
 import { useAuth } from '@/providers/AuthProvider';
 import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText as translateCopy } from '@/lib/i18n/staticText';
 import {
   startTrialActivation,
   type TrialActivationChoiceId,
@@ -46,7 +47,7 @@ export default function TrialActivationScreen() {
   const { language } = useLanguage();
 
   const localizedText = useCallback((english: string, spanish: string) =>
-    language === 'es' ? spanish : english, [language]);
+    translateCopy(english, spanish), [language]);
 
   const choices = useMemo<ActivationChoice[]>(
     () => [

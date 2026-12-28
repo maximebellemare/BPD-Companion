@@ -20,6 +20,7 @@ import {
   Flower2,
   Heart,
   Phone,
+  Globe2,
   MessageCircle,
   Clock,
   ChevronRight,
@@ -528,7 +529,7 @@ export default function CrisisModeScreen() {
       <Text style={styles.crisisLinesHeader}>{t('crisisMode.crisisLines')}</Text>
 
       {crisisResources.map((resource, index) => {
-        const Icon = index === 0 ? Phone : MessageCircle;
+        const Icon = resource.webUrl ? Globe2 : index === 0 ? Phone : MessageCircle;
         const url = getResourceUrl(resource);
         return (
           <TouchableOpacity

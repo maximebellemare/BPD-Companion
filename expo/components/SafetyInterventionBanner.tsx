@@ -7,7 +7,7 @@ import {
   Animated,
   Linking,
 } from 'react-native';
-import { Phone, MessageCircle, Heart, Wind, Shield, ChevronRight } from 'lucide-react-native';
+import { Phone, Globe2, MessageCircle, Heart, Wind, Shield, ChevronRight } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import Colors from '@/constants/colors';
@@ -73,7 +73,7 @@ export default React.memo(function SafetyInterventionBanner({
             onPress={() => handleResource(getResourceUrl(primaryResource))}
             testID="safety-compact-crisis-resource"
           >
-            <Phone size={14} color={Colors.white} />
+            {primaryResource.webUrl ? <Globe2 size={14} color={Colors.white} /> : <Phone size={14} color={Colors.white} />}
             <Text style={styles.compactActionText}>{getResourceContactText(primaryResource).replace(/^Call or text\s+/i, '')}</Text>
           </TouchableOpacity>
         )}
@@ -112,7 +112,7 @@ export default React.memo(function SafetyInterventionBanner({
         <View style={styles.crisisSection}>
           {crisisResources.map((resource, index) => {
             const url = getResourceUrl(resource);
-            const Icon = index === 0 ? Phone : MessageCircle;
+            const Icon = resource.webUrl ? Globe2 : index === 0 ? Phone : MessageCircle;
             return index === 0 ? (
               <TouchableOpacity
                 key={resource.id}

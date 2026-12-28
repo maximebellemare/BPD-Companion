@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { i18n, SupportedLanguage } from '@/lib/i18n';
+import { i18n, ensureLanguageResources, SupportedLanguage } from '@/lib/i18n';
 import {
   DEFAULT_LANGUAGE,
   isLanguageSelectable,
@@ -26,10 +26,11 @@ export function LocalizationProvider({ children }: { children: React.ReactNode }
     let mounted = true;
     void resolveInitialLanguage()
       .then(async (resolved) => {
-        await i18n.changeLanguage(resolved.language);
+        const usable = ensureLanguageResources(resolved.language) ? resolved.language : DEFAULT_LANGUAGE;
+        await i18n.changeLanguage(usable);
         if (!mounted) return;
-        setLanguageState(resolved.language);
-        setSource(resolved.source);
+        setLanguageState(usable);
+        setSource(usable === resolved.language ? resolved.source : 'fallback');
       })
       .finally(() => {
         if (mounted) setIsReady(true);
@@ -40,7 +41,7 @@ export function LocalizationProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const setLanguage = useCallback(async (nextLanguage: SupportedLanguage) => {
-    const selectableLanguage = isLanguageSelectable(nextLanguage) ? nextLanguage : DEFAULT_LANGUAGE;
+    const selectableLanguage = isLanguageSelectable(nextLanguage) && ensureLanguageResources(nextLanguage) ? nextLanguage : DEFAULT_LANGUAGE;
     await i18n.changeLanguage(selectableLanguage);
     setLanguageState(selectableLanguage);
     setSource('manual');

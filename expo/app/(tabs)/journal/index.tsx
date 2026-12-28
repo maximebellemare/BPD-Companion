@@ -1,3 +1,4 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
@@ -53,14 +54,14 @@ function formatDate(ts: number, language: string): string {
   if (diffHours < 1) return localizedText('Just now', 'Ahora mismo');
   if (diffHours < 24) return localizedTemplate(["","h ago"], [Math.floor(diffHours)], `hace ${Math.floor(diffHours)} h`);
   if (diffHours < 48) return localizedText('Yesterday', 'Ayer');
-  return d.toLocaleDateString(language === 'es' ? 'es' : 'en-US', { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), { month: 'short', day: 'numeric' });
 }
 
 function formatTime(ts: number, language: string): string {
-  return new Date(ts).toLocaleTimeString(language === 'es' ? 'es' : 'en-US', {
+  return new Date(ts).toLocaleTimeString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: language !== 'es',
+    hour12: language === 'en' ? true : language === 'es' ? false : undefined,
   });
 }
 

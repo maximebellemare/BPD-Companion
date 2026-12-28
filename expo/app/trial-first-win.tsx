@@ -13,6 +13,7 @@ import { Check, ChevronRight } from 'lucide-react-native';
 
 import { useAppTheme } from '@/providers/ThemeProvider';
 import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import {
   dismissTrialFirstWin,
   scheduleTrialActivationRemindersAfterFirstWin,
@@ -22,11 +23,9 @@ export default function TrialFirstWinScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors } = useAppTheme();
-  const { language } = useLanguage();
+  useLanguage();
   const [scheduling, setScheduling] = useState(false);
 
-  const localizedText = (english: string, spanish: string) =>
-    language === 'es' ? spanish : english;
 
   const continueWithReminders = async () => {
     if (scheduling) return;

@@ -1,3 +1,4 @@
+import { localizedArray } from '@/lib/i18n/staticText';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -258,7 +259,7 @@ function getEmotionEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(emotion, ['calm', 'hopeful', 'proud', 'grateful', 'happy', 'connected', 'motivated', 'okay'])) {
     return {
       why: localizedText('Positive and grounded states matter too. Tracking them helps you learn what supports regulation, connection, and a steadier baseline.', 'Los estados positivos y estables tambien importan. Registrarlos te ayuda a aprender que apoya la regulacion, la conexion y una base mas estable.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['que paso antes de esto', 'que ayudo a que tu cuerpo se calmara', 'quien o que sostuvo esa sensacion'] : ['what happened before this', 'what helped your body settle', 'who or what supported the feeling'],
+      watchFor: localizedArray(['what happened before this', 'what helped your body settle', 'who or what supported the feeling'], ['que paso antes de esto', 'que ayudo a que tu cuerpo se calmara', 'quien o que sostuvo esa sensacion']),
       nextStep: localizedText('Notice what influenced this state so you can repeat supportive conditions when possible.', 'Observa que influyo en este estado para repetir condiciones de apoyo cuando sea posible.'),
       actionLabel: localizedText('Reflect & Learn', 'Reflexiona y aprende'),
       route: '/reflect-and-learn',
@@ -267,7 +268,7 @@ function getEmotionEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(emotion, ['anxious', 'anxiety', 'abandoned', 'rejected', 'overwhelmed'])) {
     return {
       why: localizedText('For many people with BPD traits, anxiety or rejection sensitivity can appear before emotional spirals, impulsive urges, or relationship conflict.', 'Para muchas personas con rasgos de TLP, la ansiedad o la sensibilidad al rechazo pueden aparecer antes de espirales emocionales, impulsos o conflictos relacionales.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['buscar tranquilidad', 'enviar mensajes repetidos', 'anticipar lo peor'] : ['reassurance seeking', 'repeated texting', 'catastrophizing'],
+      watchFor: localizedArray(['reassurance seeking', 'repeated texting', 'catastrophizing'], ['buscar tranquilidad', 'enviar mensajes repetidos', 'anticipar lo peor']),
       nextStep: localizedText('Talk it through with Companion before reacting.', 'Habla de esto con Companion antes de reaccionar.'),
       actionLabel: localizedText('Talk to Companion', 'Hablar con Companion'),
       route: '/(tabs)/companion',
@@ -276,7 +277,7 @@ function getEmotionEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(emotion, ['angry', 'anger', 'triggered'])) {
     return {
       why: localizedText('Anger can sometimes be a signal that hurt, fear, shame, or a crossed boundary is underneath. Noticing it early can create space before reacting.', 'A veces el enojo senala que debajo hay dolor, miedo, verguenza o un limite cruzado. Notarlo temprano puede crear espacio antes de reaccionar.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['escribir muy rapido', 'querer demostrar un punto', 'pensamientos de todo o nada'] : ['typing fast', 'wanting to prove a point', 'all-or-nothing thoughts'],
+      watchFor: localizedArray(['typing fast', 'wanting to prove a point', 'all-or-nothing thoughts'], ['escribir muy rapido', 'querer demostrar un punto', 'pensamientos de todo o nada']),
       nextStep: localizedText('Use Don’t Send It or pause before replying.', 'Usa No lo envies o haz una pausa antes de responder.'),
       actionLabel: localizedText('Open Don’t Send It', 'Abrir No lo envies'),
       route: '/dont-send-it',
@@ -285,7 +286,7 @@ function getEmotionEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(emotion, ['sad', 'empty', 'numb', 'lonely', 'ashamed', 'shame'])) {
     return {
       why: localizedText('Low, empty, or shame-heavy emotions can make it harder to remember what is true and supportive. Naming them can reduce how alone they feel.', 'Las emociones bajas, vacias o cargadas de verguenza pueden hacer mas dificil recordar lo que es cierto y te apoya. Nombrarlas puede hacer que se sientan menos solas.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['aislarte', 'culparte', 'asumir que otros estan molestos contigo'] : ['withdrawing', 'self-blame', 'assuming people are upset with you'],
+      watchFor: localizedArray(['withdrawing', 'self-blame', 'assuming people are upset with you'], ['aislarte', 'culparte', 'asumir que otros estan molestos contigo']),
       nextStep: localizedText('Write a short reflection or ask Companion to help name what happened.', 'Escribe una reflexion breve o pide a Companion que te ayude a nombrar lo que paso.'),
       actionLabel: localizedText('Reflect with Companion', 'Reflexionar con Companion'),
       route: '/(tabs)/companion',
@@ -293,7 +294,7 @@ function getEmotionEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   }
   return {
     why: localizedText('Repeated emotions are useful signals. They can show what your nervous system keeps responding to, even when the situation changes.', 'Las emociones repetidas son senales utiles. Pueden mostrar a que sigue respondiendo tu sistema nervioso, incluso cuando la situacion cambia.'),
-    watchFor: localizedText('en', 'es') === 'es' ? ['que paso antes', 'que impulso aparece despues', 'que ayuda a que pase'] : ['what happened before it', 'what urge follows it', 'what helps it pass'],
+    watchFor: localizedArray(['what happened before it', 'what urge follows it', 'what helps it pass'], ['que paso antes', 'que impulso aparece despues', 'que ayuda a que pase']),
     nextStep: localizedText('Keep checking in so this pattern becomes clearer.', 'Sigue haciendo check-ins para que este patron se vuelva mas claro.'),
     actionLabel: localizedText('Check in today', 'Hacer check-in hoy'),
     route: '/(tabs)/(home)',
@@ -305,7 +306,7 @@ function getTriggerEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(trigger, ['good sleep', 'exercise', 'supportive conversation', 'felt connected', 'completed something', 'time outside', 'self-care', 'work progress', 'proud'])) {
     return {
       why: localizedText('Positive influences are part of your emotional map. They show what may help you feel more grounded, connected, or capable.', 'Las influencias positivas son parte de tu mapa emocional. Muestran que puede ayudarte a sentirte mas estable, conectado/a o capaz.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['que hiciste antes del cambio positivo', 'que se sintio repetible', 'que apoyo estuvo presente'] : ['what you did before the positive shift', 'what felt repeatable', 'what support was present'],
+      watchFor: localizedArray(['what you did before the positive shift', 'what felt repeatable', 'what support was present'], ['que hiciste antes del cambio positivo', 'que se sintio repetible', 'que apoyo estuvo presente']),
       nextStep: localizedText('Save the influence and look for it again this week.', 'Guarda esta influencia y buscala de nuevo esta semana.'),
       actionLabel: localizedText('Check in today', 'Hacer check-in hoy'),
       route: '/(tabs)/(home)',
@@ -314,7 +315,7 @@ function getTriggerEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(trigger, ['abandon', 'relationship', 'conflict', 'reply', 'ignored', 'criticism', 'family'])) {
     return {
       why: localizedText('Relationship triggers can feel urgent because connection and safety may feel uncertain in the moment. Tracking them helps you notice the pattern before the urge takes over.', 'Los disparadores relacionales pueden sentirse urgentes porque la conexion y la seguridad pueden sentirse inciertas en el momento. Registrarlos te ayuda a notar el patron antes de que el impulso tome el control.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['revisar el telefono repetidamente', 'leer la mente', 'enviar un mensaje mas'] : ['checking your phone repeatedly', 'mind-reading', 'sending one more message'],
+      watchFor: localizedArray(['checking your phone repeatedly', 'mind-reading', 'sending one more message'], ['revisar el telefono repetidamente', 'leer la mente', 'enviar un mensaje mas']),
       nextStep: localizedText('Pause and talk through the trigger before choosing what to do.', 'Haz una pausa y habla del disparador antes de elegir que hacer.'),
       actionLabel: localizedText('Talk to Companion', 'Hablar con Companion'),
       route: '/(tabs)/companion',
@@ -323,7 +324,7 @@ function getTriggerEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(trigger, ['sleep', 'tired', 'exhausted'])) {
     return {
       why: localizedText('Sleep disruption can make emotions feel sharper and coping feel harder. This does not explain everything, but it is worth watching.', 'Dormir mal puede hacer que las emociones se sientan mas intensas y que regularte cueste mas. No lo explica todo, pero vale la pena observarlo.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['menos paciencia', 'suposiciones mas fuertes', 'reacciones mas intensas'] : ['lower patience', 'stronger assumptions', 'more intense reactions'],
+      watchFor: localizedArray(['lower patience', 'stronger assumptions', 'more intense reactions'], ['menos paciencia', 'suposiciones mas fuertes', 'reacciones mas intensas']),
       nextStep: localizedText('Choose a calming tool before analyzing the situation.', 'Elige una herramienta de calma antes de analizar la situacion.'),
       actionLabel: localizedText('Open Calm Me Down', 'Abrir Calmarme'),
       route: '/grounding-mode',
@@ -332,7 +333,7 @@ function getTriggerEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   if (includesAny(trigger, ['work', 'money'])) {
     return {
       why: localizedText('Practical stress can raise baseline tension, making emotional moments feel harder to regulate later.', 'El estres practico puede subir la tension de base y hacer que los momentos emocionales sean mas dificiles de regular despues.'),
-      watchFor: localizedText('en', 'es') === 'es' ? ['rumiacion', 'evitacion', 'decisiones impulsivas'] : ['rumination', 'avoidance', 'snap decisions'],
+      watchFor: localizedArray(['rumination', 'avoidance', 'snap decisions'], ['rumiacion', 'evitacion', 'decisiones impulsivas']),
       nextStep: localizedText('Use a short grounding reset, then decide on one small next action.', 'Usa un reinicio breve de grounding y luego elige una pequena accion.'),
       actionLabel: localizedText('Open Tools', 'Abrir herramientas'),
       route: '/(tabs)/tools',
@@ -340,7 +341,7 @@ function getTriggerEducation(label: string): Pick<EducationalInsight, 'why' | 'w
   }
   return {
     why: localizedText('A repeated trigger is a cue. It can help you prepare earlier instead of only responding after emotions peak.', 'Un disparador repetido es una senal. Puede ayudarte a prepararte antes, no solo responder cuando las emociones llegan al maximo.'),
-    watchFor: localizedText('en', 'es') === 'es' ? ['tension corporal', 'pensamientos urgentes', 'impulsos'] : ['body tension', 'urgent thoughts', 'impulsive urges'],
+    watchFor: localizedArray(['body tension', 'urgent thoughts', 'impulsive urges'], ['tension corporal', 'pensamientos urgentes', 'impulsos']),
     nextStep: localizedText('Track this trigger for a few more check-ins.', 'Observa este disparador durante algunos check-ins mas.'),
     actionLabel: localizedText('Check in today', 'Hacer check-in hoy'),
     route: '/(tabs)/(home)',
@@ -763,7 +764,7 @@ export default function PremiumInsightsScreen() {
           title: todaysCheckIn ? localizedText('Today’s check-in complete', 'Check-in de hoy completado') : localizedText('Example insight', 'Ejemplo de insight'),
           value: todaysCheckIn ? localizedText('Your entry is saved for today.', 'Tu entrada de hoy esta guardada.') : localizedText('Anxiety may show up before urgency', 'La ansiedad puede aparecer antes de la urgencia'),
           why: localizedText('When enough check-ins are saved, BPD Companion will explain why a repeated emotion may matter and what to watch for.', 'Cuando haya suficientes check-ins guardados, BPD Companion explicara por que una emocion repetida puede importar y que observar.'),
-          watchFor: localizedText('en', 'es') === 'es' ? ['buscar tranquilidad', 'enviar mensajes repetidos', 'anticipar lo peor'] : ['reassurance seeking', 'repeated texting', 'catastrophizing'],
+          watchFor: localizedArray(['reassurance seeking', 'repeated texting', 'catastrophizing'], ['buscar tranquilidad', 'enviar mensajes repetidos', 'anticipar lo peor']),
           nextStep: todaysCheckIn
             ? localizedText('Today’s check-in is complete. You can review what is starting to form.', 'El check-in de hoy esta completo. Puedes revisar lo que empieza a formarse.')
             : localizedText('Complete a few more check-ins to unlock your real pattern.', 'Completa algunos check-ins mas para desbloquear tu patron real.'),
@@ -799,8 +800,8 @@ export default function PremiumInsightsScreen() {
       value: suggestedFocus,
       why: localizedText('A next step matters because insight is most useful when it turns into one small, doable action before emotions peak.', 'Un siguiente paso importa porque un insight es mas util cuando se convierte en una accion pequena y posible antes de que las emociones suban.'),
       watchFor: hasPositivePattern
-        ? (localizedText('en', 'es') === 'es' ? ['que ayudo a que el dia empezara mejor', 'conexion de apoyo', 'rutinas que vale la pena repetir'] : ['what helped the day start better', 'supportive connection', 'routines worth repeating'])
-        : (localizedText('en', 'es') === 'es' ? ['intentar resolver todo a la vez', 'saltarte herramientas de calma', 'esperar hasta que la intensidad ya este alta'] : ['trying to solve everything at once', 'skipping calming tools', 'waiting until intensity is already high']),
+        ? (localizedArray(['what helped the day start better', 'supportive connection', 'routines worth repeating'], ['que ayudo a que el dia empezara mejor', 'conexion de apoyo', 'rutinas que vale la pena repetir']))
+        : (localizedArray(['trying to solve everything at once', 'skipping calming tools', 'waiting until intensity is already high'], ['intentar resolver todo a la vez', 'saltarte herramientas de calma', 'esperar hasta que la intensidad ya este alta'])),
       nextStep: shouldSuggestCalming ? localizedText('Use Calm Me Down before deeper reflection.', 'Usa Calmarme antes de una reflexion mas profunda.') : localizedText('Talk through the pattern with Companion.', 'Habla del patron con Companion.'),
       actionLabel: shouldSuggestCalming ? localizedText('Open Calm Me Down', 'Abrir Calmarme') : localizedText('Talk to Companion', 'Hablar con Companion'),
       route: shouldSuggestCalming ? '/grounding-mode' : '/(tabs)/companion',

@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { localizedText } from '@/lib/i18n/staticText';
 
 export type CrisisResource = {
   id: string;
@@ -10,6 +11,7 @@ export type CrisisResource = {
   sms?: string;
   smsDisplay?: string;
   smsBody?: string;
+  webUrl?: string;
 };
 
 export type CrisisResourceRegion = 'CA' | 'US' | 'AU' | 'FR' | 'GB' | 'UNKNOWN';
@@ -38,7 +40,7 @@ export function getDetectedRegion(): CrisisResourceRegion {
   }
 }
 
-export function getCrisisResources(region: CrisisResourceRegion = getDetectedRegion()): CrisisResource[] {
+function getRegionalCrisisResources(region: CrisisResourceRegion): CrisisResource[] {
   switch (region) {
     case 'CA':
       return [
@@ -151,8 +153,35 @@ export function getCrisisResources(region: CrisisResourceRegion = getDetectedReg
   }
 }
 
+/** Directory is independently maintained. Language is not a reliable indication of location.
+ * The user chooses their current country at the destination; no app data is passed.
+ * Source: https://findahelpline.com/about
+ */
+export const GLOBAL_CRISIS_DIRECTORY = 'https://findahelpline.com/';
+export function getCrisisResources(region: CrisisResourceRegion = getDetectedRegion()): CrisisResource[] {
+  const regional = getRegionalCrisisResources(region);
+  const directory: CrisisResource = {
+    id: 'global-crisis-directory',
+    label: localizedText('Find a local helpline', 'Encuentra una línea de ayuda local'),
+    actionLabel: localizedText('Choose your current country', 'Elige tu país actual'),
+    description: localizedText(
+      'Find verified support lines in your current country. If you are in immediate danger, contact local emergency services.',
+      'Encuentra líneas de apoyo verificadas en tu país actual. Si estás en peligro inmediato, contacta con los servicios de emergencia locales.',
+    ),
+    webUrl: GLOBAL_CRISIS_DIRECTORY,
+  };
+  const localized = regional.map(resource => ({
+    ...resource,
+    label: localizedText(resource.label, resource.label),
+    actionLabel: localizedText(resource.actionLabel, resource.actionLabel),
+    description: localizedText(resource.description, resource.description),
+  }));
+  return region === 'UNKNOWN' ? [directory, ...localized] : [...localized, directory];
+}
+
 export function getPrimaryCrisisResourceText(region: CrisisResourceRegion = getDetectedRegion()): string {
   const resource = getCrisisResources(region)[0];
+  if (resource.webUrl) return `${resource.label}: ${resource.webUrl}. ${resource.description}`;
   if (resource.phone || resource.sms) {
     return `${resource.label}: ${getResourceContactText(resource)}. ${resource.description}. If you are in immediate danger, call your local emergency number now.`;
   }
@@ -160,20 +189,11 @@ export function getPrimaryCrisisResourceText(region: CrisisResourceRegion = getD
 }
 
 export function getResourceContactText(resource: CrisisResource): string {
-  if (resource.phone && resource.sms) {
-    const phone = resource.phoneDisplay ?? resource.phone;
-    const sms = resource.smsDisplay ?? resource.sms;
-    return phone === sms ? `Call or text ${phone}` : `Call ${phone} or text ${sms}`;
-  }
-  if (resource.phone) return `Call ${resource.phoneDisplay ?? resource.phone}`;
-  if (resource.sms) {
-    const body = resource.smsBody ? ` ${resource.smsBody}` : '';
-    return `Text${body} to ${resource.smsDisplay ?? resource.sms}`;
-  }
   return resource.actionLabel;
 }
 
 export function getResourceUrl(resource: CrisisResource): string | null {
+  if (resource.webUrl === GLOBAL_CRISIS_DIRECTORY) return resource.webUrl;
   if (resource.phone) return `tel:${resource.phone}`;
   if (resource.sms) {
     return resource.smsBody ? `sms:${resource.sms}${Platform.OS === 'ios' ? '&' : '?'}body=${encodeURIComponent(resource.smsBody)}` : `sms:${resource.sms}`;

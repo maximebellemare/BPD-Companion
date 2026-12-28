@@ -165,9 +165,7 @@ export default function WeeklyReflectionScreen() {
     router.push({
       pathname: '/(tabs)/companion/chat',
       params: {
-        initialMessage: language === 'es'
-          ? `Quiero hablar sobre mi descubrimiento semanal. Ayúdame a entenderlo con cuidado y a elegir un siguiente paso útil.\n\n${discoverySummary}`
-          : `I want to discuss my Weekly Discovery. Please help me understand it gently and choose one useful next step.\n\n${discoverySummary}`,
+        initialMessage: localizedTemplate(['I want to discuss my Weekly Discovery. Please help me understand it gently and choose one useful next step.\n\n', ''], [discoverySummary], `Quiero hablar sobre mi descubrimiento semanal. Ayúdame a entenderlo con cuidado y a elegir un siguiente paso útil.\n\n${discoverySummary}`),
       },
     } as never);
   }, [language, router, trackEvent, weeklyDiscoveries.weekEntryCount, weeklyDiscoveryItems]);

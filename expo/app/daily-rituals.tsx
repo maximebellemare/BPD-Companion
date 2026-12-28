@@ -1,3 +1,5 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
+import { i18n } from '@/lib/i18n';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import {
@@ -229,7 +231,8 @@ export default function DailyRitualsScreen() {
       ? ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab']
       : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const d = new Date(dateStr + 'T12:00:00');
-    return days[d.getDay()];
+    const language = normalizeLanguageTag(i18n.language) ?? 'en';
+    return language === 'en' || language === 'es' ? days[d.getDay()] : d.toLocaleDateString(getIntlLocale(language), { weekday: 'short' });
   };
 
   const renderHub = () => (

@@ -3,7 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const ts = require(process.env.TYPESCRIPT_COMPILER || 'typescript');
 const root = path.resolve(__dirname,'../..');
-const out = path.join(root,'.localization-work');
+const out = process.env.LOCALIZATION_OUTPUT_DIR || path.join(root,'.localization-work');
 fs.mkdirSync(out,{recursive:true});
 const entries = new Map();
 const dynamic=[];
@@ -24,7 +24,7 @@ for(const file of fs.readdirSync(path.join(root,'locales/en'))) if(file.endsWith
 function scan(dir){for(const f of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,f.name);if(f.isDirectory()) scan(p);else if(/\.(ts|tsx)$/.test(p)&&!f.name.includes('.test.')) parse(p);}}
 function textNode(n){return n && (ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n))?n.text:null;}
 function spanishAncestor(n){for(let a=n.parent;a;a=a.parent){if(ts.isVariableDeclaration(a)||ts.isPropertyAssignment(a)){const x=a.name?.getText()??'';if(/(^|_)ES$|SPANISH|Spanish|^es$|SpanishLabels|labelEs$/i.test(x)&&!/^english/i.test(x)) return true;}}return false;}
-function userField(n){for(let a=n.parent;a;a=a.parent){if(ts.isPropertyAssignment(a)){const k=a.name.getText().replace(/['"]/g,'');return /^(en|title|subtitle|name|description|content|body|label|text|prompt|question|answer|hint|message|example|explain|application|miniExercise|instruction|instructions|steps|summary|takeaway|tagline|supportLine|commonTriggers|whatItFeelsLike|helpfulStrategies|reflectionQuestions|whenToUse|helpText|affirmations|options|suggestions|labelEn)$/i.test(k);}if(ts.isCallExpression(a)||ts.isFunctionLike(a)) return false;}return false;}
+function userField(n){for(let a=n.parent;a;a=a.parent){if(ts.isPropertyAssignment(a)){const k=a.name.getText().replace(/['"]/g,'');return /^(en|title|subtitle|name|description|content|body|label|actionLabel|text|prompt|question|answer|hint|message|example|explain|application|miniExercise|instruction|instructions|steps|summary|takeaway|tagline|supportLine|commonTriggers|whatItFeelsLike|helpfulStrategies|reflectionQuestions|whenToUse|helpText|affirmations|options|suggestions|labelEn)$/i.test(k);}if(ts.isCallExpression(a)||ts.isFunctionLike(a)) return false;}return false;}
 function parse(p){
  const rel=path.relative(root,p).replaceAll('\\','/');
  if(rel==='constants/community.ts') return;
@@ -34,7 +34,8 @@ function parse(p){
  function visit(n){
  if(ts.isCallExpression(n)){
   const name=n.expression.getText(src);
-  if(['localizedText','localizedArray','localizedArrayProxy'].includes(name))literalOrArray(n.arguments[0],where(n));
+  if(['localizedText','translateCopy','translatePaywallCopy','localizedArray','localizedArrayProxy'].includes(name))literalOrArray(n.arguments[0],where(n));
+  if(['localizedTemplate','translatePaywallTemplate'].includes(name)&&n.arguments[0]&&ts.isArrayLiteralExpression(n.arguments[0])) {const parts=n.arguments[0].elements.map(textNode);if(parts.every(v=>v!=null))add(parts.reduce((a,v,i)=>a+(i?'{{v'+(i-1)+'}}':'')+v,''),where(n));}
   if(name==='localizedField')literalOrArray(n.arguments[2],where(n));
   if(name==='localizedFields'&&n.arguments[1]&&ts.isObjectLiteralExpression(n.arguments[1])) for(const prop of n.arguments[1].properties) if(ts.isPropertyAssignment(prop)&&ts.isObjectLiteralExpression(prop.initializer)) for(const sub of prop.initializer.properties) if(ts.isPropertyAssignment(sub)&&sub.name.getText(src).replace(/['"]/g,'')==='en') literalOrArray(sub.initializer,where(sub));
  }

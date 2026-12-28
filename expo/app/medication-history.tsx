@@ -1,3 +1,4 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useMemo, useState, useCallback } from 'react';
 import {
@@ -50,7 +51,7 @@ export default function MedicationHistoryScreen() {
   const groupedLogs = useMemo(() => {
     const groups: Record<string, typeof filteredLogs> = {};
     filteredLogs.forEach(log => {
-      const dateKey = new Date(log.timestamp).toLocaleDateString(language === 'es' ? 'es' : 'en-US', {
+      const dateKey = new Date(log.timestamp).toLocaleDateString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
         weekday: 'short',
         month: 'short',
         day: 'numeric',
@@ -175,7 +176,7 @@ export default function MedicationHistoryScreen() {
                       </Text>
                     </View>
                     <Text style={styles.logTime}>
-                      {time.toLocaleTimeString(language === 'es' ? 'es' : 'en-US', { hour: 'numeric', minute: '2-digit', hour12: language !== 'es' })}
+                      {time.toLocaleTimeString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), { hour: 'numeric', minute: '2-digit', hour12: language === 'en' ? true : language === 'es' ? false : undefined })}
                       {log.scheduledTime ? localizedTemplate([" (scheduled ",")"], [log.scheduledTime.label], ` (programado: ${log.scheduledTime.label})`) : ''}
                     </Text>
                     {moodOpt && (

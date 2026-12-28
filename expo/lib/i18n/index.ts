@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languageStorage';
+import { loadGeneratedLocale } from './generatedResources';
 import { getLanguageInfo, getIntlLocale } from './languages';
 import { i18nNamespaces, i18nResources, SupportedLanguage } from './resources';
 
@@ -27,6 +28,17 @@ void i18n
     compatibilityJSON: 'v4',
   });
 
+const loadedLanguages = new Set<string>(['en']);
+export function ensureLanguageResources(language: SupportedLanguage): boolean {
+  if (loadedLanguages.has(language)) return true;
+  const generated = loadGeneratedLocale(language);
+  if (!generated) return language === 'es';
+  for (const [namespace, bundle] of Object.entries(generated.resources)) {
+    i18n.addResourceBundle(language, namespace, bundle, true, true);
+  }
+  loadedLanguages.add(language);
+  return true;
+}
 export { i18n };
 export type { SupportedLanguage };
 

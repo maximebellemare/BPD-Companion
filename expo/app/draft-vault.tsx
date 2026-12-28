@@ -1,3 +1,4 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
 import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback } from 'react';
 import {
@@ -36,7 +37,7 @@ function formatDate(ts: number, language: string): string {
   const diff = now.getTime() - d.getTime();
   if (diff < 3600000) return localizedTemplate(["","m ago"], [Math.max(1, Math.floor(diff / 60000))], `hace ${Math.max(1, Math.floor(diff / 60000))} min`);
   if (diff < 86400000) return localizedTemplate(["","h ago"], [Math.floor(diff / 3600000)], `hace ${Math.floor(diff / 3600000)} h`);
-  return d.toLocaleDateString(language === 'es' ? 'es' : 'en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleDateString(getIntlLocale(normalizeLanguageTag(language) ?? 'en'), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
 const REASON_LABELS: Record<string, { label: string; emoji: string; color: string }> = {

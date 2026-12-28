@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -104,10 +106,7 @@ export default function RelationshipProfilesScreen() {
   const handleDelete = useCallback((id: string, name: string) => {
     Alert.alert(
       localizedText('Remove Profile', 'Eliminar perfil'),
-      localizedText(
-        `Remove ${name} from your relationship profiles? This won't delete any check-in or journal data.`,
-        `¿Eliminar a ${name} de tus perfiles de relación? Esto no eliminará datos de check-ins ni diarios.`,
-      ),
+      localizedTemplate(["Remove "," from your relationship profiles? This won't delete any check-in or journal data."], [name], `¿Eliminar a ${name} de tus perfiles de relación? Esto no eliminará datos de check-ins ni diarios.`),
       [
         { text: localizedText('Cancel', 'Cancelar'), style: 'cancel' },
         {
@@ -195,7 +194,7 @@ export default function RelationshipProfilesScreen() {
               <View style={[styles.quickIconWrap, { backgroundColor: '#FFFFFF' }]}>
                 <Heart size={18} color="#3B82F6" />
               </View>
-              <Text style={styles.quickLabel}>Copilot</Text>
+              <Text style={styles.quickLabel}><StaticCopy english={"Copilot"} lookup={"Copilot"} /></Text>
               <Text style={styles.quickDesc}>{localizedText('Get guided support', 'Recibe apoyo guiado')}</Text>
             </TouchableOpacity>
 

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -127,9 +128,7 @@ export default React.memo(function JourneyFlowBanner() {
             <IconComp size={20} color={config.accent} />
           </View>
           <View style={styles.textContent}>
-            <Text style={[styles.phaseLabel, { color: config.accent }]}>
-              Current journey
-            </Text>
+            <Text style={[styles.phaseLabel, { color: config.accent }]}><StaticCopy english={"Current journey"} lookup={"Current journey"} /></Text>
             <Text style={styles.label}>{journeyLabel}</Text>
           </View>
         </View>
@@ -151,9 +150,7 @@ export default React.memo(function JourneyFlowBanner() {
             activeOpacity={0.7}
           >
             <Sparkles size={14} color={config.accent} />
-            <Text style={[styles.secondaryActionText, { color: config.accent }]}>
-              Talk it through
-            </Text>
+            <Text style={[styles.secondaryActionText, { color: config.accent }]}><StaticCopy english={"Talk it through"} lookup={"Talk it through"} /></Text>
           </TouchableOpacity>
         </View>
       </View>

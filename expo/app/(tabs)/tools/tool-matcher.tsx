@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import {
   View,
@@ -298,7 +299,7 @@ export default function ToolMatcherScreen() {
                     <Text style={styles.resultReason}>{result.reason}</Text>
                     <View style={styles.resultMeta}>
                       <View style={styles.confidenceBadge}>
-                        <Text style={styles.confidenceText}>{localizedText(`${result.confidence}% match`, `${result.confidence}% coincidencia`)}</Text>
+                        <Text style={styles.confidenceText}>{localizedTemplate(["","% match"], [result.confidence], `${result.confidence}% coincidencia`)}</Text>
                       </View>
                       <Text style={styles.resultType}>{result.toolType}</Text>
                     </View>

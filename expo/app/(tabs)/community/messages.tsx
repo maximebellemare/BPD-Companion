@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
@@ -11,10 +12,10 @@ import { localizedText } from '@/lib/i18n/staticText';
 function timeAgo(timestamp: number): string {
   const diff = Date.now() - timestamp;
   const minutes = Math.floor(diff / 60000);
-  if (minutes < 60) return localizedText(`${Math.max(1, minutes)}m ago`, `hace ${Math.max(1, minutes)} min`);
+  if (minutes < 60) return localizedTemplate(["","m ago"], [Math.max(1, minutes)], `hace ${Math.max(1, minutes)} min`);
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return localizedText(`${hours}h ago`, `hace ${hours} h`);
-  return localizedText(`${Math.floor(hours / 24)}d ago`, `hace ${Math.floor(hours / 24)} d`);
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `hace ${hours} h`);
+  return localizedTemplate(["","d ago"], [Math.floor(hours / 24)], `hace ${Math.floor(hours / 24)} d`);
 }
 
 export default function CommunityMessagesScreen() {

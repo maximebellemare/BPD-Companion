@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
   View,
@@ -118,10 +120,7 @@ export default function TrustedContactsScreen() {
   const handleRemove = useCallback((contact: TrustedContact) => {
     Alert.alert(
       localizedText('Remove Contact', 'Eliminar contacto'),
-      localizedText(
-        `Remove ${contact.name} from your trusted contacts?`,
-        `¿Eliminar a ${contact.name} de tus contactos de confianza?`,
-      ),
+      localizedTemplate(["Remove "," from your trusted contacts?"], [contact.name], `¿Eliminar a ${contact.name} de tus contactos de confianza?`),
       [
         { text: localizedText('Cancel', 'Cancelar'), style: 'cancel' },
         {
@@ -340,7 +339,7 @@ export default function TrustedContactsScreen() {
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.inputLabel}>Email</Text>
+          <Text style={styles.inputLabel}><StaticCopy english={"Email"} lookup={"Email"} /></Text>
           <TextInput
             style={styles.textInput}
             value={editingContact.email}

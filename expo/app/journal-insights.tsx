@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect } from 'react';
 import {
   View,
@@ -73,31 +74,29 @@ export default function JournalInsightsScreen() {
           {!hasData ? (
             <View style={styles.emptyState}>
               <BarChart3 size={48} color={Colors.border} />
-              <Text style={styles.emptyTitle}>Not enough data yet</Text>
-              <Text style={styles.emptyDesc}>
-                Write a few more journal entries and patterns will emerge here.
-              </Text>
+              <Text style={styles.emptyTitle}><StaticCopy english={"Not enough data yet"} lookup={"Not enough data yet"} /></Text>
+              <Text style={styles.emptyDesc}><StaticCopy english={"Write a few more journal entries and patterns will emerge here."} lookup={"Write a few more journal entries and patterns will emerge here."} /></Text>
             </View>
           ) : (
             <>
               <View style={styles.statsGrid}>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.totalEntries}</Text>
-                  <Text style={styles.statLabel}>Total entries</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Total entries"} lookup={"Total entries"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.streakDays}</Text>
-                  <Text style={styles.statLabel}>Day streak</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Day streak"} lookup={"Day streak"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={[styles.statValue, { color: stats.avgDistress > 6 ? Colors.danger : stats.avgDistress > 3 ? Colors.accent : Colors.success }]}>
                     {stats.avgDistress}
                   </Text>
-                  <Text style={styles.statLabel}>Avg distress</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Avg distress"} lookup={"Avg distress"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.thisWeekEntries}</Text>
-                  <Text style={styles.statLabel}>This week</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"This week"} lookup={"This week"} /></Text>
                 </View>
               </View>
 
@@ -159,7 +158,7 @@ export default function JournalInsightsScreen() {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionHeader}>
                     <Heart size={18} color={Colors.brandLilac} />
-                    <Text style={styles.sectionTitle}>Most Felt Emotions</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Most Felt Emotions"} lookup={"Most Felt Emotions"} /></Text>
                   </View>
                   {patterns.recurringEmotions.slice(0, 5).map((e) => (
                     <View key={e.label} style={styles.barRow}>
@@ -214,7 +213,7 @@ export default function JournalInsightsScreen() {
                   <Text style={styles.weeklyDesc}>
                     {weeklyReport.reflectionLetter.slice(0, 100)}...
                   </Text>
-                  <Text style={styles.weeklyLink}>Read full report →</Text>
+                  <Text style={styles.weeklyLink}><StaticCopy english={"Read full report →"} lookup={"Read full report →"} /></Text>
                 </TouchableOpacity>
               )}
             </>

@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -428,16 +429,10 @@ function generateEncouragingMessage(comparison: WeekComparison, metrics: Progres
     return `You handled distress better this week than last week. Your average dropped by ${comparison.changePercent}%.`;
   }
   if (metrics.journalStreak >= 7) {
-    return localizedText(
-      `Amazing — ${metrics.journalStreak} day streak! Consistency is a powerful form of self-care.`,
-      `Increíble: racha de ${metrics.journalStreak} días. La constancia es una forma poderosa de autocuidado.`,
-    );
+    return localizedTemplate(["Amazing — "," day streak! Consistency is a powerful form of self-care."], [metrics.journalStreak], `Increíble: racha de ${metrics.journalStreak} días. La constancia es una forma poderosa de autocuidado.`);
   }
   if (metrics.copingExercisesUsed > 0) {
-    return localizedText(
-      `You've used coping tools ${metrics.copingExercisesUsed} times. Every small step counts.`,
-      `Has usado herramientas de afrontamiento ${metrics.copingExercisesUsed} veces. Cada pequeño paso cuenta.`,
-    );
+    return localizedTemplate(["You've used coping tools "," times. Every small step counts."], [metrics.copingExercisesUsed], `Has usado herramientas de afrontamiento ${metrics.copingExercisesUsed} veces. Cada pequeño paso cuenta.`);
   }
   if (metrics.successfulMessagePauses > 0) {
     return localizedText(

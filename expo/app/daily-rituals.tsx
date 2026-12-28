@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import {
   View,
@@ -243,7 +244,7 @@ export default function DailyRitualsScreen() {
           <View style={styles.streakLeft}>
             <Flame size={22} color="#3B82F6" />
             <View>
-              <Text style={styles.streakCount}>{localizedText(`${streak.currentStreak} day streak`, `Racha de ${streak.currentStreak} dia${streak.currentStreak === 1 ? '' : 's'}`)}</Text>
+              <Text style={styles.streakCount}>{localizedTemplate([""," day streak"], [streak.currentStreak], `Racha de ${streak.currentStreak} dia${streak.currentStreak === 1 ? '' : 's'}`)}</Text>
               <Text style={styles.streakMsg}>{getRitualStreakMessage(streak)}</Text>
             </View>
           </View>
@@ -330,7 +331,7 @@ export default function DailyRitualsScreen() {
         <View style={styles.completionRateCard}>
           <Calendar size={16} color={Colors.primary} />
           <Text style={styles.completionRateText}>
-            {localizedText(`${streak.weeklyCompletionRate}% weekly completion`, `${streak.weeklyCompletionRate}% de completado semanal`)}
+            {localizedTemplate(["","% weekly completion"], [streak.weeklyCompletionRate], `${streak.weeklyCompletionRate}% de completado semanal`)}
           </Text>
           <View style={styles.completionBarBg}>
             <View style={[styles.completionBarFill, { width: `${streak.weeklyCompletionRate}%` }]} />
@@ -473,7 +474,7 @@ export default function DailyRitualsScreen() {
         </View>
       </View>
 
-      <Text style={styles.breatheCount}>{localizedText(`${breathCount} breaths`, `${breathCount} respiracion${breathCount === 1 ? '' : 'es'}`)}</Text>
+      <Text style={styles.breatheCount}>{localizedTemplate([""," breaths"], [breathCount], `${breathCount} respiracion${breathCount === 1 ? '' : 'es'}`)}</Text>
 
       <View style={styles.middayActions}>
         <TouchableOpacity
@@ -616,13 +617,13 @@ export default function DailyRitualsScreen() {
     return (
       <View style={styles.completeContainer}>
         <Text style={styles.completeEmoji}>{config.emoji}</Text>
-        <Text style={styles.completeTitle}>{localizedText(`${config.shortLabel} ritual complete`, `Ritual ${config.shortLabel} completado`)}</Text>
+        <Text style={styles.completeTitle}>{localizedTemplate([""," ritual complete"], [config.shortLabel], `Ritual ${config.shortLabel} completado`)}</Text>
         <Text style={styles.completeSubtitle}>{localizedText('You showed up for yourself', 'Estuviste presente para ti')}</Text>
 
         {streak.currentStreak > 0 && (
           <View style={styles.completeStreakBadge}>
             <Flame size={18} color="#3B82F6" />
-            <Text style={styles.completeStreakText}>{localizedText(`${streak.currentStreak + 1} day streak`, `Racha de ${streak.currentStreak + 1} dia${streak.currentStreak + 1 === 1 ? '' : 's'}`)}</Text>
+            <Text style={styles.completeStreakText}>{localizedTemplate([""," day streak"], [streak.currentStreak + 1], `Racha de ${streak.currentStreak + 1} dia${streak.currentStreak + 1 === 1 ? '' : 's'}`)}</Text>
           </View>
         )}
 

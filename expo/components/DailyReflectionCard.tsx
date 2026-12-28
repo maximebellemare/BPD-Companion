@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useEffect, useRef } from 'react';
 import {
   View,
@@ -69,10 +70,7 @@ export default function DailyReflectionCard({
             </Text>
             <Text style={styles.subtitle}>
               {hasCheckedIn
-                ? localizedText(
-                  `You're feeling ${todayEntry.mood.label.toLowerCase()} today`,
-                  `Hoy te sientes ${todayEntry.mood.label.toLowerCase()}`,
-                )
+                ? localizedTemplate(["You're feeling "," today"], [todayEntry.mood.label.toLowerCase()], `Hoy te sientes ${todayEntry.mood.label.toLowerCase()}`)
                 : localizedText('Take a moment to check in with yourself', 'Tómate un momento para conectar contigo')}
             </Text>
           </View>

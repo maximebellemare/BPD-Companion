@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -66,10 +68,7 @@ export default React.memo(function RelationshipCopilotCard({
       `${relationshipTriggerCount} disparador${relationshipTriggerCount !== 1 ? 'es' : ''} relacional${relationshipTriggerCount !== 1 ? 'es' : ''} esta semana`,
     )
     : recentDraftCount >= 2
-      ? localizedText(
-        `${recentDraftCount} messages drafted recently`,
-        `${recentDraftCount} mensajes redactados recientemente`,
-      )
+      ? localizedTemplate([""," messages drafted recently"], [recentDraftCount], `${recentDraftCount} mensajes redactados recientemente`)
       : localizedText('Get support for a relationship moment', 'Recibe apoyo para un momento relacional');
 
   return (
@@ -97,7 +96,7 @@ export default React.memo(function RelationshipCopilotCard({
               <Text style={styles.title}>{localizedText('Relationship Copilot', 'Copiloto relacional')}</Text>
               <View style={styles.premiumBadge}>
                 <Shield size={9} color={Colors.white} />
-                <Text style={styles.premiumText}>MEMBER</Text>
+                <Text style={styles.premiumText}><StaticCopy english={"MEMBER"} lookup={"MEMBER"} /></Text>
               </View>
             </View>
             <Text style={styles.subtitle} numberOfLines={2}>

@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -84,7 +86,7 @@ function PatternInsightCard({ insight, index }: { insight: PatternCoachInsight; 
         <View style={[styles.categoryDot, { backgroundColor: SECTION_COLORS.pattern.accent }]} />
         <Text style={[styles.insightPattern, { color: SECTION_COLORS.pattern.accent }]}>{insight.pattern}</Text>
         <View style={styles.frequencyBadge}>
-          <Text style={styles.frequencyText}>{insight.frequency}x</Text>
+          <Text style={styles.frequencyText}>{insight.frequency}<StaticCopy english={"x"} lookup={"x"} /></Text>
         </View>
       </View>
       <Text style={styles.insightObservation}>{insight.observation}</Text>
@@ -221,7 +223,7 @@ function RegulationTipCard({ tip, index }: { tip: RegulationTip; index: number }
       <View style={styles.insightHeader}>
         <Zap size={14} color={SECTION_COLORS.regulation.accent} />
         <Text style={[styles.insightPattern, { color: SECTION_COLORS.regulation.accent }]}>
-          {localizedText(`When "${tip.trigger}" activates`, `Cuando "${tip.trigger}" se activa`)}
+          {localizedTemplate(["When \"","\" activates"], [tip.trigger], `Cuando "${tip.trigger}" se activa`)}
         </Text>
         <View style={[styles.distressBadge, {
           backgroundColor: tip.distressRange === 'high' ? '#3B82F620' : '#67E8F920',
@@ -456,9 +458,7 @@ export default function BehavioralCoachScreen() {
 
             <View style={styles.footerNote}>
               <Lightbulb size={14} color={Colors.textMuted} />
-              <Text style={styles.footerNoteText}>
-                Coaching insights update as you use the app. More check-ins and journaling create more personalized guidance.
-              </Text>
+              <Text style={styles.footerNoteText}><StaticCopy english={"Coaching insights update as you use the app. More check-ins and journaling create more personalized guidance."} lookup={"Coaching insights update as you use the app. More check-ins and journaling create more personalized guidance."} /></Text>
             </View>
           </>
         )}

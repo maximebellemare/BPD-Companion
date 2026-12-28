@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -135,8 +136,8 @@ export default function RouteGate() {
           testID="route-gate-loading"
         >
           <BrandLogo size={88} animated />
-          <Text style={[styles.loadingTitle, { color: colors.text }]}>BPD Companion</Text>
-          <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Preparing your space</Text>
+          <Text style={[styles.loadingTitle, { color: colors.text }]}><StaticCopy english={"BPD Companion"} lookup={"BPD Companion"} /></Text>
+          <Text style={[styles.loadingText, { color: colors.textSecondary }]}><StaticCopy english={"Preparing your space"} lookup={"Preparing your space"} /></Text>
           <ActivityIndicator size="small" color={colors.brandTeal} style={styles.loadingSpinner} />
         </View>
       ) : null}

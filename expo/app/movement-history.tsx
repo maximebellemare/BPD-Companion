@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useMemo, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -116,10 +117,7 @@ export default function MovementHistoryScreen() {
   const handleDelete = useCallback((entry: MovementEntry) => {
     Alert.alert(
       localizedText('Remove Entry', 'Eliminar entrada'),
-      localizedText(
-        `Remove this ${getMovementTypeLabel(entry.type)} entry?`,
-        `¿Eliminar esta entrada de ${getMovementTypeLabel(entry.type)}?`,
-      ),
+      localizedTemplate(["Remove this "," entry?"], [getMovementTypeLabel(entry.type)], `¿Eliminar esta entrada de ${getMovementTypeLabel(entry.type)}?`),
       [
         { text: localizedText('Cancel', 'Cancelar'), style: 'cancel' },
         {

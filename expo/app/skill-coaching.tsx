@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -354,7 +355,7 @@ export default function SkillCoachingScreen() {
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statItem}>
-              <Text style={styles.statValue}>{stats.totalPracticeMinutes}m</Text>
+              <Text style={styles.statValue}>{stats.totalPracticeMinutes}<StaticCopy english={"m"} lookup={"m"} /></Text>
               <Text style={styles.statLabel}>{localizedText('Practice', 'Práctica')}</Text>
             </View>
             <View style={styles.statDivider} />
@@ -443,7 +444,7 @@ export default function SkillCoachingScreen() {
                 </View>
                 <View style={styles.durationBadge}>
                   <Clock size={11} color={Colors.textMuted} />
-                  <Text style={styles.durationText}>{exercise.estimatedMinutes} min</Text>
+                  <Text style={styles.durationText}>{exercise.estimatedMinutes}<StaticCopy english={" min"} lookup={"min"} /></Text>
                 </View>
               </View>
             </View>

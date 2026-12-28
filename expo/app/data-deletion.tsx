@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -253,7 +254,7 @@ export default function DataDeletionScreen() {
           </Text>
           <View style={styles.emailCard}>
             <Text style={styles.emailLabel}>{t('profile:dataDeletion.email')}</Text>
-            <Text style={styles.emailValue}>privacy@bpdcompanion.app</Text>
+            <Text style={styles.emailValue}><StaticCopy english={"privacy@bpdcompanion.app"} lookup={"privacy@bpdcompanion.app"} /></Text>
           </View>
           <Text style={styles.infoTextSmall}>
             {t('profile:dataDeletion.processing')}

@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useCallback } from 'react';
 import {
   View,
@@ -149,7 +151,7 @@ export default function SpiralInsightsScreen() {
           <View style={styles.distressReductionRow}>
             <CheckCircle size={14} color={Colors.success} />
             <Text style={styles.distressReductionText}>
-              {localizedText(`Average distress reduced by ${trend.averageDistressReduction.toFixed(1)} points when tools were used`, `El malestar promedio bajo ${trend.averageDistressReduction.toFixed(1)} puntos cuando se usaron herramientas`)}
+              {localizedTemplate(["Average distress reduced by "," points when tools were used"], [trend.averageDistressReduction.toFixed(1)], `El malestar promedio bajo ${trend.averageDistressReduction.toFixed(1)} puntos cuando se usaron herramientas`)}
             </Text>
           </View>
         )}
@@ -163,8 +165,7 @@ export default function SpiralInsightsScreen() {
                 return (
                   <View key={s.type} style={[styles.chip, { backgroundColor: config.color + '15' }]}>
                     <Text style={[styles.chipText, { color: config.color }]}>
-                      {config.label} ({s.count}x)
-                    </Text>
+                      {config.label} ({s.count}<StaticCopy english={"x)"} lookup={"x)"} /></Text>
                   </View>
                 );
               })}
@@ -244,7 +245,7 @@ export default function SpiralInsightsScreen() {
               <View style={styles.successRateRow}>
                 <BarChart3 size={14} color={Colors.success} />
                 <Text style={styles.successRateText}>
-                  {localizedText(`Tools helped in ${Math.round(interventionSuccessRate * 100)}% of past interventions`, `Las herramientas ayudaron en el ${Math.round(interventionSuccessRate * 100)}% de intervenciones anteriores`)}
+                  {localizedTemplate(["Tools helped in ","% of past interventions"], [Math.round(interventionSuccessRate * 100)], `Las herramientas ayudaron en el ${Math.round(interventionSuccessRate * 100)}% de intervenciones anteriores`)}
                 </Text>
               </View>
             )}
@@ -316,8 +317,7 @@ export default function SpiralInsightsScreen() {
                       return (
                         <View key={s.type} style={[styles.chip, { backgroundColor: config.color + '15' }]}>
                           <Text style={[styles.chipText, { color: config.color }]}>
-                            {config.label} ({s.count}x)
-                          </Text>
+                            {config.label} ({s.count}<StaticCopy english={"x)"} lookup={"x)"} /></Text>
                         </View>
                       );
                     })}

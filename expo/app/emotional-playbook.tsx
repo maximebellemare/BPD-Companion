@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -122,8 +124,7 @@ function StrategyCard({ strategy }: { strategy: PlaybookStrategy }) {
             )}
             <View style={[styles.metaBadge, { backgroundColor: colors.light }]}>
               <Text style={[styles.metaText, { color: colors.accent }]}>
-                {strategy.timesUsed}x used
-              </Text>
+                {strategy.timesUsed}<StaticCopy english={"x used"} lookup={"x used"} /></Text>
             </View>
           </View>
         </View>
@@ -138,7 +139,7 @@ function StrategyCard({ strategy }: { strategy: PlaybookStrategy }) {
         <Text style={styles.strategyNarrative}>{strategy.narrative}</Text>
         {strategy.relatedTriggers.length > 0 && (
           <View style={styles.triggersRow}>
-            <Text style={styles.triggersLabel}>Related triggers:</Text>
+            <Text style={styles.triggersLabel}><StaticCopy english={"Related triggers:"} lookup={"Related triggers:"} /></Text>
             <View style={styles.triggerTags}>
               {strategy.relatedTriggers.map(t => (
                 <View key={t} style={[styles.triggerTag, { backgroundColor: colors.bg }]}>
@@ -148,7 +149,7 @@ function StrategyCard({ strategy }: { strategy: PlaybookStrategy }) {
             </View>
           </View>
         )}
-        <Text style={styles.lastUsedText}>Last used: {lastUsedLabel}</Text>
+        <Text style={styles.lastUsedText}><StaticCopy english={"Last used: "} lookup={"Last used:"} />{lastUsedLabel}</Text>
       </Animated.View>
     </TouchableOpacity>
   );
@@ -167,7 +168,7 @@ function EmptySection({ category }: { category: TabKey }) {
       <View style={styles.emptyIcon}>
         <BookOpen size={28} color={Colors.textMuted} />
       </View>
-      <Text style={styles.emptyTitle}>Building this section</Text>
+      <Text style={styles.emptyTitle}><StaticCopy english={"Building this section"} lookup={"Building this section"} /></Text>
       <Text style={styles.emptyText}>{messages[category]}</Text>
     </View>
   );
@@ -265,10 +266,7 @@ export default function EmotionalPlaybookScreen() {
                   />
                 </View>
                 <Text style={styles.effectivenessText}>
-                  {localizedText(
-                    `${effectivenessBar}% effectiveness · Reduces distress by ${playbook.topStrategy.avgDistressReduction}`,
-                    `${effectivenessBar}% de efectividad · Reduce el malestar en ${playbook.topStrategy.avgDistressReduction}`,
-                  )}
+                  {localizedTemplate(["","% effectiveness · Reduces distress by ",""], [effectivenessBar, playbook.topStrategy.avgDistressReduction], `${effectivenessBar}% de efectividad · Reduce el malestar en ${playbook.topStrategy.avgDistressReduction}`)}
                 </Text>
               </View>
             </View>
@@ -349,9 +347,7 @@ export default function EmotionalPlaybookScreen() {
           {!playbook.hasEnoughData && (
             <View style={styles.encourageCard}>
               <Sparkles size={20} color={Colors.accent} />
-              <Text style={styles.encourageText}>
-                Your playbook grows with each check-in and tool you use. Keep going — patterns are forming.
-              </Text>
+              <Text style={styles.encourageText}><StaticCopy english={"Your playbook grows with each check-in and tool you use. Keep going — patterns are forming."} lookup={"Your playbook grows with each check-in and tool you use. Keep going — patterns are forming."} /></Text>
             </View>
           )}
 

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   View,
@@ -111,7 +112,7 @@ export default function LearningProgressScreen() {
           <Text style={[styles.moduleCardCategory, { color: categoryMeta.color }]}>{categoryMeta.label}</Text>
           <View style={styles.moduleCardMeta}>
             <Clock size={12} color={Colors.textMuted} />
-            <Text style={styles.moduleCardTime}>{mod.estimatedDuration} min</Text>
+            <Text style={styles.moduleCardTime}>{mod.estimatedDuration}<StaticCopy english={" min"} lookup={"min"} /></Text>
             <View style={[styles.difficultyBadge, { backgroundColor: getDifficultyColor(mod.difficultyLevel) + '20' }]}>
               <Text style={[styles.difficultyText, { color: getDifficultyColor(mod.difficultyLevel) }]}>
                 {mod.difficultyLevel}

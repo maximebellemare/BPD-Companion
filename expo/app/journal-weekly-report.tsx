@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect } from 'react';
 import {
   View,
@@ -58,9 +59,7 @@ export default function JournalWeeklyReportScreen() {
         <View style={styles.emptyState}>
           <Calendar size={48} color={Colors.border} />
           <Text style={styles.emptyTitle}>{localizedText('No report yet', 'Aun no hay reporte')}</Text>
-          <Text style={styles.emptyDesc}>
-            Write journal entries during the week and your reflection report will appear here.
-          </Text>
+          <Text style={styles.emptyDesc}><StaticCopy english={"Write journal entries during the week and your reflection report will appear here."} lookup={"Write journal entries during the week and your reflection report will appear here."} /></Text>
         </View>
       </View>
     );
@@ -104,14 +103,14 @@ export default function JournalWeeklyReportScreen() {
           <View style={styles.metricsRow}>
             <View style={styles.metricItem}>
               <Text style={styles.metricValue}>{weeklyReport.entryCount}</Text>
-              <Text style={styles.metricLabel}>Entries</Text>
+              <Text style={styles.metricLabel}><StaticCopy english={"Entries"} lookup={"Entries"} /></Text>
             </View>
             <View style={styles.metricDivider} />
             <View style={styles.metricItem}>
               <Text style={[styles.metricValue, { color: trendColor }]}>
                 {weeklyReport.avgDistress}
               </Text>
-              <Text style={styles.metricLabel}>Avg distress</Text>
+              <Text style={styles.metricLabel}><StaticCopy english={"Avg distress"} lookup={"Avg distress"} /></Text>
             </View>
             <View style={styles.metricDivider} />
             <View style={styles.metricItem}>
@@ -143,7 +142,7 @@ export default function JournalWeeklyReportScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Heart size={16} color={Colors.brandLilac} />
-                <Text style={styles.sectionTitle}>Most Felt Emotions</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Most Felt Emotions"} lookup={"Most Felt Emotions"} /></Text>
               </View>
               <View style={styles.chipRow}>
                 {weeklyReport.mostFrequentEmotions.map(e => (
@@ -183,9 +182,7 @@ export default function JournalWeeklyReportScreen() {
           )}
 
           <View style={styles.closingCard}>
-            <Text style={styles.closingText}>
-              Showing up to reflect, even on difficult days, is a form of self-care. You are building emotional awareness one entry at a time.
-            </Text>
+            <Text style={styles.closingText}><StaticCopy english={"Showing up to reflect, even on difficult days, is a form of self-care. You are building emotional awareness one entry at a time."} lookup={"Showing up to reflect, even on difficult days, is a form of self-care. You are building emotional awareness one entry at a time."} /></Text>
           </View>
         </Animated.View>
       </ScrollView>

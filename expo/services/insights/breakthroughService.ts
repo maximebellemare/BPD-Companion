@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { JournalEntry, MessageDraft } from '@/types';
 import { BreakthroughMoment, BreakthroughType, BreakthroughSummary } from '@/types/breakthrough';
@@ -33,10 +34,7 @@ function detectDistressReductions(entries: JournalEntry[]): BreakthroughMoment[]
         timestamp: curr.timestamp,
         type: 'distress_reduction',
         title: localizedText('Distress came down', 'El malestar bajó'),
-        description: localizedText(
-          `Your distress dropped from ${prev.checkIn.intensityLevel} to ${curr.checkIn.intensityLevel} after using ${copingUsed}.`,
-          `Tu malestar bajó de ${prev.checkIn.intensityLevel} a ${curr.checkIn.intensityLevel} después de usar ${copingUsed}.`,
-        ),
+        description: localizedTemplate(["Your distress dropped from "," to "," after using ","."], [prev.checkIn.intensityLevel, curr.checkIn.intensityLevel, copingUsed], `Tu malestar bajó de ${prev.checkIn.intensityLevel} a ${curr.checkIn.intensityLevel} después de usar ${copingUsed}.`),
         supportiveNote: localizedText(
           'You found something that works for you. That takes real awareness.',
           'Encontraste algo que te ayuda. Eso requiere mucha conciencia.',
@@ -124,10 +122,7 @@ function detectEmotionalAwareness(entries: JournalEntry[]): BreakthroughMoment[]
         timestamp: Date.now(),
         type: 'emotional_awareness',
         title: localizedText('Growing emotional vocabulary', 'Vocabulario emocional en crecimiento'),
-        description: localizedText(
-          `You identified ${emotionSet.size} different emotions this week. That's deep self-awareness.`,
-          `Identificaste ${emotionSet.size} emociones diferentes esta semana. Eso muestra una conciencia profunda.`,
-        ),
+        description: localizedTemplate(["You identified "," different emotions this week. That's deep self-awareness."], [emotionSet.size], `Identificaste ${emotionSet.size} emociones diferentes esta semana. Eso muestra una conciencia profunda.`),
         supportiveNote: localizedText(
           'Naming emotions is the first step to understanding them.',
           'Nombrar las emociones es el primer paso para entenderlas.',
@@ -187,11 +182,8 @@ function detectCopingSuccess(entries: JournalEntry[]): BreakthroughMoment[] {
       id: generateId(),
       timestamp: Date.now(),
       type: 'coping_success',
-      title: localizedText(`${topTool} is becoming your go-to`, `${topTool} se está volviendo tu recurso principal`),
-      description: localizedText(
-        `You've used ${topTool} ${count} times. It's becoming part of your regulation toolkit.`,
-        `Has usado ${topTool} ${count} veces. Está empezando a formar parte de tu kit de regulación.`,
-      ),
+      title: localizedTemplate([""," is becoming your go-to"], [topTool], `${topTool} se está volviendo tu recurso principal`),
+      description: localizedTemplate(["You've used "," "," times. It's becoming part of your regulation toolkit."], [topTool, count], `Has usado ${topTool} ${count} veces. Está empezando a formar parte de tu kit de regulación.`),
       supportiveNote: localizedText(
         'Building reliable coping strategies is real progress.',
         'Construir estrategias de afrontamiento confiables es un progreso real.',
@@ -214,10 +206,7 @@ function detectConsistentCheckins(entries: JournalEntry[]): BreakthroughMoment[]
       timestamp: Date.now(),
       type: 'consistent_checkin',
       title: localizedText('Consistent self-awareness', 'Autoconciencia constante'),
-      description: localizedText(
-        `${recentEntries.length} check-ins this week. You're building a powerful habit.`,
-        `${recentEntries.length} registros esta semana. Estás construyendo un hábito poderoso.`,
-      ),
+      description: localizedTemplate([""," check-ins this week. You're building a powerful habit."], [recentEntries.length], `${recentEntries.length} registros esta semana. Estás construyendo un hábito poderoso.`),
       supportiveNote: localizedText(
         "Showing up for yourself, even when it's hard, is growth.",
         'Estar presente para ti, incluso cuando cuesta, también es crecimiento.',
@@ -231,10 +220,7 @@ function detectConsistentCheckins(entries: JournalEntry[]): BreakthroughMoment[]
       timestamp: Date.now(),
       type: 'consistent_checkin',
       title: localizedText('Building momentum', 'Construyendo impulso'),
-      description: localizedText(
-        `${recentEntries.length} check-ins this week. You're creating a pattern of awareness.`,
-        `${recentEntries.length} registros esta semana. Estás creando un patrón de conciencia.`,
-      ),
+      description: localizedTemplate([""," check-ins this week. You're creating a pattern of awareness."], [recentEntries.length], `${recentEntries.length} registros esta semana. Estás creando un patrón de conciencia.`),
       supportiveNote: localizedText(
         'Every check-in is an act of courage.',
         'Cada registro es un acto de valentía.',
@@ -267,10 +253,7 @@ function detectRelationshipRegulation(
       type: 'relationship_regulation',
       title: localizedText('Navigated relationship stress', 'Atravesaste estrés relacional'),
       description: trigger
-        ? localizedText(
-          `After "${trigger.label}", you managed the situation without escalating.`,
-          `Después de "${trigger.label}", manejaste la situación sin escalarla.`,
-        )
+        ? localizedTemplate(["After \"","\", you managed the situation without escalating."], [trigger.label], `Después de "${trigger.label}", manejaste la situación sin escalarla.`)
         : localizedText(
           'You managed relationship stress without escalating.',
           'Manejaste estrés relacional sin escalarlo.',

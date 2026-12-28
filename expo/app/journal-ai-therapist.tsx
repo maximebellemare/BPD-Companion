@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -179,7 +180,7 @@ export default function JournalAITherapistScreen() {
     if (content.trim()) {
       addEntry({
         format: 'free_writing',
-        title: localizedText(`${config.label} — AI Session`, `${config.label} — sesión con IA`),
+        title: localizedTemplate([""," — AI Session"], [config.label], `${config.label} — sesión con IA`),
         content,
         emotions: [],
         triggers: [],

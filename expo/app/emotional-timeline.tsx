@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -391,7 +392,7 @@ function EpisodeDetail({
 
       {episode.copingUsed.length > 0 && (
         <View style={styles.chipSection}>
-          <Text style={styles.chipSectionTitle}>Coping used</Text>
+          <Text style={styles.chipSectionTitle}><StaticCopy english={"Coping used"} lookup={"Coping used"} /></Text>
           <View style={styles.chipRow}>
             {episode.copingUsed.map(c => (
               <View key={c} style={styles.copingChip}>
@@ -467,9 +468,7 @@ export default function EmotionalTimelineReplayScreen() {
         ) : (
           <>
             <View style={styles.introCard}>
-              <Text style={styles.introText}>
-                Review emotional episodes to understand how escalation unfolds — and where you might interrupt it next time.
-              </Text>
+              <Text style={styles.introText}><StaticCopy english={"Review emotional episodes to understand how escalation unfolds — and where you might interrupt it next time."} lookup={"Review emotional episodes to understand how escalation unfolds — and where you might interrupt it next time."} /></Text>
               <PremiumInlinePrompt
                 feature="emotional_timeline"
                 message="Start membership for full emotional timeline replay and AI reflections."
@@ -480,21 +479,21 @@ export default function EmotionalTimelineReplayScreen() {
               <View style={styles.statsRow}>
                 <View style={styles.statItem}>
                   <Text style={styles.statValue}>{replayState.recentEpisodeCount}</Text>
-                  <Text style={styles.statLabel}>This week</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"This week"} lookup={"This week"} /></Text>
                 </View>
                 <View style={styles.statDivider} />
                 <View style={styles.statItem}>
                   <Text style={[styles.statValue, { color: '#3B82F6' }]}>
                     {replayState.highIntensityCount}
                   </Text>
-                  <Text style={styles.statLabel}>High intensity</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"High intensity"} lookup={"High intensity"} /></Text>
                 </View>
                 <View style={styles.statDivider} />
                 <View style={styles.statItem}>
                   <Text style={[styles.statValue, { color: '#14B8A6' }]}>
                     {replayState.managedCount}
                   </Text>
-                  <Text style={styles.statLabel}>Managed</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Managed"} lookup={"Managed"} /></Text>
                 </View>
               </View>
             )}

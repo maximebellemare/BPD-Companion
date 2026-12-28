@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useEffect } from 'react';
 import {
   View,
@@ -174,7 +175,7 @@ export default function MessageAnalysisScreen() {
               <Text style={styles.overallMax}>/10</Text>
             </View>
             <View style={styles.overallTextWrap}>
-              <Text style={styles.overallLabel}>Overall Risk</Text>
+              <Text style={styles.overallLabel}><StaticCopy english={"Overall Risk"} lookup={"Overall Risk"} /></Text>
               <Text style={styles.overallDesc}>
                 {analysis.overallRisk <= 3
                   ? 'Low risk — this message is measured and clear.'
@@ -191,7 +192,7 @@ export default function MessageAnalysisScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <AlertTriangle size={14} color={Colors.accent} />
-              <Text style={styles.sectionTitle}>Top Concerns</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Top Concerns"} lookup={"Top Concerns"} /></Text>
             </View>
             {analysis.topConcerns.map((concern, i) => (
               <View key={i} style={styles.concernRow}>
@@ -217,7 +218,7 @@ export default function MessageAnalysisScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Check size={14} color={Colors.success} />
-              <Text style={styles.sectionTitle}>Strengths</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Strengths"} lookup={"Strengths"} /></Text>
             </View>
             <View style={styles.strengthsWrap}>
               {analysis.strengths.map((s, i) => (
@@ -231,7 +232,7 @@ export default function MessageAnalysisScreen() {
         )}
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Detailed Breakdown</Text>
+          <Text style={styles.sectionTitle}><StaticCopy english={"Detailed Breakdown"} lookup={"Detailed Breakdown"} /></Text>
           <View style={styles.breakdownList}>
             {sortedDimensions.map(([key, value]) => {
               const meta = DIMENSION_META[key];
@@ -255,22 +256,22 @@ export default function MessageAnalysisScreen() {
         </View>
 
         <View style={styles.contextCard}>
-          <Text style={styles.contextCardTitle}>Context provided</Text>
+          <Text style={styles.contextCardTitle}><StaticCopy english={"Context provided"} lookup={"Context provided"} /></Text>
           {context.situation ? (
             <View style={styles.contextRow}>
-              <Text style={styles.contextRowLabel}>Situation</Text>
+              <Text style={styles.contextRowLabel}><StaticCopy english={"Situation"} lookup={"Situation"} /></Text>
               <Text style={styles.contextRowValue}>{context.situation}</Text>
             </View>
           ) : null}
           {context.emotionalState ? (
             <View style={styles.contextRow}>
-              <Text style={styles.contextRowLabel}>Feeling</Text>
+              <Text style={styles.contextRowLabel}><StaticCopy english={"Feeling"} lookup={"Feeling"} /></Text>
               <Text style={styles.contextRowValue}>{context.emotionalState.replace(/_/g, ' ')}</Text>
             </View>
           ) : null}
           {context.interpretation ? (
             <View style={styles.contextRow}>
-              <Text style={styles.contextRowLabel}>Interpretation</Text>
+              <Text style={styles.contextRowLabel}><StaticCopy english={"Interpretation"} lookup={"Interpretation"} /></Text>
               <Text style={styles.contextRowValue}>{context.interpretation.replace(/_/g, ' ')}</Text>
             </View>
           ) : null}
@@ -282,7 +283,7 @@ export default function MessageAnalysisScreen() {
           ) : null}
           {context.desiredOutcome ? (
             <View style={styles.contextRow}>
-              <Text style={styles.contextRowLabel}>Goal</Text>
+              <Text style={styles.contextRowLabel}><StaticCopy english={"Goal"} lookup={"Goal"} /></Text>
               <Text style={styles.contextRowValue}>{context.desiredOutcome.replace(/_/g, ' ')}</Text>
             </View>
           ) : null}

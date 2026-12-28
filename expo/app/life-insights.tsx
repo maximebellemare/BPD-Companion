@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -245,7 +246,7 @@ function WeeklySummaryCard({ summary }: { summary: WeeklySummary }) {
           {summary.topTriggers.slice(0, 3).map(t => (
             <View key={t.label} style={styles.weeklyTriggerRow}>
               <Text style={styles.weeklyTriggerLabel}>{t.label}</Text>
-              <Text style={styles.weeklyTriggerCount}>{t.count}x</Text>
+              <Text style={styles.weeklyTriggerCount}>{t.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
             </View>
           ))}
         </View>

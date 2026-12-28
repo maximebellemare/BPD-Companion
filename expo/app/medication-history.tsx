@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useMemo, useState, useCallback } from 'react';
 import {
   View,
@@ -34,7 +35,7 @@ export default function MedicationHistoryScreen() {
 
   const medication = id ? getMedicationById(id) : null;
   const title = medication
-    ? localizedText(`${medication.name} History`, `Historial de ${medication.name}`)
+    ? localizedTemplate([""," History"], [medication.name], `Historial de ${medication.name}`)
     : localizedText('Medication History', 'Historial de medicamentos');
   const adherence = id ? getAdherenceRate(id, 30) : overallAdherence;
 
@@ -136,10 +137,7 @@ export default function MedicationHistoryScreen() {
             <Text style={styles.emptyTitle}>{localizedText('No logs yet', 'Aún no hay registros')}</Text>
             <Text style={styles.emptyDesc}>
               {filterStatus !== 'all'
-                ? localizedText(
-                  `No ${filterStatus} logs found. Try a different filter.`,
-                  `No se encontraron registros de ${filterStatus === 'taken' ? 'tomados' : filterStatus === 'missed' ? 'no tomados' : 'omitidos'}. Prueba otro filtro.`,
-                )
+                ? localizedTemplate(["No "," logs found. Try a different filter."], [filterStatus], `No se encontraron registros de ${filterStatus === 'taken' ? 'tomados' : filterStatus === 'missed' ? 'no tomados' : 'omitidos'}. Prueba otro filtro.`)
                 : localizedText('Medication logs will appear here as you track.', 'Los registros de medicamentos aparecerán aquí cuando los lleves.')}
             </Text>
           </View>
@@ -178,7 +176,7 @@ export default function MedicationHistoryScreen() {
                     </View>
                     <Text style={styles.logTime}>
                       {time.toLocaleTimeString(language === 'es' ? 'es' : 'en-US', { hour: 'numeric', minute: '2-digit', hour12: language !== 'es' })}
-                      {log.scheduledTime ? localizedText(` (scheduled ${log.scheduledTime.label})`, ` (programado: ${log.scheduledTime.label})`) : ''}
+                      {log.scheduledTime ? localizedTemplate([" (scheduled ",")"], [log.scheduledTime.label], ` (programado: ${log.scheduledTime.label})`) : ''}
                     </Text>
                     {moodOpt && (
                       <Text style={styles.logMood}>{moodOpt.emoji} {moodOpt.label}</Text>

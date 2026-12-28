@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -198,7 +199,7 @@ export default function JournalDailyScreen() {
                 <Text style={styles.promptText}>
                   {isMorning ? 'How do you feel this morning?' : 'How are you feeling now?'}
                 </Text>
-                <Text style={styles.promptSub}>Select all that apply</Text>
+                <Text style={styles.promptSub}><StaticCopy english={"Select all that apply"} lookup={"Select all that apply"} /></Text>
                 <View style={styles.emotionGrid}>
                   {JOURNAL_EMOTIONS.slice(0, 12).map(emotion => {
                     const selected = selectedEmotions.some(e => e.id === emotion.id);
@@ -273,8 +274,8 @@ export default function JournalDailyScreen() {
 
             {step === 3 && isMorning && (
               <View style={styles.stepContent}>
-                <Text style={styles.promptText}>Set an intention for today</Text>
-                <Text style={styles.promptSub}>Choose one or write your own</Text>
+                <Text style={styles.promptText}><StaticCopy english={"Set an intention for today"} lookup={"Set an intention for today"} /></Text>
+                <Text style={styles.promptSub}><StaticCopy english={"Choose one or write your own"} lookup={"Choose one or write your own"} /></Text>
                 <View style={styles.intentionGrid}>
                   {MORNING_INTENTIONS.map(item => {
                     const selected = intention === item.label;
@@ -308,7 +309,7 @@ export default function JournalDailyScreen() {
             {step === 3 && !isMorning && (
               <View style={styles.stepContent}>
                 <Text style={styles.promptText}>{localizedText("Was there a moment you're proud of?", '¿Hubo un momento del que te sientas orgulloso/a?')}</Text>
-                <Text style={styles.promptSub}>Even small moments count</Text>
+                <Text style={styles.promptSub}><StaticCopy english={"Even small moments count"} lookup={"Even small moments count"} /></Text>
                 <TextInput
                   style={styles.textInput}
                   value={proudMoment}
@@ -326,7 +327,7 @@ export default function JournalDailyScreen() {
         <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]}>
           {step > 0 ? (
             <TouchableOpacity style={styles.backBtn} onPress={goBack}>
-              <Text style={styles.backBtnText}>Back</Text>
+              <Text style={styles.backBtnText}><StaticCopy english={"Back"} lookup={"Back"} /></Text>
             </TouchableOpacity>
           ) : (
             <View style={{ width: 60 }} />

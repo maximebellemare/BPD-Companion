@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Platform,
@@ -187,10 +188,7 @@ export default function DBTAcademyScreen() {
             <View style={styles.progressCopy}>
               <Text style={[styles.progressTitle, { color: colors.text }]}>{localizedText('Emotional mastery progress', 'Progreso en dominio emocional')}</Text>
               <Text style={[styles.progressBody, { color: colors.textSecondary }]}>
-                {localizedText(
-                  `${progress.completedScenarioIds.length} scenarios completed · ${progress.currentStreak} day streak`,
-                  `${progress.completedScenarioIds.length} escenarios completados · racha de ${progress.currentStreak} día${progress.currentStreak === 1 ? '' : 's'}`,
-                )}
+                {localizedTemplate([""," scenarios completed · "," day streak"], [progress.completedScenarioIds.length, progress.currentStreak], `${progress.completedScenarioIds.length} escenarios completados · racha de ${progress.currentStreak} día${progress.currentStreak === 1 ? '' : 's'}`)}
               </Text>
             </View>
             <Text style={[styles.progressPercent, { color: colors.primary }]}>{completionPercent}%</Text>
@@ -360,7 +358,7 @@ export default function DBTAcademyScreen() {
                       <View style={styles.scenarioCardText}>
                         <Text style={[styles.scenarioCardTitle, { color: colors.text }]} numberOfLines={2}>{scenario.scenario}</Text>
                         <Text style={[styles.scenarioCardBody, { color: colors.textSecondary }]} numberOfLines={2}>
-                          {localizedText(`Practice choosing ${scenario.skill} in the moment.`, `Practica elegir ${scenario.skill} en el momento.`)}
+                          {localizedTemplate(["Practice choosing "," in the moment."], [scenario.skill], `Practica elegir ${scenario.skill} en el momento.`)}
                         </Text>
                       </View>
                       <ChevronRight size={18} color={colors.textMuted} />

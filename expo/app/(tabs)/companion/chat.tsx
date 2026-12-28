@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useRef, useEffect, useState, useMemo } from 'react';
 import {
   View,
@@ -318,7 +319,7 @@ const MessageBubble = React.memo(({
           <View style={styles.assistantAvatar}>
             <Sparkles size={11} color={Colors.primary} />
           </View>
-          <Text style={styles.assistantLabel}>Companion</Text>
+          <Text style={styles.assistantLabel}><StaticCopy english={"Companion"} lookup={"Companion"} /></Text>
           <Text style={styles.messageTimeInline}>{timeStr}</Text>
         </View>
       )}

@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { MemoryProfile } from '@/types/memory';
 import { GraphPatternSummary, TriggerChain, CalmingPattern } from '@/types/memoryGraph';
 import {
@@ -38,10 +39,7 @@ export function buildCommunicationNudges(
       id: makeId('comm-rewrite'),
       category: 'communication',
       title: localizedText('A pattern you might notice', 'Un patrón que podrías notar'),
-      message: localizedText(
-        `You've rewritten ${messageUsage.totalRewrites} messages recently. This suggests you're already building the habit of pausing before communicating.`,
-        `Has reescrito ${messageUsage.totalRewrites} mensajes recientemente. Esto sugiere que ya estás construyendo el hábito de pausar antes de comunicarte.`,
-      ),
+      message: localizedTemplate(["You've rewritten "," messages recently. This suggests you're already building the habit of pausing before communicating."], [messageUsage.totalRewrites], `Has reescrito ${messageUsage.totalRewrites} mensajes recientemente. Esto sugiere que ya estás construyendo el hábito de pausar antes de comunicarte.`),
       supportingDetail: localizedText(
         'One small shift: try reading your message aloud before deciding on the rewrite. Sometimes hearing it changes how it feels.',
         'Un cambio pequeño: lee el mensaje en voz alta antes de decidir la versión final. A veces escucharlo cambia cómo se siente.',
@@ -78,10 +76,7 @@ export function buildCommunicationNudges(
       id: makeId('comm-rel'),
       category: 'communication',
       title: localizedText('Before you respond', 'Antes de responder'),
-      message: localizedText(
-        `When ${top.situation.toLowerCase()} happens, ${top.emotionalResponse.toLowerCase()} often follows. A 2-minute pause may help you respond from a calmer place.`,
-        `Cuando aparece este patrón, una pausa de 2 minutos puede ayudarte a responder desde un lugar más calmado.`,
-      ),
+      message: localizedTemplate(["When "," happens, "," often follows. A 2-minute pause may help you respond from a calmer place."], [top.situation.toLowerCase(), top.emotionalResponse.toLowerCase()], `Cuando aparece este patrón, una pausa de 2 minutos puede ayudarte a responder desde un lugar más calmado.`),
       supportingDetail: localizedText(
         'You don\'t have to act on the first feeling. The second wave is usually calmer.',
         'No tienes que actuar sobre la primera emoción. La segunda ola suele ser más tranquila.',
@@ -147,10 +142,7 @@ export function buildRegulationNudges(
       id: makeId('reg-coping'),
       category: 'emotional_regulation',
       title: localizedText('What seems to help most', 'Lo que parece ayudarte más'),
-      message: localizedText(
-        `${best.copingTool} appears to be especially helpful when you feel ${best.emotion.toLowerCase()}.`,
-        `${best.copingTool} parece ayudarte especialmente en ese tipo de emoción.`,
-      ),
+      message: localizedTemplate([""," appears to be especially helpful when you feel ","."], [best.copingTool, best.emotion.toLowerCase()], `${best.copingTool} parece ayudarte especialmente en ese tipo de emoción.`),
       supportingDetail: localizedText(
         `You've used it ${best.timesUsed} time${best.timesUsed !== 1 ? 's' : ''}. Leaning into what works is a form of self-knowledge.`,
         `Lo has usado ${best.timesUsed} vez${best.timesUsed !== 1 ? 'es' : ''}. Volver a lo que funciona también es autoconocimiento.`,
@@ -304,10 +296,7 @@ export function buildSelfSoothingNudges(
       id: makeId('soothe-high'),
       category: 'self_soothing',
       title: localizedText('Your calming toolkit', 'Tu kit de calma'),
-      message: localizedText(
-        `When intensity is high, "${profile.copingToolsUsed[0].label}" has been your most-used tool. Your patterns suggest it may work best in the 6–7 intensity range.`,
-        `Cuando la intensidad sube, "${profile.copingToolsUsed[0].label}" ha sido tu herramienta más usada. Tus patrones sugieren que puede ayudar especialmente en el rango 6–7.`,
-      ),
+      message: localizedTemplate(["When intensity is high, \"","\" has been your most-used tool. Your patterns suggest it may work best in the 6–7 intensity range."], [profile.copingToolsUsed[0].label], `Cuando la intensidad sube, "${profile.copingToolsUsed[0].label}" ha sido tu herramienta más usada. Tus patrones sugieren que puede ayudar especialmente en el rango 6–7.`),
       supportingDetail: localizedText(
         'After intensity peaks, journaling may help process what happened. Different tools for different moments.',
         'Después del pico de intensidad, escribir puede ayudarte a procesar lo ocurrido. Hay herramientas distintas para momentos distintos.',
@@ -337,12 +326,9 @@ export function buildCoachingInsights(
     insights.push({
       id: makeId('insight-chain'),
       pattern: `${chain.trigger.label} → ${emotionLabels.join(', ')}`,
-      observation: localizedText(
-        `When "${chain.trigger.label}" happens, ${emotionLabels.join(' and ')} often follow.`,
-        `Cuando aparece "${chain.trigger.label}", suelen aparecer estas emociones: ${emotionLabels.join(', ')}.`,
-      ),
+      observation: localizedTemplate(["When \"","\" happens, "," often follow."], [chain.trigger.label, emotionLabels.join(' and ')], `Cuando aparece "${chain.trigger.label}", suelen aparecer estas emociones: ${emotionLabels.join(', ')}.`),
       suggestion: copingLabels.length > 0
-        ? localizedText(`${copingLabels[0]} may help in these moments.`, `${copingLabels[0]} puede ayudar en esos momentos.`)
+        ? localizedTemplate([""," may help in these moments."], [copingLabels[0]], `${copingLabels[0]} puede ayudar en esos momentos.`)
         : localizedText('A brief grounding pause may help interrupt the cycle.', 'Una pausa breve de anclaje puede ayudar a interrumpir el ciclo.'),
       category: 'emotional_regulation',
       confidence: chain.occurrences >= 5 ? 'high' : chain.occurrences >= 3 ? 'medium' : 'low',
@@ -372,10 +358,7 @@ export function buildCoachingInsights(
       id: makeId('insight-calming'),
       pattern: `${cp.emotion} → ${cp.copingTool}`,
       observation: cp.narrative,
-      suggestion: localizedText(
-        `Keep ${cp.copingTool.toLowerCase()} easily accessible for moments of ${cp.emotion.toLowerCase()}.`,
-        `Mantén ${cp.copingTool.toLowerCase()} fácil de usar cuando aparezca esa emoción.`,
-      ),
+      suggestion: localizedTemplate(["Keep "," easily accessible for moments of ","."], [cp.copingTool.toLowerCase(), cp.emotion.toLowerCase()], `Mantén ${cp.copingTool.toLowerCase()} fácil de usar cuando aparezca esa emoción.`),
       category: 'self_soothing',
       confidence: cp.timesUsed >= 4 ? 'high' : 'medium',
     });

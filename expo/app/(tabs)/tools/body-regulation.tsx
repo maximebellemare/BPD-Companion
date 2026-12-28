@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -44,8 +45,8 @@ export default function BodyRegulationScreen() {
             <ChevronLeft size={24} color={Colors.text} />
           </TouchableOpacity>
           <View style={styles.headerText}>
-            <Text style={styles.title}>Body Regulation</Text>
-            <Text style={styles.subtitle}>Use your body to calm your mind</Text>
+            <Text style={styles.title}><StaticCopy english={"Body Regulation"} lookup={"Body Regulation"} /></Text>
+            <Text style={styles.subtitle}><StaticCopy english={"Use your body to calm your mind"} lookup={"Use your body to calm your mind"} /></Text>
           </View>
         </View>
 
@@ -57,10 +58,8 @@ export default function BodyRegulationScreen() {
             <View style={styles.introIcon}>
               <Activity size={24} color="#14B8A6" />
             </View>
-            <Text style={styles.introTitle}>Physical Regulation</Text>
-            <Text style={styles.introDesc}>
-              Your body and emotions are connected. These tools use physical techniques to calm your nervous system directly.
-            </Text>
+            <Text style={styles.introTitle}><StaticCopy english={"Physical Regulation"} lookup={"Physical Regulation"} /></Text>
+            <Text style={styles.introDesc}><StaticCopy english={"Your body and emotions are connected. These tools use physical techniques to calm your nervous system directly."} lookup={"Your body and emotions are connected. These tools use physical techniques to calm your nervous system directly."} /></Text>
           </View>
 
           <View style={styles.toolsList}>

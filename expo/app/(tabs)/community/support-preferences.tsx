@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useRef, useEffect, useState } from 'react';
 import {
   View,
@@ -130,7 +131,7 @@ export default function SupportPreferencesScreen() {
                     <View style={styles.recommendedInfo}>
                       <Text style={styles.recommendedName}>{circle.name}</Text>
                       <Text style={styles.recommendedMembers}>
-                        {localizedText(`${circle.memberCount} members`, `${circle.memberCount} miembros`)}
+                        {localizedTemplate([""," members"], [circle.memberCount], `${circle.memberCount} miembros`)}
                       </Text>
                     </View>
                   </View>
@@ -168,7 +169,7 @@ export default function SupportPreferencesScreen() {
             <Text style={styles.saveBtnText}>
               {isSaving
                 ? localizedText('Saving...', 'Guardando...')
-                : localizedText(`Save preferences (${selectedTopics.length})`, `Guardar preferencias (${selectedTopics.length})`)}
+                : localizedTemplate(["Save preferences (",")"], [selectedTopics.length], `Guardar preferencias (${selectedTopics.length})`)}
             </Text>
           </TouchableOpacity>
         </SafeAreaView>

@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -49,7 +51,7 @@ function formatDate(ts: number, language: string): string {
   const diffHours = diffMs / (1000 * 60 * 60);
 
   if (diffHours < 1) return localizedText('Just now', 'Ahora mismo');
-  if (diffHours < 24) return localizedText(`${Math.floor(diffHours)}h ago`, `hace ${Math.floor(diffHours)} h`);
+  if (diffHours < 24) return localizedTemplate(["","h ago"], [Math.floor(diffHours)], `hace ${Math.floor(diffHours)} h`);
   if (diffHours < 48) return localizedText('Yesterday', 'Ayer');
   return d.toLocaleDateString(language === 'es' ? 'es' : 'en-US', { month: 'short', day: 'numeric' });
 }
@@ -328,7 +330,7 @@ export default function JournalScreen() {
                 <View style={styles.streakRow}>
                   <Flame size={13} color="#67E8F9" />
                   <Text style={styles.streakText}>
-                    {localizedText(`${reflectionStreak.currentStreak} day streak`, `racha de ${reflectionStreak.currentStreak} días`)}
+                    {localizedTemplate([""," day streak"], [reflectionStreak.currentStreak], `racha de ${reflectionStreak.currentStreak} días`)}
                   </Text>
                 </View>
               )}
@@ -343,7 +345,7 @@ export default function JournalScreen() {
                   <Text style={styles.dailyCompletedText}>
                     {localizedText("Today's reflections complete", 'Reflexiones de hoy completas')}
                     {reflectionStreak.currentStreak > 1
-                      ? localizedText(` · ${reflectionStreak.currentStreak} day streak`, ` · racha de ${reflectionStreak.currentStreak} días`)
+                      ? localizedTemplate([" · "," day streak"], [reflectionStreak.currentStreak], ` · racha de ${reflectionStreak.currentStreak} días`)
                       : ''}
                   </Text>
                 </View>
@@ -525,7 +527,7 @@ export default function JournalScreen() {
                     <Text style={styles.guidedName}>{flow.title}</Text>
                     <Text style={styles.guidedDesc} numberOfLines={1}>{flow.description}</Text>
                   </View>
-                  <Text style={styles.guidedTime}>{flow.estimatedMinutes} min</Text>
+                  <Text style={styles.guidedTime}>{flow.estimatedMinutes}<StaticCopy english={" min"} lookup={"min"} /></Text>
                 </TouchableOpacity>
               ))}
             </View>

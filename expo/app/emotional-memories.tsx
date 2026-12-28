@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useMemo, useCallback, useRef } from 'react';
 import {
   View,
@@ -53,7 +54,7 @@ function formatTimestamp(ts: number): string {
 
   if (diffDays === 0) return localizedText('Today', 'Hoy');
   if (diffDays === 1) return localizedText('Yesterday', 'Ayer');
-  if (diffDays < 7) return localizedText(`${diffDays} days ago`, `Hace ${diffDays} dias`);
+  if (diffDays < 7) return localizedTemplate([""," days ago"], [diffDays], `Hace ${diffDays} dias`);
   if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
@@ -327,7 +328,7 @@ export default function EmotionalMemoriesScreen() {
         <View style={styles.traitHeaderText}>
           <Text style={styles.traitLabel}>{memory.trait}</Text>
           <Text style={styles.traitMeta}>
-            {localizedText(`Observed ${memory.observationCount}x`, `Observado ${memory.observationCount}x`)}
+            {localizedTemplate(["Observed ","x"], [memory.observationCount], `Observado ${memory.observationCount}x`)}
           </Text>
         </View>
         <TouchableOpacity

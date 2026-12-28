@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import {
   TherapyFocusArea,
@@ -167,22 +168,13 @@ function generateInsight(analysis: ReturnType<typeof analyzePatterns>, focus: Th
   const insights: string[] = [];
 
   if (analysis.topTrigger) {
-    insights.push(localizedText(
-      `"${analysis.topTrigger}" has been your most frequent trigger recently.`,
-      `"${analysis.topTrigger}" ha sido tu detonante más frecuente recientemente.`,
-    ));
+    insights.push(localizedTemplate(["\"","\" has been your most frequent trigger recently."], [analysis.topTrigger], `"${analysis.topTrigger}" ha sido tu detonante más frecuente recientemente.`));
   }
   if (analysis.topEmotion) {
-    insights.push(localizedText(
-      `You've been feeling "${analysis.topEmotion}" more than other emotions.`,
-      `Has sentido "${analysis.topEmotion}" más que otras emociones.`,
-    ));
+    insights.push(localizedTemplate(["You've been feeling \"","\" more than other emotions."], [analysis.topEmotion], `Has sentido "${analysis.topEmotion}" más que otras emociones.`));
   }
   if (analysis.hasHighDistress) {
-    insights.push(localizedText(
-      `Your average distress level has been elevated at ${analysis.avgDistress.toFixed(1)}/10.`,
-      `Tu nivel promedio de malestar ha estado elevado: ${analysis.avgDistress.toFixed(1)}/10.`,
-    ));
+    insights.push(localizedTemplate(["Your average distress level has been elevated at ","/10."], [analysis.avgDistress.toFixed(1)], `Tu nivel promedio de malestar ha estado elevado: ${analysis.avgDistress.toFixed(1)}/10.`));
   }
   if (analysis.hasRelationshipIssues) {
     insights.push(localizedText(
@@ -199,10 +191,7 @@ function generateInsight(analysis: ReturnType<typeof analyzePatterns>, focus: Th
 
   return insights.length > 0
     ? insights.slice(0, 2).join(' ')
-    : localizedText(
-      `This week's focus on ${FOCUS_AREA_META[focus].label.toLowerCase()} is based on your recent patterns.`,
-      `El enfoque de esta semana se basa en tus patrones recientes.`,
-    );
+    : localizedTemplate(["This week's focus on "," is based on your recent patterns."], [FOCUS_AREA_META[focus].label.toLowerCase()], `El enfoque de esta semana se basa en tus patrones recientes.`);
 }
 
 function generateEncouragement(analysis: ReturnType<typeof analyzePatterns>): string {

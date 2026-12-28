@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState, useMemo } from 'react';
 import {
   View,
@@ -151,7 +152,7 @@ function OverviewCard({ narrative, avgDistress, totalEntries, trend }: {
         <View style={styles.overviewStatDivider} />
         <View style={styles.overviewStat}>
           <Text style={[styles.overviewStatValue, { color: trendColor }]}>{trendLabel}</Text>
-          <Text style={styles.overviewStatLabel}>Trend</Text>
+          <Text style={styles.overviewStatLabel}><StaticCopy english={"Trend"} lookup={"Trend"} /></Text>
         </View>
       </View>
     </Animated.View>
@@ -191,8 +192,7 @@ function TriggerCard({ trigger, index, maxCount }: {
         delay={index * 80}
       />
       {trigger.relatedEmotions.length > 0 && (
-        <Text style={styles.patternMeta}>
-          Often brings {trigger.relatedEmotions.slice(0, 2).join(', ').toLowerCase()}
+        <Text style={styles.patternMeta}><StaticCopy english={"Often brings "} lookup={"Often brings"} />{trigger.relatedEmotions.slice(0, 2).join(', ').toLowerCase()}
         </Text>
       )}
     </View>
@@ -244,7 +244,7 @@ function CopingCard({ tool, index, maxReduction }: {
     <View style={styles.copingRow}>
       <View style={styles.copingInfo}>
         <Text style={styles.copingName} numberOfLines={1}>{tool.tool}</Text>
-        <Text style={styles.copingMeta}>Used {tool.timesUsed}x</Text>
+        <Text style={styles.copingMeta}><StaticCopy english={"Used "} lookup={"Used"} />{tool.timesUsed}<StaticCopy english={"x"} lookup={"x"} /></Text>
       </View>
       <View style={styles.copingBarArea}>
         <AnimatedProgressBar
@@ -504,14 +504,14 @@ export default function EmotionalInsightsScreen() {
                     <View style={styles.urgeInfo}>
                       <Text style={styles.urgeName}>{urge.label}</Text>
                       <Text style={styles.urgeMeta}>
-                        {urge.percentage}% of check-ins · avg {urge.avgIntensity}/10
+                        {urge.percentage}<StaticCopy english={"% of check-ins · avg "} lookup={"% of check-ins · avg"} />{urge.avgIntensity}/10
                       </Text>
                     </View>
                   </View>
                 ))}
                 {analysis.urgeSequences.length > 0 && (
                   <View style={styles.sequenceSection}>
-                    <Text style={styles.sequenceLabel}>Common sequences</Text>
+                    <Text style={styles.sequenceLabel}><StaticCopy english={"Common sequences"} lookup={"Common sequences"} /></Text>
                     {analysis.urgeSequences.slice(0, 3).map((seq, i) => (
                       <View key={i} style={styles.sequenceRow}>
                         <Text style={styles.sequenceFrom}>{seq.from}</Text>
@@ -519,7 +519,7 @@ export default function EmotionalInsightsScreen() {
                           <ChevronRight size={12} color={Colors.textMuted} />
                         </View>
                         <Text style={styles.sequenceTo}>{seq.to}</Text>
-                        <Text style={styles.sequenceCount}>{seq.count}x</Text>
+                        <Text style={styles.sequenceCount}>{seq.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                       </View>
                     ))}
                   </View>
@@ -542,9 +542,7 @@ export default function EmotionalInsightsScreen() {
                 iconBg={Colors.successLight}
                 delay={400}
               >
-                <Text style={styles.copingSectionDesc}>
-                  Distress reduction after using each tool
-                </Text>
+                <Text style={styles.copingSectionDesc}><StaticCopy english={"Distress reduction after using each tool"} lookup={"Distress reduction after using each tool"} /></Text>
                 {analysis.copingEffectiveness.slice(0, 5).map((tool, i) => (
                   <CopingCard
                     key={tool.tool}
@@ -576,11 +574,10 @@ export default function EmotionalInsightsScreen() {
                     <View style={styles.relSignalHeader}>
                       <Text style={styles.relSignalName}>{signal.label}</Text>
                       <View style={styles.relSignalBadge}>
-                        <Text style={styles.relSignalCount}>{signal.frequency}x</Text>
+                        <Text style={styles.relSignalCount}>{signal.frequency}<StaticCopy english={"x"} lookup={"x"} /></Text>
                       </View>
                     </View>
-                    <Text style={styles.relSignalMeta}>
-                      Avg intensity {signal.avgIntensity}/10
+                    <Text style={styles.relSignalMeta}><StaticCopy english={"Avg intensity "} lookup={"Avg intensity"} />{signal.avgIntensity}/10
                       {signal.commonEmotions.length > 0
                         ? ` · Often brings ${signal.commonEmotions.slice(0, 2).join(', ').toLowerCase()}`
                         : ''}

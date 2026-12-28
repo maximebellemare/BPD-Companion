@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -135,12 +136,12 @@ export default function LearningPathScreen() {
           <TouchableOpacity onPress={handleClose} style={styles.backButton}>
             <ArrowLeft size={22} color={Colors.text} />
           </TouchableOpacity>
-          <Text style={styles.topBarTitle}>Learning Path</Text>
+          <Text style={styles.topBarTitle}><StaticCopy english={"Learning Path"} lookup={"Learning Path"} /></Text>
           <View style={styles.topBarSpacer} />
         </View>
         <View style={styles.emptyState}>
           <BookOpen size={40} color={Colors.textMuted} />
-          <Text style={styles.emptyTitle}>Path not found</Text>
+          <Text style={styles.emptyTitle}><StaticCopy english={"Path not found"} lookup={"Path not found"} /></Text>
         </View>
       </View>
     );
@@ -156,7 +157,7 @@ export default function LearningPathScreen() {
         <TouchableOpacity onPress={handleClose} style={styles.backButton} testID="path-back">
           <ArrowLeft size={22} color={Colors.text} />
         </TouchableOpacity>
-        <Text style={styles.topBarTitle} numberOfLines={1}>Learning Path</Text>
+        <Text style={styles.topBarTitle} numberOfLines={1}><StaticCopy english={"Learning Path"} lookup={"Learning Path"} /></Text>
         <View style={styles.topBarSpacer} />
       </View>
 
@@ -182,7 +183,7 @@ export default function LearningPathScreen() {
               <Text style={styles.heroStatValue}>
                 {path.steps.reduce((sum, s) => sum + s.estimatedMinutes, 0)}
               </Text>
-              <Text style={styles.heroStatLabel}>Minutes</Text>
+              <Text style={styles.heroStatLabel}><StaticCopy english={"Minutes"} lookup={"Minutes"} /></Text>
             </View>
             <View style={styles.heroStatDivider} />
             <View style={styles.heroStatItem}>
@@ -271,7 +272,7 @@ export default function LearningPathScreen() {
                     <Text style={styles.stepDescription} numberOfLines={1}>{step.description}</Text>
                     <View style={styles.stepMeta}>
                       <Clock size={12} color={Colors.textMuted} />
-                      <Text style={styles.stepTime}>{step.estimatedMinutes} min</Text>
+                      <Text style={styles.stepTime}>{step.estimatedMinutes}<StaticCopy english={" min"} lookup={"min"} /></Text>
                       {isNext && (
                         <View style={[styles.nextBadge, { backgroundColor: path.color + '18' }]}>
                           <Text style={[styles.nextBadgeText, { color: path.color }]}>{localizedText('Up next', 'Siguiente')}</Text>

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -177,8 +178,7 @@ export default function BPDAcademyScreen() {
             </View>
             <View style={styles.lessonMetaWrap}>
               <Text style={[styles.lessonSection, { color: colors.brandTeal }]}>
-                {BPD_ACADEMY_SECTION_LABELS[selectedLesson.section]} - {selectedLesson.durationMinutes} min
-              </Text>
+                {BPD_ACADEMY_SECTION_LABELS[selectedLesson.section]} - {selectedLesson.durationMinutes}<StaticCopy english={" min"} lookup={"min"} /></Text>
               <Text style={[styles.lessonTitle, { color: colors.text }]}>{selectedLesson.title}</Text>
               <Text style={[styles.lessonSubtitle, { color: colors.textSecondary }]}>{selectedLesson.subtitle}</Text>
             </View>
@@ -258,8 +258,7 @@ export default function BPDAcademyScreen() {
                     >
                       <View style={styles.lessonRowText}>
                         <Text style={[styles.lessonRowTopic, { color: colors.textSecondary }]}>
-                          {lesson.topic} - {lesson.durationMinutes} min
-                        </Text>
+                          {lesson.topic} - {lesson.durationMinutes}<StaticCopy english={" min"} lookup={"min"} /></Text>
                         <Text style={[styles.lessonRowTitle, { color: colors.text }]}>{lesson.title}</Text>
                       </View>
                       {isComplete ? (

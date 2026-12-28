@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -348,8 +349,8 @@ export default function ConflictReplayScreen() {
           <ArrowLeft size={22} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>Conflict Replay</Text>
-          <Text style={styles.headerSubtitle}>Review and learn from past moments</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Conflict Replay"} lookup={"Conflict Replay"} /></Text>
+          <Text style={styles.headerSubtitle}><StaticCopy english={"Review and learn from past moments"} lookup={"Review and learn from past moments"} /></Text>
         </View>
         <View style={styles.headerRight}>
           <RotateCcw size={20} color={Colors.textMuted} />
@@ -428,8 +429,7 @@ export default function ConflictReplayScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeaderLeft}>
               <Clock size={16} color={Colors.textSecondary} />
-              <Text style={styles.sectionTitle}>
-                Timeline · {timelines.length} event{timelines.length !== 1 ? 's' : ''}
+              <Text style={styles.sectionTitle}><StaticCopy english={"Timeline · "} lookup={"Timeline ·"} />{timelines.length}<StaticCopy english={" event"} lookup={"event"} />{timelines.length !== 1 ? 's' : ''}
               </Text>
             </View>
           </View>
@@ -446,7 +446,7 @@ export default function ConflictReplayScreen() {
           </View>
 
           <View style={styles.quickActionsSection}>
-            <Text style={styles.quickActionsSectionTitle}>Learn from this</Text>
+            <Text style={styles.quickActionsSectionTitle}><StaticCopy english={"Learn from this"} lookup={"Learn from this"} /></Text>
             <View style={styles.quickActionsGrid}>
               <QuickActionButton
                 label="Pause practice"

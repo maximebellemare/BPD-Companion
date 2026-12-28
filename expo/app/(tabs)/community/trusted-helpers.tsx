@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useMemo } from 'react';
 import {
   View,
@@ -99,14 +100,14 @@ export default function TrustedHelpersScreen() {
                   <View style={styles.helperStatItem}>
                     <Heart size={11} color={Colors.textMuted} />
                     <Text style={styles.helperStatText}>
-                      {localizedText(`${contributor.helpfulCount} helpful`, `${contributor.helpfulCount} útiles`)}
+                      {localizedTemplate([""," helpful"], [contributor.helpfulCount], `${contributor.helpfulCount} útiles`)}
                     </Text>
                   </View>
                   <View style={styles.statDot} />
                   <View style={styles.helperStatItem}>
                     <Flame size={11} color={Colors.textMuted} />
                     <Text style={styles.helperStatText}>
-                      {localizedText(`${contributor.activityStreak}d streak`, `racha de ${contributor.activityStreak} d`)}
+                      {localizedTemplate(["","d streak"], [contributor.activityStreak], `racha de ${contributor.activityStreak} d`)}
                     </Text>
                   </View>
                 </View>

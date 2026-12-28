@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -52,10 +54,10 @@ function formatTimestamp(ts: number): string {
   const diff = now - ts;
   const hours = Math.floor(diff / (60 * 60 * 1000));
   if (hours < 1) return localizedText('Just now', 'Ahora mismo');
-  if (hours < 24) return localizedText(`${hours}h ago`, `Hace ${hours} h`);
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `Hace ${hours} h`);
   const days = Math.floor(hours / 24);
   if (days === 1) return localizedText('Yesterday', 'Ayer');
-  if (days < 7) return localizedText(`${days} days ago`, `Hace ${days} días`);
+  if (days < 7) return localizedTemplate([""," days ago"], [days], `Hace ${days} días`);
   return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
@@ -128,12 +130,12 @@ function MomentCard({
               <ChevronRight size={14} color={Colors.textMuted} />
             </View>
             <View style={styles.dataPill}>
-              <Text style={styles.dataLabel}>After</Text>
+              <Text style={styles.dataLabel}><StaticCopy english={"After"} lookup={"After"} /></Text>
               <Text style={[styles.dataValue, { color: Colors.success }]}>{moment.sourceData.distressAfter}</Text>
             </View>
             {moment.sourceData.toolUsed && (
               <View style={[styles.dataPill, { backgroundColor: Colors.primaryLight }]}>
-                <Text style={[styles.dataLabel, { color: Colors.primary }]}>Tool</Text>
+                <Text style={[styles.dataLabel, { color: Colors.primary }]}><StaticCopy english={"Tool"} lookup={"Tool"} /></Text>
                 <Text style={[styles.dataValue, { color: Colors.primary, fontSize: 11 }]}>{moment.sourceData.toolUsed}</Text>
               </View>
             )}
@@ -303,12 +305,12 @@ export default function BreakthroughMomentsScreen() {
           <View style={styles.statsRow}>
             <View style={styles.statBox}>
               <Text style={styles.statNumber}>{summary.totalBreakthroughs}</Text>
-              <Text style={styles.statLabel}>Total</Text>
+              <Text style={styles.statLabel}><StaticCopy english={"Total"} lookup={"Total"} /></Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statBox}>
               <Text style={styles.statNumber}>{summary.thisWeekCount}</Text>
-              <Text style={styles.statLabel}>This Week</Text>
+              <Text style={styles.statLabel}><StaticCopy english={"This Week"} lookup={"This Week"} /></Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statBox}>
@@ -316,7 +318,7 @@ export default function BreakthroughMomentsScreen() {
                 <Flame size={14} color="#67E8F9" />
                 <Text style={styles.statNumber}>{summary.streakDays}</Text>
               </View>
-              <Text style={styles.statLabel}>Streak</Text>
+              <Text style={styles.statLabel}><StaticCopy english={"Streak"} lookup={"Streak"} /></Text>
             </View>
           </View>
         </Animated.View>
@@ -332,7 +334,7 @@ export default function BreakthroughMomentsScreen() {
               onPress={() => handleFilterPress('all')}
               activeOpacity={0.7}
             >
-              <Text style={[styles.filterChipText, filter === 'all' && styles.filterChipTextActive]}>All</Text>
+              <Text style={[styles.filterChipText, filter === 'all' && styles.filterChipTextActive]}><StaticCopy english={"All"} lookup={"All"} /></Text>
             </TouchableOpacity>
             {availableTypes.map(type => {
               const meta = TYPE_META[type];
@@ -365,10 +367,8 @@ export default function BreakthroughMomentsScreen() {
             <View style={styles.emptyIcon}>
               <Sparkles size={40} color={Colors.textMuted} />
             </View>
-            <Text style={styles.emptyTitle}>Moments are being gathered</Text>
-            <Text style={styles.emptyDesc}>
-              As you check in, use tools, and reflect, your breakthrough moments will appear here.
-            </Text>
+            <Text style={styles.emptyTitle}><StaticCopy english={"Moments are being gathered"} lookup={"Moments are being gathered"} /></Text>
+            <Text style={styles.emptyDesc}><StaticCopy english={"As you check in, use tools, and reflect, your breakthrough moments will appear here."} lookup={"As you check in, use tools, and reflect, your breakthrough moments will appear here."} /></Text>
           </View>
         ) : (
           <View style={styles.timelineContainer}>

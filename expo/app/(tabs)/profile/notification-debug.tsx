@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   View,
@@ -258,12 +259,12 @@ export default function NotificationDebugScreen() {
         <Animated.View style={{ opacity: fadeAnim }}>
           <View style={styles.headerCard}>
             <Bug size={20} color="#3B82F6" />
-            <Text style={styles.headerTitle}>Notification Debug</Text>
-            <Text style={styles.headerSubtitle}>Deep linking, routing & conversion QA</Text>
+            <Text style={styles.headerTitle}><StaticCopy english={"Notification Debug"} lookup={"Notification Debug"} /></Text>
+            <Text style={styles.headerSubtitle}><StaticCopy english={"Deep linking, routing & conversion QA"} lookup={"Deep linking, routing & conversion QA"} /></Text>
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>PERMISSION STATUS</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"PERMISSION STATUS"} lookup={"PERMISSION STATUS"} /></Text>
             <View style={styles.statusCard}>
               {getStatusIcon(permissionStatus)}
               <Text style={styles.statusText}>{permissionStatus}</Text>
@@ -278,36 +279,35 @@ export default function NotificationDebugScreen() {
 
           {conversionStats && (
             <View style={styles.section}>
-              <Text style={styles.sectionLabel}>CONVERSION STATS</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"CONVERSION STATS"} lookup={"CONVERSION STATS"} /></Text>
               <View style={styles.statsGrid}>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{conversionStats.totalOpened}</Text>
-                  <Text style={styles.statLabel}>Opened</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Opened"} lookup={"Opened"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={[styles.statValue, { color: Colors.success }]}>
                     {conversionStats.totalCompleted}
                   </Text>
-                  <Text style={styles.statLabel}>Completed</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Completed"} lookup={"Completed"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={[styles.statValue, { color: Colors.danger }]}>
                     {conversionStats.totalBounced}
                   </Text>
-                  <Text style={styles.statLabel}>Bounced</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Bounced"} lookup={"Bounced"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={[styles.statValue, { color: Colors.primary }]}>
                     {Math.round(conversionStats.completionRate * 100)}%
                   </Text>
-                  <Text style={styles.statLabel}>Rate</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Rate"} lookup={"Rate"} /></Text>
                 </View>
               </View>
               {conversionStats.avgDwellTimeMs > 0 && (
                 <View style={styles.avgDwellCard}>
                   <Clock size={14} color={Colors.textSecondary} />
-                  <Text style={styles.avgDwellText}>
-                    Avg dwell: {formatDuration(conversionStats.avgDwellTimeMs)}
+                  <Text style={styles.avgDwellText}><StaticCopy english={"Avg dwell: "} lookup={"Avg dwell:"} />{formatDuration(conversionStats.avgDwellTimeMs)}
                   </Text>
                 </View>
               )}
@@ -316,19 +316,19 @@ export default function NotificationDebugScreen() {
 
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>SCHEDULED REMINDERS ({scheduledReminders.length})</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"SCHEDULED REMINDERS ("} lookup={"SCHEDULED REMINDERS ("} />{scheduledReminders.length})</Text>
               <TouchableOpacity
                 style={styles.actionBtn}
                 onPress={handleCancelAll}
               >
                 <Trash2 size={12} color={Colors.danger} />
-                <Text style={styles.actionBtnText}>Cancel All</Text>
+                <Text style={styles.actionBtnText}><StaticCopy english={"Cancel All"} lookup={"Cancel All"} /></Text>
               </TouchableOpacity>
             </View>
             {scheduledReminders.length === 0 ? (
               <View style={styles.emptyCard}>
                 <BellOff size={20} color={Colors.textMuted} />
-                <Text style={styles.emptyText}>No scheduled reminders</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No scheduled reminders"} lookup={"No scheduled reminders"} /></Text>
               </View>
             ) : (
               <View style={styles.card}>
@@ -354,7 +354,7 @@ export default function NotificationDebugScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>TEST NOTIFICATIONS</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"TEST NOTIFICATIONS"} lookup={"TEST NOTIFICATIONS"} /></Text>
             <View style={styles.testGrid}>
               {NOTIFICATION_CATEGORIES.slice(0, 8).map((cat) => (
                 <TouchableOpacity
@@ -372,10 +372,8 @@ export default function NotificationDebugScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>SIMULATE DEEP LINK ROUTING</Text>
-            <Text style={styles.sectionDescription}>
-              Tap to simulate a notification tap and test the routing + entry banner.
-            </Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"SIMULATE DEEP LINK ROUTING"} lookup={"SIMULATE DEEP LINK ROUTING"} /></Text>
+            <Text style={styles.sectionDescription}><StaticCopy english={"Tap to simulate a notification tap and test the routing + entry banner."} lookup={"Tap to simulate a notification tap and test the routing + entry banner."} /></Text>
             <View style={styles.testGrid}>
               {NOTIFICATION_CATEGORIES.map((cat) => {
                 const route = notificationRoutingService.resolveRoute(cat.id);
@@ -400,11 +398,11 @@ export default function NotificationDebugScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>RECENT CONVERSIONS ({conversions.length})</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"RECENT CONVERSIONS ("} lookup={"RECENT CONVERSIONS ("} />{conversions.length})</Text>
             {conversions.length === 0 ? (
               <View style={styles.emptyCard}>
                 <BarChart3 size={20} color={Colors.textMuted} />
-                <Text style={styles.emptyText}>No conversion data yet</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No conversion data yet"} lookup={"No conversion data yet"} /></Text>
               </View>
             ) : (
               <View style={styles.card}>
@@ -420,7 +418,7 @@ export default function NotificationDebugScreen() {
                     </View>
                     <Text style={styles.conversionRoute}>→ {conv.targetRoute}</Text>
                     {conv.quickAction && (
-                      <Text style={styles.conversionQuickAction}>Action: {conv.quickAction}</Text>
+                      <Text style={styles.conversionQuickAction}><StaticCopy english={"Action: "} lookup={"Action:"} />{conv.quickAction}</Text>
                     )}
                     <View style={styles.conversionMeta}>
                       <Text style={styles.conversionTime}>{formatTimestamp(conv.openedAt)}</Text>
@@ -430,8 +428,7 @@ export default function NotificationDebugScreen() {
                         </Text>
                       )}
                       {conv.distressBefore !== null && conv.distressAfter !== null && (
-                        <Text style={styles.conversionDistress}>
-                          Distress: {conv.distressBefore} → {conv.distressAfter}
+                        <Text style={styles.conversionDistress}><StaticCopy english={"Distress: "} lookup={"Distress:"} />{conv.distressBefore} → {conv.distressAfter}
                         </Text>
                       )}
                     </View>
@@ -443,19 +440,19 @@ export default function NotificationDebugScreen() {
 
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>DEBUG LOG ({debugLog.length})</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"DEBUG LOG ("} lookup={"DEBUG LOG ("} />{debugLog.length})</Text>
               <TouchableOpacity
                 style={styles.actionBtn}
                 onPress={handleClearLog}
               >
                 <Trash2 size={12} color={Colors.textMuted} />
-                <Text style={[styles.actionBtnText, { color: Colors.textMuted }]}>Clear</Text>
+                <Text style={[styles.actionBtnText, { color: Colors.textMuted }]}><StaticCopy english={"Clear"} lookup={"Clear"} /></Text>
               </TouchableOpacity>
             </View>
             {debugLog.length === 0 ? (
               <View style={styles.emptyCard}>
                 <Shield size={20} color={Colors.textMuted} />
-                <Text style={styles.emptyText}>No debug entries yet</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No debug entries yet"} lookup={"No debug entries yet"} /></Text>
               </View>
             ) : (
               <View style={styles.card}>
@@ -479,7 +476,7 @@ export default function NotificationDebugScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>ROUTE MAP</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"ROUTE MAP"} lookup={"ROUTE MAP"} /></Text>
             <View style={styles.card}>
               {NOTIFICATION_CATEGORIES.map((cat, i) => {
                 const route = notificationRoutingService.resolveRoute(cat.id);
@@ -501,19 +498,19 @@ export default function NotificationDebugScreen() {
 
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionLabel}>EXPERIMENTS ({experimentSummaries.length})</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"EXPERIMENTS ("} lookup={"EXPERIMENTS ("} />{experimentSummaries.length})</Text>
               <TouchableOpacity
                 style={styles.actionBtn}
                 onPress={handleResetExperiments}
               >
                 <Trash2 size={12} color={Colors.danger} />
-                <Text style={styles.actionBtnText}>Reset All</Text>
+                <Text style={styles.actionBtnText}><StaticCopy english={"Reset All"} lookup={"Reset All"} /></Text>
               </TouchableOpacity>
             </View>
             {experimentSummaries.length === 0 ? (
               <View style={styles.emptyCard}>
                 <BarChart3 size={20} color={Colors.textMuted} />
-                <Text style={styles.emptyText}>No experiment data yet</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No experiment data yet"} lookup={"No experiment data yet"} /></Text>
               </View>
             ) : (
               <View style={styles.card}>
@@ -540,17 +537,17 @@ export default function NotificationDebugScreen() {
                       </View>
                       <View style={styles.variantCompare}>
                         <View style={styles.variantCol}>
-                          <Text style={styles.variantLabel}>A</Text>
-                          <Text style={styles.variantStat}>{perfA.sentCount} sent</Text>
-                          <Text style={styles.variantStat}>{Math.round(perfA.openRate * 100)}% open</Text>
-                          <Text style={styles.variantStat}>{Math.round(perfA.completionRate * 100)}% complete</Text>
+                          <Text style={styles.variantLabel}><StaticCopy english={"A"} lookup={"A"} /></Text>
+                          <Text style={styles.variantStat}>{perfA.sentCount}<StaticCopy english={" sent"} lookup={"sent"} /></Text>
+                          <Text style={styles.variantStat}>{Math.round(perfA.openRate * 100)}<StaticCopy english={"% open"} lookup={"% open"} /></Text>
+                          <Text style={styles.variantStat}>{Math.round(perfA.completionRate * 100)}<StaticCopy english={"% complete"} lookup={"% complete"} /></Text>
                         </View>
                         <View style={styles.variantDivider} />
                         <View style={styles.variantCol}>
-                          <Text style={styles.variantLabel}>B</Text>
-                          <Text style={styles.variantStat}>{perfB.sentCount} sent</Text>
-                          <Text style={styles.variantStat}>{Math.round(perfB.openRate * 100)}% open</Text>
-                          <Text style={styles.variantStat}>{Math.round(perfB.completionRate * 100)}% complete</Text>
+                          <Text style={styles.variantLabel}><StaticCopy english={"B"} lookup={"B"} /></Text>
+                          <Text style={styles.variantStat}>{perfB.sentCount}<StaticCopy english={" sent"} lookup={"sent"} /></Text>
+                          <Text style={styles.variantStat}>{Math.round(perfB.openRate * 100)}<StaticCopy english={"% open"} lookup={"% open"} /></Text>
+                          <Text style={styles.variantStat}>{Math.round(perfB.completionRate * 100)}<StaticCopy english={"% complete"} lookup={"% complete"} /></Text>
                         </View>
                       </View>
                       {summary.winningVariant && (
@@ -567,11 +564,11 @@ export default function NotificationDebugScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>EXPERIMENT ASSIGNMENTS ({experimentAssignments.length})</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"EXPERIMENT ASSIGNMENTS ("} lookup={"EXPERIMENT ASSIGNMENTS ("} />{experimentAssignments.length})</Text>
             {experimentAssignments.length === 0 ? (
               <View style={styles.emptyCard}>
                 <Zap size={20} color={Colors.textMuted} />
-                <Text style={styles.emptyText}>No assignments yet</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No assignments yet"} lookup={"No assignments yet"} /></Text>
               </View>
             ) : (
               <View style={styles.card}>
@@ -582,8 +579,7 @@ export default function NotificationDebugScreen() {
                     <View key={a.experimentId} style={[styles.assignmentRow, i > 0 && styles.assignmentRowBorder]}>
                       <View style={styles.assignmentLeft}>
                         <Text style={styles.assignmentId}>{a.experimentId}</Text>
-                        <Text style={styles.assignmentMeta}>
-                          Assigned {formatTimestamp(a.assignedAt)}
+                        <Text style={styles.assignmentMeta}><StaticCopy english={"Assigned "} lookup={"Assigned"} />{formatTimestamp(a.assignedAt)}
                         </Text>
                       </View>
                       <View style={styles.assignmentBadge}>
@@ -601,7 +597,7 @@ export default function NotificationDebugScreen() {
 
           {experimentEvents.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionLabel}>RECENT EXPERIMENT EVENTS ({experimentEvents.length})</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"RECENT EXPERIMENT EVENTS ("} lookup={"RECENT EXPERIMENT EVENTS ("} />{experimentEvents.length})</Text>
               <View style={styles.card}>
                 {experimentEvents.slice(0, 15).map((ev, i) => (
                   <View key={`${ev.timestamp}_${i}`} style={[styles.expEventRow, i > 0 && styles.expEventRowBorder]}>
@@ -622,36 +618,36 @@ export default function NotificationDebugScreen() {
           )}
 
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>SAFETY RULES</Text>
+            <Text style={styles.sectionLabel}><StaticCopy english={"SAFETY RULES"} lookup={"SAFETY RULES"} /></Text>
             <View style={styles.card}>
               <View style={styles.ruleRow}>
                 <Shield size={14} color={Colors.primary} />
-                <Text style={styles.ruleText}>No upgrade prompts during high distress</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"No upgrade prompts during high distress"} lookup={"No upgrade prompts during high distress"} /></Text>
               </View>
               <View style={styles.ruleDivider} />
               <View style={styles.ruleRow}>
                 <Moon size={14} color="#3B82F6" />
-                <Text style={styles.ruleText}>Quiet hours respected for all non-exempt categories</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"Quiet hours respected for all non-exempt categories"} lookup={"Quiet hours respected for all non-exempt categories"} /></Text>
               </View>
               <View style={styles.ruleDivider} />
               <View style={styles.ruleRow}>
                 <AlertTriangle size={14} color={Colors.accent} />
-                <Text style={styles.ruleText}>Premium / streak / re-engagement blocked at distress &ge; 7</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"Premium / streak / re-engagement blocked at distress ≥ 7"} lookup={"Premium / streak / re-engagement blocked at distress &ge; 7"} /></Text>
               </View>
               <View style={styles.ruleDivider} />
               <View style={styles.ruleRow}>
                 <Bell size={14} color={Colors.success} />
-                <Text style={styles.ruleText}>No guilt-based or urgency-based copy in templates</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"No guilt-based or urgency-based copy in templates"} lookup={"No guilt-based or urgency-based copy in templates"} /></Text>
               </View>
               <View style={styles.ruleDivider} />
               <View style={styles.ruleRow}>
                 <Navigation size={14} color="#3B82F6" />
-                <Text style={styles.ruleText}>All notifications deep-link to specific support flows</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"All notifications deep-link to specific support flows"} lookup={"All notifications deep-link to specific support flows"} /></Text>
               </View>
               <View style={styles.ruleDivider} />
               <View style={styles.ruleRow}>
                 <Zap size={14} color={Colors.accent} />
-                <Text style={styles.ruleText}>Entry banners expire after 30 seconds</Text>
+                <Text style={styles.ruleText}><StaticCopy english={"Entry banners expire after 30 seconds"} lookup={"Entry banners expire after 30 seconds"} /></Text>
               </View>
             </View>
           </View>

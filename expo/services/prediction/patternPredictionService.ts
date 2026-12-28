@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -36,10 +37,7 @@ function detectAbandonmentPattern(entries: JournalEntry[]): DetectedPattern | nu
       id: 'abandonment_repeated',
       type: 'abandonment_trigger',
       label: localizedText('Repeated abandonment triggers', 'Detonantes repetidos de abandono'),
-      description: localizedText(
-        `You've experienced abandonment-related triggers ${abandonmentCount} times this week. This is a pattern worth being gentle about.`,
-        `Has experimentado detonantes relacionados con abandono ${abandonmentCount} veces esta semana. Es un patrón para mirar con suavidad.`,
-      ),
+      description: localizedTemplate(["You've experienced abandonment-related triggers "," times this week. This is a pattern worth being gentle about."], [abandonmentCount], `Has experimentado detonantes relacionados con abandono ${abandonmentCount} veces esta semana. Es un patrón para mirar con suavidad.`),
       severity: abandonmentCount >= 5 ? 'elevated' : 'moderate',
       dataPoints: abandonmentCount,
     };
@@ -89,10 +87,7 @@ function detectEmotionalMessages(drafts: MessageDraft[]): DetectedPattern | null
       id: 'emotional_messages_frequent',
       type: 'emotional_messages',
       label: localizedText('Frequent emotional messaging', 'Mensajes emocionales frecuentes'),
-      description: localizedText(
-        `You've drafted ${emotionalCount} emotional messages this week. Consider pausing before sending.`,
-        `Has escrito ${emotionalCount} mensajes emocionales esta semana. Considera pausar antes de enviar.`,
-      ),
+      description: localizedTemplate(["You've drafted "," emotional messages this week. Consider pausing before sending."], [emotionalCount], `Has escrito ${emotionalCount} mensajes emocionales esta semana. Considera pausar antes de enviar.`),
       severity: emotionalCount >= 5 ? 'elevated' : 'moderate',
       dataPoints: emotionalCount,
     };
@@ -118,10 +113,7 @@ function detectRelationshipConflict(entries: JournalEntry[]): DetectedPattern | 
       id: 'relationship_conflict_pattern',
       type: 'relationship_conflict',
       label: localizedText('Relationship stress pattern', 'Patrón de estrés relacional'),
-      description: localizedText(
-        `You've had ${conflictCount} high-intensity relationship moments this week. Your AI Companion can help process this.`,
-        `Has tenido ${conflictCount} momentos relacionales de alta intensidad esta semana. AI Companion puede ayudarte a procesarlo.`,
-      ),
+      description: localizedTemplate(["You've had "," high-intensity relationship moments this week. Your AI Companion can help process this."], [conflictCount], `Has tenido ${conflictCount} momentos relacionales de alta intensidad esta semana. AI Companion puede ayudarte a procesarlo.`),
       severity: conflictCount >= 3 ? 'elevated' : 'moderate',
       dataPoints: conflictCount,
     };
@@ -146,10 +138,7 @@ function detectUrgeFrequency(entries: JournalEntry[]): DetectedPattern | null {
       id: 'urge_frequency_high',
       type: 'urge_frequency',
       label: localizedText('Frequent strong urges', 'Impulsos fuertes frecuentes'),
-      description: localizedText(
-        `You've experienced ${highRiskUrges.length} strong urges this week. You're doing well to track them.`,
-        `Has experimentado ${highRiskUrges.length} impulsos fuertes esta semana. Estás haciendo un buen trabajo al registrarlos.`,
-      ),
+      description: localizedTemplate(["You've experienced "," strong urges this week. You're doing well to track them."], [highRiskUrges.length], `Has experimentado ${highRiskUrges.length} impulsos fuertes esta semana. Estás haciendo un buen trabajo al registrarlos.`),
       severity: highRiskUrges.length >= 5 ? 'elevated' : 'moderate',
       dataPoints: highRiskUrges.length,
     };

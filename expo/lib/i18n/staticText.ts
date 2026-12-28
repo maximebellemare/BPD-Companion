@@ -56,3 +56,20 @@ export function localizedFields<T extends object>(
   }
   return item;
 }
+
+/** Locale-safe interpolation: values are runtime data, never part of a translated catalog. */
+export function localizedTemplate(parts: string[], values: unknown[], spanish: string): string {
+  let english = parts[0] ?? '';
+  let pattern = english;
+  for (let i = 0; i < values.length; i++) {
+    english += String(values[i]) + (parts[i + 1] ?? '');
+    pattern += '{{v' + i + '}}' + (parts[i + 1] ?? '');
+  }
+  const language = normalizeLanguageTag(i18n.language) ?? 'en';
+  const translation = staticTranslations[language]?.[pattern];
+  if (translation) {
+    return translation.replace(/\{\{v(\d+)\}\}/g, (match, index: string) =>
+      Number(index) < values.length ? String(values[Number(index)]) : match);
+  }
+  return language === 'es' ? spanish : english;
+}

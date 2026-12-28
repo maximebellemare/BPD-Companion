@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -136,11 +137,9 @@ export default function SpotTheDistortionScreen() {
             <ArrowLeft size={20} color={colors.text} />
           </TouchableOpacity>
           <View style={styles.headerTextWrap}>
-            <Text style={[styles.eyebrow, { color: colors.brandTeal }]}>Spot The Distortion</Text>
-            <Text style={[styles.title, { color: colors.text }]}>Catch the thought trap</Text>
-            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-              Practice noticing the difference between a feeling, a fear, and a thought pattern.
-            </Text>
+            <Text style={[styles.eyebrow, { color: colors.brandTeal }]}><StaticCopy english={"Spot The Distortion"} lookup={"Spot The Distortion"} /></Text>
+            <Text style={[styles.title, { color: colors.text }]}><StaticCopy english={"Catch the thought trap"} lookup={"Catch the thought trap"} /></Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}><StaticCopy english={"Practice noticing the difference between a feeling, a fear, and a thought pattern."} lookup={"Practice noticing the difference between a feeling, a fear, and a thought pattern."} /></Text>
           </View>
         </View>
 
@@ -148,17 +147,17 @@ export default function SpotTheDistortionScreen() {
           <View style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
             <Target size={16} color={colors.primary} />
             <Text style={[styles.statValue, { color: colors.text }]}>{accuracyLabel(progress)}</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Accuracy</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}><StaticCopy english={"Accuracy"} lookup={"Accuracy"} /></Text>
           </View>
           <View style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
             <Trophy size={16} color={colors.brandTeal} />
             <Text style={[styles.statValue, { color: colors.text }]}>{progress?.masteredDistortions.length ?? 0}/4</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Mastered</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}><StaticCopy english={"Mastered"} lookup={"Mastered"} /></Text>
           </View>
           <View style={[styles.statCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
             <Sparkles size={16} color={colors.accent} />
             <Text style={[styles.statValue, { color: colors.text }]}>{progress?.currentStreak ?? 0}</Text>
-            <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Streak</Text>
+            <Text style={[styles.statLabel, { color: colors.textSecondary }]}><StaticCopy english={"Streak"} lookup={"Streak"} /></Text>
           </View>
         </View>
 
@@ -191,16 +190,16 @@ export default function SpotTheDistortionScreen() {
           <View style={[styles.scenarioIcon, { backgroundColor: colors.primaryLight }]}>
             <Eye size={22} color={colors.primary} />
           </View>
-          <Text style={[styles.scenarioLabel, { color: colors.brandTeal }]}>Scenario</Text>
+          <Text style={[styles.scenarioLabel, { color: colors.brandTeal }]}><StaticCopy english={"Scenario"} lookup={"Scenario"} /></Text>
           <Text style={[styles.scenarioText, { color: colors.text }]}>{example.scenario}</Text>
           <View style={[styles.thoughtBox, { backgroundColor: colors.surface, borderColor: colors.borderLight }]}>
-            <Text style={[styles.thoughtLabel, { color: colors.textSecondary }]}>Thought</Text>
+            <Text style={[styles.thoughtLabel, { color: colors.textSecondary }]}><StaticCopy english={"Thought"} lookup={"Thought"} /></Text>
             <Text style={[styles.thoughtText, { color: colors.text }]}>“{example.thought}”</Text>
           </View>
         </View>
 
         <View style={[styles.questionCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
-          <Text style={[styles.question, { color: colors.text }]}>Which distortion is present?</Text>
+          <Text style={[styles.question, { color: colors.text }]}><StaticCopy english={"Which distortion is present?"} lookup={"Which distortion is present?"} /></Text>
           <View style={styles.optionList}>
             {OPTIONS.map(option => {
               const active = selected === option;
@@ -255,7 +254,7 @@ export default function SpotTheDistortionScreen() {
             activeOpacity={0.86}
             testID="spot-distortion-submit"
           >
-            <Text style={styles.submitText}>Check answer</Text>
+            <Text style={styles.submitText}><StaticCopy english={"Check answer"} lookup={"Check answer"} /></Text>
             <ChevronRight size={18} color={Colors.white} />
           </TouchableOpacity>
         ) : (
@@ -279,7 +278,7 @@ export default function SpotTheDistortionScreen() {
         )}
 
         <View style={[styles.masteryCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
-          <Text style={[styles.masteryTitle, { color: colors.text }]}>Mastery</Text>
+          <Text style={[styles.masteryTitle, { color: colors.text }]}><StaticCopy english={"Mastery"} lookup={"Mastery"} /></Text>
           {OPTIONS.map(option => {
             const attempts = progress?.attemptsByDistortion[option] ?? 0;
             const correct = progress?.correctByDistortion[option] ?? 0;

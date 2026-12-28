@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import {
   View,
@@ -335,7 +336,7 @@ export default function DBTSkillScreen() {
           </View>
           <Text style={styles.completedTitle}>{localizedText('Well Done', 'Bien hecho')}</Text>
           <Text style={styles.completedMessage}>
-            {localizedText(`You completed ${skill.title}. Every practice strengthens this skill.`, `Completaste ${skill.title}. Cada practica fortalece esta habilidad.`)}
+            {localizedTemplate(["You completed ",". Every practice strengthens this skill."], [skill.title], `Completaste ${skill.title}. Cada practica fortalece esta habilidad.`)}
           </Text>
 
           {reduction > 0 && (
@@ -508,7 +509,7 @@ export default function DBTSkillScreen() {
             {practiceCount > 0 && (
               <View style={styles.metaItem}>
                 <CheckCircle size={14} color={Colors.success} />
-                <Text style={styles.metaText}>{localizedText(`${practiceCount}x practiced`, `${practiceCount}x practicado`)}</Text>
+                <Text style={styles.metaText}>{localizedTemplate(["","x practiced"], [practiceCount], `${practiceCount}x practicado`)}</Text>
               </View>
             )}
           </View>

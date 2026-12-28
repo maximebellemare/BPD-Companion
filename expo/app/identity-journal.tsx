@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -122,7 +123,7 @@ export default function IdentityJournalScreen() {
             testID="journal-input"
           />
 
-          <Text style={styles.tagsLabel}>Tags (optional)</Text>
+          <Text style={styles.tagsLabel}><StaticCopy english={"Tags (optional)"} lookup={"Tags (optional)"} /></Text>
           <View style={styles.tagsRow}>
             {JOURNAL_TAGS.map(tag => (
               <TouchableOpacity
@@ -164,7 +165,7 @@ export default function IdentityJournalScreen() {
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle}>{localizedText('Identity Journal', 'Diario de identidad')}</Text>
-          <Text style={styles.headerSubtitle}>Reflect on who you are</Text>
+          <Text style={styles.headerSubtitle}><StaticCopy english={"Reflect on who you are"} lookup={"Reflect on who you are"} /></Text>
         </View>
         <View style={styles.closeBtn} />
       </View>
@@ -173,9 +174,7 @@ export default function IdentityJournalScreen() {
         <Animated.View style={{ opacity: fadeAnim }}>
           <View style={styles.introCard}>
             <Text style={styles.introEmoji}>📖</Text>
-            <Text style={styles.introText}>
-              Identity journaling helps build a more stable sense of self. Write from wherever you are right now.
-            </Text>
+            <Text style={styles.introText}><StaticCopy english={"Identity journaling helps build a more stable sense of self. Write from wherever you are right now."} lookup={"Identity journaling helps build a more stable sense of self. Write from wherever you are right now."} /></Text>
           </View>
 
           {entries.length > 0 && (
@@ -184,7 +183,7 @@ export default function IdentityJournalScreen() {
               onPress={() => setShowEntries(!showEntries)}
             >
               <Text style={styles.entriesToggleText}>
-                {entries.length} journal entr{entries.length !== 1 ? 'ies' : 'y'}
+                {entries.length}<StaticCopy english={" journal entr"} lookup={"journal entr"} />{entries.length !== 1 ? 'ies' : 'y'}
               </Text>
               {showEntries ? (
                 <ChevronUp size={16} color={Colors.primary} />
@@ -252,7 +251,7 @@ export default function IdentityJournalScreen() {
             );
           })}
 
-          <Text style={styles.sectionTitle}>Prompts</Text>
+          <Text style={styles.sectionTitle}><StaticCopy english={"Prompts"} lookup={"Prompts"} /></Text>
 
           {Object.entries(CATEGORY_LABELS).map(([cat, meta]) => {
             const prompts = IDENTITY_JOURNAL_PROMPTS.filter(p => p.category === cat);

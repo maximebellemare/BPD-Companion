@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -52,7 +53,7 @@ export default function WelcomeScreen() {
           <View style={styles.illustration}>
             <BrandLogo size={108} animated />
             <View style={styles.bpdMark}>
-              <Text style={styles.bpdLetters}>BPD Companion</Text>
+              <Text style={styles.bpdLetters}><StaticCopy english={"BPD Companion"} lookup={"BPD Companion"} /></Text>
             </View>
             <Text style={styles.heroText}>
               {t('auth:welcome.heroText')}

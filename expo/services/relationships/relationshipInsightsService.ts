@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { MessageDraft, JournalEntry } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -184,14 +185,8 @@ function generateInsights(
       insights.push({
         id: `emotion_${pattern.relationship}`,
         type: 'pattern',
-        title: localizedText(
-          `${emotionLabel} is your top emotion with ${relLabel}`,
-          `${emotionLabel} es tu emoción principal con ${relLabel}`,
-        ),
-        description: localizedText(
-          `You feel ${emotionLabel.toLowerCase()} in ${topEmotion.percentage}% of messages involving your ${relLabel.toLowerCase()}. Recognizing this pattern is the first step to changing it.`,
-          `Sientes ${emotionLabel.toLowerCase()} en el ${topEmotion.percentage}% de los mensajes relacionados con ${relLabel.toLowerCase()}. Reconocer este patrón es el primer paso para cambiarlo.`,
-        ),
+        title: localizedTemplate([""," is your top emotion with ",""], [emotionLabel, relLabel], `${emotionLabel} es tu emoción principal con ${relLabel}`),
+        description: localizedTemplate(["You feel "," in ","% of messages involving your ",". Recognizing this pattern is the first step to changing it."], [emotionLabel.toLowerCase(), topEmotion.percentage, relLabel.toLowerCase()], `Sientes ${emotionLabel.toLowerCase()} en el ${topEmotion.percentage}% de los mensajes relacionados con ${relLabel.toLowerCase()}. Reconocer este patrón es el primer paso para cambiarlo.`),
         emoji: EMOTIONAL_STATE_OPTIONS.find(e => e.value === topEmotion.emotion)?.emoji ?? '💭',
         severity: topEmotion.percentage > 60 ? 'important' : 'info',
       });
@@ -203,11 +198,8 @@ function generateInsights(
       insights.push({
         id: `intent_${pattern.relationship}`,
         type: 'pattern',
-        title: localizedText(`Most common intent: ${intentLabel}`, `Intención más común: ${intentLabel}`),
-        description: localizedText(
-          `When messaging your ${relLabel.toLowerCase()}, you most often want to ${intentLabel.toLowerCase()} (${topIntent.percentage}% of the time).`,
-          `Cuando escribes a ${relLabel.toLowerCase()}, la mayoría de las veces quieres ${intentLabel.toLowerCase()} (${topIntent.percentage}% de las veces).`,
-        ),
+        title: localizedTemplate(["Most common intent: ",""], [intentLabel], `Intención más común: ${intentLabel}`),
+        description: localizedTemplate(["When messaging your ",", you most often want to "," (","% of the time)."], [relLabel.toLowerCase(), intentLabel.toLowerCase(), topIntent.percentage], `Cuando escribes a ${relLabel.toLowerCase()}, la mayoría de las veces quieres ${intentLabel.toLowerCase()} (${topIntent.percentage}% de las veces).`),
         emoji: INTENT_OPTIONS.find(i => i.value === topIntent.intent)?.emoji ?? '💬',
         severity: 'info',
       });
@@ -217,11 +209,8 @@ function generateInsights(
       insights.push({
         id: `conflict_${pattern.relationship}`,
         type: 'trend',
-        title: localizedText(`Higher conflict rate with ${relLabel}`, `Mayor tasa de conflicto con ${relLabel}`),
-        description: localizedText(
-          `${pattern.conflictRate}% of your messages with your ${relLabel.toLowerCase()} have difficult outcomes. This is common with BPD — you're already working on it by being here.`,
-          `El ${pattern.conflictRate}% de tus mensajes con ${relLabel.toLowerCase()} tienen resultados difíciles. Esto es común con TLP; ya estás trabajando en ello al estar aquí.`,
-        ),
+        title: localizedTemplate(["Higher conflict rate with ",""], [relLabel], `Mayor tasa de conflicto con ${relLabel}`),
+        description: localizedTemplate(["","% of your messages with your "," have difficult outcomes. This is common with BPD — you're already working on it by being here."], [pattern.conflictRate, relLabel.toLowerCase()], `El ${pattern.conflictRate}% de tus mensajes con ${relLabel.toLowerCase()} tienen resultados difíciles. Esto es común con TLP; ya estás trabajando en ello al estar aquí.`),
         emoji: '⚡',
         severity: 'gentle',
       });
@@ -231,7 +220,7 @@ function generateInsights(
       insights.push({
         id: `abandon_${pattern.relationship}`,
         type: 'trigger',
-        title: localizedText(`Abandonment patterns with ${relLabel}`, `Patrones de abandono con ${relLabel}`),
+        title: localizedTemplate(["Abandonment patterns with ",""], [relLabel], `Patrones de abandono con ${relLabel}`),
         description: localizedText(
           `You often feel abandoned when messages go unanswered for long periods. This is a very common BPD trigger — your feelings are valid, and awareness helps.`,
           'A menudo te sientes abandonado/a cuando los mensajes quedan sin respuesta por mucho tiempo. Este es un detonante muy común en el TLP; tus sentimientos son válidos y la conciencia ayuda.',
@@ -247,11 +236,8 @@ function generateInsights(
         insights.push({
           id: `reassurance_${pattern.relationship}`,
           type: 'pattern',
-          title: localizedText(`Reassurance seeking with ${relLabel}`, `Búsqueda de seguridad con ${relLabel}`),
-          description: localizedText(
-            `Most rewrites with your ${relLabel.toLowerCase()} involve softer or warmer tones, which often signals reassurance seeking. This awareness can help you communicate more securely.`,
-            `La mayoría de las reescrituras con ${relLabel.toLowerCase()} usan tonos más suaves o cálidos, lo que suele señalar búsqueda de seguridad. Esta conciencia puede ayudarte a comunicarte con más seguridad.`,
-          ),
+          title: localizedTemplate(["Reassurance seeking with ",""], [relLabel], `Búsqueda de seguridad con ${relLabel}`),
+          description: localizedTemplate(["Most rewrites with your "," involve softer or warmer tones, which often signals reassurance seeking. This awareness can help you communicate more securely."], [relLabel.toLowerCase()], `La mayoría de las reescrituras con ${relLabel.toLowerCase()} usan tonos más suaves o cálidos, lo que suele señalar búsqueda de seguridad. Esta conciencia puede ayudarte a comunicarte con más seguridad.`),
           emoji: '🤲',
           severity: 'info',
         });
@@ -268,10 +254,7 @@ function generateInsights(
       id: 'journal_relationship_triggers',
       type: 'trigger',
       title: localizedText('Relationship triggers are frequent', 'Los detonantes relacionales son frecuentes'),
-      description: localizedText(
-        `${relationshipTriggers} of your check-ins involve relationship triggers. Your relationships are important to you — that's why they affect you deeply.`,
-        `${relationshipTriggers} de tus registros incluyen detonantes relacionales. Tus relaciones son importantes para ti; por eso te afectan con tanta profundidad.`,
-      ),
+      description: localizedTemplate([""," of your check-ins involve relationship triggers. Your relationships are important to you — that's why they affect you deeply."], [relationshipTriggers], `${relationshipTriggers} de tus registros incluyen detonantes relacionales. Tus relaciones son importantes para ti; por eso te afectan con tanta profundidad.`),
       emoji: '💔',
       severity: relationshipTriggers > 7 ? 'important' : 'gentle',
     });

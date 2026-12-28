@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -250,7 +251,7 @@ export default function NewPostScreen() {
               testID="cw-toggle"
             >
               <AlertTriangle size={16} color={hasContentWarning ? Colors.accent : Colors.textMuted} />
-              <Text style={[styles.toggleText, hasContentWarning && { color: Colors.accent }]}>CW</Text>
+              <Text style={[styles.toggleText, hasContentWarning && { color: Colors.accent }]}><StaticCopy english={"CW"} lookup={"CW"} /></Text>
             </TouchableOpacity>
           </View>
 

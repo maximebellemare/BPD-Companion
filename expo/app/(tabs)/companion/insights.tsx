@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -430,7 +431,7 @@ export default function InsightsScreen() {
                   <View key={rp.id} style={styles.relationshipCard}>
                     <Text style={styles.relationshipText}>{rp.pattern}</Text>
                     <Text style={styles.relationshipMeta}>
-                      {localizedText(`Observed ${rp.frequency} times`, `Observado ${rp.frequency} veces`)}
+                      {localizedTemplate(["Observed "," times"], [rp.frequency], `Observado ${rp.frequency} veces`)}
                     </Text>
                   </View>
                 ))}

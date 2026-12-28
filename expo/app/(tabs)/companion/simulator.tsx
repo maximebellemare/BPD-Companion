@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import {
   View,
@@ -280,7 +281,7 @@ export default function SimulatorScreen() {
                 ) : (
                   <View style={styles.riskBadge}>
                     <Text style={styles.riskText}>
-                      {localizedText(`${response.emotionalOutcome.intensity} risk`, `Riesgo ${response.emotionalOutcome.intensity}`)}
+                      {localizedTemplate([""," risk"], [response.emotionalOutcome.intensity], `Riesgo ${response.emotionalOutcome.intensity}`)}
                     </Text>
                   </View>
                 )}
@@ -316,7 +317,7 @@ export default function SimulatorScreen() {
                 <View style={[styles.intensityPill, { backgroundColor: intensityColors[response.emotionalOutcome.intensity] + '18' }]}>
                   <View style={[styles.intensityDot, { backgroundColor: intensityColors[response.emotionalOutcome.intensity] }]} />
                   <Text style={[styles.intensityText, { color: intensityColors[response.emotionalOutcome.intensity] }]}>
-                    {localizedText(`${response.emotionalOutcome.intensity} intensity`, `Intensidad ${response.emotionalOutcome.intensity}`)}
+                    {localizedTemplate([""," intensity"], [response.emotionalOutcome.intensity], `Intensidad ${response.emotionalOutcome.intensity}`)}
                   </Text>
                 </View>
                 <Text style={styles.outcomeDesc}>{response.emotionalOutcome.description}</Text>

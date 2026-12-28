@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -124,10 +125,7 @@ export default function AppointmentDetailScreen() {
     if (!appointment) return;
     Alert.alert(
       localizedText('Delete Appointment', 'Eliminar cita'),
-      localizedText(
-        `Remove "${appointment.providerName}" appointment?`,
-        `¿Eliminar la cita con "${appointment.providerName}"?`,
-      ),
+      localizedTemplate(["Remove \"","\" appointment?"], [appointment.providerName], `¿Eliminar la cita con "${appointment.providerName}"?`),
       [
         { text: localizedText('Cancel', 'Cancelar'), style: 'cancel' },
         {

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -128,9 +129,7 @@ function ProfileCard({
 
         {eventCount === 0 && (
           <View style={styles.cardEmptyHint}>
-            <Text style={styles.cardEmptyHintText}>
-              Start checking in and this profile will build insights automatically
-            </Text>
+            <Text style={styles.cardEmptyHintText}><StaticCopy english={"Start checking in and this profile will build insights automatically"} lookup={"Start checking in and this profile will build insights automatically"} /></Text>
           </View>
         )}
       </TouchableOpacity>

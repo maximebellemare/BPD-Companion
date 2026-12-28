@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -95,7 +96,7 @@ export default function MedicationAddScreen() {
   }, []);
 
   const addTimeSlot = useCallback(() => {
-    setTimes(prev => [...prev, { hour: 12, minute: 0, label: localizedText(`Dose ${prev.length + 1}`, `Dosis ${prev.length + 1}`) }]);
+    setTimes(prev => [...prev, { hour: 12, minute: 0, label: localizedTemplate(["Dose ",""], [prev.length + 1], `Dosis ${prev.length + 1}`) }]);
   }, []);
 
   const removeTimeSlot = useCallback((index: number) => {

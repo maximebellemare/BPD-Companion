@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -71,7 +72,7 @@ export default React.memo(function RelationshipHubCard() {
               <Text style={styles.title}>{localizedText('Relationship Support', 'Apoyo relacional')}</Text>
               <View style={styles.proBadge}>
                 <Shield size={9} color={Colors.white} />
-                <Text style={styles.proText}>PRO</Text>
+                <Text style={styles.proText}><StaticCopy english={"PRO"} lookup={"PRO"} /></Text>
               </View>
             </View>
             <Text style={styles.subtitle}>

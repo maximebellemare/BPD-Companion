@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -331,10 +332,7 @@ export default function OutcomeCaptureSheet({
           <Text style={styles.headerTitle}>{localizedText('Quick check-in', 'Registro rápido')}</Text>
           <Text style={styles.headerSub}>
             {step !== 'done'
-              ? localizedText(
-                `Step ${Math.min(stepIndex + 1, totalVisibleSteps)} of ${totalVisibleSteps}`,
-                `Paso ${Math.min(stepIndex + 1, totalVisibleSteps)} de ${totalVisibleSteps}`,
-              )
+              ? localizedTemplate(["Step "," of ",""], [Math.min(stepIndex + 1, totalVisibleSteps), totalVisibleSteps], `Paso ${Math.min(stepIndex + 1, totalVisibleSteps)} de ${totalVisibleSteps}`)
               : localizedText('Complete', 'Completo')}
           </Text>
         </View>

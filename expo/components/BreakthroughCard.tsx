@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -109,7 +110,7 @@ export default React.memo(function BreakthroughCard({ summary }: BreakthroughCar
             <Sparkles size={20} color={config.accent} />
           </View>
           <View style={styles.headerText}>
-            <Text style={styles.title}>Breakthrough Moments</Text>
+            <Text style={styles.title}><StaticCopy english={"Breakthrough Moments"} lookup={"Breakthrough Moments"} /></Text>
             <Text style={styles.subtitle}>
               {summary.thisWeekCount > 0
                 ? `${summary.thisWeekCount} insight${summary.thisWeekCount !== 1 ? 's' : ''} this week`
@@ -137,8 +138,7 @@ export default React.memo(function BreakthroughCard({ summary }: BreakthroughCar
           <View style={styles.streakRow}>
             <Star size={12} color="#67E8F9" />
             <Text style={styles.streakText}>
-              {summary.streakDays}-day growth streak
-            </Text>
+              {summary.streakDays}<StaticCopy english={"-day growth streak"} lookup={"-day growth streak"} /></Text>
           </View>
         )}
       </TouchableOpacity>

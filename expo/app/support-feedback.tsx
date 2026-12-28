@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -173,7 +174,7 @@ export default function SupportFeedbackScreen() {
                 </View>
                 <View style={styles.linkInfo}>
                   <Text style={styles.linkTitle}>{t('profile:support.emailSupport')}</Text>
-                  <Text style={styles.linkDesc}>support@bpdcompanion.app</Text>
+                  <Text style={styles.linkDesc}><StaticCopy english={"support@bpdcompanion.app"} lookup={"support@bpdcompanion.app"} /></Text>
                 </View>
                 <ExternalLink size={14} color={Colors.textMuted} />
               </TouchableOpacity>

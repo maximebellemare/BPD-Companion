@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import {
   View,
@@ -46,13 +47,13 @@ function timeAgo(timestamp: number): string {
   const diff = now - timestamp;
   const minutes = Math.floor(diff / 60000);
   if (minutes < 1) return localizedText('just now', 'ahora');
-  if (minutes < 60) return localizedText(`${minutes}m ago`, `hace ${minutes} min`);
+  if (minutes < 60) return localizedTemplate(["","m ago"], [minutes], `hace ${minutes} min`);
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return localizedText(`${hours}h ago`, `hace ${hours} h`);
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `hace ${hours} h`);
   const days = Math.floor(hours / 24);
-  if (days < 7) return localizedText(`${days}d ago`, `hace ${days} d`);
+  if (days < 7) return localizedTemplate(["","d ago"], [days], `hace ${days} d`);
   const weeks = Math.floor(days / 7);
-  return localizedText(`${weeks}w ago`, `hace ${weeks} sem`);
+  return localizedTemplate(["","w ago"], [weeks], `hace ${weeks} sem`);
 }
 
 const PostCard = React.memo(function PostCard({ post, onPress, onDelete }: { post: CommunityPost; onPress: () => void; onDelete: (postId: string) => void }) {
@@ -243,7 +244,7 @@ function CircleCard({ circle, onPress }: { circle: SupportCircle; onPress: () =>
       <Text style={styles.circleEmoji}>{circle.emoji}</Text>
       <Text style={styles.circleName} numberOfLines={1}>{circle.name}</Text>
       <Text style={styles.circleMembers}>
-        {localizedText(`${circle.memberCount} members`, `${circle.memberCount} miembros`)}
+        {localizedTemplate([""," members"], [circle.memberCount], `${circle.memberCount} miembros`)}
       </Text>
       {circle.isJoined && (
         <View style={[styles.joinedBadge, { backgroundColor: circle.color + '20' }]}>
@@ -455,10 +456,10 @@ export default function CommunityFeedScreen() {
                       <Text style={styles.recommendedPreview} numberOfLines={2}>{post.body}</Text>
                       <View style={styles.recommendedMeta}>
                         <Text style={styles.recommendedReactions}>
-                          {localizedText(`${post.supportReactions.reduce((s, r) => s + r.count, 0)} reactions`, `${post.supportReactions.reduce((s, r) => s + r.count, 0)} reacciones`)}
+                          {localizedTemplate([""," reactions"], [post.supportReactions.reduce((s, r) => s + r.count, 0)], `${post.supportReactions.reduce((s, r) => s + r.count, 0)} reacciones`)}
                         </Text>
                         <Text style={styles.recommendedDot}>·</Text>
-                        <Text style={styles.recommendedReplies}>{localizedText(`${post.replyCount} replies`, `${post.replyCount} respuestas`)}</Text>
+                        <Text style={styles.recommendedReplies}>{localizedTemplate([""," replies"], [post.replyCount], `${post.replyCount} respuestas`)}</Text>
                       </View>
                     </TouchableOpacity>
                   ))}

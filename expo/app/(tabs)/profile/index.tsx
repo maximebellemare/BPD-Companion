@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
@@ -735,7 +736,7 @@ export default function ProfileScreen() {
 
         {isOwnerQa ? (
           <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>OWNER QA</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}><StaticCopy english={"OWNER QA"} lookup={"OWNER QA"} /></Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
               {renderSettingsRow({
                 icon: <RefreshCw size={17} color={Colors.primary} />,

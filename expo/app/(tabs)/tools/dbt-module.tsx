@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import {
   View,
@@ -73,7 +74,7 @@ export default function DBTModuleScreen() {
   if (!module) {
     return (
       <View style={[styles.container, { paddingTop: insets.top }]}>
-        <Text style={styles.errorText}>Module not found</Text>
+        <Text style={styles.errorText}><StaticCopy english={"Module not found"} lookup={"Module not found"} /></Text>
       </View>
     );
   }
@@ -105,16 +106,15 @@ export default function DBTModuleScreen() {
             <Text style={[styles.bannerTitle, { color: module.color }]}>{module.title}</Text>
             <Text style={styles.bannerDesc}>{module.description}</Text>
             <View style={styles.bannerStats}>
-              <Text style={styles.bannerStatText}>{skills.length} skills</Text>
+              <Text style={styles.bannerStatText}>{skills.length}<StaticCopy english={" skills"} lookup={"skills"} /></Text>
               <View style={styles.bannerStatDot} />
               <Text style={styles.bannerStatText}>
-                {practicedCount} practiced
-              </Text>
+                {practicedCount}<StaticCopy english={" practiced"} lookup={"practiced"} /></Text>
             </View>
           </View>
 
           <View style={styles.filterRow}>
-            <Text style={styles.filterLabel}>{skills.length} skills available</Text>
+            <Text style={styles.filterLabel}>{skills.length}<StaticCopy english={" skills available"} lookup={"skills available"} /></Text>
           </View>
 
           <View style={styles.skillsList}>
@@ -163,13 +163,12 @@ export default function DBTModuleScreen() {
                     {hasQuick && (
                       <View style={styles.quickBadge}>
                         <Zap size={10} color={Colors.accent} />
-                        <Text style={styles.quickText}>Quick mode</Text>
+                        <Text style={styles.quickText}><StaticCopy english={"Quick mode"} lookup={"Quick mode"} /></Text>
                       </View>
                     )}
                     {practiceCount > 0 && (
                       <Text style={styles.practiceCount}>
-                        {practiceCount}x
-                      </Text>
+                        {practiceCount}<StaticCopy english={"x"} lookup={"x"} /></Text>
                     )}
                   </View>
                 </TouchableOpacity>

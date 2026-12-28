@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   ScrollView,
@@ -185,8 +187,8 @@ function getSuggestedFocus(params: {
   if (signalCounts.relationship >= 2 || signalCounts.abandonment >= 2 || signalCounts.conflict >= 2) {
     return localizedText('Watch relationship moments closely and pause before texting or reacting.', 'Observa de cerca los momentos de relacion y haz una pausa antes de escribir o reaccionar.');
   }
-  if (topTrigger) return localizedText(`Track "${topTrigger.label}" closely for the next few days.`, `Observa de cerca "${topTrigger.label}" durante los proximos dias.`);
-  if (topEmotion) return localizedText(`Notice what tends to happen before "${topEmotion.label}" shows up.`, `Observa que suele pasar antes de que aparezca "${topEmotion.label}".`);
+  if (topTrigger) return localizedTemplate(["Track \"","\" closely for the next few days."], [topTrigger.label], `Observa de cerca "${topTrigger.label}" durante los proximos dias.`);
+  if (topEmotion) return localizedTemplate(["Notice what tends to happen before \"","\" shows up."], [topEmotion.label], `Observa que suele pasar antes de que aparezca "${topEmotion.label}".`);
   return localizedText('Keep checking in once a day so your first pattern has enough signal.', 'Sigue haciendo un check-in al dia para que tu primer patron tenga suficiente informacion.');
 }
 
@@ -202,21 +204,21 @@ function buildPatternSentences(params: {
 
   const patterns: string[] = [];
   if (topEmotion && topTrigger) {
-    patterns.push(localizedText(`Based on your check-ins, ${topEmotion.label.toLowerCase()} appears most often when ${topTrigger.label.toLowerCase()} is present.`, `Segun tus check-ins, ${topEmotion.label.toLowerCase()} aparece con mas frecuencia cuando ${topTrigger.label.toLowerCase()} esta presente.`));
+    patterns.push(localizedTemplate(["Based on your check-ins, "," appears most often when "," is present."], [topEmotion.label.toLowerCase(), topTrigger.label.toLowerCase()], `Segun tus check-ins, ${topEmotion.label.toLowerCase()} aparece con mas frecuencia cuando ${topTrigger.label.toLowerCase()} esta presente.`));
   } else if (topEmotion) {
-    patterns.push(localizedText(`${topEmotion.label} appears most often in your recent entries.`, `${topEmotion.label} aparece con mas frecuencia en tus entradas recientes.`));
+    patterns.push(localizedTemplate([""," appears most often in your recent entries."], [topEmotion.label], `${topEmotion.label} aparece con mas frecuencia en tus entradas recientes.`));
   } else if (topTrigger) {
-    patterns.push(localizedText(`${topTrigger.label} appears most often as a trigger in your recent entries.`, `${topTrigger.label} aparece con mas frecuencia como disparador en tus entradas recientes.`));
+    patterns.push(localizedTemplate([""," appears most often as a trigger in your recent entries."], [topTrigger.label], `${topTrigger.label} aparece con mas frecuencia como disparador en tus entradas recientes.`));
   }
 
   if (signalCounts.rejected > 0) {
     patterns.push(localizedText(`Feeling rejected has appeared in ${signalCounts.rejected} recent entr${signalCounts.rejected === 1 ? 'y' : 'ies'}.`, `Sentirte rechazado/a aparecio en ${signalCounts.rejected} entrada${signalCounts.rejected === 1 ? '' : 's'} reciente${signalCounts.rejected === 1 ? '' : 's'}.`));
   }
   if (signalCounts.relationship >= 2) {
-    patterns.push(localizedText(`Relationship stress appears in ${signalCounts.relationship} recent check-ins.`, `El estres relacional aparece en ${signalCounts.relationship} check-ins recientes.`));
+    patterns.push(localizedTemplate(["Relationship stress appears in "," recent check-ins."], [signalCounts.relationship], `El estres relacional aparece en ${signalCounts.relationship} check-ins recientes.`));
   }
   if (signalCounts.abandonment >= 2) {
-    patterns.push(localizedText(`Abandonment-related language appears in ${signalCounts.abandonment} entries.`, `El lenguaje relacionado con abandono aparece en ${signalCounts.abandonment} entradas.`));
+    patterns.push(localizedTemplate(["Abandonment-related language appears in "," entries."], [signalCounts.abandonment], `El lenguaje relacionado con abandono aparece en ${signalCounts.abandonment} entradas.`));
   }
   if (signalCounts.conflict >= 2) {
     patterns.push(localizedText('Conflict shows up repeatedly enough to watch for the next few days.', 'El conflicto aparece con suficiente frecuencia como para observarlo durante los proximos dias.'));
@@ -225,13 +227,13 @@ function buildPatternSentences(params: {
     patterns.push(localizedText('High intensity check-ins are more common when sleep or exhaustion is mentioned.', 'Los check-ins de alta intensidad son mas comunes cuando se menciona sueno o agotamiento.'));
   }
   if (signalCounts.positiveAfterSleep >= 2) {
-    patterns.push(localizedText(`Calm or positive days often appear after good sleep in ${signalCounts.positiveAfterSleep} recent check-ins.`, `Los dias tranquilos o positivos suelen aparecer despues de dormir bien en ${signalCounts.positiveAfterSleep} check-ins recientes.`));
+    patterns.push(localizedTemplate(["Calm or positive days often appear after good sleep in "," recent check-ins."], [signalCounts.positiveAfterSleep], `Los dias tranquilos o positivos suelen aparecer despues de dormir bien en ${signalCounts.positiveAfterSleep} check-ins recientes.`));
   }
   if (signalCounts.positiveAfterConnection >= 2) {
-    patterns.push(localizedText(`You felt more connected or positive after supportive conversations in ${signalCounts.positiveAfterConnection} recent check-ins.`, `Te sentiste mas conectado/a o positivo/a despues de conversaciones de apoyo en ${signalCounts.positiveAfterConnection} check-ins recientes.`));
+    patterns.push(localizedTemplate(["You felt more connected or positive after supportive conversations in "," recent check-ins."], [signalCounts.positiveAfterConnection], `Te sentiste mas conectado/a o positivo/a despues de conversaciones de apoyo en ${signalCounts.positiveAfterConnection} check-ins recientes.`));
   }
   if (signalCounts.positiveAfterExercise >= 2) {
-    patterns.push(localizedText(`Exercise appeared on ${signalCounts.positiveAfterExercise} positive check-ins.`, `El ejercicio aparecio en ${signalCounts.positiveAfterExercise} check-ins positivos.`));
+    patterns.push(localizedTemplate(["Exercise appeared on "," positive check-ins."], [signalCounts.positiveAfterExercise], `El ejercicio aparecio en ${signalCounts.positiveAfterExercise} check-ins positivos.`));
   }
   const hasPositivePattern =
     signalCounts.positiveAfterSleep >= 2 ||
@@ -452,8 +454,7 @@ function HealthyProgressCard({
               <Text style={[styles.streakBody, { color: colors.textSecondary }]}>{streak.body}</Text>
             </View>
             <Text style={[styles.streakValue, { color: colors.primary }]}>
-              {streak.value}d
-            </Text>
+              {streak.value}<StaticCopy english={"d"} lookup={"d"} /></Text>
           </View>
         ))}
       </View>
@@ -625,7 +626,7 @@ function CalmToolsHelpedCard({
       {hasEnoughSessions ? (
         <>
           <Text style={[styles.calmSummary, { color: colors.text }]}>
-            {localizedText(`Calm Me Down lowered intensity by ${summary.averageReduction.toFixed(1)} points on average.`, `Calmarme bajo la intensidad en ${summary.averageReduction.toFixed(1)} puntos en promedio.`)}
+            {localizedTemplate(["Calm Me Down lowered intensity by "," points on average."], [summary.averageReduction.toFixed(1)], `Calmarme bajo la intensidad en ${summary.averageReduction.toFixed(1)} puntos en promedio.`)}
           </Text>
           <View style={styles.calmStatsRow}>
             <View style={[styles.calmStatPill, { backgroundColor: colors.surface, borderColor: colors.borderLight }]}>
@@ -978,7 +979,7 @@ export default function PremiumInsightsScreen() {
                 ? localizedText(`You added ${medicationConsistency.activeMedicationCount} active medication${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`, `Agregaste ${medicationConsistency.activeMedicationCount} medicamento${medicationConsistency.activeMedicationCount === 1 ? '' : 's'} activo${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`)
                 : localizedText('No medications added yet.', 'Aun no agregaste medicamentos.')}
               detail={medicationConsistency.total > 0
-                ? localizedText(`Last 7 days: you marked ${medicationConsistency.taken} as taken and ${medicationConsistency.missed} as missed.`, `Ultimos 7 dias: marcaste ${medicationConsistency.taken} como tomados y ${medicationConsistency.missed} como omitidos.`)
+                ? localizedTemplate(["Last 7 days: you marked "," as taken and "," as missed."], [medicationConsistency.taken, medicationConsistency.missed], `Ultimos 7 dias: marcaste ${medicationConsistency.taken} como tomados y ${medicationConsistency.missed} como omitidos.`)
                 : localizedText('Medication tracking is for organization only and does not replace medical advice.', 'El seguimiento de medicamentos es solo para organizarte y no reemplaza el consejo medico.')}
               icon={<Pill size={18} color={colors.primary} />}
               onPress={() => router.push('/medications' as never)}
@@ -1117,7 +1118,7 @@ export default function PremiumInsightsScreen() {
                       <Text style={[styles.relationshipTitle, { color: colors.text }]}>{insight.title}</Text>
                       <Text style={[styles.relationshipBody, { color: colors.textSecondary }]}>{insight.description}</Text>
                       <Text style={[styles.relationshipEvidence, { color: colors.primary }]}>
-                        {insight.confidence ? localizedText(`${insight.confidence[0].toUpperCase()}${insight.confidence.slice(1)} confidence · `, `Confianza ${insight.confidence} · `) : ''}{localizedText('Based on', 'Basado en')} {insight.evidence}.
+                        {insight.confidence ? localizedTemplate(["",""," confidence · "], [insight.confidence[0].toUpperCase(), insight.confidence.slice(1)], `Confianza ${insight.confidence} · `) : ''}{localizedText('Based on', 'Basado en')} {insight.evidence}.
                       </Text>
                     </View>
                   </View>

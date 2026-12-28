@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   View,
@@ -194,9 +195,9 @@ export default function LearningCoachScreen() {
     return (
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>Module not found</Text>
+          <Text style={styles.errorText}><StaticCopy english={"Module not found"} lookup={"Module not found"} /></Text>
           <TouchableOpacity style={styles.errorButton} onPress={handleClose}>
-            <Text style={styles.errorButtonText}>Go Back</Text>
+            <Text style={styles.errorButtonText}><StaticCopy english={"Go Back"} lookup={"Go Back"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -320,7 +321,7 @@ export default function LearningCoachScreen() {
             <View style={styles.exampleCard}>
               <View style={styles.exampleHeader}>
                 <Lightbulb size={14} color={Colors.accent} />
-                <Text style={styles.exampleLabel}>Example</Text>
+                <Text style={styles.exampleLabel}><StaticCopy english={"Example"} lookup={"Example"} /></Text>
               </View>
               <Text style={styles.exampleText}>{currentStep.optionalExample}</Text>
             </View>
@@ -355,7 +356,7 @@ export default function LearningCoachScreen() {
                 textAlignVertical="top"
                 testID="coach-reflection-input"
               />
-              <Text style={styles.reflectionHint}>This is just for you. Write freely.</Text>
+              <Text style={styles.reflectionHint}><StaticCopy english={"This is just for you. Write freely."} lookup={"This is just for you. Write freely."} /></Text>
             </View>
           )}
         </Animated.View>
@@ -366,7 +367,7 @@ export default function LearningCoachScreen() {
           {currentStepIndex > 0 ? (
             <TouchableOpacity style={styles.backButton} onPress={handleBack} testID="coach-back">
               <ChevronLeft size={20} color={Colors.textSecondary} />
-              <Text style={styles.backButtonText}>Back</Text>
+              <Text style={styles.backButtonText}><StaticCopy english={"Back"} lookup={"Back"} /></Text>
             </TouchableOpacity>
           ) : (
             <View style={styles.navSpacer} />

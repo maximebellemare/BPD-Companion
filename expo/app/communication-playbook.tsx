@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useMemo } from 'react';
 import {
   View,
@@ -128,17 +129,11 @@ export default function CommunicationPlaybookScreen() {
                         <View style={[styles.confidenceBadge, { backgroundColor: CONFIDENCE_COLORS[entry.confidence] + '15' }]}>
                           <View style={[styles.confidenceDot, { backgroundColor: CONFIDENCE_COLORS[entry.confidence] }]} />
                           <Text style={[styles.confidenceText, { color: CONFIDENCE_COLORS[entry.confidence] }]}>
-                            {localizedText(
-                              `${entry.confidence} confidence`,
-                              `Confianza ${entry.confidence}`,
-                            )}
+                            {localizedTemplate([""," confidence"], [entry.confidence], `Confianza ${entry.confidence}`)}
                           </Text>
                         </View>
                         <Text style={styles.entryBasis}>
-                          {localizedText(
-                            `Based on ${entry.basedOnOutcomes} outcomes`,
-                            `Basado en ${entry.basedOnOutcomes} resultado${entry.basedOnOutcomes === 1 ? '' : 's'}`,
-                          )}
+                          {localizedTemplate(["Based on "," outcomes"], [entry.basedOnOutcomes], `Basado en ${entry.basedOnOutcomes} resultado${entry.basedOnOutcomes === 1 ? '' : 's'}`)}
                         </Text>
                       </View>
                     </View>

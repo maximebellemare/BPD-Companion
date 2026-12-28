@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
@@ -125,13 +126,13 @@ export default function PrivateMessageThreadScreen() {
         <ScrollView contentContainerStyle={styles.messagesContent}>
           <View style={styles.safetyCard}>
             <Shield size={17} color={Colors.primary} />
-            <Text style={styles.safetyText}>Private messages are peer support. Do not use this for crisis support or medical advice.</Text>
+            <Text style={styles.safetyText}><StaticCopy english={"Private messages are peer support. Do not use this for crisis support or medical advice."} lookup={"Private messages are peer support. Do not use this for crisis support or medical advice."} /></Text>
           </View>
           {conversation.blocked ? (
             <View style={styles.blockedCard}>
               <Ban size={22} color={Colors.danger} />
-              <Text style={styles.blockedTitle}>User blocked</Text>
-              <Text style={styles.blockedText}>You cannot message or interact with this user.</Text>
+              <Text style={styles.blockedTitle}><StaticCopy english={"User blocked"} lookup={"User blocked"} /></Text>
+              <Text style={styles.blockedText}><StaticCopy english={"You cannot message or interact with this user."} lookup={"You cannot message or interact with this user."} /></Text>
             </View>
           ) : null}
           {conversation.messages.map(item => {
@@ -164,7 +165,7 @@ export default function PrivateMessageThreadScreen() {
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.blockLink} onPress={handleBlock}>
-          <Text style={styles.blockLinkText}>Block user</Text>
+          <Text style={styles.blockLinkText}><StaticCopy english={"Block user"} lookup={"Block user"} /></Text>
         </TouchableOpacity>
       </KeyboardAvoidingView>
     </View>

@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -62,7 +63,7 @@ export default function SavedConversationsScreen() {
 
     if (diffDays === 0) return localizedText('Today', 'Hoy');
     if (diffDays === 1) return localizedText('Yesterday', 'Ayer');
-    if (diffDays < 7) return localizedText(`${diffDays} days ago`, `Hace ${diffDays} días`);
+    if (diffDays < 7) return localizedTemplate([""," days ago"], [diffDays], `Hace ${diffDays} días`);
     return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   }, []);
 

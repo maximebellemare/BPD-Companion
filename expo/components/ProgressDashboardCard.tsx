@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -60,9 +61,9 @@ function ProgressDashboardCardComponent() {
       : Colors.textMuted;
 
   const trendLabel = weekComparison.direction === 'improved'
-    ? localizedText(`${weekComparison.changePercent}% lower`, `${weekComparison.changePercent}% más bajo`)
+    ? localizedTemplate(["","% lower"], [weekComparison.changePercent], `${weekComparison.changePercent}% más bajo`)
     : weekComparison.direction === 'worsened'
-      ? localizedText(`${weekComparison.changePercent}% higher`, `${weekComparison.changePercent}% más alto`)
+      ? localizedTemplate(["","% higher"], [weekComparison.changePercent], `${weekComparison.changePercent}% más alto`)
       : localizedText('stable', 'estable');
 
   return (

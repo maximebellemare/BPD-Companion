@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -332,7 +333,7 @@ export default function AppointmentAddScreen() {
                 activeOpacity={0.75}
                 testID="appointment-date-picker-button"
                 accessibilityRole="button"
-                accessibilityLabel={localizedText(`Choose appointment date, currently ${formatAppointmentInputDate(appointmentDate)}`, `Elegir fecha de la cita, actualmente ${formatAppointmentInputDate(appointmentDate)}`)}
+                accessibilityLabel={localizedTemplate(["Choose appointment date, currently ",""], [formatAppointmentInputDate(appointmentDate)], `Elegir fecha de la cita, actualmente ${formatAppointmentInputDate(appointmentDate)}`)}
               >
                 <View style={styles.pickerIcon}>
                   <Calendar size={18} color={Colors.primary} />
@@ -370,7 +371,7 @@ export default function AppointmentAddScreen() {
                 activeOpacity={0.75}
                 testID="appointment-time-picker-button"
                 accessibilityRole="button"
-                accessibilityLabel={localizedText(`Choose appointment time, currently ${formatAppointmentInputTime(appointmentDate)}`, `Elegir hora de la cita, actualmente ${formatAppointmentInputTime(appointmentDate)}`)}
+                accessibilityLabel={localizedTemplate(["Choose appointment time, currently ",""], [formatAppointmentInputTime(appointmentDate)], `Elegir hora de la cita, actualmente ${formatAppointmentInputTime(appointmentDate)}`)}
               >
                 <View style={styles.pickerIcon}>
                   <Clock size={18} color={Colors.primary} />

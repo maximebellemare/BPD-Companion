@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -191,7 +193,7 @@ function PatternRow({ pattern }: { pattern: DetectedPattern }) {
         <View style={[styles.confidenceBadge, { backgroundColor: confidenceColor + '18' }]}>
           <Text style={[styles.confidenceBadgeText, { color: confidenceColor }]}>{confidenceLabel}</Text>
         </View>
-        <Text style={styles.patternOccurrences}>{pattern.occurrences}x</Text>
+        <Text style={styles.patternOccurrences}>{pattern.occurrences}<StaticCopy english={"x"} lookup={"x"} /></Text>
       </View>
       <Text style={styles.patternDescription}>{pattern.description}</Text>
       <Text style={styles.patternExplanation}>{pattern.supportiveExplanation}</Text>
@@ -220,8 +222,7 @@ function RelationshipRow({ pattern }: { pattern: RelationshipMirrorPattern }) {
     <View style={styles.relRow}>
       <Text style={styles.relDescription}>{pattern.description}</Text>
       {pattern.relatedEmotions.length > 0 && (
-        <Text style={styles.relEmotions}>
-          Often brings {pattern.relatedEmotions.join(', ').toLowerCase()}
+        <Text style={styles.relEmotions}><StaticCopy english={"Often brings "} lookup={"Often brings"} />{pattern.relatedEmotions.join(', ').toLowerCase()}
         </Text>
       )}
       <Text style={styles.relSupportive}>{pattern.supportiveNote}</Text>
@@ -251,7 +252,7 @@ function CopingSection({ report }: { report: EmotionalMirrorReport }) {
       {copingSummary.toolsUsed.slice(0, 4).map((tool) => (
         <View key={tool.name} style={styles.copingRow}>
           <Text style={styles.copingName} numberOfLines={1}>{tool.name}</Text>
-          <Text style={styles.copingMeta}>{localizedText(`Used ${tool.count}x`, `Usada ${tool.count}x`)}</Text>
+          <Text style={styles.copingMeta}>{localizedTemplate(["Used ","x"], [tool.count], `Usada ${tool.count}x`)}</Text>
           <View style={[
             styles.copingBadge,
             { backgroundColor: tool.avgReduction > 0 ? Colors.successLight : Colors.surface },
@@ -291,7 +292,7 @@ function HistorySection({ history, onSelect }: { history: EmotionalMirrorReport[
           <View style={{ flex: 1 }}>
             <Text style={styles.historyWeek}>{report.weekLabel}</Text>
             <Text style={styles.historyMeta}>
-              {localizedText(`${report.landscape.totalCheckIns} check-ins · Avg ${report.landscape.averageDistress}/10`, `${report.landscape.totalCheckIns} check-ins · Prom. ${report.landscape.averageDistress}/10`)}
+              {localizedTemplate([""," check-ins · Avg ","/10"], [report.landscape.totalCheckIns, report.landscape.averageDistress], `${report.landscape.totalCheckIns} check-ins · Prom. ${report.landscape.averageDistress}/10`)}
             </Text>
           </View>
           <ChevronRight size={16} color={Colors.textMuted} />

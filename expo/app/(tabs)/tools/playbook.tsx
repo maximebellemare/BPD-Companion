@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -321,8 +323,7 @@ function OverviewTab({
             </Text>
           </View>
           <Text style={styles.trendText}>
-            {trends.weeklyUsage} tool{trends.weeklyUsage !== 1 ? 's' : ''} used this week
-            {trends.weeklyReduction > 0 && ` · avg -${trends.weeklyReduction} distress`}
+            {trends.weeklyUsage}<StaticCopy english={" tool"} lookup={"tool"} />{trends.weeklyUsage !== 1 ? 's' : ''}<StaticCopy english={" used this week"} lookup={"used this week"} />{trends.weeklyReduction > 0 && ` · avg -${trends.weeklyReduction} distress`}
             {trends.prevWeeklyUsage > 0 && trends.weeklyUsage > trends.prevWeeklyUsage && ' · up from last week'}
           </Text>
         </View>
@@ -344,7 +345,7 @@ function OverviewTab({
             </View>
             <View style={styles.topToolStatDivider} />
             <View style={styles.topToolStat}>
-              <Text style={styles.topToolStatValue}>{stats.mostEffectiveTool.totalUses}x</Text>
+              <Text style={styles.topToolStatValue}>{stats.mostEffectiveTool.totalUses}<StaticCopy english={"x"} lookup={"x"} /></Text>
               <Text style={styles.topToolStatLabel}>{localizedText('used', 'usada')}</Text>
             </View>
             <View style={styles.topToolStatDivider} />
@@ -474,8 +475,8 @@ function SituationsTab({
                       <View style={styles.situationToolInfo}>
                         <Text style={styles.situationToolName}>{tool.toolTitle}</Text>
                         <Text style={styles.situationToolMeta}>
-                          {tool.avgDistressReduction > 0 && localizedText(`-${tool.avgDistressReduction} distress · `, `-${tool.avgDistressReduction} malestar · `)}
-                          {localizedText(`${tool.totalUses}x used`, `${tool.totalUses} veces`)}
+                          {tool.avgDistressReduction > 0 && localizedTemplate(["-"," distress · "], [tool.avgDistressReduction], `-${tool.avgDistressReduction} malestar · `)}
+                          {localizedTemplate(["","x used"], [tool.totalUses], `${tool.totalUses} veces`)}
                         </Text>
                       </View>
                     </View>
@@ -553,7 +554,7 @@ function EmotionsTab({ profiles }: { profiles: EmotionToolProfile[] }) {
               </Text>
               <View style={[styles.emotionMeta, { backgroundColor: colors.bg }]}>
                 <Text style={[styles.emotionMetaText, { color: colors.accent }]}>
-                  {profile.totalUses}x · avg -{profile.avgReduction}
+                  {profile.totalUses}<StaticCopy english={"x · avg -"} lookup={"x · avg -"} />{profile.avgReduction}
                 </Text>
               </View>
             </View>
@@ -597,10 +598,8 @@ function InsightsTab({
     return (
       <View style={styles.emptyTab}>
         <Sparkles size={28} color={Colors.textMuted} />
-        <Text style={styles.emptyTabTitle}>Tool insights are building</Text>
-        <Text style={styles.emptyTabDesc}>
-          Mark which tools help after you use them. BPD Companion will show what lowers intensity for you.
-        </Text>
+        <Text style={styles.emptyTabTitle}><StaticCopy english={"Tool insights are building"} lookup={"Tool insights are building"} /></Text>
+        <Text style={styles.emptyTabDesc}><StaticCopy english={"Mark which tools help after you use them. BPD Companion will show what lowers intensity for you."} lookup={"Mark which tools help after you use them. BPD Companion will show what lowers intensity for you."} /></Text>
       </View>
     );
   }
@@ -632,7 +631,7 @@ function InsightsTab({
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Award size={15} color={Colors.accent} />
-            <Text style={styles.sectionTitle}>Milestones Achieved</Text>
+            <Text style={styles.sectionTitle}><StaticCopy english={"Milestones Achieved"} lookup={"Milestones Achieved"} /></Text>
           </View>
           {achievedMilestones.map(m => (
             <View key={m.id} style={styles.milestoneAchievedCard}>
@@ -679,8 +678,8 @@ function ToolCard({
                 <Text style={styles.toolMetaGreen}>-{tool.avgDistressReduction}</Text>
               </View>
             )}
-            <Text style={styles.toolCardMeta}>{tool.totalUses}x used</Text>
-            {helpRate > 0 && <Text style={styles.toolCardMeta}>· {helpRate}% helpful</Text>}
+            <Text style={styles.toolCardMeta}>{tool.totalUses}<StaticCopy english={"x used"} lookup={"x used"} /></Text>
+            {helpRate > 0 && <Text style={styles.toolCardMeta}>· {helpRate}<StaticCopy english={"% helpful"} lookup={"% helpful"} /></Text>}
           </View>
           {tool.situations.length > 0 && (
             <View style={styles.toolSituationTags}>

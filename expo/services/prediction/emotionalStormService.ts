@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 
@@ -100,10 +101,7 @@ function detectAbandonmentRepeated(entries: JournalEntry[]): StormPattern | null
       id: 'storm_abandonment_repeated',
       type: 'abandonment_repeated',
       label: localizedText('Communication uncertainty showing up', 'Aparece incertidumbre en la comunicación'),
-      description: localizedText(
-        `You've had ${hits} triggers related to communication uncertainty recently.`,
-        `Has tenido ${hits} detonantes relacionados con incertidumbre en la comunicación recientemente.`,
-      ),
+      description: localizedTemplate(["You've had "," triggers related to communication uncertainty recently."], [hits], `Has tenido ${hits} detonantes relacionados con incertidumbre en la comunicación recientemente.`),
       strength: Math.min(hits, 5),
     };
   }
@@ -122,10 +120,7 @@ function detectRewriteSurge(drafts: MessageDraft[]): StormPattern | null {
       id: 'storm_rewrite_surge',
       type: 'rewrite_surge',
       label: localizedText('Message drafting has increased', 'Ha aumentado la escritura de mensajes'),
-      description: localizedText(
-        `You've worked on ${count} messages recently. Pausing before sending can protect your peace.`,
-        `Has trabajado en ${count} mensajes recientemente. Pausar antes de enviar puede proteger tu calma.`,
-      ),
+      description: localizedTemplate(["You've worked on "," messages recently. Pausing before sending can protect your peace."], [count], `Has trabajado en ${count} mensajes recientemente. Pausar antes de enviar puede proteger tu calma.`),
       strength: Math.min(count, 5),
     };
   }

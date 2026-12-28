@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -237,7 +238,7 @@ export default function MyGrowthScreen() {
                 {(snapshot?.identityStreakDays ?? 0) > 0 && (
                   <View style={styles.streakBadge}>
                     <Flame size={12} color="#3B82F6" />
-                    <Text style={styles.streakBadgeText}>{snapshot?.identityStreakDays}d</Text>
+                    <Text style={styles.streakBadgeText}>{snapshot?.identityStreakDays}<StaticCopy english={"d"} lookup={"d"} /></Text>
                   </View>
                 )}
               </View>

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useMemo, useState, useCallback } from 'react';
 import {
   View,
@@ -53,7 +54,7 @@ function EmotionalPatternCard({ pattern }: { pattern: EmotionalPatternInsight })
         <View style={styles.patternCardInfo}>
           <Text style={styles.patternLabel}>{pattern.label}</Text>
           <View style={styles.patternFreqRow}>
-            <Text style={styles.patternFreq}>{pattern.frequency}x recently</Text>
+            <Text style={styles.patternFreq}>{pattern.frequency}<StaticCopy english={"x recently"} lookup={"x recently"} /></Text>
             <View style={[styles.trendBadge, { backgroundColor: trendColor + '18' }]}>
               <TrendIcon size={11} color={trendColor} />
               <Text style={[styles.trendText, { color: trendColor }]}>{pattern.trend}</Text>
@@ -142,7 +143,7 @@ function CopingCard({ strategy }: { strategy: CopingStrategyInsight }) {
           <Text style={[styles.effectText, { color: effectColor }]}>{effectLabel}</Text>
         </View>
       </View>
-      <Text style={styles.copingUsed}>{strategy.timesUsed}x used</Text>
+      <Text style={styles.copingUsed}>{strategy.timesUsed}<StaticCopy english={"x used"} lookup={"x used"} /></Text>
       <Text style={styles.copingNarrative}>{strategy.narrative}</Text>
     </View>
   );
@@ -295,7 +296,7 @@ export default function ReflectionReportScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <TrendingUp size={16} color={Colors.success} />
-                <Text style={styles.sectionTitle}>Progress Highlights</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Progress Highlights"} lookup={"Progress Highlights"} /></Text>
               </View>
               {report.progressHighlights.map((highlight) => (
                 <HighlightCard key={highlight.id} highlight={highlight} />
@@ -307,7 +308,7 @@ export default function ReflectionReportScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Shield size={16} color={Colors.accent} />
-                <Text style={styles.sectionTitle}>Coping Strategies</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Coping Strategies"} lookup={"Coping Strategies"} /></Text>
               </View>
               {report.copingStrategies.map((strategy) => (
                 <CopingCard key={strategy.id} strategy={strategy} />
@@ -319,7 +320,7 @@ export default function ReflectionReportScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Lightbulb size={16} color={Colors.accent} />
-                <Text style={styles.sectionTitle}>Suggested Focus Areas</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Suggested Focus Areas"} lookup={"Suggested Focus Areas"} /></Text>
               </View>
               {report.suggestedFocusAreas.map((area) => (
                 <FocusAreaCard

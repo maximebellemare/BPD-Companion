@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -86,9 +87,9 @@ export default function ExerciseScreen() {
     return (
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.errorState}>
-          <Text style={styles.errorText}>Exercise not found</Text>
+          <Text style={styles.errorText}><StaticCopy english={"Exercise not found"} lookup={"Exercise not found"} /></Text>
           <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.errorLink}>Go back</Text>
+            <Text style={styles.errorLink}><StaticCopy english={"Go back"} lookup={"Go back"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -110,10 +111,8 @@ export default function ExerciseScreen() {
             <View style={styles.checkCircle}>
               <Check size={32} color={Colors.white} />
             </View>
-            <Text style={styles.completedTitle}>Well done</Text>
-            <Text style={styles.completedDesc}>
-              You just did something kind for yourself.{'\n'}That takes real strength.
-            </Text>
+            <Text style={styles.completedTitle}><StaticCopy english={"Well done"} lookup={"Well done"} /></Text>
+            <Text style={styles.completedDesc}><StaticCopy english={"You just did something kind for yourself."} lookup={"You just did something kind for yourself."} />{'\n'}<StaticCopy english={"That takes real strength."} lookup={"That takes real strength."} /></Text>
 
             <View style={styles.completedActions}>
               <TouchableOpacity
@@ -122,7 +121,7 @@ export default function ExerciseScreen() {
                 activeOpacity={0.7}
               >
                 <RotateCcw size={18} color={Colors.primary} />
-                <Text style={styles.restartText}>Do it again</Text>
+                <Text style={styles.restartText}><StaticCopy english={"Do it again"} lookup={"Do it again"} /></Text>
               </TouchableOpacity>
 
               <TouchableOpacity

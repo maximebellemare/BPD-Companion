@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import {
   SmartRecommendation,
   RecommendationToolId,
@@ -331,11 +332,8 @@ function matchRepeatedTrigger(ctx: UserContextSnapshot): ToolCandidate[] {
     icon: 'BookOpen',
     signals: ['repeated_trigger'],
     urgency: 'gentle',
-    message: localizedText(
-      `"${topTrigger}" keeps coming up. Learning about it may help.`,
-      `"${topTrigger}" sigue apareciendo. Aprender sobre esto puede ayudar.`,
-    ),
-    reason: localizedText(`Recurring trigger: ${topTrigger}`, `Detonante recurrente: ${topTrigger}`),
+    message: localizedTemplate(["\"","\" keeps coming up. Learning about it may help."], [topTrigger], `"${topTrigger}" sigue apareciendo. Aprender sobre esto puede ayudar.`),
+    reason: localizedTemplate(["Recurring trigger: ",""], [topTrigger], `Detonante recurrente: ${topTrigger}`),
     baseScore: 42,
     contextTags: ['learning', 'patterns'],
   }];

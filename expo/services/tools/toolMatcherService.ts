@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { ToolMatchResult } from '@/types/tools';
 import { DBT_SKILLS } from '@/data/dbtSkills';
 import { MENTALIZATION_TOOLS } from '@/data/mentalizationTools';
@@ -80,10 +81,7 @@ function generateReason(toolId: string, context: MatchContext): string {
     if (['dt-stop', 'rr-come-down-anger', 'br-movement-reset'].includes(toolId)) return localizedText('This helps safely process and reduce anger.', 'Esto ayuda a procesar y bajar el enojo de forma segura.');
   }
 
-  return localizedText(
-    `${info.title} may help with what you're experiencing right now.`,
-    `${info.title} puede ayudar con lo que estás viviendo ahora mismo.`,
-  );
+  return localizedTemplate([""," may help with what you're experiencing right now."], [info.title], `${info.title} puede ayudar con lo que estás viviendo ahora mismo.`);
 }
 
 export function matchTools(context: MatchContext): ToolMatchResult[] {

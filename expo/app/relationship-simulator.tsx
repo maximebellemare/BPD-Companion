@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -296,10 +297,7 @@ export default function RelationshipSimulatorScreen() {
               <Text style={[styles.resultKicker, { color: colors.brandTeal }]}>{localizedText('Outcome', 'Resultado')}</Text>
               <Text style={[styles.resultTitle, { color: colors.text }]}>{OUTCOME_LABELS[attempt.score.outcome]}</Text>
               <Text style={[styles.resultBody, { color: colors.textSecondary }]}>
-                {localizedText(
-                  `Overall: ${attempt.score.overall}. This is practice, not a judgment. The goal is seeing how choices shift the conversation.`,
-                  `General: ${attempt.score.overall}. Esto es práctica, no un juicio. La meta es ver cómo tus elecciones cambian la conversación.`,
-                )}
+                {localizedTemplate(["Overall: ",". This is practice, not a judgment. The goal is seeing how choices shift the conversation."], [attempt.score.overall], `General: ${attempt.score.overall}. Esto es práctica, no un juicio. La meta es ver cómo tus elecciones cambian la conversación.`)}
               </Text>
             </View>
 

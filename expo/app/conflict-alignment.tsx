@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -176,19 +177,19 @@ export default function ConflictAlignmentScreen() {
             <View key={session.id} style={styles.historyCard}>
               <Text style={styles.historyDate}>{new Date(session.createdAt).toLocaleDateString()}</Text>
               <View style={styles.historyRow}>
-                <Text style={styles.historyLabel}>Feeling</Text>
+                <Text style={styles.historyLabel}><StaticCopy english={"Feeling"} lookup={"Feeling"} /></Text>
                 <Text style={styles.historyValue}>{session.feeling}</Text>
               </View>
               <View style={styles.historyRow}>
-                <Text style={styles.historyLabel}>Fear</Text>
+                <Text style={styles.historyLabel}><StaticCopy english={"Fear"} lookup={"Fear"} /></Text>
                 <Text style={styles.historyValue}>{session.fear}</Text>
               </View>
               <View style={styles.historyRow}>
-                <Text style={styles.historyLabel}>Need</Text>
+                <Text style={styles.historyLabel}><StaticCopy english={"Need"} lookup={"Need"} /></Text>
                 <Text style={styles.historyValue}>{session.need}</Text>
               </View>
               <View style={styles.historyRow}>
-                <Text style={styles.historyLabel}>Values Response</Text>
+                <Text style={styles.historyLabel}><StaticCopy english={"Values Response"} lookup={"Values Response"} /></Text>
                 <Text style={styles.historyValue}>{session.valuesResponse}</Text>
               </View>
               <View style={styles.historyRow}>
@@ -347,7 +348,7 @@ export default function ConflictAlignmentScreen() {
               <View style={styles.stepActions}>
                 {currentStep > 0 && (
                   <TouchableOpacity style={styles.backBtn} onPress={handleBack}>
-                    <Text style={styles.backBtnText}>Back</Text>
+                    <Text style={styles.backBtnText}><StaticCopy english={"Back"} lookup={"Back"} /></Text>
                   </TouchableOpacity>
                 )}
                 <TouchableOpacity
@@ -356,7 +357,7 @@ export default function ConflictAlignmentScreen() {
                   disabled={!getValue().trim()}
                   activeOpacity={0.7}
                 >
-                  <Text style={styles.nextBtnText}>Continue</Text>
+                  <Text style={styles.nextBtnText}><StaticCopy english={"Continue"} lookup={"Continue"} /></Text>
                   <ArrowRight size={18} color={Colors.white} />
                 </TouchableOpacity>
               </View>

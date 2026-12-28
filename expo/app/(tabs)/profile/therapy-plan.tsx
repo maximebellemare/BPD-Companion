@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -320,8 +321,7 @@ export default function TherapyPlanScreen() {
                         <Text style={[
                           styles.planItemDay,
                           isToday && { color: focusMeta.color },
-                        ]}>
-                          Day {item.day}{isToday ? ' · Today' : ''}
+                        ]}><StaticCopy english={"Day "} lookup={"Day"} />{item.day}{isToday ? ' · Today' : ''}
                         </Text>
                         <TypeBadge type={item.type} />
                       </View>

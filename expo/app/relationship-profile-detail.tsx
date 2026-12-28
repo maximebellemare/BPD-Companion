@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -73,10 +75,7 @@ export default function RelationshipProfileDetailScreen() {
     if (!profile) return;
     Alert.alert(
       localizedText('Remove Profile', 'Eliminar perfil'),
-      localizedText(
-        `Remove ${profile.name}? This won't delete check-in or journal data.`,
-        `¿Eliminar a ${profile.name}? Esto no eliminará datos de check-ins ni diarios.`,
-      ),
+      localizedTemplate(["Remove ","? This won't delete check-in or journal data."], [profile.name], `¿Eliminar a ${profile.name}? Esto no eliminará datos de check-ins ni diarios.`),
       [
         { text: localizedText('Cancel', 'Cancelar'), style: 'cancel' },
         {
@@ -446,9 +445,7 @@ export default function RelationshipProfileDetailScreen() {
           )}
 
           <View style={styles.footerDisclaimer}>
-            <Text style={styles.footerDisclaimerText}>
-              This profile is stored locally on your device and never shared. Patterns are generated from your check-ins, journals, and messages to help you understand this relationship better.
-            </Text>
+            <Text style={styles.footerDisclaimerText}><StaticCopy english={"This profile is stored locally on your device and never shared. Patterns are generated from your check-ins, journals, and messages to help you understand this relationship better."} lookup={"This profile is stored locally on your device and never shared. Patterns are generated from your check-ins, journals, and messages to help you understand this relationship better."} /></Text>
           </View>
         </Animated.View>
       </ScrollView>

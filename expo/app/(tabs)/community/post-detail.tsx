@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -67,13 +69,13 @@ function timeAgo(timestamp: number): string {
   const diff = now - timestamp;
   const minutes = Math.floor(diff / 60000);
   if (minutes < 1) return localizedText('just now', 'ahora');
-  if (minutes < 60) return localizedText(`${minutes}m ago`, `hace ${minutes} min`);
+  if (minutes < 60) return localizedTemplate(["","m ago"], [minutes], `hace ${minutes} min`);
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return localizedText(`${hours}h ago`, `hace ${hours} h`);
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `hace ${hours} h`);
   const days = Math.floor(hours / 24);
-  if (days < 7) return localizedText(`${days}d ago`, `hace ${days} d`);
+  if (days < 7) return localizedTemplate(["","d ago"], [days], `hace ${days} d`);
   const weeks = Math.floor(days / 7);
-  return localizedText(`${weeks}w ago`, `hace ${weeks} sem`);
+  return localizedTemplate(["","w ago"], [weeks], `hace ${weeks} sem`);
 }
 
 function SupportReactionBar({
@@ -781,7 +783,7 @@ export default function PostDetailScreen() {
         {toneSuggestion && (
           <View style={styles.toneSuggestionBar}>
             <Sparkles size={12} color={Colors.brandLilac} />
-            <Text style={styles.toneSuggestionText}>{localizedText('Consider:', 'Considera:')} &quot;{toneSuggestion}&quot;</Text>
+            <Text style={styles.toneSuggestionText}>{localizedText('Consider:', 'Considera:')}<StaticCopy english={" \""} lookup={"&quot;"} />{toneSuggestion}<StaticCopy english={"\""} lookup={"&quot;"} /></Text>
             <TouchableOpacity onPress={() => setToneSuggestion(null)}>
               <X size={12} color={Colors.textMuted} />
             </TouchableOpacity>

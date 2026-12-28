@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -129,7 +131,7 @@ export default function TherapyReportScreen() {
       const text = formatReportAsText(report);
       await Share.share({
         message: text,
-        title: localizedText(`Therapy Report — ${report.periodLabel}`, `Informe terapéutico — ${report.periodLabel}`),
+        title: localizedTemplate(["Therapy Report — ",""], [report.periodLabel], `Informe terapéutico — ${report.periodLabel}`),
       });
       console.log('[TherapyReport] Report shared successfully');
     } catch (error) {
@@ -328,7 +330,7 @@ export default function TherapyReportScreen() {
                   <View style={styles.triggerHeader}>
                     <Text style={styles.triggerLabel}>{t.label}</Text>
                     <View style={styles.triggerCountBadge}>
-                      <Text style={styles.triggerCountText}>{t.count}x</Text>
+                      <Text style={styles.triggerCountText}>{t.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                     </View>
                   </View>
                   {t.associatedEmotions.length > 0 && (
@@ -412,7 +414,7 @@ export default function TherapyReportScreen() {
                 <View key={i} style={styles.urgeItem}>
                   <View style={[styles.urgeDot, { backgroundColor: getRiskColor(u.risk) }]} />
                   <Text style={styles.urgeLabel}>{u.label}</Text>
-                  <Text style={styles.urgeCount}>{u.count}x</Text>
+                  <Text style={styles.urgeCount}>{u.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                   <View style={[styles.urgeRiskBadge, { backgroundColor: getRiskColor(u.risk) + '18' }]}>
                     <Text style={[styles.urgeRiskText, { color: getRiskColor(u.risk) }]}>{u.risk}</Text>
                   </View>
@@ -471,7 +473,7 @@ export default function TherapyReportScreen() {
                   <View style={styles.copingItemHeader}>
                     <Text style={styles.copingToolName}>{t.tool}</Text>
                     <View style={styles.copingMeta}>
-                      <Text style={styles.copingCount}>{t.count}x</Text>
+                      <Text style={styles.copingCount}>{t.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                       <View style={[styles.copingEffBadge, { backgroundColor: getEffectivenessColor(t.effectiveness) + '18' }]}>
                         <Text style={[styles.copingEffText, { color: getEffectivenessColor(t.effectiveness) }]}>
                           {t.effectiveness}

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -261,7 +262,7 @@ export default function JournalWriteScreen() {
             />
 
             <View style={styles.distressSection}>
-              <Text style={styles.sectionLabel}>Distress level</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"Distress level"} lookup={"Distress level"} /></Text>
               <View style={styles.distressRow}>
                 {Array.from({ length: 10 }, (_, i) => i + 1).map(level => (
                   <TouchableOpacity
@@ -305,8 +306,7 @@ export default function JournalWriteScreen() {
               style={styles.expandSection}
               onPress={() => setShowEmotions(!showEmotions)}
             >
-              <Text style={styles.sectionLabel}>
-                Emotions {selectedEmotions.length > 0 ? `(${selectedEmotions.length})` : ''}
+              <Text style={styles.sectionLabel}><StaticCopy english={"Emotions "} lookup={"Emotions"} />{selectedEmotions.length > 0 ? `(${selectedEmotions.length})` : ''}
               </Text>
               {showEmotions ? (
                 <ChevronUp size={18} color={Colors.textMuted} />
@@ -339,8 +339,7 @@ export default function JournalWriteScreen() {
               style={styles.expandSection}
               onPress={() => setShowTriggers(!showTriggers)}
             >
-              <Text style={styles.sectionLabel}>
-                Triggers {selectedTriggers.length > 0 ? `(${selectedTriggers.length})` : ''}
+              <Text style={styles.sectionLabel}><StaticCopy english={"Triggers "} lookup={"Triggers"} />{selectedTriggers.length > 0 ? `(${selectedTriggers.length})` : ''}
               </Text>
               {showTriggers ? (
                 <ChevronUp size={18} color={Colors.textMuted} />
@@ -369,7 +368,7 @@ export default function JournalWriteScreen() {
             )}
 
             <View style={styles.notesSection}>
-              <Text style={styles.sectionLabel}>Additional notes</Text>
+              <Text style={styles.sectionLabel}><StaticCopy english={"Additional notes"} lookup={"Additional notes"} /></Text>
               <TextInput
                 style={styles.notesInput}
                 value={notes}

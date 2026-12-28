@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -62,7 +63,7 @@ export default React.memo(function ConflictReplayCard({
             <RotateCcw size={20} color="#3B82F6" />
           </View>
           <View style={styles.headerContent}>
-            <Text style={styles.title}>Conflict Replay</Text>
+            <Text style={styles.title}><StaticCopy english={"Conflict Replay"} lookup={"Conflict Replay"} /></Text>
             <Text style={styles.subtitle}>
               {eventCount > 0
                 ? `${eventCount} moment${eventCount !== 1 ? 's' : ''} to learn from`
@@ -75,8 +76,7 @@ export default React.memo(function ConflictReplayCard({
         {latestTrigger && (
           <View style={styles.previewRow}>
             <Clock size={12} color={Colors.textMuted} />
-            <Text style={styles.previewText} numberOfLines={1}>
-              Latest: {latestTrigger}
+            <Text style={styles.previewText} numberOfLines={1}><StaticCopy english={"Latest: "} lookup={"Latest:"} />{latestTrigger}
               {latestOutcome ? ` → ${latestOutcome}` : ''}
             </Text>
           </View>

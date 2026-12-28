@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   View,
@@ -140,11 +141,11 @@ export default function SmartReminderDebugScreen() {
           <View style={styles.actionRow}>
             <TouchableOpacity style={styles.actionBtn} onPress={handleReEvaluate} activeOpacity={0.7}>
               <RotateCw size={14} color={Colors.primary} />
-              <Text style={styles.actionBtnText}>Re-evaluate</Text>
+              <Text style={styles.actionBtnText}><StaticCopy english={"Re-evaluate"} lookup={"Re-evaluate"} /></Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.actionBtn, styles.actionBtnDanger]} onPress={handleReset} activeOpacity={0.7}>
               <Trash2 size={14} color={Colors.danger} />
-              <Text style={[styles.actionBtnText, { color: Colors.danger }]}>Reset</Text>
+              <Text style={[styles.actionBtnText, { color: Colors.danger }]}><StaticCopy english={"Reset"} lookup={"Reset"} /></Text>
             </TouchableOpacity>
           </View>
 
@@ -153,7 +154,7 @@ export default function SmartReminderDebugScreen() {
               <TouchableOpacity style={styles.sectionHeader} onPress={() => toggleSection('state')} activeOpacity={0.7}>
                 <View style={styles.sectionHeaderLeft}>
                   <Zap size={16} color={Colors.primary} />
-                  <Text style={styles.sectionTitle}>Engine State</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Engine State"} lookup={"Engine State"} /></Text>
                 </View>
                 {expandedSection === 'state' ? (
                   <ChevronUp size={16} color={Colors.textMuted} />
@@ -165,19 +166,19 @@ export default function SmartReminderDebugScreen() {
               {expandedSection === 'state' && (
                 <View style={styles.stateCard}>
                   <View style={styles.stateRow}>
-                    <Text style={styles.stateLabel}>Last evaluation</Text>
+                    <Text style={styles.stateLabel}><StaticCopy english={"Last evaluation"} lookup={"Last evaluation"} /></Text>
                     <Text style={styles.stateValue}>
                       {state.lastEvaluationTime ? formatTime(state.lastEvaluationTime) : 'Never'}
                     </Text>
                   </View>
                   <View style={styles.stateDivider} />
                   <View style={styles.stateRow}>
-                    <Text style={styles.stateLabel}>Today fired</Text>
+                    <Text style={styles.stateLabel}><StaticCopy english={"Today fired"} lookup={"Today fired"} /></Text>
                     <Text style={styles.stateValue}>{state.todayFiredCount}</Text>
                   </View>
                   <View style={styles.stateDivider} />
                   <View style={styles.stateRow}>
-                    <Text style={styles.stateLabel}>Today categories</Text>
+                    <Text style={styles.stateLabel}><StaticCopy english={"Today categories"} lookup={"Today categories"} /></Text>
                     <Text style={styles.stateValue}>
                       {state.todayFiredCategories.length > 0
                         ? state.todayFiredCategories.join(', ')
@@ -186,7 +187,7 @@ export default function SmartReminderDebugScreen() {
                   </View>
                   <View style={styles.stateDivider} />
                   <View style={styles.stateRow}>
-                    <Text style={styles.stateLabel}>Last fired</Text>
+                    <Text style={styles.stateLabel}><StaticCopy english={"Last fired"} lookup={"Last fired"} /></Text>
                     <Text style={styles.stateValue}>
                       {state.lastFiredTimestamp ? formatTime(state.lastFiredTimestamp) : 'Never'}
                     </Text>
@@ -199,7 +200,7 @@ export default function SmartReminderDebugScreen() {
           <TouchableOpacity style={styles.sectionHeader} onPress={() => toggleSection('active')} activeOpacity={0.7}>
             <View style={styles.sectionHeaderLeft}>
               <CheckCircle size={16} color={Colors.success} />
-              <Text style={styles.sectionTitle}>Active Decisions ({state?.activeReminders.length ?? 0})</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Active Decisions ("} lookup={"Active Decisions ("} />{state?.activeReminders.length ?? 0})</Text>
             </View>
             {expandedSection === 'active' ? (
               <ChevronUp size={16} color={Colors.textMuted} />
@@ -211,7 +212,7 @@ export default function SmartReminderDebugScreen() {
           {expandedSection === 'active' && (
             <View style={styles.decisionsContainer}>
               {(state?.activeReminders ?? []).length === 0 ? (
-                <Text style={styles.emptyText}>No active reminders right now</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No active reminders right now"} lookup={"No active reminders right now"} /></Text>
               ) : (
                 state?.activeReminders.map((d, i) => renderDecision(d, i))
               )}
@@ -221,7 +222,7 @@ export default function SmartReminderDebugScreen() {
           <TouchableOpacity style={styles.sectionHeader} onPress={() => toggleSection('suppressed')} activeOpacity={0.7}>
             <View style={styles.sectionHeaderLeft}>
               <XCircle size={16} color={Colors.textMuted} />
-              <Text style={styles.sectionTitle}>Suppressed ({state?.suppressedReminders.length ?? 0})</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Suppressed ("} lookup={"Suppressed ("} />{state?.suppressedReminders.length ?? 0})</Text>
             </View>
             {expandedSection === 'suppressed' ? (
               <ChevronUp size={16} color={Colors.textMuted} />
@@ -233,7 +234,7 @@ export default function SmartReminderDebugScreen() {
           {expandedSection === 'suppressed' && (
             <View style={styles.decisionsContainer}>
               {(state?.suppressedReminders ?? []).length === 0 ? (
-                <Text style={styles.emptyText}>No suppressed reminders</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No suppressed reminders"} lookup={"No suppressed reminders"} /></Text>
               ) : (
                 state?.suppressedReminders.map((d, i) => renderDecision(d, i))
               )}
@@ -243,7 +244,7 @@ export default function SmartReminderDebugScreen() {
           <TouchableOpacity style={styles.sectionHeader} onPress={() => toggleSection('analytics')} activeOpacity={0.7}>
             <View style={styles.sectionHeaderLeft}>
               <BarChart3 size={16} color="#3B82F6" />
-              <Text style={styles.sectionTitle}>Reminder Analytics ({analytics.length})</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Reminder Analytics ("} lookup={"Reminder Analytics ("} />{analytics.length})</Text>
             </View>
             {expandedSection === 'analytics' ? (
               <ChevronUp size={16} color={Colors.textMuted} />
@@ -255,7 +256,7 @@ export default function SmartReminderDebugScreen() {
           {expandedSection === 'analytics' && (
             <View style={styles.decisionsContainer}>
               {analytics.length === 0 ? (
-                <Text style={styles.emptyText}>No reminder analytics yet</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"No reminder analytics yet"} lookup={"No reminder analytics yet"} /></Text>
               ) : (
                 analytics.map((e, i) => renderAnalyticsEvent(e, i))
               )}

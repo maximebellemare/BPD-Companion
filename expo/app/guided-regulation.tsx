@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -317,12 +319,12 @@ export default function GuidedRegulationScreen() {
         />
         <View style={styles.breatheCenter}>
           <Text style={styles.breathePhaseText}>{breathLabel}</Text>
-          <Text style={styles.breatheTimerText}>{breathTimer}s</Text>
+          <Text style={styles.breatheTimerText}>{breathTimer}<StaticCopy english={"s"} lookup={"s"} /></Text>
         </View>
       </View>
       <Text style={styles.breatheCountText}>
         {breathCount < 3
-          ? localizedText(`Breath ${breathCount + 1} of 3`, `Respiración ${breathCount + 1} de 3`)
+          ? localizedTemplate(["Breath "," of 3"], [breathCount + 1], `Respiración ${breathCount + 1} de 3`)
           : localizedText('Great. You can continue or keep breathing.', 'Bien. Puedes continuar o seguir respirando.')}
       </Text>
       {canProceedBreathing && (
@@ -410,7 +412,7 @@ export default function GuidedRegulationScreen() {
       <Text style={styles.selectionHint}>
         {selectedEmotions.length === 0
           ? localizedText('Select what fits. No pressure.', 'Elige lo que encaje. Sin presión.')
-          : localizedText(`${selectedEmotions.length} selected — naming helps regulate.`, `${selectedEmotions.length} seleccionado(s): nombrarlo ayuda a regular.`)}
+          : localizedTemplate([""," selected — naming helps regulate."], [selectedEmotions.length], `${selectedEmotions.length} seleccionado(s): nombrarlo ayuda a regular.`)}
       </Text>
       <TouchableOpacity
         style={styles.continueButton}

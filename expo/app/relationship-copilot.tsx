@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -269,9 +270,7 @@ export default function RelationshipCopilotScreen() {
             <Users size={28} color="#3B82F6" />
           </View>
           <Text style={styles.noProfilesTitle}>{localizedText('No relationship profiles yet', 'Aun no hay perfiles relacionales')}</Text>
-          <Text style={styles.noProfilesDesc}>
-            Adding a profile helps personalize support for specific relationships. You can still continue without one.
-          </Text>
+          <Text style={styles.noProfilesDesc}><StaticCopy english={"Adding a profile helps personalize support for specific relationships. You can still continue without one."} lookup={"Adding a profile helps personalize support for specific relationships. You can still continue without one."} /></Text>
           <TouchableOpacity
             style={styles.createProfileButton}
             onPress={handleCreateProfile}
@@ -279,7 +278,7 @@ export default function RelationshipCopilotScreen() {
             testID="create-profile-link"
           >
             <Plus size={16} color={Colors.white} />
-            <Text style={styles.createProfileButtonText}>Create a profile</Text>
+            <Text style={styles.createProfileButtonText}><StaticCopy english={"Create a profile"} lookup={"Create a profile"} /></Text>
           </TouchableOpacity>
         </View>
       )}
@@ -350,7 +349,7 @@ export default function RelationshipCopilotScreen() {
           activeOpacity={0.8}
           testID="emotions-continue"
         >
-          <Text style={styles.continueText}>Continue</Text>
+          <Text style={styles.continueText}><StaticCopy english={"Continue"} lookup={"Continue"} /></Text>
           <ChevronRight size={18} color={Colors.white} />
         </TouchableOpacity>
       )}
@@ -413,7 +412,7 @@ export default function RelationshipCopilotScreen() {
         activeOpacity={0.8}
         testID="intensity-continue"
       >
-        <Text style={styles.continueText}>Continue</Text>
+        <Text style={styles.continueText}><StaticCopy english={"Continue"} lookup={"Continue"} /></Text>
         <ChevronRight size={18} color={Colors.white} />
       </TouchableOpacity>
     </View>

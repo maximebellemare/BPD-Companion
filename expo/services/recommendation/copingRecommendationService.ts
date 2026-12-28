@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -186,10 +187,7 @@ export function generateRecommendations(
         route: '/check-in',
         icon: 'BookOpen',
         priority: 'medium',
-        reason: localizedText(
-          `${relationshipTriggers} relationship triggers this week`,
-          `${relationshipTriggers} detonantes relacionales esta semana`,
-        ),
+        reason: localizedTemplate([""," relationship triggers this week"], [relationshipTriggers], `${relationshipTriggers} detonantes relacionales esta semana`),
       });
       addedCategories.add('journaling');
     }
@@ -284,17 +282,11 @@ export function generateRecommendations(
       id: 'rec_ai_companion',
       category: 'ai_companion',
       title: localizedText('Talk It Through', 'Hablarlo con calma'),
-      message: localizedText(
-        `You've been feeling ${topEmotion.toLowerCase()} often. Your AI Companion can help explore what's behind it.`,
-        `Has sentido ${topEmotion.toLowerCase()} con frecuencia. Tu Companion puede ayudarte a explorar qué hay detrás.`,
-      ),
+      message: localizedTemplate(["You've been feeling "," often. Your AI Companion can help explore what's behind it."], [topEmotion.toLowerCase()], `Has sentido ${topEmotion.toLowerCase()} con frecuencia. Tu Companion puede ayudarte a explorar qué hay detrás.`),
       route: '/(tabs)/companion',
       icon: 'MessageCircle',
       priority: 'low',
-      reason: localizedText(
-        `"${topEmotion}" is your most frequent emotion this week`,
-        `"${topEmotion}" es tu emoción más frecuente esta semana`,
-      ),
+      reason: localizedTemplate(["\"","\" is your most frequent emotion this week"], [topEmotion], `"${topEmotion}" es tu emoción más frecuente esta semana`),
     });
     addedCategories.add('ai_companion');
   }
@@ -349,7 +341,7 @@ export function generateCheckInRecommendations(
       route: '/exercise?id=c1',
       icon: 'Anchor',
       priority: 'high',
-      reason: localizedText(`Distress level: ${intensityLevel}/10`, `Nivel de malestar: ${intensityLevel}/10`),
+      reason: localizedTemplate(["Distress level: ","/10"], [intensityLevel], `Nivel de malestar: ${intensityLevel}/10`),
     });
   }
 

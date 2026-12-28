@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import { claimTrialFirstWin } from '@/services/subscription/trialActivationService';
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import {
@@ -235,9 +237,9 @@ export default function GuidedWalkthroughScreen() {
     return (
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.errorState}>
-          <Text style={styles.errorText}>Tool not found</Text>
+          <Text style={styles.errorText}><StaticCopy english={"Tool not found"} lookup={"Tool not found"} /></Text>
           <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.errorLink}>Go back</Text>
+            <Text style={styles.errorLink}><StaticCopy english={"Go back"} lookup={"Go back"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -327,10 +329,7 @@ export default function GuidedWalkthroughScreen() {
           </View>
           <Text style={styles.completedTitle}>{localizedText('Well Done', 'Bien hecho')}</Text>
           <Text style={styles.completedMessage}>
-            {localizedText(
-              `You completed ${tool.title}. Every time you practice a skill, it becomes more available when you need it.`,
-              `Completaste ${tool.title}. Cada vez que practicas una habilidad, se vuelve más disponible cuando la necesitas.`,
-            )}
+            {localizedTemplate(["You completed ",". Every time you practice a skill, it becomes more available when you need it."], [tool.title], `Completaste ${tool.title}. Cada vez que practicas una habilidad, se vuelve más disponible cuando la necesitas.`)}
           </Text>
 
           {showFeedback && (

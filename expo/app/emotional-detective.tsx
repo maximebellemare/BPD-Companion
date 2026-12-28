@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -214,7 +215,7 @@ export default function EmotionalDetectiveScreen() {
             <Text style={[styles.stepTitle, { color: colors.text }]}>
               {STEPS.indexOf(step) + 1}. {step === 'emotion'
                 ? localizedText('Choose the emotion that feels most central', 'Elige la emoción que se siente más central')
-                : localizedText(`Identify the ${DETECTIVE_STEP_LABELS[step].toLowerCase()}`, `Identifica: ${DETECTIVE_STEP_LABELS[step].toLowerCase()}`)}
+                : localizedTemplate(["Identify the ",""], [DETECTIVE_STEP_LABELS[step].toLowerCase()], `Identifica: ${DETECTIVE_STEP_LABELS[step].toLowerCase()}`)}
             </Text>
             {step === 'emotion' ? (
               <Text style={[styles.stepHint, { color: colors.textSecondary }]}>
@@ -293,7 +294,7 @@ export default function EmotionalDetectiveScreen() {
         ) : (
           <View style={styles.revealWrap}>
             <View style={[styles.resultCard, { backgroundColor: colors.card, borderColor: colors.borderLight }]}>
-              <Text style={[styles.resultTitle, { color: colors.text }]}>{localizedText(`You mapped ${accuracy}% of the chain`, `Mapeaste el ${accuracy}% de la cadena`)}</Text>
+              <Text style={[styles.resultTitle, { color: colors.text }]}>{localizedTemplate(["You mapped ","% of the chain"], [accuracy], `Mapeaste el ${accuracy}% de la cadena`)}</Text>
               <Text style={[styles.resultBody, { color: colors.textSecondary }]}>{scenario.lesson}</Text>
             </View>
 

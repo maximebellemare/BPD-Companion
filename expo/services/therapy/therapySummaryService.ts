@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -158,10 +159,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '📉',
       title: localizedText('Lower Distress', 'Menos malestar'),
-      description: localizedText(
-        `Your average distress dropped by ${drop}% compared to the previous period.`,
-        `Tu malestar promedio bajó ${drop}% en comparación con el periodo anterior.`,
-      ),
+      description: localizedTemplate(["Your average distress dropped by ","% compared to the previous period."], [drop], `Tu malestar promedio bajó ${drop}% en comparación con el periodo anterior.`),
       type: 'growth',
     });
   }
@@ -213,10 +211,7 @@ function getProgressHighlights(entries: JournalEntry[], drafts: MessageDraft[], 
       id: `ph_${idCounter++}`,
       icon: '🪞',
       title: localizedText('Deeper Reflection', 'Reflexión más profunda'),
-      description: localizedText(
-        `You wrote thoughtful reflections ${reflections} times. Self-awareness is growing.`,
-        `Escribiste reflexiones cuidadosas ${reflections} veces. Tu autoconciencia está creciendo.`,
-      ),
+      description: localizedTemplate(["You wrote thoughtful reflections "," times. Self-awareness is growing."], [reflections], `Escribiste reflexiones cuidadosas ${reflections} veces. Tu autoconciencia está creciendo.`),
       type: 'awareness',
     });
   }
@@ -420,17 +415,11 @@ function generateOverallNarrative(
   const parts: string[] = [];
 
   if (topEmotion) {
-    parts.push(localizedText(
-      `Over the past ${days} days, ${topEmotion.toLowerCase()} has been your most frequent emotional state.`,
-      `Durante los últimos ${days} días, ${topEmotion.toLowerCase()} ha sido tu estado emocional más frecuente.`,
-    ));
+    parts.push(localizedTemplate(["Over the past "," days, "," has been your most frequent emotional state."], [days, topEmotion.toLowerCase()], `Durante los últimos ${days} días, ${topEmotion.toLowerCase()} ha sido tu estado emocional más frecuente.`));
   }
 
   if (topTrigger) {
-    parts.push(localizedText(
-      `"${topTrigger}" appears to be a recurring trigger in your experience.`,
-      `"${topTrigger}" parece ser un detonante recurrente en tu experiencia.`,
-    ));
+    parts.push(localizedTemplate(["\"","\" appears to be a recurring trigger in your experience."], [topTrigger], `"${topTrigger}" parece ser un detonante recurrente en tu experiencia.`));
   }
 
   if (avgDistress >= 6) {

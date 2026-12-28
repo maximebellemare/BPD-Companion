@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -691,7 +693,7 @@ export default function MessagesScreen() {
         testID="draft-input"
       />
       {enhancedContext.draft.trim().length > 0 && (
-        <Text style={styles.charCount}>{localizedText(`${enhancedContext.draft.length} characters`, `${enhancedContext.draft.length} caracteres`)}</Text>
+        <Text style={styles.charCount}>{localizedTemplate([""," characters"], [enhancedContext.draft.length], `${enhancedContext.draft.length} caracteres`)}</Text>
       )}
       <TouchableOpacity
         style={[styles.flowNextBtn, !enhancedContext.draft.trim() && styles.flowNextBtnDisabled]}
@@ -850,7 +852,7 @@ export default function MessagesScreen() {
           <View style={styles.doNotSendIconWrap}>
             <ShieldAlert size={22} color={Colors.danger} />
           </View>
-          <Text style={styles.doNotSendTitle}>Do Not Send Right Now</Text>
+          <Text style={styles.doNotSendTitle}><StaticCopy english={"Do Not Send Right Now"} lookup={"Do Not Send Right Now"} /></Text>
         </View>
         <Text style={styles.doNotSendReason}>{doNotSend.reason}</Text>
         <View style={styles.doNotSendConsequence}>
@@ -880,7 +882,7 @@ export default function MessagesScreen() {
     if (safeRewrites.length === 0) return null;
     return (
       <View style={styles.safeRewritesSection}>
-        <Text style={styles.safeRewritesTitle}>Safer alternatives</Text>
+        <Text style={styles.safeRewritesTitle}><StaticCopy english={"Safer alternatives"} lookup={"Safer alternatives"} /></Text>
         <Text style={styles.safeRewritesHint}>
           {localizedText(
             "These replace the original — they don't preserve harmful language.",
@@ -910,7 +912,7 @@ export default function MessagesScreen() {
                 {rw.isRecommended && (
                   <View style={styles.recommendedBadge}>
                     <Heart size={10} color={Colors.success} />
-                    <Text style={styles.recommendedText}>Recommended</Text>
+                    <Text style={styles.recommendedText}><StaticCopy english={"Recommended"} lookup={"Recommended"} /></Text>
                   </View>
                 )}
               </View>
@@ -1000,7 +1002,7 @@ export default function MessagesScreen() {
 
             {!isHighRisk && analysis.strengths.length > 0 && (
               <View style={styles.strengthsSection}>
-                <Text style={styles.strengthsTitle}>Strengths</Text>
+                <Text style={styles.strengthsTitle}><StaticCopy english={"Strengths"} lookup={"Strengths"} /></Text>
                 <View style={styles.strengthsRow}>
                   {analysis.strengths.map((s, i) => (
                     <View key={i} style={styles.strengthBadge}>
@@ -1035,7 +1037,7 @@ export default function MessagesScreen() {
                   testID="secure-rewrite-btn"
                 >
                   <Leaf size={16} color={Colors.white} />
-                  <Text style={styles.analysisPrimaryBtnText}>Secure Rewrite</Text>
+                  <Text style={styles.analysisPrimaryBtnText}><StaticCopy english={"Secure Rewrite"} lookup={"Secure Rewrite"} /></Text>
                   {!canAccess('secure_rewrite') && <PremiumBadge />}
                 </TouchableOpacity>
               )}
@@ -1051,9 +1053,7 @@ export default function MessagesScreen() {
                 </TouchableOpacity>
               )}
               {!isPremium && remainingRewrites !== null && remainingRewrites > 0 && (
-                <Text style={styles.rewriteLimitText}>
-                  Start membership for full message support
-                </Text>
+                <Text style={styles.rewriteLimitText}><StaticCopy english={"Start membership for full message support"} lookup={"Start membership for full message support"} /></Text>
               )}
 
               {isHighRisk ? (
@@ -1069,7 +1069,7 @@ export default function MessagesScreen() {
                       testID="show-safe-rewrites-btn"
                     >
                       <Shield size={14} color={Colors.brandSage} />
-                      <Text style={[styles.analysisSecondaryBtnText, { color: Colors.brandSage }]}>See safer alternatives</Text>
+                      <Text style={[styles.analysisSecondaryBtnText, { color: Colors.brandSage }]}><StaticCopy english={"See safer alternatives"} lookup={"See safer alternatives"} /></Text>
                     </TouchableOpacity>
                   )}
 
@@ -1087,7 +1087,7 @@ export default function MessagesScreen() {
                     testID="see-paths-btn"
                   >
                     <Compass size={14} color={Colors.primary} />
-                    <Text style={styles.analysisSecondaryBtnText}>See response paths</Text>
+                    <Text style={styles.analysisSecondaryBtnText}><StaticCopy english={"See response paths"} lookup={"See response paths"} /></Text>
                     {!canAccess('message_simulation') && <PremiumBadge />}
                   </TouchableOpacity>
 
@@ -1110,7 +1110,7 @@ export default function MessagesScreen() {
                       activeOpacity={0.7}
                     >
                       <Timer size={13} color={Colors.textSecondary} />
-                      <Text style={styles.analysisSmallBtnText}>Ground first</Text>
+                      <Text style={styles.analysisSmallBtnText}><StaticCopy english={"Ground first"} lookup={"Ground first"} /></Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
@@ -1137,7 +1137,7 @@ export default function MessagesScreen() {
                     testID="companion-link-btn"
                   >
                     <MessageCircle size={13} color={Colors.primary} />
-                    <Text style={styles.companionLinkText}>Talk to Companion first</Text>
+                    <Text style={styles.companionLinkText}><StaticCopy english={"Talk to Companion first"} lookup={"Talk to Companion first"} /></Text>
                   </TouchableOpacity>
                 </>
               ) : (
@@ -1156,7 +1156,7 @@ export default function MessagesScreen() {
                     testID="see-paths-btn"
                   >
                     <Compass size={14} color={Colors.primary} />
-                    <Text style={styles.analysisSecondaryBtnText}>See response paths</Text>
+                    <Text style={styles.analysisSecondaryBtnText}><StaticCopy english={"See response paths"} lookup={"See response paths"} /></Text>
                     {!canAccess('message_simulation') && <PremiumBadge />}
                   </TouchableOpacity>
 
@@ -1174,7 +1174,7 @@ export default function MessagesScreen() {
                     testID="full-analysis-btn"
                   >
                     <BarChart3 size={14} color={Colors.primary} />
-                    <Text style={styles.analysisSecondaryBtnText}>Full health score</Text>
+                    <Text style={styles.analysisSecondaryBtnText}><StaticCopy english={"Full health score"} lookup={"Full health score"} /></Text>
                     {!canAccess('message_health_scoring') && <PremiumBadge />}
                   </TouchableOpacity>
 
@@ -1185,7 +1185,7 @@ export default function MessagesScreen() {
                     testID="rewrite-btn"
                   >
                     <Sparkles size={14} color={Colors.accent} />
-                    <Text style={[styles.analysisSecondaryBtnText, { color: Colors.accent }]}>Other rewrite styles</Text>
+                    <Text style={[styles.analysisSecondaryBtnText, { color: Colors.accent }]}><StaticCopy english={"Other rewrite styles"} lookup={"Other rewrite styles"} /></Text>
                   </TouchableOpacity>
 
                   {safetyClassification?.riskLevel === 'medium' && (
@@ -1224,7 +1224,7 @@ export default function MessagesScreen() {
                       activeOpacity={0.7}
                     >
                       <Pause size={13} color={Colors.textSecondary} />
-                      <Text style={styles.analysisSmallBtnText}>Ground first</Text>
+                      <Text style={styles.analysisSmallBtnText}><StaticCopy english={"Ground first"} lookup={"Ground first"} /></Text>
                     </TouchableOpacity>
                   </View>
 
@@ -1239,7 +1239,7 @@ export default function MessagesScreen() {
                     testID="companion-link-normal-btn"
                   >
                     <MessageCircle size={13} color={Colors.primary} />
-                    <Text style={styles.companionLinkText}>Talk to Companion</Text>
+                    <Text style={styles.companionLinkText}><StaticCopy english={"Talk to Companion"} lookup={"Talk to Companion"} /></Text>
                   </TouchableOpacity>
                 </>
               )}
@@ -1247,14 +1247,14 @@ export default function MessagesScreen() {
           </>
         ) : (
           <View style={styles.noAnalysis}>
-            <Text style={styles.noAnalysisText}>Enter a message in step 2 to see your analysis.</Text>
+            <Text style={styles.noAnalysisText}><StaticCopy english={"Enter a message in step 2 to see your analysis."} lookup={"Enter a message in step 2 to see your analysis."} /></Text>
             <TouchableOpacity
               style={styles.flowBackLink}
               onPress={() => goToFlowStep('draft')}
               activeOpacity={0.7}
             >
               <ArrowLeft size={14} color={Colors.primary} />
-              <Text style={styles.flowBackLinkText}>Go back to write your message</Text>
+              <Text style={styles.flowBackLinkText}><StaticCopy english={"Go back to write your message"} lookup={"Go back to write your message"} /></Text>
             </TouchableOpacity>
           </View>
         )}
@@ -1301,8 +1301,7 @@ export default function MessagesScreen() {
                   <ArrowLeft size={18} color={Colors.text} />
                 </TouchableOpacity>
                 <View style={styles.headerTextContainer}>
-                  <Text style={styles.flowHeaderTitle}>
-                    Step {flowStepNumber} — {flowStepTitle}
+                  <Text style={styles.flowHeaderTitle}><StaticCopy english={"Step "} lookup={"Step"} />{flowStepNumber} — {flowStepTitle}
                   </Text>
                 </View>
               </View>

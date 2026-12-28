@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { localizedText } from '@/lib/i18n/staticText';
 import {
@@ -401,10 +402,7 @@ export function generateOpeningReflection(
   }
 
   if (topEmotion) {
-    parts.push(localizedText(
-      `${topEmotion} has been your most present emotion.`,
-      `${topEmotion} ha sido tu emoción más presente.`,
-    ));
+    parts.push(localizedTemplate([""," has been your most present emotion."], [topEmotion], `${topEmotion} ha sido tu emoción más presente.`));
   }
 
   if (relTriggers.length >= 3) {

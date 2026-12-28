@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useCallback } from 'react';
 import {
   View,
@@ -191,8 +192,7 @@ export default React.memo(function SafetyPredictorCard({ prediction }: SafetyPre
               )}
             </View>
             <Text style={styles.signalCount}>
-              {prediction.signals.length} signal{prediction.signals.length !== 1 ? 's' : ''} detected
-            </Text>
+              {prediction.signals.length}<StaticCopy english={" signal"} lookup={"signal"} />{prediction.signals.length !== 1 ? 's' : ''}<StaticCopy english={" detected"} lookup={"detected"} /></Text>
           </View>
         </View>
 
@@ -220,7 +220,7 @@ export default React.memo(function SafetyPredictorCard({ prediction }: SafetyPre
 
       {prediction.interventions.length > 0 && (
         <View style={styles.interventions}>
-          <Text style={styles.interventionsTitle}>Recommended right now</Text>
+          <Text style={styles.interventionsTitle}><StaticCopy english={"Recommended right now"} lookup={"Recommended right now"} /></Text>
           {prediction.interventions.slice(0, 3).map(intervention => (
             <MemoInterventionButton key={intervention.id} intervention={intervention} />
           ))}

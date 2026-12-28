@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect } from 'react';
 import {
   View,
@@ -53,10 +54,7 @@ export default function ReflectionMirrorCard({
   });
 
   const subtitle = hasEnoughData && topTheme
-    ? localizedText(
-      `${topTheme} has been a recurring theme`,
-      `${topTheme} ha sido un tema recurrente`,
-    )
+    ? localizedTemplate([""," has been a recurring theme"], [topTheme], `${topTheme} ha sido un tema recurrente`)
     : localizedText(
       'See compassionate reflections about your patterns',
       'Mira reflexiones compasivas sobre tus patrones',

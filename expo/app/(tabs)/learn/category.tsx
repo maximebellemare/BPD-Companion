@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -78,7 +79,7 @@ export default function CategoryScreen() {
         <Stack.Screen options={{ title: 'Category' }} />
         <View style={styles.emptyState}>
           <BookOpen size={40} color={Colors.textMuted} />
-          <Text style={styles.emptyTitle}>Category not found</Text>
+          <Text style={styles.emptyTitle}><StaticCopy english={"Category not found"} lookup={"Category not found"} /></Text>
         </View>
       </View>
     );
@@ -96,14 +97,14 @@ export default function CategoryScreen() {
       >
         <Animated.View style={[styles.heroSection, { opacity: fadeAnim }]}>
           <View style={[styles.heroBadge, { backgroundColor: category.color + '18' }]}>
-            <Text style={[styles.heroBadgeText, { color: category.color }]}>{category.lessonCount} lessons</Text>
+            <Text style={[styles.heroBadgeText, { color: category.color }]}>{category.lessonCount}<StaticCopy english={" lessons"} lookup={"lessons"} /></Text>
           </View>
           <Text style={styles.heroDesc}>{category.description}</Text>
 
           {progress.total > 0 && (
             <View style={styles.progressSection}>
               <View style={styles.progressInfo}>
-                <Text style={styles.progressLabel}>Progress</Text>
+                <Text style={styles.progressLabel}><StaticCopy english={"Progress"} lookup={"Progress"} /></Text>
                 <Text style={[styles.progressValue, { color: category.color }]}>{progress.completed}/{progress.total}</Text>
               </View>
               <View style={styles.progressBarBg}>
@@ -145,7 +146,7 @@ export default function CategoryScreen() {
                     <Text style={styles.lessonDesc} numberOfLines={2}>{lesson.description}</Text>
                     <View style={styles.lessonMeta}>
                       <Clock size={12} color={Colors.textMuted} />
-                      <Text style={styles.lessonTime}>{lesson.readingTime} min read</Text>
+                      <Text style={styles.lessonTime}>{lesson.readingTime}<StaticCopy english={" min read"} lookup={"min read"} /></Text>
                       <View style={styles.tagRow}>
                         {lesson.tags.slice(0, 2).map(tag => (
                           <View key={tag} style={styles.tag}>

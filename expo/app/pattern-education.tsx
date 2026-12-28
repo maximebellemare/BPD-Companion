@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   View,
@@ -164,7 +165,7 @@ export default function PatternEducationScreen() {
           <View style={[styles.strategiesCard, { backgroundColor: pattern.color + '08' }]}>
             <View style={styles.listHeader}>
               <Wrench size={16} color={pattern.color} />
-              <Text style={[styles.listTitle, { color: pattern.color }]}>Helpful Strategies</Text>
+              <Text style={[styles.listTitle, { color: pattern.color }]}><StaticCopy english={"Helpful Strategies"} lookup={"Helpful Strategies"} /></Text>
             </View>
             {pattern.helpfulStrategies.map((strategy, i) => (
               <View key={i} style={styles.strategyItem}>
@@ -177,7 +178,7 @@ export default function PatternEducationScreen() {
           <View style={styles.reflectionCard}>
             <View style={styles.reflectionHeader}>
               <MessageSquareHeart size={18} color={Colors.accent} />
-              <Text style={styles.reflectionLabel}>Reflect</Text>
+              <Text style={styles.reflectionLabel}><StaticCopy english={"Reflect"} lookup={"Reflect"} /></Text>
             </View>
             {pattern.reflectionQuestions.map((question, i) => (
               <Text key={i} style={styles.reflectionQuestion}>{question}</Text>
@@ -200,7 +201,7 @@ export default function PatternEducationScreen() {
                     <BookOpen size={16} color={Colors.primary} />
                     <View style={styles.relatedLessonContent}>
                       <Text style={styles.relatedLessonTitle}>{lesson.title}</Text>
-                      <Text style={styles.relatedLessonTime}>{lesson.readingTime} min read</Text>
+                      <Text style={styles.relatedLessonTime}>{lesson.readingTime}<StaticCopy english={" min read"} lookup={"min read"} /></Text>
                     </View>
                     <ChevronRight size={16} color={Colors.textMuted} />
                   </TouchableOpacity>

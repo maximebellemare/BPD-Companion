@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -63,7 +65,7 @@ function WeeklyDiscoveryCard({ item }: { item: WeeklyDiscoveryItem }) {
         <Text style={styles.discoveryLabel}>{item.label}</Text>
         <View style={[styles.confidencePill, { borderColor: confidenceColor }]}>
           <Text style={[styles.confidenceText, { color: confidenceColor }]}>
-            {localizedText(`${item.confidence} confidence`, `${item.confidence === 'high' ? 'alta' : item.confidence === 'medium' ? 'media' : 'baja'} confianza`)}
+            {localizedTemplate([""," confidence"], [item.confidence], `${item.confidence === 'high' ? 'alta' : item.confidence === 'medium' ? 'media' : 'baja'} confianza`)}
           </Text>
         </View>
       </View>
@@ -155,10 +157,7 @@ export default function WeeklyReflectionScreen() {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
     const discoverySummary = weeklyDiscoveryItems
-      .map(item => localizedText(
-        `${item.label}: ${item.title}. ${item.body} Why it was generated: ${item.why}`,
-        `${item.label}: ${item.title}. ${item.body} Por qué se generó: ${item.why}`,
-      ))
+      .map(item => localizedTemplate(["",": ",". "," Why it was generated: ",""], [item.label, item.title, item.body, item.why], `${item.label}: ${item.title}. ${item.body} Por qué se generó: ${item.why}`))
       .join('\n\n');
     trackEvent('weekly_discovery_discuss_tapped', {
       entry_count: weeklyDiscoveries.weekEntryCount,
@@ -314,7 +313,7 @@ export default function WeeklyReflectionScreen() {
                     <Text style={styles.emotionLabel}>{emotion.label}</Text>
                     <View style={styles.emotionTrendRow}>
                       {getTrendIcon(emotion.trend)}
-                      <Text style={styles.emotionCount}>{emotion.count}x</Text>
+                      <Text style={styles.emotionCount}>{emotion.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                     </View>
                   </View>
                 </View>
@@ -329,7 +328,7 @@ export default function WeeklyReflectionScreen() {
                 {reflection.emotionalLandscape.keyTriggers.map((trigger, i) => (
                   <View key={i} style={styles.triggerTag}>
                     <Text style={styles.triggerText}>{trigger.label}</Text>
-                    <Text style={styles.triggerCount}>{trigger.count}x</Text>
+                    <Text style={styles.triggerCount}>{trigger.count}<StaticCopy english={"x"} lookup={"x"} /></Text>
                   </View>
                 ))}
               </View>
@@ -398,7 +397,7 @@ export default function WeeklyReflectionScreen() {
               <Text style={styles.pauseGrowthThis}>{reflection.relationshipReflection.pauseGrowth.thisWeek}</Text>
               <Text style={styles.pauseGrowthVs}>{localizedText('vs', 'vs')}</Text>
               <Text style={styles.pauseGrowthLast}>
-                {localizedText(`${reflection.relationshipReflection.pauseGrowth.lastWeek} last week`, `${reflection.relationshipReflection.pauseGrowth.lastWeek} la semana pasada`)}
+                {localizedTemplate([""," last week"], [reflection.relationshipReflection.pauseGrowth.lastWeek], `${reflection.relationshipReflection.pauseGrowth.lastWeek} la semana pasada`)}
               </Text>
             </View>
           </View>
@@ -422,7 +421,7 @@ export default function WeeklyReflectionScreen() {
                   <View style={styles.toolHeader}>
                     <Text style={styles.toolName}>{tool.tool}</Text>
                     <View style={styles.toolBadge}>
-                      <Text style={styles.toolBadgeText}>{tool.timesUsed}x</Text>
+                      <Text style={styles.toolBadgeText}>{tool.timesUsed}<StaticCopy english={"x"} lookup={"x"} /></Text>
                     </View>
                   </View>
                   <Text style={styles.toolNote}>{tool.effectivenessNote}</Text>

@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { claimTrialFirstWin } from '@/services/subscription/trialActivationService';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
@@ -442,7 +443,7 @@ export default function MessageGuardScreen() {
         />
         {messageText.trim().length > 0 && (
           <Text style={styles.charCount}>
-            {localizedText(`${messageText.length} characters`, `${messageText.length} caracteres`)}
+            {localizedTemplate([""," characters"], [messageText.length], `${messageText.length} caracteres`)}
           </Text>
         )}
       </View>
@@ -486,7 +487,7 @@ export default function MessageGuardScreen() {
         <View style={[styles.analysisHero, { backgroundColor: detectedMeta.color + '10' }]}>
           <Text style={styles.analysisEmoji}>{detectedMeta.emoji}</Text>
           <Text style={[styles.analysisTitle, { color: detectedMeta.color }]}>
-            {localizedText(`${detectedMeta.label} tone detected`, `Tono ${detectedMeta.label.toLowerCase()} detectado`)}
+            {localizedTemplate([""," tone detected"], [detectedMeta.label], `Tono ${detectedMeta.label.toLowerCase()} detectado`)}
           </Text>
           <Text style={styles.analysisDesc}>{detectedMeta.description}</Text>
         </View>
@@ -700,7 +701,7 @@ export default function MessageGuardScreen() {
                 }}
                 activeOpacity={0.7}
               >
-                <Text style={styles.delayChipSmallLabel}>{localizedText(`Wait ${opt.label}`, `Esperar ${opt.label}`)}</Text>
+                <Text style={styles.delayChipSmallLabel}>{localizedTemplate(["Wait ",""], [opt.label], `Esperar ${opt.label}`)}</Text>
               </TouchableOpacity>
             ))}
           </View>

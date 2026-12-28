@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -538,9 +539,7 @@ export default function MessageSimulationScreen() {
 
         <View style={styles.disclaimerCard}>
           <AlertTriangle size={14} color={Colors.textMuted} />
-          <Text style={styles.disclaimerText}>
-            These are projections based on communication patterns. Real outcomes depend on many factors. Trust your judgment.
-          </Text>
+          <Text style={styles.disclaimerText}><StaticCopy english={"These are projections based on communication patterns. Real outcomes depend on many factors. Trust your judgment."} lookup={"These are projections based on communication patterns. Real outcomes depend on many factors. Trust your judgment."} /></Text>
         </View>
       </ScrollView>
     </View>

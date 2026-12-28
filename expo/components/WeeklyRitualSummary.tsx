@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo } from 'react';
 import {
   View,
@@ -57,7 +58,7 @@ export default function WeeklyRitualSummary({ analytics, onPress }: WeeklyRitual
       testID="weekly-ritual-summary"
     >
       <View style={styles.headerRow}>
-        <Text style={styles.sectionTitle}>This Week</Text>
+        <Text style={styles.sectionTitle}><StaticCopy english={"This Week"} lookup={"This Week"} /></Text>
         <View style={[styles.trendBadge, { backgroundColor: `${trendColor}15` }]}>
           {trendIcon}
           <Text style={[styles.trendLabel, { color: trendColor }]}>
@@ -72,7 +73,7 @@ export default function WeeklyRitualSummary({ analytics, onPress }: WeeklyRitual
             <Calendar size={14} color={Colors.primary} />
           </View>
           <Text style={styles.statValue}>{analytics.daysCheckedIn}</Text>
-          <Text style={styles.statLabel}>Days in</Text>
+          <Text style={styles.statLabel}><StaticCopy english={"Days in"} lookup={"Days in"} /></Text>
         </View>
 
         {analytics.mostCommonEmotion && (
@@ -95,7 +96,7 @@ export default function WeeklyRitualSummary({ analytics, onPress }: WeeklyRitual
             <Text style={[styles.statValue, { color: stressColor }]}>
               {analytics.averageStress}
             </Text>
-            <Text style={styles.statLabel}>Avg stress</Text>
+            <Text style={styles.statLabel}><StaticCopy english={"Avg stress"} lookup={"Avg stress"} /></Text>
           </View>
         )}
       </View>

@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo } from 'react';
 import {
   View,
@@ -93,7 +94,7 @@ export default function DailyRitualsCard({ completions, onPress }: DailyRitualsC
       {streak.currentStreak > 0 && (
         <View style={styles.streakRow}>
           <Flame size={14} color="#3B82F6" />
-          <Text style={styles.streakText}>{streak.currentStreak} day streak</Text>
+          <Text style={styles.streakText}>{streak.currentStreak}<StaticCopy english={" day streak"} lookup={"day streak"} /></Text>
         </View>
       )}
     </TouchableOpacity>

@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import React, { useCallback, useRef, useEffect, useMemo } from 'react';
 import {
   View,
@@ -76,10 +77,7 @@ function ParticipantRow({ participants, color }: { participants: ChallengeProgre
                 {p.displayName}
               </Text>
               <Text style={styles.participantDays}>
-                {localizedText(
-                  `${p.completedDays} of ${p.totalDays} days`,
-                  `${p.completedDays} de ${p.totalDays} días`,
-                )}
+                {localizedTemplate([""," of "," days"], [p.completedDays, p.totalDays], `${p.completedDays} de ${p.totalDays} días`)}
               </Text>
             </View>
           </View>

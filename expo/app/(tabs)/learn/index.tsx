@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -255,7 +256,7 @@ export default function LearnScreen() {
           <Text style={styles.pathCardTitle} numberOfLines={2}>{path.title}</Text>
           <Text style={styles.pathCardSubtitle} numberOfLines={1}>{path.subtitle}</Text>
           <View style={styles.pathCardFooter}>
-            <Text style={styles.pathStepCount}>{path.steps.length} lessons</Text>
+            <Text style={styles.pathStepCount}>{path.steps.length}<StaticCopy english={" lessons"} lookup={"lessons"} /></Text>
             {isStarted && (
               <View style={styles.pathProgressBadge}>
                 <View style={[styles.pathProgressDot, { backgroundColor: path.color }]} />
@@ -306,7 +307,7 @@ export default function LearnScreen() {
           <Text style={styles.scenarioCardSituation} numberOfLines={2}>{scenario.situation}</Text>
           <View style={styles.scenarioCardMeta}>
             <Eye size={12} color={Colors.textMuted} />
-            <Text style={styles.scenarioCardMetaText}>{scenario.interpretations.length} perspectives</Text>
+            <Text style={styles.scenarioCardMetaText}>{scenario.interpretations.length}<StaticCopy english={" perspectives"} lookup={"perspectives"} /></Text>
           </View>
         </View>
         <ChevronRight size={16} color={Colors.textMuted} />
@@ -333,7 +334,7 @@ export default function LearnScreen() {
           <Text style={styles.categoryTitle} numberOfLines={1}>{category.title}</Text>
           <Text style={styles.categoryDesc} numberOfLines={2}>{category.description}</Text>
           <View style={styles.categoryMeta}>
-            <Text style={styles.categoryLessonCount}>{category.lessonCount} lessons</Text>
+            <Text style={styles.categoryLessonCount}>{category.lessonCount}<StaticCopy english={" lessons"} lookup={"lessons"} /></Text>
             {progress.completed > 0 && (
               <View style={styles.progressBadge}>
                 <View style={[styles.progressDot, { backgroundColor: category.color }]} />
@@ -370,10 +371,10 @@ export default function LearnScreen() {
           <Text style={styles.lessonCardDesc} numberOfLines={2}>{lesson.description}</Text>
           <View style={styles.lessonCardMeta}>
             <Clock size={12} color={Colors.textMuted} />
-            <Text style={styles.lessonCardTime}>{lesson.readingTime} min read</Text>
+            <Text style={styles.lessonCardTime}>{lesson.readingTime}<StaticCopy english={" min read"} lookup={"min read"} /></Text>
             {isCompleted && (
               <View style={styles.completedBadge}>
-                <Text style={styles.completedBadgeText}>Read</Text>
+                <Text style={styles.completedBadgeText}><StaticCopy english={"Read"} lookup={"Read"} /></Text>
               </View>
             )}
             {isBookmarked && (
@@ -392,8 +393,8 @@ export default function LearnScreen() {
         <View style={styles.learnHeaderRow}>
           <BrandLogo size={38} />
           <View style={styles.learnHeaderText}>
-            <Text style={styles.headerTitle}>Learn</Text>
-            <Text style={styles.headerSubtitle}>Knowledge is power — and healing</Text>
+            <Text style={styles.headerTitle}><StaticCopy english={"Learn"} lookup={"Learn"} /></Text>
+            <Text style={styles.headerSubtitle}><StaticCopy english={"Knowledge is power — and healing"} lookup={"Knowledge is power — and healing"} /></Text>
           </View>
         </View>
       </Animated.View>
@@ -426,7 +427,7 @@ export default function LearnScreen() {
         >
           {searchResults.length > 0 ? (
             <>
-              <Text style={styles.sectionLabel}>{searchResults.length} result{searchResults.length !== 1 ? 's' : ''}</Text>
+              <Text style={styles.sectionLabel}>{searchResults.length}<StaticCopy english={" result"} lookup={"result"} />{searchResults.length !== 1 ? 's' : ''}</Text>
               {searchResults.map(renderLessonCard)}
             </>
           ) : (
@@ -445,14 +446,14 @@ export default function LearnScreen() {
               onPress={() => setActiveTab('explore')}
             >
               <BookOpen size={16} color={activeTab === 'explore' ? Colors.brandTeal : Colors.textMuted} />
-              <Text style={[styles.tabText, activeTab === 'explore' && styles.tabTextActive]}>Explore</Text>
+              <Text style={[styles.tabText, activeTab === 'explore' && styles.tabTextActive]}><StaticCopy english={"Explore"} lookup={"Explore"} /></Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.tab, activeTab === 'paths' && styles.tabActive]}
               onPress={() => setActiveTab('paths')}
             >
               <Route size={16} color={activeTab === 'paths' ? Colors.brandTeal : Colors.textMuted} />
-              <Text style={[styles.tabText, activeTab === 'paths' && styles.tabTextActive]}>Paths</Text>
+              <Text style={[styles.tabText, activeTab === 'paths' && styles.tabTextActive]}><StaticCopy english={"Paths"} lookup={"Paths"} /></Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.tab, activeTab === 'bookmarks' && styles.tabActive]}
@@ -476,7 +477,7 @@ export default function LearnScreen() {
                   <View style={styles.weeklyInsightCard}>
                     <View style={styles.weeklyInsightHeader}>
                       <Sparkles size={16} color={Colors.brandTeal} />
-                      <Text style={styles.weeklyInsightLabel}>This Week</Text>
+                      <Text style={styles.weeklyInsightLabel}><StaticCopy english={"This Week"} lookup={"This Week"} /></Text>
                     </View>
                     <Text style={styles.weeklyInsightMessage}>{weeklyInsight.message}</Text>
                     {weeklyInsight.suggestedPathId && (
@@ -496,7 +497,7 @@ export default function LearnScreen() {
                   <View style={styles.section}>
                     <View style={styles.sectionHeader}>
                       <Sparkles size={16} color={Colors.accent} />
-                      <Text style={styles.sectionTitle}>Recommended For You</Text>
+                      <Text style={styles.sectionTitle}><StaticCopy english={"Recommended For You"} lookup={"Recommended For You"} /></Text>
                     </View>
                     <Text style={styles.recContextLabel}>{contextMessage}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalScroll}>
@@ -513,7 +514,7 @@ export default function LearnScreen() {
                           <Text style={styles.recCardReason} numberOfLines={2}>{rec.reason}</Text>
                           <View style={styles.recCardMeta}>
                             <Clock size={11} color={Colors.textMuted} />
-                            <Text style={styles.recCardTime}>{rec.lesson.readingTime} min</Text>
+                            <Text style={styles.recCardTime}>{rec.lesson.readingTime}<StaticCopy english={" min"} lookup={"min"} /></Text>
                           </View>
                         </TouchableOpacity>
                       ))}
@@ -524,9 +525,9 @@ export default function LearnScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeader}>
                     <Route size={16} color={Colors.brandTeal} />
-                    <Text style={styles.sectionTitle}>Learning Paths</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Learning Paths"} lookup={"Learning Paths"} /></Text>
                   </View>
-                  <Text style={styles.sectionSubtitle}>Structured journeys through key topics</Text>
+                  <Text style={styles.sectionSubtitle}><StaticCopy english={"Structured journeys through key topics"} lookup={"Structured journeys through key topics"} /></Text>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalScroll}>
                     {learningPaths.map(renderPathCard)}
                   </ScrollView>
@@ -537,7 +538,7 @@ export default function LearnScreen() {
                     <Brain size={16} color={Colors.brandLilac} />
                     <Text style={styles.sectionTitle}>{localizedText('Understand Your Patterns', 'Comprende tus patrones')}</Text>
                   </View>
-                  <Text style={styles.sectionSubtitle}>Learn why your mind and body react the way they do</Text>
+                  <Text style={styles.sectionSubtitle}><StaticCopy english={"Learn why your mind and body react the way they do"} lookup={"Learn why your mind and body react the way they do"} /></Text>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalScroll}>
                     {patterns.map(renderPatternCard)}
                   </ScrollView>
@@ -546,9 +547,9 @@ export default function LearnScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeader}>
                     <Eye size={16} color={Colors.brandAmber} />
-                    <Text style={styles.sectionTitle}>Real-Life Scenarios</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Real-Life Scenarios"} lookup={"Real-Life Scenarios"} /></Text>
                   </View>
-                  <Text style={styles.sectionSubtitle}>See how different interpretations lead to different outcomes</Text>
+                  <Text style={styles.sectionSubtitle}><StaticCopy english={"See how different interpretations lead to different outcomes"} lookup={"See how different interpretations lead to different outcomes"} /></Text>
                   {scenarios.slice(0, 3).map(renderScenarioCard)}
                   {scenarios.length > 3 && (
                     <TouchableOpacity
@@ -566,7 +567,7 @@ export default function LearnScreen() {
                   <View style={styles.section}>
                     <View style={styles.sectionHeader}>
                       <Clock size={16} color={Colors.primary} />
-                      <Text style={styles.sectionTitle}>Continue Learning</Text>
+                      <Text style={styles.sectionTitle}><StaticCopy english={"Continue Learning"} lookup={"Continue Learning"} /></Text>
                     </View>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalScroll}>
                       {recentLessons.map(lesson => (
@@ -579,7 +580,7 @@ export default function LearnScreen() {
                           <Text style={styles.recentCardTitle} numberOfLines={2}>{lesson.title}</Text>
                           <View style={styles.recentCardMeta}>
                             <Clock size={11} color={Colors.textMuted} />
-                            <Text style={styles.recentCardTime}>{lesson.readingTime} min</Text>
+                            <Text style={styles.recentCardTime}>{lesson.readingTime}<StaticCopy english={" min"} lookup={"min"} /></Text>
                           </View>
                         </TouchableOpacity>
                       ))}
@@ -590,9 +591,9 @@ export default function LearnScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeader}>
                     <GraduationCap size={16} color={Colors.primary} />
-                    <Text style={styles.sectionTitle}>Guided Learning</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Guided Learning"} lookup={"Guided Learning"} /></Text>
                   </View>
-                  <Text style={styles.sectionSubtitle}>Interactive coaching sessions with reflections and exercises</Text>
+                  <Text style={styles.sectionSubtitle}><StaticCopy english={"Interactive coaching sessions with reflections and exercises"} lookup={"Interactive coaching sessions with reflections and exercises"} /></Text>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalScroll}>
                     {coachModules.slice(0, 5).map(mod => {
                       const catMeta = COACH_CATEGORY_META[mod.category];
@@ -611,7 +612,7 @@ export default function LearnScreen() {
                             <Text style={[styles.coachCardCategory, { color: catMeta.color }]}>{catMeta.label}</Text>
                             <View style={styles.coachCardMeta}>
                               <Clock size={11} color={Colors.textMuted} />
-                              <Text style={styles.coachCardTime}>{mod.estimatedDuration} min</Text>
+                              <Text style={styles.coachCardTime}>{mod.estimatedDuration}<StaticCopy english={" min"} lookup={"min"} /></Text>
                               {isCompleted && (
                                 <View style={styles.coachCompletedBadge}>
                                   <Text style={styles.coachCompletedText}>{localizedText('Done', 'Listo')}</Text>
@@ -633,15 +634,15 @@ export default function LearnScreen() {
                 </View>
 
                 <View style={styles.section}>
-                  <Text style={styles.sectionLabel}>Categories</Text>
+                  <Text style={styles.sectionLabel}><StaticCopy english={"Categories"} lookup={"Categories"} /></Text>
                   {categories.map((category, index) => renderCategoryCard(category, index))}
                 </View>
               </Animated.View>
             ) : activeTab === 'paths' ? (
               <Animated.View style={{ opacity: fadeAnim }}>
                 <View style={styles.section}>
-                  <Text style={styles.sectionLabel}>Learning Paths</Text>
-                  <Text style={styles.pathsIntro}>Structured journeys that guide you through key emotional skills, step by step.</Text>
+                  <Text style={styles.sectionLabel}><StaticCopy english={"Learning Paths"} lookup={"Learning Paths"} /></Text>
+                  <Text style={styles.pathsIntro}><StaticCopy english={"Structured journeys that guide you through key emotional skills, step by step."} lookup={"Structured journeys that guide you through key emotional skills, step by step."} /></Text>
                   {learningPaths.map(path => {
                     const completion = pathState ? getPathCompletionPercent(path.id, pathState) : 0;
                     return (
@@ -658,9 +659,9 @@ export default function LearnScreen() {
                           <Text style={styles.pathListTitle}>{path.title}</Text>
                           <Text style={styles.pathListDesc} numberOfLines={2}>{path.description}</Text>
                           <View style={styles.pathListMeta}>
-                            <Text style={styles.pathListSteps}>{path.steps.length} lessons</Text>
+                            <Text style={styles.pathListSteps}>{path.steps.length}<StaticCopy english={" lessons"} lookup={"lessons"} /></Text>
                             {completion > 0 && (
-                              <Text style={[styles.pathListProgress, { color: path.color }]}>{completion}% complete</Text>
+                              <Text style={[styles.pathListProgress, { color: path.color }]}>{completion}<StaticCopy english={"% complete"} lookup={"% complete"} /></Text>
                             )}
                           </View>
                           {completion > 0 && (
@@ -702,7 +703,7 @@ export default function LearnScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeader}>
                     <Eye size={16} color={Colors.brandAmber} />
-                    <Text style={styles.sectionTitle}>All Scenarios</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"All Scenarios"} lookup={"All Scenarios"} /></Text>
                   </View>
                   {scenarios.map(renderScenarioCard)}
                 </View>
@@ -711,14 +712,14 @@ export default function LearnScreen() {
               <Animated.View style={{ opacity: fadeAnim }}>
                 {bookmarkedLessons.length > 0 ? (
                   <View style={styles.section}>
-                    <Text style={styles.sectionLabel}>{bookmarkedLessons.length} saved lesson{bookmarkedLessons.length !== 1 ? 's' : ''}</Text>
+                    <Text style={styles.sectionLabel}>{bookmarkedLessons.length}<StaticCopy english={" saved lesson"} lookup={"saved lesson"} />{bookmarkedLessons.length !== 1 ? 's' : ''}</Text>
                     {bookmarkedLessons.map(renderLessonCard)}
                   </View>
                 ) : (
                   <View style={styles.emptyState}>
                     <Bookmark size={40} color={Colors.textMuted} />
                     <Text style={styles.emptyTitle}>{localizedText('No saved lessons yet', 'Aun no hay lecciones guardadas')}</Text>
-                    <Text style={styles.emptyDesc}>Bookmark lessons to find them here</Text>
+                    <Text style={styles.emptyDesc}><StaticCopy english={"Bookmark lessons to find them here"} lookup={"Bookmark lessons to find them here"} /></Text>
                   </View>
                 )}
               </Animated.View>

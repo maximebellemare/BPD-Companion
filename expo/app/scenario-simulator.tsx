@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -311,9 +312,7 @@ export default function ScenarioSimulatorScreen() {
           </View>
 
           <View style={[styles.simResponseBox, { borderLeftColor: sim.color }]}>
-            <Text style={styles.simResponseText}>
-              &quot;{sim.responseText}&quot;
-            </Text>
+            <Text style={styles.simResponseText}><StaticCopy english={"\""} lookup={"&quot;"} />{sim.responseText}<StaticCopy english={"\""} lookup={"&quot;"} /></Text>
           </View>
 
           {isExpanded && (
@@ -483,7 +482,7 @@ export default function ScenarioSimulatorScreen() {
         <FadeInView delay={100}>
           <View style={styles.scenarioReminder}>
             <Text style={styles.scenarioReminderLabel}>{localizedText('The message:', 'El mensaje:')}</Text>
-            <Text style={styles.scenarioReminderText}>&quot;{input.messageReceived}&quot;</Text>
+            <Text style={styles.scenarioReminderText}><StaticCopy english={"\""} lookup={"&quot;"} />{input.messageReceived}<StaticCopy english={"\""} lookup={"&quot;"} /></Text>
           </View>
         </FadeInView>
       ) : input.situationDescription.trim() ? (
@@ -586,7 +585,7 @@ export default function ScenarioSimulatorScreen() {
         <FadeInView delay={150}>
           <View style={styles.finalResponseCard}>
             <Text style={styles.finalResponseLabel}>{localizedText('Your refined response', 'Tu respuesta refinada')}</Text>
-            <Text style={styles.finalResponseText}>&quot;{refinedResponse}&quot;</Text>
+            <Text style={styles.finalResponseText}><StaticCopy english={"\""} lookup={"&quot;"} />{refinedResponse}<StaticCopy english={"\""} lookup={"&quot;"} /></Text>
           </View>
         </FadeInView>
       ) : null}

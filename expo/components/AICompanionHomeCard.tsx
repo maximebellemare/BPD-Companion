@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -100,8 +101,8 @@ export default React.memo(function AICompanionHomeCard() {
               <Sparkles size={18} color={Colors.primary} />
             </Animated.View>
             <View style={styles.headerText}>
-              <Text style={styles.title}>AI Companion</Text>
-              <Text style={styles.subtitle}>Talk it through</Text>
+              <Text style={styles.title}><StaticCopy english={"AI Companion"} lookup={"AI Companion"} /></Text>
+              <Text style={styles.subtitle}><StaticCopy english={"Talk it through"} lookup={"Talk it through"} /></Text>
             </View>
             <ChevronRight size={16} color={Colors.textMuted} />
           </View>
@@ -111,8 +112,7 @@ export default React.memo(function AICompanionHomeCard() {
           {hasRecentConvo && (
             <View style={styles.continueRow}>
               <MessageCircle size={13} color={Colors.accent} />
-              <Text style={styles.continueText} numberOfLines={1}>
-                Continue: {lastConvo.title}
+              <Text style={styles.continueText} numberOfLines={1}><StaticCopy english={"Continue: "} lookup={"Continue:"} />{lastConvo.title}
               </Text>
             </View>
           )}
@@ -132,7 +132,7 @@ export default React.memo(function AICompanionHomeCard() {
               onPress={handleQuickPrompt}
               activeOpacity={0.8}
             >
-              <Text style={styles.secondaryActionText}>Slow me down</Text>
+              <Text style={styles.secondaryActionText}><StaticCopy english={"Slow me down"} lookup={"Slow me down"} /></Text>
             </TouchableOpacity>
           </View>
         </View>

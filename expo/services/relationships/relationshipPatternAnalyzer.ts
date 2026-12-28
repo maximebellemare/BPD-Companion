@@ -1,3 +1,4 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
 import { JournalEntry, MessageDraft } from '@/types';
 import { AIConversation } from '@/types/ai';
 import { localizedText } from '@/lib/i18n/staticText';
@@ -71,10 +72,7 @@ export function buildEventsFromAppData(
           profileId: profile.id,
           type: 'trigger',
           label: trigger.label,
-          detail: localizedText(
-            `From check-in on ${new Date(entry.timestamp).toLocaleDateString()}`,
-            `Del registro del ${new Date(entry.timestamp).toLocaleDateString()}`,
-          ),
+          detail: localizedTemplate(["From check-in on ",""], [new Date(entry.timestamp).toLocaleDateString()], `Del registro del ${new Date(entry.timestamp).toLocaleDateString()}`),
           intensity: entry.checkIn.intensityLevel,
           timestamp: entry.timestamp,
           sourceType: 'check_in',
@@ -101,10 +99,7 @@ export function buildEventsFromAppData(
         id: `auto_distress_${entry.id}`,
         profileId: profile.id,
         type: 'distress',
-        label: localizedText(
-          `High distress (${entry.checkIn.intensityLevel}/10)`,
-          `Malestar alto (${entry.checkIn.intensityLevel}/10)`,
-        ),
+        label: localizedTemplate(["High distress (","/10)"], [entry.checkIn.intensityLevel], `Malestar alto (${entry.checkIn.intensityLevel}/10)`),
         detail: entry.checkIn.notes || localizedText('Elevated distress during check-in', 'Malestar elevado durante el registro'),
         intensity: entry.checkIn.intensityLevel,
         timestamp: entry.timestamp,
@@ -138,7 +133,7 @@ export function buildEventsFromAppData(
       profileId: profile.id,
       type: 'message_rewrite',
       label: draft.rewriteType
-        ? localizedText(`Rewrite (${draft.rewriteType})`, `Reescritura (${draft.rewriteType})`)
+        ? localizedTemplate(["Rewrite (",")"], [draft.rewriteType], `Reescritura (${draft.rewriteType})`)
         : localizedText('Message draft', 'Borrador de mensaje'),
       detail: draft.paused
         ? localizedText('Paused before sending', 'Pausado antes de enviar')
@@ -202,7 +197,7 @@ export function generateInsightsForProfile(
       id: `ins_emotion_${profile.id}`,
       profileId: profile.id,
       type: 'emotional',
-      title: localizedText(`${topEmotion} often appears`, `${topEmotion} aparece con frecuencia`),
+      title: localizedTemplate([""," often appears"], [topEmotion], `${topEmotion} aparece con frecuencia`),
       description: localizedText(
         `You seem to feel ${topEmotion.toLowerCase()} around ${profile.name} frequently (${count} time${count !== 1 ? 's' : ''} recently). This awareness may help you prepare.`,
         `Parece que sientes ${topEmotion.toLowerCase()} cerca de ${profile.name} con frecuencia (${count} ${count !== 1 ? 'veces' : 'vez'} recientemente). Esta conciencia puede ayudarte a prepararte.`,
@@ -220,11 +215,8 @@ export function generateInsightsForProfile(
       id: `ins_trigger_${profile.id}`,
       profileId: profile.id,
       type: 'communication',
-      title: localizedText(`Common trigger: ${topTrigger}`, `Detonante común: ${topTrigger}`),
-      description: localizedText(
-        `"${topTrigger}" tends to come up in connection with ${profile.name}. Recognizing this early may help you respond more calmly.`,
-        `"${topTrigger}" suele aparecer en conexión con ${profile.name}. Reconocerlo temprano puede ayudarte a responder con más calma.`,
-      ),
+      title: localizedTemplate(["Common trigger: ",""], [topTrigger], `Detonante común: ${topTrigger}`),
+      description: localizedTemplate(["\"","\" tends to come up in connection with ",". Recognizing this early may help you respond more calmly."], [topTrigger, profile.name], `"${topTrigger}" suele aparecer en conexión con ${profile.name}. Reconocerlo temprano puede ayudarte a responder con más calma.`),
       emoji: '⚡',
       severity: count >= 4 ? 'gentle' : 'info',
       frequency: count,
@@ -238,10 +230,7 @@ export function generateInsightsForProfile(
       profileId: profile.id,
       type: 'emotional',
       title: localizedText('Elevated distress pattern', 'Patrón de malestar elevado'),
-      description: localizedText(
-        `Your average distress level around ${profile.name} is ${avgIntensity.toFixed(1)}/10. This doesn't mean something is wrong — it means this relationship matters to you.`,
-        `Tu nivel promedio de malestar cerca de ${profile.name} es ${avgIntensity.toFixed(1)}/10. Esto no significa que algo esté mal; significa que esta relación te importa.`,
-      ),
+      description: localizedTemplate(["Your average distress level around "," is ","/10. This doesn't mean something is wrong — it means this relationship matters to you."], [profile.name, avgIntensity.toFixed(1)], `Tu nivel promedio de malestar cerca de ${profile.name} es ${avgIntensity.toFixed(1)}/10. Esto no significa que algo esté mal; significa que esta relación te importa.`),
       emoji: '📊',
       severity: avgIntensity >= 7 ? 'important' : 'gentle',
       frequency: distressEvents.length,
@@ -288,7 +277,7 @@ export function generateInsightsForProfile(
       id: `ins_coping_${profile.id}`,
       profileId: profile.id,
       type: 'coping',
-      title: localizedText(`${topCoping} seems to help`, `${topCoping} parece ayudar`),
+      title: localizedTemplate([""," seems to help"], [topCoping], `${topCoping} parece ayudar`),
       description: localizedText(
         `You've used "${topCoping}" ${count} time${count !== 1 ? 's' : ''} around situations involving ${profile.name}. It may be worth keeping this tool close.`,
         `Has usado "${topCoping}" ${count} ${count !== 1 ? 'veces' : 'vez'} en situaciones relacionadas con ${profile.name}. Puede valer la pena tener esta herramienta cerca.`,
@@ -332,10 +321,7 @@ export function generateInterventionsForProfile(
       id: `intv_ground_${profile.id}`,
       profileId: profile.id,
       title: localizedText('Try grounding before responding', 'Prueba conectar antes de responder'),
-      description: localizedText(
-        `A grounding exercise may help you respond to ${profile.name} from a calmer place.`,
-        `Un ejercicio de conexión puede ayudarte a responderle a ${profile.name} desde un lugar más calmado.`,
-      ),
+      description: localizedTemplate(["A grounding exercise may help you respond to "," from a calmer place."], [profile.name], `Un ejercicio de conexión puede ayudarte a responderle a ${profile.name} desde un lugar más calmado.`),
       emoji: '🌿',
       actionRoute: '/exercise?id=c1',
       actionLabel: localizedText('Start grounding', 'Empezar conexión'),
@@ -361,10 +347,7 @@ export function generateInterventionsForProfile(
     id: `intv_simulate_${profile.id}`,
     profileId: profile.id,
     title: localizedText('Simulate your response first', 'Simula tu respuesta primero'),
-    description: localizedText(
-      `Would it help to explore different ways to respond to ${profile.name}?`,
-      `¿Te ayudaría explorar distintas formas de responderle a ${profile.name}?`,
-    ),
+    description: localizedTemplate(["Would it help to explore different ways to respond to ","?"], [profile.name], `¿Te ayudaría explorar distintas formas de responderle a ${profile.name}?`),
     emoji: '🔮',
     actionRoute: '/(tabs)/companion',
     actionLabel: localizedText('Open AI Companion', 'Abrir AI Companion'),

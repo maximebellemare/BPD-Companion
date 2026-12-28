@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import {
   View,
@@ -270,8 +271,8 @@ export default function DailyRitualScreen() {
         ))}
       </View>
       <View style={styles.stressLabels}>
-        <Text style={styles.stressLabelEnd}>Calm</Text>
-        <Text style={styles.stressLabelEnd}>Overwhelmed</Text>
+        <Text style={styles.stressLabelEnd}><StaticCopy english={"Calm"} lookup={"Calm"} /></Text>
+        <Text style={styles.stressLabelEnd}><StaticCopy english={"Overwhelmed"} lookup={"Overwhelmed"} /></Text>
       </View>
     </View>
   );
@@ -303,7 +304,7 @@ export default function DailyRitualScreen() {
         value={intention}
         onChangeText={setIntention}
       />
-      <Text style={styles.suggestionsTitle}>Suggestions</Text>
+      <Text style={styles.suggestionsTitle}><StaticCopy english={"Suggestions"} lookup={"Suggestions"} /></Text>
       <View style={styles.suggestionsGrid}>
         {INTENTION_SUGGESTIONS.map((sug, i) => (
           <TouchableOpacity
@@ -353,13 +354,12 @@ export default function DailyRitualScreen() {
         <Animated.View style={[styles.completeContent, { opacity: completeAnim, transform: [{ scale: pulseScale }] }]}>
           <Text style={styles.completeEmoji}>{selectedMood?.emoji ?? '🌸'}</Text>
           <Text style={styles.completeTitle}>{localizedText('Check-in complete', 'Check-in completo')}</Text>
-          <Text style={styles.completeSubtitle}>You showed up for yourself today</Text>
+          <Text style={styles.completeSubtitle}><StaticCopy english={"You showed up for yourself today"} lookup={"You showed up for yourself today"} /></Text>
           {(ritualQuery.data?.streak.currentStreak ?? 0) > 0 && (
             <View style={styles.completeStreakBadge}>
               <Flame size={18} color="#3B82F6" />
               <Text style={styles.completeStreakText}>
-                {(ritualQuery.data?.streak.currentStreak ?? 0) + 1} day streak
-              </Text>
+                {(ritualQuery.data?.streak.currentStreak ?? 0) + 1}<StaticCopy english={" day streak"} lookup={"day streak"} /></Text>
             </View>
           )}
           {intention.length > 0 && (
@@ -386,25 +386,25 @@ export default function DailyRitualScreen() {
         </View>
         <ScrollView contentContainerStyle={styles.alreadyContent} showsVerticalScrollIndicator={false}>
           <Text style={styles.alreadyEmoji}>{todayEntry?.mood.emoji ?? '✨'}</Text>
-          <Text style={styles.alreadyTitle}>You already checked in today</Text>
-          <Text style={styles.alreadySubtitle}>Come back tomorrow to keep your streak going</Text>
+          <Text style={styles.alreadyTitle}><StaticCopy english={"You already checked in today"} lookup={"You already checked in today"} /></Text>
+          <Text style={styles.alreadySubtitle}><StaticCopy english={"Come back tomorrow to keep your streak going"} lookup={"Come back tomorrow to keep your streak going"} /></Text>
 
           {todayEntry && (
             <View style={styles.summaryCard}>
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Mood</Text>
+                <Text style={styles.summaryLabel}><StaticCopy english={"Mood"} lookup={"Mood"} /></Text>
                 <Text style={styles.summaryValue}>{todayEntry.mood.emoji} {todayEntry.mood.label}</Text>
               </View>
               {todayEntry.emotionTags.length > 0 && (
                 <View style={styles.summaryRow}>
-                  <Text style={styles.summaryLabel}>Emotions</Text>
+                  <Text style={styles.summaryLabel}><StaticCopy english={"Emotions"} lookup={"Emotions"} /></Text>
                   <Text style={styles.summaryValue}>
                     {todayEntry.emotionTags.map(t => `${t.emoji} ${t.label}`).join(', ')}
                   </Text>
                 </View>
               )}
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Stress</Text>
+                <Text style={styles.summaryLabel}><StaticCopy english={"Stress"} lookup={"Stress"} /></Text>
                 <Text style={styles.summaryValue}>{todayEntry.stressLevel}/10</Text>
               </View>
               {todayEntry.reflection.length > 0 && (
@@ -415,7 +415,7 @@ export default function DailyRitualScreen() {
               )}
               {todayEntry.intention.length > 0 && (
                 <View style={styles.summaryRow}>
-                  <Text style={styles.summaryLabel}>Intention</Text>
+                  <Text style={styles.summaryLabel}><StaticCopy english={"Intention"} lookup={"Intention"} /></Text>
                   <Text style={styles.summaryValue}>{todayEntry.intention}</Text>
                 </View>
               )}
@@ -426,8 +426,7 @@ export default function DailyRitualScreen() {
             <View style={styles.streakCard}>
               <Flame size={20} color="#3B82F6" />
               <Text style={styles.streakCardText}>
-                {ritualQuery.data?.streak.currentStreak} day streak
-              </Text>
+                {ritualQuery.data?.streak.currentStreak}<StaticCopy english={" day streak"} lookup={"day streak"} /></Text>
             </View>
           )}
         </ScrollView>
@@ -482,7 +481,7 @@ export default function DailyRitualScreen() {
           {stepIndex > 0 ? (
             <TouchableOpacity style={styles.backButton} onPress={goBack}>
               <ChevronLeft size={20} color={Colors.textSecondary} />
-              <Text style={styles.backButtonText}>Back</Text>
+              <Text style={styles.backButtonText}><StaticCopy english={"Back"} lookup={"Back"} /></Text>
             </TouchableOpacity>
           ) : (
             <View style={styles.backButton} />

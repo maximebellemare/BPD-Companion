@@ -11,7 +11,7 @@ jobs:
   render:
     if: github.ref_name == 'localization-screenshot-qa'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 210
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -20,8 +20,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 52613682133 --repo "${{ github.repository }}" --exit-status --interval 30
-          gh run download 52613682133 --repo "${{ github.repository }}" --name BPD-controller-all-native --dir "$RUNNER_TEMP/batches"
+          RUN=52619812817
+          for i in $(seq 1 400); do
+            JOBS=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN/jobs?per_page=100")
+            GOOD=$(echo "$JOBS" | jq -r '.jobs[] | select(.conclusion=="success" and (.name|contains("capture"))) | .name' | head -1)
+            if test -n "$GOOD"; then break; fi
+            if test "$(echo "$JOBS" | jq -r '[.jobs[] | select(.status!="completed")] | length')" = 0; then echo "No successful native capture jobs"; exit 1; fi
+            sleep 30
+          done
+          test -n "$GOOD"
+          if echo "$GOOD" | grep -q 'expo-go'; then ART=BPD-sandbox-all-expo-go; else ART=BPD-sandbox-all-native; fi
+          gh run download "$RUN" --repo "${{ github.repository }}" --name "$ART" --dir "$RUNNER_TEMP/batches"
       - name: Validate source provenance, combine 28 genuine localized captures
         working-directory: expo
         run: |

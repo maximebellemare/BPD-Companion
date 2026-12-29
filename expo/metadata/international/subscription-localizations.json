@@ -1,0 +1,199 @@
+{
+  "status": "Draft; purchase-flow and native-language review required. Do not alter product IDs, prices, trials, availability, group levels, or existing English metadata.",
+  "group": {
+    "id": "22041339",
+    "displayName": "BPD Companion Premium"
+  },
+  "products": [
+    {
+      "id": "6762568699",
+      "productId": "com.maximebellemare.bpdcompanion.monthly",
+      "duration": "1 month"
+    },
+    {
+      "id": "6762568567",
+      "productId": "com.maximebellemare.bpdcompanion.yearly",
+      "duration": "1 year"
+    },
+    {
+      "id": "6806344980",
+      "productId": "com.maximebellemare.bpdcompanion.monthly7d",
+      "duration": "1 month"
+    },
+    {
+      "id": "6806347440",
+      "productId": "com.maximebellemare.bpdcompanion.yearly7d",
+      "duration": "1 year"
+    }
+  ],
+  "localizations": [
+    {
+      "locale": "es-MX",
+      "appleLabel": "Spanish (Mexico)",
+      "name": "BPD Companion Premium",
+      "description": "Acceso completo a todas las funciones de la app"
+    },
+    {
+      "locale": "fr-FR",
+      "appleLabel": "French",
+      "name": "BPD Companion Premium",
+      "description": "Accès complet à toutes les fonctions de l’app"
+    },
+    {
+      "locale": "de-DE",
+      "appleLabel": "German",
+      "name": "BPD Companion Premium",
+      "description": "Uneingeschränkter Zugriff auf alle App-Funktionen"
+    },
+    {
+      "locale": "pt-BR",
+      "appleLabel": "Portuguese (Brazil)",
+      "name": "BPD Companion Premium",
+      "description": "Acesso completo a todos os recursos do app"
+    },
+    {
+      "locale": "it",
+      "appleLabel": "Italian",
+      "name": "BPD Companion Premium",
+      "description": "Accesso completo a tutte le funzioni dell’app"
+    },
+    {
+      "locale": "ja",
+      "appleLabel": "Japanese",
+      "name": "BPD Companion Premium",
+      "description": "アプリのすべての機能にアクセスできます"
+    },
+    {
+      "locale": "ko",
+      "appleLabel": "Korean",
+      "name": "BPD Companion Premium",
+      "description": "앱의 모든 기능을 이용할 수 있습니다"
+    },
+    {
+      "locale": "zh-Hant",
+      "appleLabel": "Chinese (Traditional)",
+      "name": "BPD Companion Premium",
+      "description": "完整使用應用程式的所有功能"
+    },
+    {
+      "locale": "nl-NL",
+      "appleLabel": "Dutch",
+      "name": "BPD Companion Premium",
+      "description": "Volledige toegang tot alle functies van de app"
+    },
+    {
+      "locale": "sv",
+      "appleLabel": "Swedish",
+      "name": "BPD Companion Premium",
+      "description": "Full tillgång till alla appens funktioner"
+    },
+    {
+      "locale": "no",
+      "appleLabel": "Norwegian",
+      "name": "BPD Companion Premium",
+      "description": "Full tilgang til alle funksjoner i appen"
+    },
+    {
+      "locale": "da",
+      "appleLabel": "Danish",
+      "name": "BPD Companion Premium",
+      "description": "Fuld adgang til alle appens funktioner"
+    },
+    {
+      "locale": "fi",
+      "appleLabel": "Finnish",
+      "name": "BPD Companion Premium",
+      "description": "Täysi käyttöoikeus kaikkiin sovelluksen toimintoihin"
+    },
+    {
+      "locale": "pl",
+      "appleLabel": "Polish",
+      "name": "BPD Companion Premium",
+      "description": "Pełny dostęp do wszystkich funkcji aplikacji"
+    },
+    {
+      "locale": "tr",
+      "appleLabel": "Turkish",
+      "name": "BPD Companion Premium",
+      "description": "Uygulamanın tüm özelliklerine tam erişim"
+    },
+    {
+      "locale": "ar-SA",
+      "appleLabel": "Arabic",
+      "name": "BPD Companion Premium",
+      "description": "وصول كامل إلى جميع ميزات التطبيق"
+    },
+    {
+      "locale": "cs",
+      "appleLabel": "Czech",
+      "name": "BPD Companion Premium",
+      "description": "Plný přístup ke všem funkcím aplikace"
+    },
+    {
+      "locale": "he",
+      "appleLabel": "Hebrew",
+      "name": "BPD Companion Premium",
+      "description": "גישה מלאה לכל תכונות האפליקציה"
+    },
+    {
+      "locale": "ro",
+      "appleLabel": "Romanian",
+      "name": "BPD Companion Premium",
+      "description": "Acces complet la toate funcțiile aplicației"
+    },
+    {
+      "locale": "el",
+      "appleLabel": "Greek",
+      "name": "BPD Companion Premium",
+      "description": "Πλήρης πρόσβαση σε όλες τις λειτουργίες της εφαρμογής"
+    },
+    {
+      "locale": "hu",
+      "appleLabel": "Hungarian",
+      "name": "BPD Companion Premium",
+      "description": "Teljes hozzáférés az alkalmazás minden funkciójához"
+    },
+    {
+      "locale": "th",
+      "appleLabel": "Thai",
+      "name": "BPD Companion Premium",
+      "description": "เข้าถึงฟีเจอร์ทั้งหมดของแอปได้อย่างเต็มรูปแบบ"
+    },
+    {
+      "locale": "vi",
+      "appleLabel": "Vietnamese",
+      "name": "BPD Companion Premium",
+      "description": "Toàn quyền truy cập mọi tính năng của ứng dụng"
+    },
+    {
+      "locale": "id",
+      "appleLabel": "Indonesian",
+      "name": "BPD Companion Premium",
+      "description": "Akses penuh ke semua fitur aplikasi"
+    },
+    {
+      "locale": "ms",
+      "appleLabel": "Malay",
+      "name": "BPD Companion Premium",
+      "description": "Akses penuh kepada semua ciri aplikasi"
+    },
+    {
+      "locale": "hi",
+      "appleLabel": "Hindi",
+      "name": "BPD Companion Premium",
+      "description": "ऐप की सभी सुविधाओं का पूरा एक्सेस"
+    },
+    {
+      "locale": "uk",
+      "appleLabel": "Ukrainian",
+      "name": "BPD Companion Premium",
+      "description": "Повний доступ до всіх функцій застосунку"
+    },
+    {
+      "locale": "zh-Hans",
+      "appleLabel": "Chinese (Simplified)",
+      "name": "BPD Companion Premium",
+      "description": "完整使用应用的所有功能"
+    }
+  ]
+}

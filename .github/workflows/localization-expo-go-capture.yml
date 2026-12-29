@@ -14,7 +14,7 @@ jobs:
   capture:
     if: github.ref_name == 'localization-screenshot-qa'
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       CI: 'true'
       BPD_CAPTURE_ONLY: '1'
@@ -48,7 +48,7 @@ jobs:
       - name: Launch compatible Expo Go and Metro on iOS
         run: |
           mkdir -p "$RUNNER_TEMP/bpd-raw"
-          npx expo start --go --ios --localhost --port 8081 --no-dev --minify > "$RUNNER_TEMP/bpd-metro.log" 2>&1 &
+          npx expo start --go --ios --localhost --port 8081 --no-dev > "$RUNNER_TEMP/bpd-metro.log" 2>&1 &
           for i in $(seq 1 100); do
             if xcrun simctl get_app_container "$CAPTURE_UDID" host.exp.Exponent app >/dev/null 2>&1 && curl -fsS http://localhost:8081/status | grep -q running; then
               echo "Expo Go installed, Metro available"
@@ -59,19 +59,34 @@ jobs:
           done
           xcrun simctl get_app_container "$CAPTURE_UDID" host.exp.Exponent app
           curl -fsS http://localhost:8081/status | grep running
-          xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=es&screen=01"
-          sleep 75
+          for i in $(seq 1 150); do
+            if grep -Eq 'iOS Bundled [0-9]+ms' "$RUNNER_TEMP/bpd-metro.log"; then break; fi
+            if grep -E 'iOS Bundling failed|Unable to resolve module|SyntaxError' "$RUNNER_TEMP/bpd-metro.log"; then tail -n 100 "$RUNNER_TEMP/bpd-metro.log"; exit 1; fi
+            sleep 4
+          done
+          grep -E 'iOS Bundled [0-9]+ms' "$RUNNER_TEMP/bpd-metro.log"
+          sleep 25
+          for i in 1 2 3; do
+            xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=es&screen=01" && break
+            sleep 12
+          done
+          sleep 12
           tail -n 40 "$RUNNER_TEMP/bpd-metro.log"
           xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/initial.png"
       - name: Capture actual screen routes in Spanish and French
         run: |
           mkdir -p "$RUNNER_TEMP/bpd-raw"
-          for LANG in es fr; do
-            mkdir -p "$RUNNER_TEMP/bpd-raw/$LANG"
+          for LOCALE in es fr; do
+            mkdir -p "$RUNNER_TEMP/bpd-raw/$LOCALE"
             for NUM in 01 02 03 04 05 06 07 08 09 10; do
-              xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=$LANG&screen=$NUM"
-              sleep 7
-              OUT="$RUNNER_TEMP/bpd-raw/$LANG/$NUM.png"
+              OK=0
+              for TRY in 1 2 3; do
+                if xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=$LOCALE&screen=$NUM"; then OK=1; break; fi
+                sleep 12
+              done
+              test "$OK" = 1
+              sleep 10
+              OUT="$RUNNER_TEMP/bpd-raw/$LOCALE/$NUM.png"
               xcrun simctl io "$CAPTURE_UDID" screenshot "$OUT"
               test -s "$OUT"
               sips -g pixelWidth -g pixelHeight "$OUT"

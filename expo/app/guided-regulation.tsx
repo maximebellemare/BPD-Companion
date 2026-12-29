@@ -295,8 +295,8 @@ export default function GuidedRegulationScreen() {
   });
 
   const breathLabel =
-    breathPhase === 'inhale' ? 'Breathe in...' :
-    breathPhase === 'hold' ? 'Hold...' : 'Breathe out...';
+    breathPhase === 'inhale' ? localizedText('Breathe in...', 'Inhala...') :
+    breathPhase === 'hold' ? localizedText('Hold...', 'Mantén...') : localizedText('Breathe out...', 'Exhala...');
 
   const breathTimer =
     breathPhase === 'inhale' ? BREATHING_CYCLE.inhale :
@@ -352,7 +352,7 @@ export default function GuidedRegulationScreen() {
             {prompt.count}
           </Text>
           <Text style={styles.groundingSense}>
-            {localizedText('things you can', 'cosas que puedes')} {prompt.sense}
+            {localizedText('things you can', 'cosas que puedes')} {localizedText(prompt.sense, prompt.sense)}
           </Text>
         </Animated.View>
         <Text style={styles.groundingHint}>
@@ -613,8 +613,8 @@ export default function GuidedRegulationScreen() {
             <View style={styles.stepIconWrap}>
               <IconComp size={26} color={Colors.white} />
             </View>
-            <Text style={styles.stepTitle}>{meta.title}</Text>
-            <Text style={styles.stepSubtitle}>{meta.subtitle}</Text>
+            <Text style={styles.stepTitle}>{localizedText(meta.title, meta.title)}</Text>
+            <Text style={styles.stepSubtitle}>{localizedText(meta.subtitle, meta.subtitle)}</Text>
           </Animated.View>
 
           <Animated.View style={{ opacity: stepFade }}>

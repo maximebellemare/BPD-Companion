@@ -75,7 +75,7 @@
     "notTherapy": "BPD Companion est un soutien éducatif, et non un avis médical, un soutien de crise ou un remplacement de la thérapie."
   },
   "companion": {
-    "title": "Companion",
+    "title": "Assistant",
     "subtitle": "Un espace calme pour comprendre ce qui s’est passé, ce que vous ressentez et ce qui tend à se passer ensuite.",
     "cardTitle": "Que se passe-t-il en ce moment ?",
     "placeholderWithMic": "Écrivez quelques mots ou utilisez le micro. Vous pouvez modifier avant l’envoi.",
@@ -373,8 +373,8 @@
   },
   "navigation": {
     "today": "Aujourd’hui",
-    "companion": "Companion",
-    "insights": "Infos",
+    "companion": "Assistant",
+    "insights": "Apprendre",
     "tools": "Outils",
     "profile": "Profil"
   },
@@ -1281,7 +1281,7 @@
     "viewInsights": "Voir les aperçus du jour",
     "intensityQuestion": "À quel point cela vous semble-t-il intense, en ce moment ?",
     "intensityLow": "1 = très gérable",
-    "intensityHigh": "10 = écrasant",
+    "intensityHigh": "10 = très difficile à gérer",
     "custom": {
       "trigger": "Écrivez ce qui a déclenché cela",
       "emotion": "Écrivez ce que vous ressentez",
@@ -1393,12 +1393,12 @@
     },
     "home": {
       "today": "Aujourd’hui",
-      "subtitle": "Un seul signe honnête suffit pour commencer.",
+      "subtitle": "Pour commencer, notez simplement ce que vous ressentez.",
       "quickCheckIn": "Bilan rapide",
       "checkInTitle": "Comment vous sentez-vous en ce moment ?",
       "completedTitle": "Bilan d’aujourd’hui terminé ✓",
       "notesHeader": "Bilan rapide d’aujourd’hui",
-      "whatFeelsClosest": "Qu’est-ce qui vous parle le plus ?",
+      "whatFeelsClosest": "Qu’est-ce qui décrit le mieux ce que vous ressentez ?",
       "whatInfluenced": "Qu’est-ce qui a influencé cela ?",
       "optionalChoose": "Facultatif. Choisissez tout ce qui convient.",
       "customInfluence": "Écrire ce qui a influencé cela",
@@ -1415,7 +1415,7 @@
         "morning": "Bonjour",
         "afternoon": "Bon après-midi",
         "evening": "Bonsoir",
-        "windingDown": "Vous vous calmez pour la nuit ?"
+        "windingDown": "La journée touche à sa fin ?"
       },
       "saved": {
         "created": "Bilan d’aujourd’hui enregistré.",
@@ -1469,7 +1469,7 @@
         "proud": "Fier",
         "grateful": "Reconnaissant",
         "happy": "Heureux",
-        "connected": "En lien",
+        "connected": "Proche des autres",
         "motivated": "Motivé",
         "okay": "Ça va",
         "anxious": "Anxieux",

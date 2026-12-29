@@ -91,6 +91,8 @@ export default function CaptureRouteGate(){
 `);
 patch('services/subscription/purchasesService.ts', "export function isExpoGoPurchases(): boolean {\n  return Constants.appOwnership === 'expo';\n}", "export function isExpoGoPurchases(): boolean {\n  return true; // Existing offline preview mode in disposable CI checkout only.\n}");
 patch('app/(tabs)/(home)/index.tsx','hasSeenTodayTutorial()','Promise.resolve(true)');
+// Capture the authentic Learning Paths tab, not the separate daily-insight widget whose content locales still need review.
+patch('app/(tabs)/learn/index.tsx',"useState<ActiveTab>('explore')", "useState<ActiveTab>('paths')");
 patch('providers/LocalizationProvider.tsx',"Alert.alert('Localization QA', 'Close and reopen this test app to apply the layout direction.');","// CI harness restarts the simulator app when switching direction.");
 // The preview controller changes only locale/route. Actual visual screens render from the app source.
 write('app/capture-preview.tsx',`import React,{useEffect,useRef} from 'react';

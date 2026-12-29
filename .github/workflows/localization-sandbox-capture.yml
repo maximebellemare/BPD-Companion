@@ -1,0 +1,154 @@
+name: BPD real localized screenshot sandbox controller
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-sandbox-capture.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bpd-sandbox-native-screens
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [expo-go, native]
+    env:
+      CI: 'true'
+      BPD_CAPTURE_ONLY: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DOTENV: '1'
+      BPD_LOCALIZATION_QA_LOCAL: '1'
+      CAPTURE_APP: ${{ matrix.runtime == 'expo-go' && 'host.exp.Exponent' || 'app.bpdcompanion.screenshotqa' }}
+    defaults:
+      run:
+        working-directory: expo
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare disposable simulator-only application
+        run: |
+          node --check scripts/prepare-localization-capture.mjs
+          python3 -m py_compile scripts/capture-sandbox-driver.py
+          node scripts/prepare-localization-capture.mjs
+          npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Install official Maestro simulator tester for Expo Go
+        if: matrix.runtime == 'expo-go'
+        run: |
+          java -version
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Generate native simulator project
+        if: matrix.runtime == 'native'
+        run: |
+          npx expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install
+      - name: Boot iPhone 16 Pro simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[d for xs in json.load(sys.stdin)["devices"].values() for d in xs if "iPhone" in d.get("name","")]; assert ds,"No available iOS simulator"; p=[d for d in ds if d["name"] == "iPhone 16 Pro"]; assert p,"No iPhone 16 Pro"; print(p[-1]["udid"])')
+          echo "CAPTURE_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo "Status bar override unavailable; visual QA required"
+          xcrun simctl list devices booted
+      - name: Compile unsigned simulator-only release build
+        if: matrix.runtime == 'native'
+        run: |
+          set -o pipefail
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -1)
+          test -n "$WORKSPACE"
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator -destination "id=$CAPTURE_UDID" -derivedDataPath "$RUNNER_TEMP/bpd-capture-build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee "$RUNNER_TEMP/bpd-xcode.log" | awk '/^(CompileC|SwiftCompile|Ld |PhaseScriptExecution|error:|\*\* BUILD)/{print; fflush()}'
+          APP=$(find "$RUNNER_TEMP/bpd-capture-build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' | head -1)
+          test -d "$APP"
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          test "$ID" = app.bpdcompanion.screenshotqa
+          xcrun simctl install "$CAPTURE_UDID" "$APP"
+          xcrun simctl launch "$CAPTURE_UDID" "$ID"
+      - name: Launch Expo Go once and wait until the actual application is running
+        if: matrix.runtime == 'expo-go'
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw"
+          npx expo start --go --ios --localhost --port 8081 --no-dev > "$RUNNER_TEMP/bpd-metro.log" 2>&1 &
+          for i in $(seq 1 210); do
+            if grep -Eq 'iOS Bundled [0-9]+ms' "$RUNNER_TEMP/bpd-metro.log"; then break; fi
+            if grep -E 'iOS Bundling failed|Unable to resolve module|SyntaxError' "$RUNNER_TEMP/bpd-metro.log"; then tail -n 80 "$RUNNER_TEMP/bpd-metro.log"; exit 1; fi
+            sleep 4
+          done
+          grep -E 'iOS Bundled [0-9]+ms' "$RUNNER_TEMP/bpd-metro.log"
+          sleep 45
+          cat > "$RUNNER_TEMP/close-expo.yaml" <<'YAML'
+          appId: host.exp.Exponent
+          ---
+          - tapOn:
+              text: "Continue"
+              optional: true
+          - tapOn:
+              id: "today-tutorial-got-it"
+              optional: true
+          YAML
+          maestro --device "$CAPTURE_UDID" test "$RUNNER_TEMP/close-expo.yaml"
+      - name: Verify application filesystem handshake
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw"
+          xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/initial.png"
+          python3 -u scripts/capture-sandbox-driver.py --udid "$CAPTURE_UDID" --app-id "$CAPTURE_APP" --out "$RUNNER_TEMP/bpd-raw" --wait-only
+      - name: Capture French and Spanish; verify real native translated UI
+        run: |
+          python3 -u scripts/capture-sandbox-driver.py --udid "$CAPTURE_UDID" --app-id "$CAPTURE_APP" --out "$RUNNER_TEMP/bpd-raw" --locales es fr
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-pilot.json"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'ocr-pilot.json').read_text())
+          assert len(r)==20,len(r)
+          assert all(not x['needsReview'] and x['nativeWidth']==1206 and x['nativeHeight']==2622 for x in r),'Bad screenshot: review required'
+          for loc,words in [('es',r'\b(hoy|emociones|diario|herramientas|aprende|aprendizaje|compañero|relaciones)\b'),('fr',r'\b(aujourd|émotions|journal|outils|apprendre|compagnon|relations|compétences)')]:
+            matches=[x for x in r if x['locale']==loc and re.search(words,' '.join(x['lines']),re.I)]
+            assert len(matches)>=7, f'Insufficient {loc} translated UI evidence: {len(matches)}/10'
+          print('Native pilot passed automated checks; manual review still needed')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-sandbox-pilot-${{ matrix.runtime }}
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-pilot.json
+            ${{ runner.temp }}/bpd-metro.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Capture remaining 26 locales in the same app session
+        run: |
+          LOCALES=$(node -p "require('./lib/i18n/qaLanguages.json').filter(x=>!['en','es','fr','ar','he'].includes(x)).join(' ')")
+          python3 -u scripts/capture-sandbox-driver.py --udid "$CAPTURE_UDID" --app-id "$CAPTURE_APP" --out "$RUNNER_TEMP/bpd-raw" --locales $LOCALES ar he
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-all.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((p/'ocr-all.json').read_text())
+          assert len(r)==280,len(r)
+          assert len(list((p/'bpd-raw').glob('*/*.png')))==280
+          assert all(x['nativeWidth']==1206 and x['nativeHeight']==2622 and not x['needsReview'] for x in r),'Review flags found; do not publish.'
+          print('280 raw native captures passed automated checks; human review still required.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-sandbox-all-${{ matrix.runtime }}
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-all.json
+            ${{ runner.temp }}/bpd-metro.log
+          if-no-files-found: warn
+          retention-days: 14

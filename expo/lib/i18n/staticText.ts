@@ -1,11 +1,12 @@
 import { i18n } from './index';
 import { normalizeLanguageTag } from './languageStorage';
 import { getGeneratedStatic, loadGeneratedLocale } from './generatedResources';
+import { getSupplementalStatic } from './supplementalStatic';
 
 export function localizedText(english: string, spanish: string): string {
   const lang = normalizeLanguageTag(i18n.language) ?? 'en';
   if (english === 'en' && spanish === 'es') return lang === 'es' ? 'es' : 'en';
-  return getGeneratedStatic(lang, english) ?? (lang === 'es' ? spanish : english);
+  return getGeneratedStatic(lang, english) ?? getSupplementalStatic(lang, english) ?? (lang === 'es' ? spanish : english);
 }
 
 export function localizedArray(english: string[], spanish: string[]): string[] {

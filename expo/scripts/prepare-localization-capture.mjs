@@ -41,43 +41,51 @@ write('components/CaptureRouteGate.tsx',`import {useEffect,useRef} from 'react';
 import {useRouter,usePathname,useRootNavigationState} from 'expo-router';
 import {I18nManager} from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
+import * as FS from 'expo-file-system/legacy';
 import {useLocalization} from '@/providers/LocalizationProvider';
 import {i18n} from '@/lib/i18n';
 import {normalizeLanguageTag,isRtlLanguage} from '@/lib/i18n/languages';
-const endpoint='http://127.0.0.1:8765';
+const directory=FS.documentDirectory+'bpd-simulator-capture/';
 const routes:Record<string,[string,string]>={'01':['/(tabs)/(home)','/'],'02':['/(tabs)/insights','/insights'],'03':['/(tabs)/companion','/companion'],'04':['/message-guard','/message-guard'],'05':['/guided-regulation','/guided-regulation'],'06':['/(tabs)/learn','/learn'],'07':['/scenario-simulator','/scenario-simulator'],'08':['/check-in','/check-in'],'09':['/(tabs)/journal','/journal'],'10':['/daily-rituals','/daily-rituals']};
 const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+const write=async(name:string,data:any)=>FS.writeAsStringAsync(directory+name,JSON.stringify(data));
 export default function CaptureRouteGate(){
  const router=useRouter(),pathname=usePathname(),root=useRootNavigationState();
  const {isReady,setLanguage}=useLocalization();
- const pathRef=useRef(pathname),started=useRef(false);
- pathRef.current=pathname;
- useEffect(()=>{void SplashScreen.hideAsync()},[]);
+ const pathRef=useRef(pathname),readyRef=useRef(false),rootRef=useRef(false),started=useRef(false);
+ pathRef.current=pathname;readyRef.current=isReady;rootRef.current=!!root?.key;
  useEffect(()=>{
-  if(!isReady||!root?.key||started.current)return;started.current=true;
-  void (async()=>{
+  void SplashScreen.hideAsync();
+  if(started.current)return;started.current=true;
+  void(async()=>{
+   await FS.makeDirectoryAsync(directory,{intermediates:true});
+   await write('boot.json',{date:Date.now(),language:i18n.language});
+   let last='';
    while(true){
     try{
-     const response=await fetch(endpoint+'/next');if(!response.ok)throw Error('capture server unavailable');
-     const cmd=await response.json();if(!cmd.token){await pause(700);continue;}
+     if(!readyRef.current){await write('status.json',{ready:false,root:rootRef.current,path:pathRef.current});await pause(1000);continue;}
+     await write('status.json',{ready:true,root:rootRef.current,path:pathRef.current,language:i18n.language});
+     const file=await FS.getInfoAsync(directory+'command.json');
+     if(!file.exists){await pause(350);continue;}
+     const cmd=JSON.parse(await FS.readAsStringAsync(directory+'command.json'));
+     if(!cmd.token||last===cmd.token){await pause(350);continue;}
      const locale=normalizeLanguageTag(cmd.locale),route=routes[cmd.screen];
      if(!locale||!route)throw Error('Invalid capture command');
+     last=cmd.token;
      await setLanguage(locale);
      if(i18n.language!==locale)throw Error('Capture locale mismatch: '+i18n.language);
      if(I18nManager.isRTL!==isRtlLanguage(locale)){
-      await fetch(endpoint+'/restart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:cmd.token,locale})});
-      await pause(300000);continue;
+      await write('response.json',{token:cmd.token,restart:true,locale});await pause(1000);continue;
      }
      router.replace(route[0] as never);
-     for(let i=0;i<40&&pathRef.current!==route[1];i++)await pause(250);
+     for(let i=0;i<60&&pathRef.current!==route[1];i++)await pause(250);
      if(pathRef.current!==route[1])throw Error('Route did not resolve: '+pathRef.current+' expected '+route[1]);
-     await pause(1800);
-     const ack=await fetch(endpoint+'/ready',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:cmd.token,locale:i18n.language,path:pathRef.current,rtl:I18nManager.isRTL})});
-     if(!ack.ok)throw Error('Capture acknowledgement failed');
-    }catch(e){try{await fetch(endpoint+'/error',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:String(e)})})}catch{}await pause(2500);}
+     await pause(2300);
+     await write('response.json',{token:cmd.token,locale:i18n.language,path:pathRef.current,rtl:I18nManager.isRTL});
+    }catch(e){await write('error.json',{message:String(e),token:last}).catch(()=>{});await pause(1500);}
    }
-  })();
- },[isReady,root?.key,router,setLanguage]);
+  })().catch(e=>console.warn('Capture filesystem error',e));
+ },[router,setLanguage]);
  return null;
 }
 `);

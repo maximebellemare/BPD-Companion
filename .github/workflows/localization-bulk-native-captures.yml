@@ -1,0 +1,162 @@
+name: BPD Companion 28-language native screenshot batches
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-bulk-native-captures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bpd-localization-bulk-capture
+  cancel-in-progress: false
+jobs:
+  pilot-gate:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Wait for native Expo Go pilot to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run watch 52583599697 --repo "${{ github.repository }}" --exit-status --interval 20
+          gh run download 52583599697 --repo "${{ github.repository }}" --name BPD-localization-expo-go-raw-pilot --dir "$RUNNER_TEMP/pilot"
+      - name: Reject error screens, wrong dimensions, and unlocalized pilot captures
+        run: |
+          RAW=$(find "$RUNNER_TEMP/pilot" -type d -name es | head -1)
+          test -n "$RAW"
+          RAW=$(dirname "$RAW")
+          swift expo/scripts/review-simulator-capture.swift "$RAW" > "$RUNNER_TEMP/ocr-pilot.json"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'ocr-pilot.json').read_text())
+          assert len(r)==20, len(r)
+          assert all(not x['needsReview'] and x['nativeWidth']==1206 and x['nativeHeight']==2622 for x in r), 'Pilot requires manual image QA; refusing bulk'
+          for loc,words in [('es',r'\b(hoy|emociones|diario|herramientas|aprende|aprendizaje|compañero|relaciones)\b'),('fr',r'\b(aujourd|émotions|journal|outils|apprendre|compagnon|relations|compétences)')]:
+            matches=[x for x in r if x['locale']==loc and re.search(words,' '.join(x['lines']),re.I)]
+            assert len(matches)>=7, f'Insufficient {loc} language evidence: {len(matches)}/10'
+          print('Pilot has localized OCR evidence. Bulk captures are drafts only and still need visual review.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-localization-pilot-ocr
+          path: ${{ runner.temp }}/ocr-pilot.json
+          if-no-files-found: warn
+          retention-days: 7
+  capture:
+    needs: pilot-gate
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - batch: 1
+            locales: 'es fr de pt it nl sv'
+          - batch: 2
+            locales: 'nb da fi pl tr cs ro'
+          - batch: 3
+            locales: 'el hu ja ko zh-Hant zh-Hans uk'
+          - batch: 4
+            locales: 'th vi id ms hi ar he'
+    env:
+      CI: 'true'
+      BPD_CAPTURE_ONLY: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DOTENV: '1'
+      BPD_LOCALIZATION_QA_LOCAL: '1'
+      CAPTURE_LOCALES: ${{ matrix.locales }}
+    defaults:
+      run:
+        working-directory: expo
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate and prepare disposable offline simulator source
+        run: |
+          node --check scripts/prepare-localization-capture.mjs
+          node scripts/prepare-localization-capture.mjs
+          git diff --stat
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Boot iPhone 16 Pro simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[d for xs in json.load(sys.stdin)["devices"].values() for d in xs if "iPhone" in d.get("name","")]; assert ds,"No available iOS simulator"; p=[d for d in ds if d["name"] == "iPhone 16 Pro"]; assert p,"No iPhone 16 Pro"; print(p[-1]["udid"])')
+          echo "CAPTURE_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo "Status bar override unavailable; visual QA required"
+          xcrun simctl list devices booted
+      - name: Launch compatible Expo Go and Metro on iOS
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw"
+          npx expo start --go --ios --localhost --port 8081 --no-dev --minify > "$RUNNER_TEMP/bpd-metro.log" 2>&1 &
+          for i in $(seq 1 100); do
+            if xcrun simctl get_app_container "$CAPTURE_UDID" host.exp.Exponent app >/dev/null 2>&1 && curl -fsS http://localhost:8081/status | grep -q running; then
+              echo "Expo Go installed, Metro available"
+              break
+            fi
+            if grep -E 'CommandError|Error:.*SDK' "$RUNNER_TEMP/bpd-metro.log"; then tail -n 100 "$RUNNER_TEMP/bpd-metro.log"; exit 1; fi
+            sleep 3
+          done
+          xcrun simctl get_app_container "$CAPTURE_UDID" host.exp.Exponent app
+          curl -fsS http://localhost:8081/status | grep running
+          xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=es&screen=01"
+          sleep 75
+          tail -n 40 "$RUNNER_TEMP/bpd-metro.log"
+          xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/initial.png"
+      - name: Capture all ten real screens per language
+        run: |
+          for LOCALE in $CAPTURE_LOCALES; do
+            mkdir -p "$RUNNER_TEMP/bpd-raw/$LOCALE"
+            # Apply language and restart so RTL direction takes effect on the next launch.
+            xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=$LOCALE&screen=01"
+            sleep 8
+            xcrun simctl terminate "$CAPTURE_UDID" host.exp.Exponent || true
+            sleep 2
+            for NUM in 01 02 03 04 05 06 07 08 09 10; do
+              xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081/--/capture-preview?lang=$LOCALE&screen=$NUM"
+              sleep 8
+              xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/$LOCALE/$NUM.png"
+            done
+          done
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-bulk.json"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os
+          root=Path(os.environ['RUNNER_TEMP'])/'bpd-raw'
+          langs=os.environ['CAPTURE_LOCALES'].split()
+          for loc in langs:
+            files=sorted((root/loc).glob('*.png'))
+            assert len(files)==10
+            assert len({hashlib.sha256(p.read_bytes()).hexdigest() for p in files})==10,loc
+          results=json.loads((Path(os.environ['RUNNER_TEMP'])/'ocr-bulk.json').read_text())
+          assert len(results)==10*len(langs)
+          errors=[x for x in results if x['needsReview'] or x['nativeWidth']!=1206 or x['nativeHeight']!=2622]
+          if errors:
+            print('REVIEW REQUIRED:',[(x['locale'],x['file'],x['flags']) for x in errors])
+            raise SystemExit(1)
+          print('Capture batch passed automated preflight. Manual visual and language verification required before store use.')
+          PY
+      - name: Preserve raw captures and OCR even if a review flag is found
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BPD-iOS-localized-batch-${{ matrix.batch }}
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-bulk.json
+            ${{ runner.temp }}/bpd-metro.log
+          if-no-files-found: warn
+          retention-days: 14

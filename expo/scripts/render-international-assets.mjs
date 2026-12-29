@@ -61,8 +61,17 @@ async function render(locale,name,width,height,markup,kind){
       return fail;
     });
     if(errors.length)throw Error('Layout failure '+locale+' '+name+': '+errors.join('; '));
+    // Keep the tested 1320 x 2868 layout, but export at the exact Apple medium Dynamic Island size.
+    const target=kind==='store'?{width:1206,height:2622}:{width,height};
+    if(kind==='store'){
+      await page.evaluate(({width,height,target})=>{
+        const canvas=document.querySelector('.canvas');
+        Object.assign(canvas.style,{width:width+'px',height:height+'px',transformOrigin:'top left',transform:'scale('+target.width/width+','+target.height/height+')'});
+      },{width,height,target});
+      await page.setViewportSize(target);
+    }
     const result=await page.screenshot({type:'png',animations:'disabled'});
-    const size=pngSize(result);if(size[0]!==width||size[1]!==height)throw Error('Unexpected output dimensions');
+    const size=pngSize(result);if(size[0]!==target.width||size[1]!==target.height)throw Error('Unexpected output dimensions');
     const dir=path.join(out,locale,kind);await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,name+'.png'),result);
     return sha(result);
   }finally{await page.close()}

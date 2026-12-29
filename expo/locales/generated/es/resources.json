@@ -75,7 +75,7 @@
     "notTherapy": "BPD Companion es apoyo educativo, no consejo médico, apoyo en crisis ni un reemplazo de la terapia."
   },
   "companion": {
-    "title": "Companion",
+    "title": "Asistente",
     "subtitle": "Un lugar tranquilo para entender qué pasó, qué sientes y qué suele pasar después.",
     "cardTitle": "¿Qué está pasando ahora?",
     "placeholderWithMic": "Escribe unas palabras o usa el micrófono. Puedes editar antes de enviar.",
@@ -373,8 +373,8 @@
   },
   "navigation": {
     "today": "Hoy",
-    "companion": "Compañero",
-    "insights": "Insights",
+    "companion": "Asistente",
+    "insights": "Aprender",
     "tools": "Herramientas",
     "profile": "Perfil"
   },

@@ -28,7 +28,7 @@ write('lib/capture-network-guard.ts',`/* Only generated in disposable CI checkou
 const oldFetch=globalThis.fetch;
 globalThis.fetch=((input:any,init:any)=> {
  const url=typeof input==='string'?input:input?.url??String(input);
- if(/^https?:\\/\\//i.test(url)) return Promise.reject(new Error('Remote requests disabled for capture'));
+ if(/^https?:\\/\\//i.test(url) && !/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost):8081(?:\\/|$)/i.test(url)) return Promise.reject(new Error('Remote requests disabled for capture'));
  return oldFetch(input,init);
 }) as typeof fetch;
 export {};

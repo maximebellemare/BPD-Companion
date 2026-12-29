@@ -1,3 +1,4 @@
+import { localizedText } from '@/lib/i18n/staticText';
 import { LESSONS } from '@/data/lessons';
 import { Lesson } from '@/types/learn';
 import { JournalEntry, MessageDraft } from '@/types';
@@ -8,6 +9,8 @@ import {
   LearningTag,
   PostEventSuggestion,
 } from '@/types/learningRecommendation';
+
+const copy = (text: string) => localizedText(text, text);
 
 const SIGNAL_TAG_MAP: Record<EmotionalSignal, LearningTag[]> = {
   high_distress: ['distress', 'emotional_regulation', 'grounding', 'crisis', 'coping_skills'],
@@ -178,10 +181,10 @@ function detectSignals(
 
   const hasAbandonmentTrigger = recentEntries.some(e =>
     e.checkIn?.triggers?.some(t =>
-      t.label?.toLowerCase().includes('abandon') ||
-      t.label?.toLowerCase().includes('reject') ||
-      t.label?.toLowerCase().includes('left out') ||
-      t.label?.toLowerCase().includes('ignored')
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('abandon') || t.label?.toLowerCase().includes('abandon')) ||
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('reject') || t.label?.toLowerCase().includes('reject')) ||
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('left out') || t.label?.toLowerCase().includes('left out')) ||
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('ignored') || t.label?.toLowerCase().includes('ignored'))
     )
   );
   if (hasAbandonmentTrigger) {
@@ -195,9 +198,9 @@ function detectSignals(
 
   const hasConflict = recentEntries.some(e =>
     e.checkIn?.triggers?.some(t =>
-      t.label?.toLowerCase().includes('conflict') ||
-      t.label?.toLowerCase().includes('argument') ||
-      t.label?.toLowerCase().includes('fight')
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('conflict') || t.label?.toLowerCase().includes('conflict')) ||
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('argument') || t.label?.toLowerCase().includes('argument')) ||
+      (t.id?.replace(/[-_]/g, ' ').toLowerCase().includes('fight') || t.label?.toLowerCase().includes('fight'))
     )
   );
   if (hasConflict) {
@@ -206,9 +209,9 @@ function detectSignals(
 
   const hasIdentityStuff = recentEntries.some(e =>
     e.checkIn?.emotions?.some(em =>
-      em.label?.toLowerCase().includes('confused') ||
-      em.label?.toLowerCase().includes('lost') ||
-      em.label?.toLowerCase().includes('empty')
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('confused') || em.label?.toLowerCase().includes('confused')) ||
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('lost') || em.label?.toLowerCase().includes('lost')) ||
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('empty') || em.label?.toLowerCase().includes('empty'))
     )
   );
   if (hasIdentityStuff) {
@@ -217,9 +220,9 @@ function detectSignals(
 
   const hasSelfWorthStuff = recentEntries.some(e =>
     e.checkIn?.emotions?.some(em =>
-      em.label?.toLowerCase().includes('shame') ||
-      em.label?.toLowerCase().includes('worthless') ||
-      em.label?.toLowerCase().includes('guilt')
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('shame') || em.label?.toLowerCase().includes('shame')) ||
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('worthless') || em.label?.toLowerCase().includes('worthless')) ||
+      (em.id?.replace(/[-_]/g, ' ').toLowerCase().includes('guilt') || em.label?.toLowerCase().includes('guilt'))
     )
   );
   if (hasSelfWorthStuff) {
@@ -299,52 +302,52 @@ function scoreLessonForSignals(
 function getReasonForSignal(signal: EmotionalSignal): string {
   switch (signal) {
     case 'high_distress':
-      return 'This may help when emotions are running high';
+      return copy('This may help when emotions are running high');
     case 'relationship_trigger':
-      return 'Based on recent relationship patterns';
+      return copy('Based on recent relationship patterns');
     case 'abandonment_fear':
-      return 'When fear of abandonment shows up';
+      return copy('When fear of abandonment shows up');
     case 'emotional_overwhelm':
-      return 'For when emotions feel too big';
+      return copy('For when emotions feel too big');
     case 'communication_anxiety':
-      return 'To support calmer communication';
+      return copy('To support calmer communication');
     case 'identity_confusion':
-      return 'When you feel uncertain about who you are';
+      return copy('When you feel uncertain about who you are');
     case 'recent_conflict':
-      return 'To help process recent conflict';
+      return copy('To help process recent conflict');
     case 'post_conflict_reflection':
-      return 'A gentle way to reflect after conflict';
+      return copy('A gentle way to reflect after conflict');
     case 'crisis_recovery':
-      return 'Supporting your recovery';
+      return copy('Supporting your recovery');
     case 'calm_growth':
-      return 'Building on your stability';
+      return copy('Building on your stability');
     case 'self_worth_struggle':
-      return 'Because your worth is not in question';
+      return copy('Because your worth is not in question');
     case 'trigger_awareness':
-      return 'Understanding your triggers better';
+      return copy('Understanding your triggers better');
   }
 }
 
 function getContextMessage(signals: EmotionalSignal[]): string {
   if (signals.includes('high_distress')) {
-    return 'Based on recent emotional patterns';
+    return copy('Based on recent emotional patterns');
   }
   if (signals.includes('relationship_trigger') || signals.includes('recent_conflict')) {
-    return 'Suggested for what you are experiencing';
+    return copy('Suggested for what you are experiencing');
   }
   if (signals.includes('abandonment_fear')) {
-    return 'Gentle reading for difficult feelings';
+    return copy('Gentle reading for difficult feelings');
   }
   if (signals.includes('emotional_overwhelm')) {
-    return 'When emotions feel like a lot';
+    return copy('When emotions feel like a lot');
   }
   if (signals.includes('crisis_recovery')) {
-    return 'Supporting your recovery journey';
+    return copy('Supporting your recovery journey');
   }
   if (signals.includes('calm_growth')) {
-    return 'Continuing your growth';
+    return copy('Continuing your growth');
   }
-  return 'Recommended for you';
+  return copy('Recommended for you');
 }
 
 export function generateLearningRecommendations(
@@ -433,7 +436,7 @@ export function getPostEventSuggestions(flowSource: string): PostEventSuggestion
   for (const lesson of selected) {
     suggestions.push({
       lessonId: lesson.id,
-      reason: mapping.reason,
+      reason: copy(mapping.reason),
       flowSource,
     });
   }
@@ -491,7 +494,7 @@ export function getCompanionArticleSuggestion(
         const lesson = matching[Math.floor(Math.random() * matching.length)];
         return {
           lessonId: lesson.id,
-          reason: entry.reason,
+          reason: copy(entry.reason),
           flowSource: 'ai_companion',
         };
       }

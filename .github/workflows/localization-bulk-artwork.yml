@@ -20,8 +20,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 52585183227 --repo "${{ github.repository }}" --exit-status --interval 30
-          gh run download 52585183227 --repo "${{ github.repository }}" --pattern 'BPD-iOS-localized-batch-*' --dir "$RUNNER_TEMP/batches"
+          gh run watch 52613682133 --repo "${{ github.repository }}" --exit-status --interval 30
+          gh run download 52613682133 --repo "${{ github.repository }}" --name BPD-controller-all-native --dir "$RUNNER_TEMP/batches"
       - name: Validate source provenance, combine 28 genuine localized captures
         working-directory: expo
         run: |

@@ -28,7 +28,7 @@ write('lib/capture-network-guard.ts',`/* Only generated in disposable CI checkou
 const oldFetch=globalThis.fetch;
 globalThis.fetch=((input:any,init:any)=> {
  const url=typeof input==='string'?input:input?.url??String(input);
- if(/^https?:\\/\\//i.test(url) && !/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost):8081(?:\\/|$)/i.test(url)) return Promise.reject(new Error('Remote requests disabled for capture'));
+ if(/^https?:\\/\\//i.test(url) && !/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost):(?:8081|8765)(?:\\/|$)/i.test(url)) return Promise.reject(new Error('Remote requests disabled for capture'));
  return oldFetch(input,init);
 }) as typeof fetch;
 export {};
@@ -37,13 +37,52 @@ patch('app/_layout.tsx','import "@/lib/productionConsole";','import "@/lib/captu
 patch('app/_layout.tsx','import RouteGate from "@/components/RouteGate";','import RouteGate from "@/components/CaptureRouteGate";');
 patch('app/_layout.tsx','void initializeSingular();','// No production analytics in capture simulator.');
 patch('app/_layout.tsx','{NotificationManagerLazy && (','{false && NotificationManagerLazy && (');
-write('components/CaptureRouteGate.tsx',`import {useEffect} from 'react';
+write('components/CaptureRouteGate.tsx',`import {useEffect,useRef} from 'react';
+import {useRouter,usePathname,useRootNavigationState} from 'expo-router';
+import {I18nManager} from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
-// Local-only preview: no authenticated account and no entitlement request.
-// Original production RouteGate is untouched.
-export default function CaptureRouteGate(){ useEffect(()=>{void SplashScreen.hideAsync()},[]);return null; }
+import {useLocalization} from '@/providers/LocalizationProvider';
+import {i18n} from '@/lib/i18n';
+import {normalizeLanguageTag,isRtlLanguage} from '@/lib/i18n/languages';
+const endpoint='http://127.0.0.1:8765';
+const routes:Record<string,[string,string]>={'01':['/(tabs)/(home)','/'],'02':['/(tabs)/insights','/insights'],'03':['/(tabs)/companion','/companion'],'04':['/message-guard','/message-guard'],'05':['/guided-regulation','/guided-regulation'],'06':['/(tabs)/learn','/learn'],'07':['/scenario-simulator','/scenario-simulator'],'08':['/check-in','/check-in'],'09':['/(tabs)/journal','/journal'],'10':['/daily-rituals','/daily-rituals']};
+const pause=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
+export default function CaptureRouteGate(){
+ const router=useRouter(),pathname=usePathname(),root=useRootNavigationState();
+ const {isReady,setLanguage}=useLocalization();
+ const pathRef=useRef(pathname),started=useRef(false);
+ pathRef.current=pathname;
+ useEffect(()=>{void SplashScreen.hideAsync()},[]);
+ useEffect(()=>{
+  if(!isReady||!root?.key||started.current)return;started.current=true;
+  void (async()=>{
+   while(true){
+    try{
+     const response=await fetch(endpoint+'/next');if(!response.ok)throw Error('capture server unavailable');
+     const cmd=await response.json();if(!cmd.token){await pause(700);continue;}
+     const locale=normalizeLanguageTag(cmd.locale),route=routes[cmd.screen];
+     if(!locale||!route)throw Error('Invalid capture command');
+     await setLanguage(locale);
+     if(i18n.language!==locale)throw Error('Capture locale mismatch: '+i18n.language);
+     if(I18nManager.isRTL!==isRtlLanguage(locale)){
+      await fetch(endpoint+'/restart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:cmd.token,locale})});
+      await pause(300000);continue;
+     }
+     router.replace(route[0] as never);
+     for(let i=0;i<40&&pathRef.current!==route[1];i++)await pause(250);
+     if(pathRef.current!==route[1])throw Error('Route did not resolve: '+pathRef.current+' expected '+route[1]);
+     await pause(1800);
+     const ack=await fetch(endpoint+'/ready',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:cmd.token,locale:i18n.language,path:pathRef.current,rtl:I18nManager.isRTL})});
+     if(!ack.ok)throw Error('Capture acknowledgement failed');
+    }catch(e){try{await fetch(endpoint+'/error',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:String(e)})})}catch{}await pause(2500);}
+   }
+  })();
+ },[isReady,root?.key,router,setLanguage]);
+ return null;
+}
 `);
 patch('services/subscription/purchasesService.ts', "export function isExpoGoPurchases(): boolean {\n  return Constants.appOwnership === 'expo';\n}", "export function isExpoGoPurchases(): boolean {\n  return true; // Existing offline preview mode in disposable CI checkout only.\n}");
+patch('app/(tabs)/(home)/index.tsx','hasSeenTodayTutorial()','Promise.resolve(true)');
 patch('providers/LocalizationProvider.tsx',"Alert.alert('Localization QA', 'Close and reopen this test app to apply the layout direction.');","// CI harness restarts the simulator app when switching direction.");
 // The preview controller changes only locale/route. Actual visual screens render from the app source.
 write('app/capture-preview.tsx',`import React,{useEffect,useRef} from 'react';

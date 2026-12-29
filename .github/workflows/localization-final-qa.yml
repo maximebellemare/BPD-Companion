@@ -1,0 +1,39 @@
+name: BPD localization final catalog verification
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths:
+      - '.github/workflows/localization-final-qa.yml'
+      - 'expo/scripts/verify-learning-localization.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: expo
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check every reviewed entry and insight field
+        run: node scripts/verify-learning-localization.mjs
+      - name: Install app dependencies
+        run: npm install --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      - name: Type-check entire app; distinguish existing from modified-file errors
+        run: |
+          set +e
+          npx tsc --noEmit --pretty false > /tmp/bpd-typecheck.log 2>&1
+          STATUS=$?
+          set -e
+          if test "$STATUS" != 0; then
+            cat /tmp/bpd-typecheck.log
+            if grep -E '^(lib/i18n/(generatedResources|learningStatic)|services/learn/(dailyInsightService|learningPathService|learningRecommendationEngine))\.ts\(' /tmp/bpd-typecheck.log; then exit 1; fi
+            echo "::warning::Other app files contain TypeScript errors; inspect before release."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-localization-final-typecheck
+          path: /tmp/bpd-typecheck.log

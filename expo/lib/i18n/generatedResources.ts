@@ -1,3 +1,4 @@
+import { getLearningStatic } from './learningStatic';
 // Generated from explicitly reviewed catalogs; release list remains independent.
 export type GeneratedLocale = {
   resources: Record<string, Record<string, unknown>>;
@@ -47,6 +48,9 @@ export function getGeneratedStatic(language: string, english: string): string | 
   const locale = loadGeneratedLocale(language);
   if (!locale) return undefined;
   const dictionary = keys ?? (keys = require('@/locales/generated/static-keys.json'));
-  if (!Object.prototype.hasOwnProperty.call(dictionary, english)) return undefined;
-  return locale.static[dictionary[english]];
+  if (Object.prototype.hasOwnProperty.call(dictionary, english)) {
+    const value = locale.static[dictionary[english]];
+    if (value) return value;
+  }
+  return getLearningStatic(language, english);
 }

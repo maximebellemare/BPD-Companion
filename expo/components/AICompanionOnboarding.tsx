@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -85,10 +86,8 @@ export default React.memo(function AICompanionOnboarding({ onDismiss }: AICompan
         </View>
       </View>
 
-      <Text style={styles.title}>Welcome to AI Companion</Text>
-      <Text style={styles.subtitle}>
-        A calm space designed to help you reflect, understand your emotions, and get personalized support.
-      </Text>
+      <Text style={styles.title}><StaticCopy english={"Welcome to AI Companion"} lookup={"Welcome to AI Companion"} /></Text>
+      <Text style={styles.subtitle}><StaticCopy english={"A calm space designed to help you reflect, understand your emotions, and get personalized support."} lookup={"A calm space designed to help you reflect, understand your emotions, and get personalized support."} /></Text>
 
       <View style={styles.featuresList}>
         {FEATURES.map((feature, i) => (
@@ -105,7 +104,7 @@ export default React.memo(function AICompanionOnboarding({ onDismiss }: AICompan
         activeOpacity={0.8}
         testID="onboarding-dismiss-btn"
       >
-        <Text style={styles.ctaText}>Got it</Text>
+        <Text style={styles.ctaText}><StaticCopy english={"Got it"} lookup={"Got it"} /></Text>
       </TouchableOpacity>
     </Animated.View>
   );

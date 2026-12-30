@@ -5,6 +5,10 @@ import { AuthSession, AuthUser, AuthCredentials, AuthSignUpInput } from '@/types
 import { authRepository } from '@/services/repositories';
 import { supabase } from '@/lib/supabase/client';
 import { storageService } from '@/services/storage/storageService';
+import { clearSingularCustomUserId, setSingularCustomUserId, trackSingularEvent } from '@/lib/singular';
+import { createAccessFlowTimer } from '@/services/performance/accessFlowTiming';
+import { startAccessFlowBackgroundTask } from '@/services/performance/accessFlowPerformanceModel';
+import { clearProfileCache } from '@/lib/supabase/profiles';
 
 type AuthMode = 'authenticated' | 'guest' | 'unauthenticated';
 
@@ -26,6 +30,7 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
         if (current) {
           console.log('[AuthProvider] Restored session');
           storageService.setUser(current.user.id);
+          void setSingularCustomUserId(current.user.id);
           setSession(current);
           setUser(current.user);
           setIsGuest(false);
@@ -33,6 +38,8 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
           await queryClient.invalidateQueries();
         } else {
           storageService.setUser(null);
+          void clearSingularCustomUserId();
+          clearProfileCache();
         }
       } catch (e) {
         console.log('[AuthProvider] bootstrap error:', e);
@@ -48,6 +55,7 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
 
     const { data: sub } = supabase.auth.onAuthStateChange(async (event, sbSession) => {
       console.log('[AuthProvider] auth event:', event);
+      clearProfileCache();
       if (sbSession) {
         const mapped: AuthSession = {
           user: {
@@ -67,10 +75,13 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
           expiresAt: (sbSession.expires_at ?? Math.floor(Date.now() / 1000) + 3600) * 1000,
         };
         storageService.setUser(mapped.user.id);
+        void setSingularCustomUserId(mapped.user.id);
         setSession(mapped);
         setUser(mapped.user);
         setIsGuest(false);
       } else {
+        storageService.setUser(null);
+        void clearSingularCustomUserId();
         setSession(null);
         setUser(null);
       }
@@ -87,12 +98,44 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
       setIsLoading(true);
       try {
         const s = await authRepository.signIn(credentials);
-        storageService.setUser(s.user.id);
+        const signedInUserId = s.user.id;
+
+        storageService.setUser(signedInUserId);
+        void setSingularCustomUserId(signedInUserId);
         setSession(s);
         setUser(s.user);
         setIsGuest(false);
-        await storageService.hydrateFromCloud();
-        await queryClient.invalidateQueries();
+
+        const syncAfterSignIn = async () => {
+          try {
+            if (storageService.getUserId() !== signedInUserId) return;
+            await storageService.hydrateFromCloudForUser(signedInUserId);
+          } catch (error) {
+            if (__DEV__) {
+              console.log('[AuthProvider] post-signin storage sync failed:', error);
+            }
+          }
+
+          if (storageService.getUserId() !== signedInUserId) return;
+
+          try {
+            await Promise.all([
+              queryClient.invalidateQueries({ queryKey: ['profile'] }),
+              queryClient.invalidateQueries({ queryKey: ['onboarding_profile'] }),
+            ]);
+          } catch (error) {
+            if (__DEV__) {
+              console.log('[AuthProvider] post-signin query refresh failed:', error);
+            }
+          }
+        };
+
+        startAccessFlowBackgroundTask(syncAfterSignIn, (error) => {
+          if (__DEV__) {
+            console.log('[AuthProvider] post-signin background task failed:', error);
+          }
+        });
+
         return s;
       } finally {
         setIsLoading(false);
@@ -104,19 +147,63 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
   const signUp = useCallback(
     async (input: AuthSignUpInput, migrateGuest: boolean = false) => {
       setIsLoading(true);
+      const timer = createAccessFlowTimer('signup');
       try {
         const prevUserId = storageService.getUserId();
         const s = await authRepository.signUp(input);
-        storageService.setUser(s.user.id);
-        if (migrateGuest) {
-          await storageService.pushLocalToCloud(prevUserId);
-        } else {
-          await storageService.hydrateFromCloud();
-        }
+        const signedUpUserId = s.user.id;
+        timer.mark('supabase_auth_and_profile_ready');
+        storageService.setUser(signedUpUserId);
+        void setSingularCustomUserId(signedUpUserId);
+        void trackSingularEvent('sign_up');
         setSession(s);
         setUser(s.user);
         setIsGuest(false);
-        await queryClient.invalidateQueries();
+        timer.mark('session_state_committed');
+
+        const syncAfterSignup = async () => {
+          timer.mark('background_hydration_started');
+          try {
+            if (storageService.getUserId() !== signedUpUserId) {
+              timer.mark('background_hydration_skipped_user_changed');
+              return;
+            }
+            if (migrateGuest) {
+              await storageService.pushLocalToCloudForUser(prevUserId, signedUpUserId);
+            } else {
+              await storageService.hydrateFromCloudForUser(signedUpUserId);
+            }
+            timer.mark('background_hydration_finished');
+          } catch (error) {
+            if (__DEV__) {
+              console.log('[AuthProvider] post-signup storage sync failed after auth success:', error);
+            }
+            timer.mark('background_hydration_failed');
+          }
+
+          if (storageService.getUserId() !== signedUpUserId) {
+            timer.mark('targeted_query_refresh_skipped_user_changed');
+            return;
+          }
+          try {
+            await Promise.all([
+              queryClient.invalidateQueries({ queryKey: ['profile'] }),
+              queryClient.invalidateQueries({ queryKey: ['onboarding_profile'] }),
+            ]);
+            timer.mark('targeted_query_refresh_finished');
+          } catch (error) {
+            if (__DEV__) {
+              console.log('[AuthProvider] post-signup query refresh failed after auth success:', error);
+            }
+          }
+        };
+
+        startAccessFlowBackgroundTask(syncAfterSignup, (error) => {
+          if (__DEV__) {
+            console.log('[AuthProvider] post-signup background task failed after auth success:', error);
+          }
+        });
+        timer.mark('onboarding_route_available');
         return s;
       } finally {
         setIsLoading(false);
@@ -128,6 +215,8 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
   const signOut = useCallback(async () => {
     await authRepository.signOut();
     storageService.setUser(null);
+    void clearSingularCustomUserId();
+    clearProfileCache();
     setSession(null);
     setUser(null);
     setIsGuest(false);

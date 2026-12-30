@@ -1,0 +1,100 @@
+name: BPD Companion isolated iOS screenshot pilot
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths:
+      - ".github/workflows/localization-screenshot-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bpd-screenshot-qa
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 150
+    env:
+      CI: 'true'
+      BPD_CAPTURE_ONLY: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DOTENV: '1'
+      BPD_LOCALIZATION_QA_LOCAL: '1'
+    defaults:
+      run:
+        working-directory: expo
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate and prepare disposable offline simulator source
+        run: |
+          node --check scripts/prepare-localization-capture.mjs
+          node scripts/prepare-localization-capture.mjs
+          git diff --stat
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Generate native simulator project
+        run: |
+          npx expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install
+      - name: Boot iPhone 16 Pro simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[d for xs in json.load(sys.stdin)["devices"].values() for d in xs if "iPhone" in d.get("name","")]; assert ds,"No available iOS simulator"; p=[d for d in ds if d["name"] == "iPhone 16 Pro"]; assert p,"No iPhone 16 Pro"; print(p[-1]["udid"])')
+          echo "CAPTURE_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo "Status bar override unavailable; visual QA required"
+          xcrun simctl list devices booted
+      - name: Compile unsigned simulator-only release build
+        run: |
+          set -o pipefail
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -1)
+          test -n "$WORKSPACE"
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator -destination "id=$CAPTURE_UDID" -derivedDataPath "$RUNNER_TEMP/bpd-capture-build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee "$RUNNER_TEMP/bpd-xcode.log" | awk '/^(CompileC|SwiftCompile|Ld |PhaseScriptExecution|error:|\*\* BUILD)/{print; fflush()}'
+          APP=$(find "$RUNNER_TEMP/bpd-capture-build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' | head -1)
+          test -d "$APP"
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          test "$ID" = app.bpdcompanion.screenshotqa
+          xcrun simctl install "$CAPTURE_UDID" "$APP"
+          xcrun simctl launch "$CAPTURE_UDID" "$ID"
+      - name: Capture actual screen routes in Spanish and French
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw"
+          for LANG in es fr; do
+            mkdir -p "$RUNNER_TEMP/bpd-raw/$LANG"
+            for NUM in 01 02 03 04 05 06 07 08 09 10; do
+              xcrun simctl openurl "$CAPTURE_UDID" "bpd-capture://capture-preview?lang=$LANG&screen=$NUM"
+              sleep 5
+              OUT="$RUNNER_TEMP/bpd-raw/$LANG/$NUM.png"
+              xcrun simctl io "$CAPTURE_UDID" screenshot "$OUT"
+              test -s "$OUT"
+              sips -g pixelWidth -g pixelHeight "$OUT"
+            done
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,os
+          root=Path(os.environ['RUNNER_TEMP'])/'bpd-raw'
+          files=list(root.glob('*/*.png'))
+          assert len(files)==20,len(files)
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          assert len(hashes)>=16, 'Too many identical captures; navigation QA failed'
+          for p in files: assert p.stat().st_size>10000, p
+          print('20 raw captures, distinct PNG hashes:',len(hashes),'Manual visual and localization QA still required.')
+          PY
+      - name: Upload raw pilot captures only (no app binary)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BPD-localization-raw-pilot
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/bpd-xcode.log
+          if-no-files-found: warn
+          retention-days: 7

@@ -10,7 +10,9 @@ import { z } from 'zod';
 import { assessInputSafety } from '@/services/ai/aiSafetyService';
 import { SafetyAssessment } from '@/types/aiSafety';
 import { trackEvent } from '@/services/analytics/analyticsService';
-import { getPrimaryCrisisResourceText } from '@/services/safety/crisisResources';
+import { getPrimaryCrisisResourceText, GLOBAL_CRISIS_DIRECTORY } from '@/services/safety/crisisResources';
+import { getAiLanguageInstruction, i18n } from '@/lib/i18n';
+import { normalizeLanguageTag } from '@/lib/i18n/languages';
 
 function generateId(): string {
   return `sj_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
@@ -52,6 +54,7 @@ export async function analyzeJournalEntry(
   const triggerLabels = entry.triggers.map(t => t.label).join(', ');
 
   const primaryCrisisText = getPrimaryCrisisResourceText();
+  const languageInstruction = getAiLanguageInstruction(normalizeLanguageTag(i18n.language) ?? 'en') ?? '';
   const safetyPromptAddition = safetyAssessment.level === 'crisis'
     ? `\n\nIMPORTANT SAFETY NOTE: This entry contains crisis-level content. Your analysis MUST:\n- Acknowledge the pain directly and compassionately\n- NOT minimize or dismiss the distress\n- Include a coping suggestion that mentions reaching out to regional/local crisis support: ${primaryCrisisText}\n- NOT use toxic positivity\n- Be warm, grounding, and present`
     : safetyAssessment.level === 'high_risk'
@@ -64,6 +67,7 @@ export async function analyzeJournalEntry(
         {
           role: 'user',
           content: `You are an emotionally intelligent analysis assistant for someone managing BPD. Analyze this journal entry and provide structured, specific insight.
+${languageInstruction} Keep the schema field names unchanged; only human-readable values should use the requested language.
 
 Entry type: ${entry.format}
 Content: ${entry.content}
@@ -91,8 +95,11 @@ ANALYSIS RULES:
     const parsed = insightSchema.parse(result);
     const insight: JournalAIInsight = { ...parsed, timestamp: Date.now() };
 
-    if (safetyAssessment.level === 'crisis' && insight.copingSuggestion && !/crisis|emergency|samaritans|lifeline|suicide écoute|01 45 39 40 00|988/i.test(insight.copingSuggestion)) {
-      insight.copingSuggestion = `${insight.copingSuggestion} If you're in crisis, please reach out now. ${primaryCrisisText}`;
+    if (safetyAssessment.level === 'crisis') {
+      const immediateDanger = i18n.t('safety:banner.immediateDanger');
+      const resource = insight.copingSuggestion?.includes(GLOBAL_CRISIS_DIRECTORY) ? '' : primaryCrisisText;
+      const emergency = [insight.copingSuggestion, resource].some(value => value?.includes(immediateDanger)) ? '' : immediateDanger;
+      insight.copingSuggestion = [insight.copingSuggestion, resource, emergency].filter(Boolean).join(' ');
     }
 
     return {

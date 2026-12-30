@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Soukromý účet",
+      "heroText": "Porozumějte emočním vzorcům, zastavte impulzivní reakce a procvičujte si dovednosti regulace emocí.",
+      "featurePatternsTitle": "Poznejte své vzorce",
+      "featurePatternsBody": "Sledujte emoce, spouštěče, obavy, impulsy a výsledky",
+      "featurePauseTitle": "Pauza před reakcí",
+      "featurePauseBody": "V těžkých chvílích použijte Companion, Don't Send It a zklidňující nástroje.",
+      "createAccount": "Vytvořit účet",
+      "haveAccount": "Už mám účet"
+    },
+    "signIn": {
+      "title": "Vítejte zpět",
+      "subtitle": "Pokračujte se svým Companionem, nástroji a uloženou emoční mapou.",
+      "missing": "Zadejte e-mail i heslo.",
+      "invalidEmail": "Zadejte platný e-mail.",
+      "failed": "Přihlášení se nezdařilo",
+      "forgot": "Zapomněli jste heslo?",
+      "submit": "Přihlásit se",
+      "switchPrefix": "Jste tu nově?",
+      "switchAction": "Vytvořit účet"
+    },
+    "signUp": {
+      "title": "Vytvořte si účet",
+      "subtitle": "Vytvořte si soukromý prostor, kde porozumíte svým vzorcům, budete regulovat emoce, zlepšíte vztahy a vybudujete dovednosti, které vám pomohou zastavit se před reakcí.",
+      "displayName": "Vaše jméno",
+      "displayNamePlaceholder": "Jak vám máme říkat?",
+      "passwordPlaceholder": "Alespoň 6 znaků.",
+      "termsPrefix": "Vytvořením účtu souhlasíte s našimi",
+      "termsMiddle": "a",
+      "submit": "Vytvořit účet",
+      "switchPrefix": "Už máte účet?",
+      "switchAction": "Přihlásit se",
+      "validationName": "Zadejte své jméno.",
+      "validationEmail": "Zadejte platný e-mail.",
+      "validationPassword": "Heslo musí mít alespoň 6 znaků.",
+      "errors": {
+        "duplicate": "K tomuto e-mailu už účet existuje. Zkuste se místo toho přihlásit.",
+        "rateLimit": "Příliš mnoho pokusů o registraci. Počkejte prosím chvíli a zkuste to znovu.",
+        "invalidEmail": "Zadejte platnou e-mailovou adresu.",
+        "weakPassword": "Zvolte silnější heslo s alespoň 6 znaky.",
+        "network": "Problém s připojením. Zkuste to prosím znovu.",
+        "missingConfig": "Vytvoření účtu je dočasně nedostupné. Zkuste to prosím za chvíli znovu.",
+        "unknown": "Registrace nebyla dokončena. Zkuste to prosím znovu."
+      }
+    },
+    "forgot": {
+      "title": "Obnovit heslo",
+      "subtitle": "Zadejte e-mail ke svému účtu a pošleme vám bezpečný odkaz na obnovení hesla.",
+      "invalidEmail": "Zadejte e-mailovou adresu ke svému účtu.",
+      "success": "Pokyny k obnovení hesla byly odeslány na {{email}}.",
+      "alertTitle": "Zkontrolujte svůj e-mail.",
+      "failed": "Nepodařilo se odeslat pokyny k obnovení.",
+      "submit": "Odeslat odkaz k obnovení",
+      "backToSignIn": "Zpět na přihlášení"
+    }
+  },
+  "common": {
+    "language": "Jazyk",
+    "english": "Angličtina",
+    "spanish": "Španělština",
+    "back": "Zpět",
+    "continue": "Pokračovat",
+    "save": "Uložit",
+    "saving": "Ukládání",
+    "cancel": "Zrušit",
+    "tryAgain": "Zkusit znovu",
+    "loading": "Načítání...",
+    "email": "E-mail",
+    "password": "Heslo",
+    "name": "Jméno",
+    "privacyPolicy": "Zásady ochrany osobních údajů",
+    "termsOfService": "Podmínky služby",
+    "notTherapy": "BPD Companion je vzdělávací podpora, nikoli lékařská rada, krizová pomoc ani náhrada terapie."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Klidné místo, kde si ujasníte, co se stalo, co cítíte a co obvykle následuje dál.",
+    "cardTitle": "Co se teď děje?",
+    "placeholderWithMic": "Napište pár slov nebo použijte mikrofon. Před odesláním to můžete upravit.",
+    "placeholder": "Napište pár slov. Před odesláním to můžete upravit.",
+    "talkItThrough": "Promluvte si o tom",
+    "gps": "Emoční GPS",
+    "learning": "Co se o vás učím",
+    "emptyMemory": "Budu se učit vaše vzorce, jakmile budete přicházet a reflektovat.",
+    "pauseKicker": "Pauza před odesláním",
+    "pauseBody": "Vložte nejdřív zprávu. Companion pomůže zkontrolovat tón, vzorce a navrhnout klidnější verzi.",
+    "recent": "Nedávné konverzace",
+    "conversation": "Konverzace",
+    "continueConversation": "Pokračovat tam, kde jste skončili",
+    "quickPrompts": "Rychlé podněty",
+    "startVoice": "Spustit hlasový vstup",
+    "stopVoice": "Zastavit hlasový vstup",
+    "promptOverwhelmed": "Cítím se přetíženě",
+    "promptRejected": "Cítím se odmítnutě",
+    "promptReact": "Chci napsat/reaktovat",
+    "promptCalm": "Pomoz mi zklidnit se",
+    "promptMessages": {
+      "overwhelmed": "Cítím se zahlceně. Pomoz mi pochopit, co to spustilo a co moje tělo potřebuje.",
+      "rejected": "Cítím se odmítnutě. Pomoz mi oddělit, co se stalo, od toho, co si o tom moje mysl myslí.",
+      "react": "Chci impulsivně napsat nebo zareagovat. Pomoz mi pojmenovat, co se stalo, co cítím a co obvykle dělám dál.",
+      "calm": "Pomoz mi nejdřív se zklidnit a pak mi pomoz pojmenovat, co se stalo těsně předtím, než to začalo být silné."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Běžný spouštěč: {{value}}",
+      "recentEmotion": "Nedávná emoce: {{value}}",
+      "recurringLoop": "Opakující se cyklus: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Pamatuji si, že se nedávno objevila {{emotion}}. Cítíte, že dnešek s tím souvisí, nebo je to jiný pocit?"
+    },
+    "greetingFallback": "Ahoj. O čem je teď nejdůležitější mluvit?",
+    "greetingWithName": "Ahoj {{name}}. {{question}}",
+    "aiLanguageInstruction": "Nastavení jazyka: ve výchozím nastavení odpovídej neutrální latinskoamerickou španělštinou. Uživatelův text ponech beze změny. Nepřekládaj automaticky předchozí historii konverzace. Pokračuj ve španělštině i tehdy, když je interní kontext aplikace v angličtině, pokud uživatel výslovně nepožádá o jiný jazyk. Zachovej stejné chování v krizových a bezpečnostních situacích.",
+    "chat": {
+      "thinking": "Companion přemýšlí...",
+      "saveInsight": "⭐ Uložit poznatek",
+      "savedInsight": "Poznatek uložen v sekci Poznatky",
+      "saveInsightHint": "Ulož tento poznatek z konverzace, aby se později zobrazil v sekci Poznatky.",
+      "feedback": "Bylo to užitečné?",
+      "emptyTitle": "Začněte tím, co je nejakutnější",
+      "emptySubtitle": "Můžu využít tvé poslední check-iny, spouštěče a cíle, abych ti pomohl zpomalit, zamyslet se nebo se před reakcí zastavit.",
+      "orStartWith": "nebo začněte s",
+      "newConversation": "Nová konverzace",
+      "deleteConversation": "Smazat konverzaci",
+      "chooseSupportStyle": "Vyber styl podpory",
+      "autoDetect": "Automaticky rozpoznat",
+      "memoryActive": "Paměť aktivní",
+      "safetyTitle": "Může pomoci okamžitá podpora",
+      "safetyText": "Pokud byste mohl/a ublížit sobě nebo někomu jinému, kontaktujte ihned místní záchrannou službu nebo krizovou linku.",
+      "inputPlaceholder": "Napiš, co máš na mysli...",
+      "privateHelper": "Všechno tady je soukromé a podpůrné.",
+      "voiceStart": "Spustit hlasový vstup",
+      "voiceStop": "Zastavit hlasový vstup",
+      "quickActions": {
+        "Ground me": "Uzemni mě",
+        "Show coping tools": "Zobrazit nástroje zvládání",
+        "Journal this": "Zapsat si to do deníku",
+        "Help me rewrite a message": "Pomoz mi přepsat zprávu",
+        "Don't Send It": "Neposílej to",
+        "Slow this down": "Zpomal to",
+        "Safety mode": "Režim bezpečí",
+        "Reflection": "Reflexe",
+        "What pattern do you see?": "Jaký vzorec vidíte?",
+        "Help me respond securely": "Pomozte mi reagovat bezpečně."
+      },
+      "quickActionMessages": {
+        "Slow this down": "Potřebuji to zpomalit. Můžeme jít po jednom malém kroku?",
+        "Reflection": "Chci se zamyslet nad tím, co právě cítím. Můžete mi pomoci to prozkoumat?",
+        "What pattern do you see?": "Na základě toho, co o mně víte, jakých vzorců si tady všímáte?",
+        "Help me respond securely": "Pomozte mi sestavit odpověď, která vychází z pocitu bezpečí, ne z impulsivity."
+      },
+      "contextLabels": {
+        "topic": "Téma: {{value}}",
+        "sharing": "Co jsem sdílel(a): {{value}}",
+        "noted": "Společník uvedl: {{value}}",
+        "prefill": "Z konverzace se společníkem:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Co se stalo?",
+        "factsPrompt": "Pomozte mi začít u faktů o tom, co se stalo.",
+        "emotionLabel": "Pojmenujte emoci",
+        "emotionPrompt": "Pomozte mi pojmenovat nejsilnější emoci právě teď.",
+        "urgeLabel": "Co chci udělat?",
+        "urgePrompt": "Pomozte mi pojmenovat, co mě teď táhne udělat dál.",
+        "bodyFirstLabel": "Nejprve uklidnit tělo",
+        "bodyFirstPrompt": "Pomozte mi uklidnit tělo, než se rozhodnu, co říct nebo udělat.",
+        "beforeAngerLabel": "Co se stalo jako první?",
+        "beforeAngerPrompt": "Pomozte mi určit, co se stalo těsně před tím hněvem.",
+        "waitLabel": "Čeho jsem si všiml(a)?",
+        "waitPrompt": "Pomozte mi pojmenovat konkrétní věc, které jsem si všiml(a), než pocit zesílil.",
+        "emptyTypeLabel": "Jaký typ prázdna?",
+        "emptyTypePrompt": "Pomozte mi rozlišit, jestli jde o otupělost, osamělost, odpojenost, nudu nebo beznaděj.",
+        "whenStartedLabel": "Kdy to začalo?",
+        "whenStartedPrompt": "Pomozte mi určit, kdy tento pocit začal.",
+        "rewriteLabel": "Pomozte mi to přepsat",
+        "rewritePrompt": "Pomozte mi přepsat to, co chci říct, klidněji a jasněji.",
+        "patternLabel": "Co se obvykle stane?",
+        "patternPrompt": "Pomozte mi pojmenovat, co se obvykle stane, když tohle začne."
+      },
+      "starterChips": [
+        [
+          "Cítím se opuštěný/á",
+          "Cítím se opuštěný/á. Pomozte mi zpomalit a porozumět, čeho se to ve mně dotýká."
+        ],
+        [
+          "Chci jim napsat znovu",
+          "Chci jim napsat znovu. Pomozte mi pojmenovat, co se stalo, co cítím a co obvykle udělám dál."
+        ],
+        [
+          "Cítím prázdno",
+          "Cítím se prázdně a odpojeně. Buďte se mnou a pomozte mi pojmenovat, co se možná děje."
+        ],
+        [
+          "Možná řeknu něco, čeho budu litovat",
+          "Jsem naštvaný/á a možná řeknu něco, čeho budu litovat. Pomozte mi určit, co se stalo těsně před tím hněvem."
+        ],
+        [
+          "Pomozte mi porozumět tomuto spouštěči",
+          "Pomozte mi rozplést tento spouštěč: co se stalo, co to pro mě znamenalo, jaký strach se objevil a jaké nutkání přišlo potom."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14. března 2026",
+      "title": "Zásady ochrany osobních údajů",
+      "heroTitle": "Vaše soukromí je důležité",
+      "heroDescription": "{{brand}} je navržen tak, aby v jeho jádru stála vaše emoční bezpečnost a ochrana dat. Shromažďujeme jen to, co je nezbytné k tomu, abychom vám poskytli smysluplnou zkušenost.",
+      "lastUpdatedLabel": "Poslední aktualizace: {{date}}",
+      "sections": [
+        {
+          "title": "Co shromažďujeme",
+          "body": [
+            "Shromažďujeme informace, které nám dobrovolně poskytnete, včetně:",
+            "Neshromažďujeme vaše skutečné jméno, kontakty z telefonu, polohu ani žádná data mimo tuto aplikaci, pokud je výslovně neposkytnete."
+          ],
+          "bullets": [
+            "Zápisy do deníku a údaje z check-inů",
+            "Informace o emočním stavu a náladě",
+            "Návrhy zpráv a komunikační vzorce",
+            "Nastavení a preference profilu",
+            "Anonymní analytika používání"
+          ]
+        },
+        {
+          "title": "Jak chráníme vaše údaje",
+          "body": [
+            "Veškerá osobní data se ve výchozím nastavení ukládají lokálně ve vašem zařízení. Pokud je povolena synchronizace do cloudu, jsou data při přenosu i při uložení šifrována."
+          ],
+          "bullets": [
+            "End-to-end šifrování synchronizovaných dat",
+            "Žádná reklama třetích stran ani prodej dat",
+            "Volitelné biometrické zamknutí pro přístup k aplikaci",
+            "Ve výchozím nastavení anonymní příspěvky v komunitě"
+          ]
+        },
+        {
+          "title": "Zpracování pomocí AI",
+          "body": [
+            "Když používáte funkce s podporou AI (chat se společníkem, analýzu zpráv, přehledy), váš vstup zpracovávají naše systémy AI, aby vytvářely odpovědi."
+          ],
+          "bullets": [
+            "Konverzace s AI se nepoužívají k trénování modelů",
+            "Zpracování probíhá bezpečně přes šifrovaná připojení",
+            "Historii konverzací s AI můžete kdykoli smazat",
+            "Paměť AI lze vymazat v nastavení profilu"
+          ]
+        },
+        {
+          "title": "Smazání dat",
+          "body": [
+            "Máte právo svá data kdykoli smazat. Můžete:",
+            "Úplné smazání dat lze vyžádat v Nastavení aplikace nebo kontaktováním podpory. Smazání je zpracováno do 30 dnů."
+          ],
+          "bullets": [
+            "Smazat jednotlivé záznamy (deníky, zprávy atd.)",
+            "Vymazat paměť AI společníka",
+            "Požádat o úplné smazání účtu a dat",
+            "Před smazáním svá data exportovat"
+          ]
+        },
+        {
+          "title": "Kontaktujte nás",
+          "body": [
+            "Máte-li otázky k těmto zásadám ochrany osobních údajů nebo ke svým údajům, obraťte se na nás:",
+            "Na všechny dotazy k ochraně soukromí se snažíme odpovědět do 48 hodin."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Používáním {{brand}} souhlasíte se shromažďováním a používáním informací v souladu s těmito zásadami. Tyto zásady můžeme čas od času aktualizovat a o významných změnách vás budeme informovat."
+    },
+    "terms": {
+      "lastUpdated": "14. března 2026",
+      "title": "Smluvní podmínky",
+      "heroDescription": "Přečtěte si prosím tyto podmínky pečlivě. Používáním {{brand}} souhlasíte s tím, že budete těmito podmínkami vázáni.",
+      "effectiveLabel": "Účinnost od: {{date}}",
+      "sections": [
+        {
+          "title": "Přijetí podmínek",
+          "body": [
+            "Stažením, instalací nebo používáním {{brand}} (\"Aplikace\") souhlasíte s těmito smluvními podmínkami. Pokud s těmito podmínkami nesouhlasíte, Aplikaci nepoužívejte.",
+            "K používání této Aplikace vám musí být alespoň 16 let. Pokud je vám méně než 18 let, měli byste tyto podmínky projít s rodičem nebo opatrovníkem."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Povaha aplikace",
+          "warning": "{{brand}} je nástroj pro svépomoc. Nenahrazuje odbornou léčbu duševního zdraví, terapii ani lékařské rady.",
+          "body": [
+            "Aplikace poskytuje nástroje pro uvědomování si emocí, psaní deníku, podporu komunikace a sebereflexi. Obsah vytvořený funkcemi AI slouží pouze pro informační a reflexivní účely.",
+            "Pokud jste v krizi nebo zažíváte akutní duševní ohrožení, neprodleně kontaktujte místní záchrannou službu nebo krizovou linku ve své zemi."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Uživatelské účty a data",
+          "body": [
+            "Za zachování důvěrnosti svého účtu nesete odpovědnost vy. Všechna data, která do Aplikace zadáte (zápisy do deníku, zprávy, check-iny), jsou vaše osobní data."
+          ],
+          "bullets": [
+            "K obsahu si ponecháváte vlastnická práva",
+            "Data ukládáme tak, jak je popsáno v našich Zásadách ochrany osobních údajů",
+            "O smazání dat můžete požádat kdykoli",
+            "Vaše osobní data nebudeme sdílet s třetími stranami pro účely reklamy"
+          ]
+        },
+        {
+          "title": "Předplatné a platby",
+          "label": "Nákupy v aplikaci",
+          "body": [
+            "BPD Companion vyžaduje aktivní členství. Předplatné se účtuje prostřednictvím vašeho účtu v App Storu nebo Google Play."
+          ],
+          "bullets": [
+            "Předplatné se automaticky obnovuje, pokud není zrušeno nejméně 24 hodin před koncem aktuálního období",
+            "Předplatné můžete spravovat v nastavení zařízení",
+            "Vrácení peněz řeší společnost Apple/Google podle svých zásad.",
+            "Bezplatné funkce včetně krizové podpory zůstávají vždy dostupné"
+          ]
+        },
+        {
+          "title": "Přijatelné používání",
+          "body": [
+            "Souhlasíte, že nebudete:"
+          ],
+          "bullets": [
+            "Používat aplikaci k ublížení, vyhrožování nebo obtěžování ostatních",
+            "Vkládat škodlivý, urážlivý nebo nezákonný obsah do komunitních funkcí",
+            "Snažit se aplikaci zpětně analyzovat nebo zneužít",
+            "Používat funkce AI k vytváření škodlivého obsahu",
+            "Sdílet přihlašovací údaje ke svému účtu s ostatními"
+          ]
+        },
+        {
+          "title": "Pravidla komunity",
+          "body": [
+            "Komunitní funkce jsou určeny pro podporu mezi lidmi. Veškeré komunitní interakce musí být respektující, podpůrné a konstruktivní.",
+            "Vyhrazujeme si právo odstranit obsah nebo pozastavit účty, které tato pravidla porušují."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Omezení odpovědnosti",
+          "label": "Právní upozornění",
+          "body": [
+            "Aplikace je poskytována „tak jak je“ bez jakýchkoli záruk. Neodpovídáme za žádná rozhodnutí učiněná na základě obsahu aplikace, návrhů vytvořených AI ani interakcí v komunitě.",
+            "V maximálním rozsahu povoleném zákonem neodpovídáme za žádné nepřímé, náhodné ani následné škody vzniklé v souvislosti s vaším používáním aplikace."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Změny podmínek",
+          "body": [
+            "Tyto podmínky můžeme čas od času aktualizovat. Pokračující používání aplikace po změnách znamená souhlas s aktualizovanými podmínkami. O významných změnách vás budeme informovat v aplikaci."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "Máte-li dotazy k těmto podmínkám:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Používáním služby {{brand}} potvrzujete, že jste si přečetli(a), porozuměli(a) a souhlasíte s těmito Podmínkami služby."
+    }
+  },
+  "navigation": {
+    "today": "Dnes",
+    "companion": "Společník",
+    "insights": "Přehledy",
+    "tools": "Nástroje",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Právě pro vás je tu chvilka podpory.",
+    "daily_checkin": [
+      {
+        "title": "Chvilka jen pro vás",
+        "body": "Zastavte se na chvíli a zkontrolujte, jak se máte."
+      },
+      {
+        "title": "Jak se dnes máte?",
+        "body": "Krátká kontrola vám může do dne přinést více jasnosti."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Váš týdenní přehled je připraven",
+        "body": "Pohlédněte na tento týden s laskavostí a zvědavostí."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Jemná pauza",
+        "body": "Možná vám prospěje zpomalit, než odpovíte."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Jak se máte teď?",
+        "body": "Dřív to bylo intenzivní. Klidnější prostor je tu, když ho potřebujete."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Ukládáme vaše přizpůsobení",
+      "preparing": "Připravujeme možnosti členství",
+      "secure": "Vaše odpovědi se bezpečně ukládají.",
+      "errorTitle": "Dokončení nastavení se nezdařilo",
+      "errorBody": "Zkontrolujte připojení a zkuste to znovu."
+    },
+    "welcome": {
+      "headline": "BPD Companion byl vytvořen pro lidi žijící s hraniční poruchou osobnosti.",
+      "subtext": "Vaši zkušenost přizpůsobíme za méně než 2 minuty."
+    },
+    "steps": {
+      "personalize": "Přizpůsobit",
+      "hardMoments": "Těžké chvíle",
+      "goals": "Vaše cíle",
+      "focus": "Personalizované zaměření",
+      "howHelps": "Jak aplikace pomáhá",
+      "membership": "Členství"
+    },
+    "questions": {
+      "reasonsTitle": "Co vás dnes přivedlo sem?",
+      "reasonsSubtitle": "Vyberte vše, co sedí. Směr můžete později změnit.",
+      "reasonsOther": "Řekněte nám, co vás sem přivedlo",
+      "situationsTitle": "Které situace jsou pro vás nejtěžší?",
+      "situationsSubtitle": "To pomáhá BPD Companion pochopit, kde se má podpora objevit jako první.",
+      "situationsOther": "Přidat další situaci",
+      "successTitle": "Jak by vypadal úspěch za 3 měsíce?",
+      "successSubtitle": "Vyberte změny, které by pro vás měly smysl.",
+      "successOther": "Přidat vlastní cíl",
+      "selectAtLeastOne": "Vyberte alespoň jednu možnost."
+    },
+    "options": {
+      "emotional_overwhelm": "Emoční zahlcení",
+      "fear_of_abandonment": "Strach z opuštění",
+      "relationship_problems": "Potíže ve vztazích",
+      "mood_swings": "Výkyvy nálady",
+      "anger": "Vztek",
+      "impulsive_behaviours": "Impulzivní chování",
+      "anxiety": "Úzkost",
+      "depression": "Deprese",
+      "self_esteem": "Sebevědomí",
+      "recently_diagnosed": "Byla mi nedávno diagnostikována",
+      "understand_myself": "Chci lépe porozumět sám/sama sobě",
+      "arguments": "Hádky",
+      "feeling_ignored": "Pocit, že mě přehlížejí",
+      "rejection": "Odmítnutí",
+      "breakups": "Rozchody",
+      "loneliness": "Osamělost",
+      "family": "Rodina",
+      "dating": "Randění",
+      "work": "Práce",
+      "stress": "Stres",
+      "better_emotional_control": "Lepší emoční kontrola",
+      "healthier_relationships": "Zdravější vztahy",
+      "less_anxiety": "Méně úzkosti",
+      "fewer_emotional_crises": "Méně emočních krizí",
+      "better_communication": "Lepší komunikace",
+      "feeling_calmer": "Pocit většího klidu",
+      "understanding_triggers": "Porozumění mým spouštěčům",
+      "building_healthy_habits": "Budování zdravých návyků",
+      "other": "Jiné"
+    },
+    "focus": {
+      "intro": "Na základě vašich odpovědí je vaše personalizované zaměření:",
+      "relationship": "Stabilita vztahů",
+      "regulation": "Regulace emocí",
+      "pause": "Pauza před reakcí",
+      "triggers": "Porozumění spouštěčům",
+      "steadiness": "Každodenní stabilita",
+      "supportWith": "Podpora s {{answer}}",
+      "helps": "BPD Companion s tím může pomoci.",
+      "primary": "Hlavní zaměření",
+      "secondary": "Vedlejší zaměření",
+      "third": "Třetí zaměření"
+    },
+    "helps": {
+      "headline": "BPD Companion vám může pomoci s {{items}}.",
+      "companion": "AI společník pomáhá zpracovat těžké chvíle dřív, než přerostou v krizi.",
+      "checkins": "Každodenní check-iny pomáhají rozpoznat emoční vzorce.",
+      "tools": "Vedené nástroje vám pomáhají zastavit se před reakcí.",
+      "insights": "Přehledy pomáhají porozumět spouštěčům a pokroku.",
+      "community": "Komunita pomáhá uživatelům cítit se méně sami.",
+      "checkinsTitle": "Každodenní check-iny",
+      "toolsTitle": "Nástroje pro pauzu",
+      "insightsTitle": "Personalizované přehledy"
+    },
+    "membership": {
+      "headline": "Začněte bezplatnou zkušební verzi.",
+      "subheadline": "Všechno je od prvního dne odemčené.",
+      "transformTitle": "Představte si, že se cítíte:",
+      "includesTitle": "Vaše členství zahrnuje:",
+      "trialNote": "Zrušte kdykoli před koncem zkušební verze. Po skončení zkušební verze vám nebude nic účtováno.",
+      "primary": "Spustit bezplatnou zkušební verzi",
+      "marketingTitle": "Získejte ze zkušební verze BPD Companion víc",
+      "marketingDescription": "Získejte praktické nástroje pro BPD, informace o nových funkcích a nabídky jen pro členy e-mailem.",
+      "marketingSaveError": "Nepodařilo se uložit vaše nastavení e-mailu. Později je můžete upravit v Profilu.",
+      "referralLabel": "Kód tvůrce",
+      "referralDescription": "Máte kód od tvůrce BPD Companion? Zadejte ho sem.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Tento kód tvůrce není aktivní. Zkontrolujte kód a zkuste to znovu.",
+      "referralSelf": "Kódy tvůrců nelze použít na vlastní účet tvůrce.",
+      "referralSaveError": "Nepodařilo se tento kód tvůrce použít. Můžete pokračovat i bez něj.",
+      "transformations": [
+        "Klidnější během hádek místo okamžité reakce",
+        "Schopnost pochopit, proč se vám dnes změnila nálada",
+        "Vědomí spouštěčů dřív, než se roztočí spirála",
+        "Větší jistota před odesláním těžkých zpráv",
+        "Méně osaměle a méně souzeně",
+        "Podpora každý den, ne jen v krizových chvílích"
+      ],
+      "benefits": [
+        "Neomezený AI společník",
+        "Neomezené check-iny",
+        "CBT Thought Record",
+        "Nástroje DBT",
+        "Uklidni mě a počkej s odesláním",
+        "Porozumění spouštěčům",
+        "Emoční mapa",
+        "Podpora vztahů",
+        "Nástroje pro reflexi",
+        "Komunita",
+        "Sledování pokroku",
+        "Budoucí aktualizace v ceně"
+      ],
+      "marketingConsentLabel": "Posílat mi užitečné e-maily a speciální nabídky",
+      "marketingFooter": "Volitelné. Odhlásit se můžete kdykoli."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Nejste přihlášeni",
+    "you": "Vy",
+    "sections": {
+      "subscription": "PŘEDPLATNÉ",
+      "account": "ÚČET",
+      "communityProfile": "PROFIL KOMUNITY",
+      "notifications": "OZNÁMENÍ",
+      "appearance": "VZHLED",
+      "privacySafety": "SOUKROMÍ A BEZPEČNOST",
+      "legalHelp": "PRÁVNÍ INFORMACE A POMOC",
+      "accountControl": "OVLÁDÁNÍ ÚČTU"
+    },
+    "header": {
+      "eyebrow": "Účet",
+      "title": "Profil a nastavení",
+      "signedInAs": "Přihlášen/a jako"
+    },
+    "membership": {
+      "expoLocalDescription": "Zobrazit měsíční a roční plány členství.",
+      "startTitle": "Zahájit členství",
+      "membershipTitle": "Členství",
+      "manageTitle": "Spravovat členství",
+      "trialDescription": "Vaše 3denní zkušební verze je aktivní. Členství můžete kdykoli spravovat.",
+      "activeDescription": "Zobrazit plány, podrobnosti o obnově a přístup k členství.",
+      "plansDescription": "Zobrazit měsíční a roční členství.",
+      "restoreTitle": "Obnovit nákupy",
+      "restoringTitle": "Obnovování nákupů...",
+      "restoreDescription": "Obnovit aktivní předplatné v App Storu nebo na Google Play.",
+      "restoreActive": "Předplatné obnoveno. Členství je aktivní.",
+      "restoreInactive": "Nebylo nalezeno žádné aktivní členství.",
+      "restoreLoadingTitle": "Obnovit nákup",
+      "restoreLoadingMessage": "Možnosti členství se načítají. Zkuste to prosím za chvíli znovu."
+    },
+    "account": {
+      "email": "E-mail",
+      "changePassword": "Změnit heslo",
+      "changePasswordDescription": "Odeslat zabezpečený e-mail pro reset hesla.",
+      "emailRequiredTitle": "E-mail je vyžadován",
+      "emailRequiredMessage": "Přihlaste se pomocí e-mailové adresy, abyste mohli resetovat heslo.",
+      "resetSent": "E-mail pro reset hesla byl odeslán na adresu {{email}}.",
+      "resetFailedTitle": "Reset se nezdařil",
+      "resetFailedMessage": "Nepodařilo se nám odeslat e-mail pro reset hesla.",
+      "sendResetTitle": "Odeslat reset hesla?",
+      "sendResetMessage": "Pokyny k resetování hesla pošleme na adresu {{email}}.",
+      "send": "Odeslat"
+    },
+    "community": {
+      "setup": "Nastavit profil komunity",
+      "description": "Komunita zobrazuje vaše uživatelské jméno nebo zobrazované jméno, nikdy váš e-mail.",
+      "username": "Uživatelské jméno",
+      "usernamePlaceholder": "uživatelské jméno",
+      "usernameHelp": "3–20 znaků. Pouze písmena, čísla a podtržítka.",
+      "displayName": "Zobrazované jméno je volitelné",
+      "displayNamePlaceholder": "Jak vám mohou lidé říkat",
+      "avatarColor": "Barva avatara",
+      "saving": "Ukládá se...",
+      "saved": "Uloženo",
+      "save": "Uložit profil komunity",
+      "create": "Vytvořit profil komunity",
+      "saveError": "Nepodařilo se uložit profil komunity.",
+      "errors": {
+        "tooShort": "Uživatelské jméno musí mít alespoň 3 znaky.",
+        "tooLong": "Uživatelské jméno může mít nejvýše 20 znaků.",
+        "invalidCharacters": "Používejte pouze písmena, čísla a podtržítka. Bez mezer.",
+        "taken": "Toto uživatelské jméno už je obsazené. Zkuste jiné."
+      }
+    },
+    "notifications": {
+      "settings": "Nastavení oznámení",
+      "summary": "{{frequency}} · {{quietHours}}",
+      "quietOn": "Tichý režim zapnut",
+      "quietOff": "Tichý režim vypnut",
+      "frequencies": {
+        "minimal": "Minimální",
+        "balanced": "Vyvážená",
+        "supportive": "Podporující"
+      },
+      "dailyReminder": "Denní připomínka check-inu",
+      "dailyReminderDescription": "Jemné připomenutí, které vám pomůže udržet návyk."
+    },
+    "appearance": {
+      "language": "Jazyk",
+      "theme": "Předvolba motivu",
+      "themeDescription": "Zvolte světlé nebo tmavé rozhraní.",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "replayTutorial": "Přehrát znovu úvodní průvodce aplikací",
+      "replayTutorialDescription": "Projít znovu nastavení Dnes, Společník, Nástroje, Přehledy, Komunita a Profilu.",
+      "tutorialReady": "Úvodní průvodce aplikací je připraven k opětovnému přehrání.",
+      "tutorialFailedTitle": "Úvodní průvodce se nepodařilo přehrát znovu"
+    },
+    "privacy": {
+      "shareContext": "Sdílet kontext s AI Companion",
+      "shareContextDescription": "Umožněte AI odkazovat na vaše uložené vzorce.",
+      "medicalDisclaimer": "Informace o zdravotních upozorněních / krizové zdroje",
+      "medicalDisclaimerDescription": "Přečtěte si bezpečnostní pokyny a najděte možnosti akutní pomoci.",
+      "crisisSettings": "Nastavení krizové podpory",
+      "crisisSettingsDescription": "Kontakty pro případ nouze a předvolby krizové podpory."
+    },
+    "legal": {
+      "privacyPolicy": "Zásady ochrany osobních údajů",
+      "privacyPolicyDescription": "Jak jsou vaše informace chráněny a používány.",
+      "terms": "Podmínky použití",
+      "termsDescription": "Podmínky předplatného, účtu a používání aplikace.",
+      "support": "Kontaktovat podporu",
+      "supportDescription": "Získejte pomoc, nahlaste problém nebo pošlete zpětnou vazbu.",
+      "rate": "Ohodnoťte BPD Companion",
+      "rateDescription": "Pokud vám aplikace pomohla, podělte se o upřímnou recenzi."
+    },
+    "accountControl": {
+      "delete": "Smazat účet",
+      "deleteDescription": "Požádat o smazání účtu a osobních údajů.",
+      "logout": "Odhlásit se",
+      "logoutDescription": "Odhlásit se z tohoto zařízení.",
+      "logoutFailedTitle": "Odhlášení se nezdařilo",
+      "logoutConfirmWeb": "Odhlásit se z BPD Companion?",
+      "logoutTitle": "Odhlásit se?",
+      "logoutMessage": "Můžete se kdykoli znovu přihlásit.",
+      "tryAgain": "Zkuste to prosím znovu."
+    },
+    "notificationPreferences": {
+      "title": "Předvolby oznámení",
+      "subtitle": "Vyberte si připomínky, které vám vyhovují. Jsou navrženy tak, aby podporovaly, nikdy netlačily.",
+      "sections": {
+        "frequency": "FREKVENCE PŘIPOMÍNEK",
+        "daily": "DENNÍ PŘIPOMÍNKY",
+        "weekly": "TÝDENNÍ PŘIPOMÍNKY",
+        "contextual": "KONTEXTOVÁ PODPORA",
+        "membership": "ČLENSTVÍ",
+        "smart": "CHYTRÁ OZNÁMENÍ O CHOVÁNÍ",
+        "quiet": "TICHÝ REŽIM"
+      },
+      "frequencyHints": {
+        "minimal": "Jen nezbytné připomínky, jako je denní kontrola a týdenní reflexe.",
+        "balanced": "Základní připomínky a jemná kontextová podpora.",
+        "supportive": "Všechny dostupné připomínky včetně pobídek ke sledování streaku a znovuzapojení."
+      },
+      "labels": {
+        "reminderTime": "Čas připomínky",
+        "morningTime": "Ranní čas",
+        "eveningTime": "Večerní čas",
+        "preferredDay": "Preferovaný den",
+        "preferredTime": "Preferovaný čas",
+        "start": "Začátek",
+        "end": "Konec",
+        "to": "do"
+      },
+      "weekdaysShort": [
+        "Ne",
+        "Po",
+        "Út",
+        "St",
+        "Čt",
+        "Pá",
+        "So"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Denní check-in",
+          "Jemná připomínka, abyste se zastavili a podívali se na sebe"
+        ],
+        "morningRitual": [
+          "Ranní rituál",
+          "Začněte den s uvědoměním emocí"
+        ],
+        "streakSupport": [
+          "Podpora řetězce",
+          "Povzbuzení, abyste udrželi rytmus check-inů"
+        ],
+        "weeklyReflection": [
+          "Týdenní reflexe",
+          "Až bude vaše týdenní souhrnné zamyšlení připravené"
+        ],
+        "therapistReport": [
+          "Zpráva pro terapeuta",
+          "Když se vygeneruje nová terapeutická zpráva"
+        ],
+        "weekendReminders": [
+          "Víkendové připomínky",
+          "Dostávejte připomínky i o víkendech"
+        ],
+        "relationshipSupport": [
+          "Podpora vztahů",
+          "Jemné připomínky k pauze během vztahových spouštěčů"
+        ],
+        "regulationFollowUps": [
+          "Následné kontroly regulace",
+          "Zkontrolujte se po epizodách s vysokým stresem"
+        ],
+        "calmFollowups": [
+          "Klidové následné kontroly",
+          "Jemná kontrola, když intenzivní chvíle odezní"
+        ],
+        "gentleNudges": [
+          "Jemné pobídky",
+          "Podpůrné připomínky na konci dne"
+        ],
+        "reengagement": [
+          "Znovu navázání kontaktu",
+          "Podpůrné pobídnutí, pokud jste se tu delší dobu neukázali"
+        ],
+        "membershipInsights": [
+          "Přehledy členství",
+          "Hlubší upozornění na emoční vzorce"
+        ],
+        "featureReminders": [
+          "Připomínky funkcí",
+          "Občasné připomínky k pokročilým funkcím, které jste si prohlédli"
+        ],
+        "membershipReminders": [
+          "Připomínky členství",
+          "Respektující připomínky k výhodám členství"
+        ],
+        "behaviorCheckIns": [
+          "Jemná upozornění",
+          "Podpůrné pobídnutí, pokud jste tu delší dobu nebyli"
+        ],
+        "distressSupport": [
+          "Podpora při stresu",
+          "Podpůrná pobídnutí, když jsou emoční vzorce intenzivní"
+        ],
+        "reflectionPrompts": [
+          "Podněty k zamyšlení",
+          "Podněty do deníku po intenzivních výměnách zpráv"
+        ],
+        "progressCelebrations": [
+          "Oslavy pokroku",
+          "Oslavujte řetězce, vhledy a emoční růst"
+        ],
+        "quietHours": [
+          "Zapnout klidový režim",
+          "V tomto časovém okně žádná upozornění"
+        ]
+      },
+      "membershipNote": "Připomínky členství se nikdy neposílají při silném stresu nebo v krizi.",
+      "smartNote": "Tato upozornění se přizpůsobují vašemu chování a emočním vzorcům. Vždy respektují váš aktuální emoční stav.",
+      "safetyNote": "Nikdy neposíláme připomínky založené na pocitech viny, nátlakové formulace ani výzvy ke členství při silném stresu. Vaše emoční bezpečí je na prvním místě."
+    },
+    "crisisSettings": {
+      "title": "Podpora v krizi",
+      "save": "Uložit",
+      "intro": "Tato nastavení pomáhají aplikaci podporovat vás ve chvílích silného stresu. Vše zůstává soukromé ve vašem zařízení.",
+      "emergencyContact": "Nouzový kontakt",
+      "phoneOrName": "Telefonní číslo nebo jméno",
+      "phonePlaceholder": "např. 555-123-4567 nebo Maminka",
+      "crisisLine": "Krizová linka",
+      "preferredLine": "Preferované číslo krizové linky",
+      "linePlaceholder": "např. místní krizová linka",
+      "lineHelper": "Režim bezpečí může také automaticky zobrazit regionální zdroje, pokud jsou k dispozici.",
+      "threshold": "Prahová hodnota režimu bezpečí",
+      "thresholdDescription": "Když míra vašeho stresu dosáhne této úrovně, aplikace doporučí aktivovat režim bezpečí.",
+      "reminder": "Připomínka režimu bezpečí",
+      "reminderDescription": "Zobrazit jemnou připomínku, když je stres vysoký",
+      "note": "Nastavení bezpečnostní sítě je projevem sebelásky. Zasloužíte si podporu i v nejtěžších chvílích."
+    },
+    "dataDeletion": {
+      "title": "Smazat moje data",
+      "warningTitle": "Smazání dat je trvalé",
+      "warningDescription": "Vybraná data budou z tohoto zařízení trvale odstraněna. Tento krok nelze vrátit zpět.",
+      "selectData": "Vyberte data ke smazání",
+      "selectAll": "Vybrat vše",
+      "deselectAll": "Zrušit vše",
+      "deleted": "Smazáno",
+      "deleteButton": "Smazat {{count}} kategorii",
+      "deleteButton_plural": "Smazat {{count}} kategorií",
+      "confirmAllTitle": "Smazat všechna data?",
+      "confirmSomeTitle": "Smazat vybraná data?",
+      "confirmAllMessage": "Tímto se z tohoto zařízení trvale smažou všechna vaše data. Tento krok nelze vrátit zpět.",
+      "confirmSomeMessage": "Tímto se trvale smaže {{count}} kategorie dat. Tento krok nelze vrátit zpět.",
+      "confirmSomeMessage_plural": "Tímto se trvale smažou {{count}} kategorie dat. Tento krok nelze vrátit zpět.",
+      "deletePermanently": "Smazat trvale",
+      "errorTitle": "Chyba",
+      "errorMessage": "Při mazání vašich dat se něco pokazilo. Zkuste to prosím znovu.",
+      "needHelp": "Potřebujete pomoc?",
+      "helpText": "Pokud chcete zcela smazat svůj účet, včetně všech dat na serveru, kontaktujte nás prosím na:",
+      "email": "E-mail",
+      "processing": "Žádosti o smazání účtu zpracováváme do 30 dnů. Po dokončení obdržíte potvrzovací e-mail.",
+      "categories": {
+        "journal": [
+          "Zápisy do deníku",
+          "Všechny zápisy do deníku, vedené deníky a reflexe"
+        ],
+        "messages": [
+          "Koncepty zpráv a historie",
+          "Všechny koncepty zpráv, přepisy, výsledky a komunikační vzorce"
+        ],
+        "companion": [
+          "Data AI společníka",
+          "Historie konverzací, paměť společníka a naučené preference"
+        ],
+        "emotions": [
+          "Emoční data",
+          "Check-iny, emoční profily, historie nálad a poznatky"
+        ],
+        "profile": [
+          "Profil a preference",
+          "Nastavení profilu, onboardingová data a veškeré předvolby aplikace"
+        ]
+      }
+    },
+    "support": {
+      "title": "Podpora a zpětná vazba",
+      "quickLinks": "RYCHLÉ ODKAZY",
+      "emailSupport": "E-mailová podpora",
+      "privacyDescription": "Jak chráníme vaše data",
+      "termsDescription": "Podmínky používání",
+      "deleteDescription": "Odstranit vaše osobní údaje",
+      "sendFeedback": "POSLAT ZPĚTNOU VAZBU",
+      "feedbackType": "Jaký typ zpětné vazby?",
+      "experience": "Jak byste ohodnotili svou zkušenost?",
+      "message": "Vaše zpráva",
+      "messagePlaceholder": "Napište nám, co máte na srdci...",
+      "submit": "Poslat zpětnou vazbu",
+      "missingTitle": "Chybí informace",
+      "missingMessage": "Vyberte prosím typ zpětné vazby a napište svou zprávu.",
+      "errorTitle": "Chyba",
+      "errorMessage": "Nepodařilo se uložit vaši zpětnou vazbu. Zkuste to prosím znovu.",
+      "thanks": "Děkujeme",
+      "thanksDescription": "Vaše zpětná vazba nám pomáhá vylepšovat {{brand}} pro všechny. Čteme každou zprávu.",
+      "sendMore": "Poslat další zpětnou vazbu",
+      "done": "Hotovo",
+      "faqTitle": "ČASTO KLADENÉ DOTAZY",
+      "types": {
+        "bug": "Hlášení chyby",
+        "feature": "Nápad na funkci",
+        "general": "Obecná zpětná vazba",
+        "appreciation": "Poděkování"
+      },
+      "faq": [
+        [
+          "Jsou moje data soukromá?",
+          "Ano. Všechna data jsou ve výchozím nastavení uložená místně ve vašem zařízení. Podrobnosti najdete v našich Zásadách ochrany osobních údajů."
+        ],
+        [
+          "Jak zruším předplatné?",
+          "Předplatné můžete spravovat v nastavení svého zařízení (App Store nebo Google Play)."
+        ],
+        [
+          "Mohu smazat svá data?",
+          "Ano. Přejděte do Profil > Smazat moje data a odstraňte vybrané kategorie nebo všechna data."
+        ],
+        [
+          "Je AI skutečný terapeut?",
+          "Ne. AI společník je nástroj pro svépomoc, ne náhrada odborné péče o duševní zdraví."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Upozornění k duševnímu zdraví",
+      "heroTitle": "Důležité informace",
+      "heroDescription": "Před použitím {{brand}} si to prosím pozorně přečtěte",
+      "primaryWarning": "{{brand}} je aplikace s podpůrnými nástroji pro svépomoc. Nenahrazuje odbornou péči o duševní zdraví, terapii, diagnózu ani léky.",
+      "whatItIs": "Co tato aplikace je",
+      "whatItIsNot": "Co tato aplikace není",
+      "aiTitle": "Obsah generovaný AI",
+      "aiIntro": "AI společník, analýza zpráv a funkce náhledu používají umělou inteligenci k vytváření odpovědí. Tyto odpovědi jsou:",
+      "aiFooter": "Pro klinická rozhodnutí se vždy poraďte s kvalifikovanými odborníky na duševní zdraví.",
+      "crisisTitle": "Krizové zdroje",
+      "crisisDescription": "Pokud jste vy nebo někdo, koho znáte, v bezprostředním nebezpečí nebo prochází krizí duševního zdraví, kontaktujte prosím jeden z těchto zdrojů:",
+      "immediateDanger": "Pokud jste v bezprostředním nebezpečí, zavolejte nyní své místní tísňové číslo.",
+      "footer": "Velmi nám záleží na vaší pohodě. Pokud se trápíte, obraťte se prosím na odborníka na duševní zdraví. Zasloužíte si skutečnou, kvalifikovanou podporu.",
+      "isItems": [
+        "Nástroj pro uvědomování si emocí a sebereflexi",
+        "Společník pro procvičování komunikačních dovedností",
+        "Prostor pro psaní deníku a sledování nálady",
+        "Doplněk k odborné léčbě",
+        "Prostor pro procvičování copingových dovedností inspirovaných DBT"
+      ],
+      "notItems": [
+        "Ne terapeut ani odborník na duševní zdraví",
+        "Ne diagnostický nástroj",
+        "Ne náhrada za správu léků",
+        "Ne pohotovostní ani krizová služba",
+        "Neoprávněn poskytovat klinické rady"
+      ],
+      "aiItems": [
+        "Ne klinická rada",
+        "Ne vždy přesné nebo vhodné pro vaši situaci",
+        "Generováno podle vzorců, ne na základě odborného posouzení",
+        "Určeno k podpoře reflexe, ne k nahrazení odborného vedení"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion není krizová podpora. Pokud byste mohli ublížit sobě nebo někomu jinému, kontaktujte nyní místní tísňovou službu nebo krizovou linku.",
+    "notTherapy": "Tato aplikace podporuje reflexi a procvičování dovedností. Nenahrazuje terapii, lékařskou péči ani akutní pomoc.",
+    "banner": {
+      "compactCrisis": "Na vás záleží. Podpora je k dispozici 24/7.",
+      "compactElevated": "Procházíte těžkým obdobím. Nástroje jsou tu pro vás.",
+      "crisisHeader": "Teď na to nejste sami",
+      "supportHeader": "Podpora je tu pro vás",
+      "dismiss": "Dobře",
+      "immediateDanger": "Pokud jste v bezprostředním nebezpečí, zavolejte nyní své místní tísňové číslo.",
+      "calmTool": "Uklidnit mě",
+      "crisisMode": "Krizový režim",
+      "trustedContactPrompt": "Je někdo, komu důvěřujete a koho byste mohli teď kontaktovat?"
+    },
+    "mode": {
+      "title": "Právě prožíváte těžký okamžik",
+      "subtitle": "Tohle přejde. Teď vás udržíme v bezpečí.",
+      "breathe": "Dýchejte se mnou",
+      "breathingInstruction": "Nádech... 2... 3... 4... Zadržet... Výdech... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Obrátit se na pomoc hned teď",
+      "grounding": "Zkuste uzemňovací cvičení",
+      "guided": "Režim řízené regulace",
+      "reminder": "Přežili jste už každý těžký okamžik před tímto.\nPřežijete i tento."
+    },
+    "crisisMode": {
+      "title": "Krizový režim",
+      "subtitle": "Krok za krokem. Tady jste v bezpečí.",
+      "breathHint": "Nádech na 4... Zadržet na 4... Výdech na 6...",
+      "continueGrounding": "Pokračovat k uzemnění",
+      "groundingTitle": "Uzemnění 5-4-3-2-1",
+      "groundingSubtitle": "Znovu se propojte s přítomným okamžikem pomocí smyslů",
+      "done": "Hotovo",
+      "progress": "{{done}} z {{total}} dokončeno",
+      "previous": "Předchozí",
+      "next": "Další",
+      "calmTitle": "Klidová podpora",
+      "calmSubtitle": "Krátké, jednoduché vedení – krok za krokem",
+      "anotherThought": "Ještě jedna jemná myšlenka",
+      "openCompanion": "Otevřít AI společníka",
+      "delayTitle": "Pauza před odesláním",
+      "delaySubtitle": "Dejte si prostor. Vždy to můžete poslat později.",
+      "setPause": "Nastavit pauzu na {{minutes}} minut",
+      "pauseSet": "Pauza pro zprávu nastavena na {{minutes}} minut",
+      "pauseHint": "Využijte ten čas k dechu, uzemnění nebo prostému klidu.",
+      "crisisLines": "Krizové linky",
+      "contactReminder": "Pokud jste v bezprostředním nebezpečí, zavolejte nyní své místní tísňové číslo.\n\nPřežili jste už každý těžký okamžik před tímto.\nPřežijete i tento.",
+      "phases": {
+        "breathing": "Dýchat",
+        "grounding": "Uzemnění",
+        "ai_calm": "Podpora",
+        "message_delay": "Pauza",
+        "contact_safe": "Obrátit se na někoho"
+      },
+      "breathLabels": {
+        "inhale": "Nádech...",
+        "hold": "Zadržet...",
+        "exhale": "Výdech..."
+      },
+      "senses": {
+        "sight": "Zrak",
+        "touch": "Dotek",
+        "sound": "Zvuk",
+        "smell": "Čich",
+        "taste": "Chuť"
+      },
+      "groundingPrompts": {
+        "g1": "Pojmenujte 5 věcí, které právě teď vidíte",
+        "g2": "Pojmenujte 4 věci, kterých se můžete dotknout nebo které cítíte",
+        "g3": "Pojmenujte 3 věci, které slyšíte",
+        "g4": "Pojmenujte 2 věci, které cítíte čichem",
+        "g5": "Pojmenujte 1 věc, kterou můžete ochutnat"
+      },
+      "calmResponses": [
+        "Právě teď jste v bezpečí. Udělejme to jeden okamžik po druhém.",
+        "Ta emoce je intenzivní, ale přejde. Už jste tím prošli i dřív.",
+        "Teď není potřeba nic rozhodovat. Jen dýchejte.",
+        "Nemusíte teď na nic reagovat. Tenhle okamžik je jen pro vás.",
+        "Vaše pocity jsou oprávněné. Zkusme spolu jen zpomalit.",
+        "Jeden dech po druhém. To je jediné, co teď potřebujete dělat.",
+        "Je v pořádku cítit se zahlceně. Už jen tím, že jste tady, děláte něco odvážného.",
+        "Teď nepotřebuje vaši pozornost nic naléhavého. Buďte tady jen přítomní."
+      ]
+    },
+    "regulation": {
+      "title": "Krizová regulace",
+      "subtitle": "Krok za krokem. Tady jste v bezpečí.",
+      "entryMessages": [
+        "Zdá se, že je to teď možná hodně intenzivní. Udělejme to jednoduše.",
+        "Teď nemusíte vyřešit úplně všechno. Nejprve jeden malý krok.",
+        "Pojďme to spolu zpomalit. Tady jste v bezpečí."
+      ],
+      "startCalming": "Začněte se nyní uklidňovat",
+      "orChoose": "nebo si vyberte, co potřebujete",
+      "choosePace": "Zvolte si tempo",
+      "durationQuestion": "Jak dlouho chcete dýchat?",
+      "beginBreathing": "Začněte dýchat",
+      "breathHint": "Nádech na 4... Zadržet na 4... Výdech na 6...",
+      "continueGrounding": "Pokračovat k uzemnění",
+      "feelCalmer": "Teď se cítím klidněji",
+      "groundTitle": "Uzemněte se",
+      "groundSubtitle": "Znovu se propojte s přítomným okamžikem, jeden smysl po druhém",
+      "done": "Hotovo",
+      "progress": "{{done}} z {{total}} dokončeno",
+      "previous": "Předchozí",
+      "next": "Další",
+      "nextStep": "Další krok",
+      "urgeTitle": "Všimni si nutkání",
+      "urgeSubtitle": "Jaké nutkání je teď nejsilnější?",
+      "intensity": "Jak je to intenzivní?",
+      "breatheFirst": "Nejdřív se nadechni",
+      "groundMe": "Uzemni mě",
+      "delayAction": "Oddálit akci",
+      "calmerNext": "Podívej se na klidnější další kroky",
+      "helpNotTextTitle": "Pomoz mi ještě nepsat",
+      "helpNotTextSubtitle": "Můžeš si uložit koncept bez odeslání. Vrať se k tomu, až budeš klidnější.",
+      "draftLabel": "Napiš to sem místo toho (volitelné)",
+      "draftPlaceholder": "Co chceš říct? Dostaň to ven sem bezpečně...",
+      "saveDraft": "Bezpečně uložit koncept",
+      "draftSaved": "Koncept uložen. Můžeš se k němu vrátit později.",
+      "pauseTitle": "Nastav pauzu před odesláním",
+      "pauseSubtitle": "Vrať se po uplynutí časovače - nutkání často zeslábne",
+      "breatheWaiting": "Dýchej, zatímco čekáš",
+      "otherOptions": "Podívej se na další možnosti",
+      "calmNextTitle": "Zpomaluješ. To chce opravdovou sílu.",
+      "calmNextSubtitle": "Vyber si klidnější další krok, nebo to kdykoli zavři, až budeš připravený/á.",
+      "feelBetter": "Teď už je mi líp",
+      "entryChoices": {
+        "ec1": "Dýchej se mnou",
+        "ec2": "Uzemni mě",
+        "ec3": "Pomoz mi ještě nepsat",
+        "ec4": "Mám silné nutkání"
+      },
+      "urges": {
+        "ru1": "Napsat jim",
+        "ru2": "Zavolat jim",
+        "ru3": "Vysvětlit úplně všechno",
+        "ru4": "Zmizet",
+        "ru5": "Vyjet na ně",
+        "ru6": "Požádat o ujištění",
+        "ru7": "Uzavřít se do sebe",
+        "ru8": "Přehnaně se omlouvat"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Pojmenuj 5 věcí, které právě vidíš",
+          "VIDÍM"
+        ],
+        "gs2": [
+          "Pojmenuj 4 věci, které fyzicky cítíš",
+          "CÍTÍM"
+        ],
+        "gs3": [
+          "Pojmenuj 3 věci, které slyšíš",
+          "SLYŠÍM"
+        ],
+        "gs4": [
+          "Zorientuj se v místnosti - pomalu se podívej doleva a pak doprava",
+          "ZORIENTUJ SE"
+        ],
+        "gs5": [
+          "Vnímej chodidla na podlaze. Jemně se do ní opři.",
+          "UKOTVI SE"
+        ]
+      },
+      "compassion": [
+        "Toto nutkání dává smysl. Vychází z něčeho skutečného uvnitř tebe.",
+        "Můžeš toto nutkání cítit, aniž bys mu musel/a vyhovět. Přejde.",
+        "Nutkání může přejít, aniž bys mu vyhověl/a.",
+        "Nutkání vrcholí a pak slábne. Stačí počkat, ne jednat.",
+        "Tohle je tvůj nervový systém, který se ozývá. Můžeš ho vnímat, aniž bys ho následoval/a."
+      ],
+      "intensityLabels": {
+        "mild": "mírná",
+        "moderate": "střední",
+        "strong": "silná",
+        "very strong": "velmi silná",
+        "overwhelming": "zavalující"
+      },
+      "delayEncouragement": {
+        "2": "Dvě minuty mohou změnit úplně všechno. Jen dýchej.",
+        "5": "Pět minut prostoru je dar pro tebe.",
+        "10": "Deset minut většinou stačí, aby nutkání zesláblo."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Psaní do deníku",
+          "Převést myšlenky bezpečně do slov"
+        ],
+        "cna2": [
+          "Promluvit si s AI společníkem",
+          "Zpracovat to s klidnou podporou"
+        ],
+        "cna3": [
+          "Vyzkoušet možné odpovědi",
+          "Zkusit různé možnosti komunikace"
+        ],
+        "cna4": [
+          "Použít bezpečný přepis",
+          "Vytvořit klidnější zprávu"
+        ],
+        "cna5": [
+          "Další kolo uzemnění",
+          "Pokračovat v budování klidu"
+        ],
+        "cna6": [
+          "Vrátit se za 10 minut",
+          "Dopřej si prostor"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Všechno je od prvního dne odemčeno: Společník, check-iny, nástroje, Komunita, přehledy a sledování pokroku.",
+    "whatHelpsWith": "S čím členství pomáhá",
+    "fullAccessIncludes": "Co zahrnuje plný přístup",
+    "alsoIncluded": "Také zahrnuje",
+    "tryAgain": "Zkusit znovu",
+    "restore": "Obnovit nákup",
+    "restoring": "Obnovuji...",
+    "processing": "Zpracovávám...",
+    "manageTitle": "Spravovat předplatné",
+    "manageFallback": "Otevři nastavení předplatného v App Storu nebo Google Play a spravuj své členství.",
+    "loadingTitle": "Načítají se možnosti členství",
+    "unavailableTitle": "Možnosti členství nejsou k dispozici",
+    "loadingBody": "Možnosti členství se načítají. Zkus to prosím za chvíli znovu. Stále můžeš obnovit stávající předplatné.",
+    "unavailableBody": "Zkus to prosím znovu. Stále můžeš obnovit stávající předplatné.",
+    "loadingAlertTitle": "Možnosti členství se načítají",
+    "loadingAlertBody": "Zkus to prosím za chvíli znovu.",
+    "closeRequiresTrial": "Pro vstup do BPD Companion si aktivuj bezplatnou zkušební verzi.",
+    "restoreActive": "Předplatné obnoveno. Přístup ke členství je aktivní.",
+    "restoreNone": "Pro tento účet v obchodu nebylo nalezeno žádné aktivní členství.",
+    "restoreFailed": "Obnovení se nezdařilo. Zkus to prosím znovu.",
+    "currentPlan": "Aktuální plán",
+    "bestValue": "Nejlepší hodnota",
+    "scheduled": "Naplánováno",
+    "trialEligible": "{{trialLength}} zkušební verze pro nové způsobilé předplatitele · Zrušit kdykoli",
+    "cancelAnytime": "Zrušit kdykoli",
+    "trialClarifier": "Zruš kdykoli před koncem své {{trialLength}} zkušební verze. Poplatek nebude účtován, dokud zkušební verze neskončí.",
+    "settingsClarifier": "Zruš kdykoli v nastavení předplatného v App Storu nebo Google Play.",
+    "disclaimer": "Platba bude po potvrzení nákupu stržena z tvého účtu Apple ID nebo Google Play. Předplatné se automaticky obnovuje, pokud není zrušeno před koncem aktuálního období. Předplatné můžeš spravovat a zrušit v nastavení účtu v obchodě. Tato aplikace je společník, nikoli náhrada terapie ani lékařské rady.",
+    "plans": {
+      "monthly": "Měsíční",
+      "yearly": "Roční"
+    },
+    "valueItems": {
+      "patternsTitle": "Porozumět emočním vzorcům",
+      "patternsDescription": "Propoj spouštěče, emoce, obavy, nutkání, činy a výsledky.",
+      "pauseTitle": "Zastavit impulzivní reakce",
+      "pauseDescription": "Použij Společníka a Neposílej to před zprávami, konfliktem nebo lítostí.",
+      "skillsTitle": "Rozvíjet dovednosti regulace",
+      "skillsDescription": "Procvičuj zklidňující nástroje, dovednosti ve stylu DBT a krátké lekce ze skutečného života."
+    },
+    "features": {
+      "companionTitle": "Neomezený AI Společník",
+      "companionDescription": "Mluv o těžkých chvílích s personalizovaným kontextem a pamětí.",
+      "checkinsTitle": "Denní check-iny a sledování emocí",
+      "checkinsDescription": "Sleduj intenzitu, emoce, spouštěče, nutkání, vztahy a poznámky.",
+      "insightsTitle": "Personalizované přehledy a emoční mapa",
+      "insightsDescription": "Prohlížej si uložené přehledy, opakující se vzorce, spouštěče a pokrok v čase.",
+      "cbtDbtTitle": "Záznam myšlenek CBT a nástroje DBT",
+      "cbtDbtDescription": "Procvičuj přerámování myšlenek, toleranci distresu, STOP a copingové dovednosti.",
+      "calmTitle": "Zklidni mě",
+      "calmDescription": "Použij vedené nástroje regulace, když emoce působí příliš silně.",
+      "pauseTitle": "Než pošleš, zastav se",
+      "pauseDescription": "Před psaním, e-mailem nebo odpovědí si projdi reaktivní zprávy.",
+      "relationshipsTitle": "Podpora vztahů a porozumění spouštěčům",
+      "relationshipsDescription": "Porozumějte konfliktům, strachu z opuštění, odmítnutí, studu a nápravě.",
+      "communityTitle": "Nástroje pro komunitu a reflexi",
+      "communityDescription": "Cítíte se méně sami, přitom máte jasné hranice krizové a zdravotní podpory."
+    },
+    "includes": [
+      "Bez denních limitů",
+      "Neomezený AI společník",
+      "Neomezené check-iny a sledování emocí",
+      "Neomezené nástroje pro reflexi, CBT, DBT, zklidnění a komunikaci",
+      "Personalizované postřehy, uložené vzorce a emoční mapa",
+      "Jazyk komunity a podpory bezpečný pro krizové situace"
+    ],
+    "status": {
+      "yourMembership": "Vaše členství",
+      "startTrialHero": "Začněte svou {{trialLength}} zkušební verzi.",
+      "startMembershipHero": "Začněte své členství.",
+      "managePlan": "Spravovat svůj tarif",
+      "choosePlan": "Vyberte si tarif",
+      "checkingTitle": "Kontrola stavu členství",
+      "checkingBody": "Načítáme vaše aktuální členství, než zobrazíme změny tarifu.",
+      "membershipActive": "Členství aktivní",
+      "membershipExpired": "Členství vypršelo",
+      "billingIssue": "Problém s fakturací",
+      "renewalDate": "váše datum obnovení",
+      "startTrialTitle": "Začněte svou {{trialLength}} zkušební verzi",
+      "startMembershipTitle": "Začněte své členství",
+      "fullAccess": "Máte plný přístup ke všem funkcím, včetně Společníka, check-inů, nástrojů, postřehů a Komunity.",
+      "expired": "Vaše předchozí členství vypršelo dne {{date}}. Znovu začněte členství a získejte plný přístup od prvního dne.",
+      "trial": "Aktuální tarif: {{plan}}. Zkušební verze se obnoví dne {{date}}. Během zkušební verze ve vašem obchodě je vše odemčeno.",
+      "trialDays": "Aktuální tarif: {{plan}}. Zkušební verze končí za {{count}} dní. Během zkušební verze ve vašem obchodě je vše odemčeno.",
+      "trialOneDay": "Aktuální tarif: {{plan}}. Zkušební verze končí za 1 den. Během zkušební verze ve vašem obchodě je vše odemčeno.",
+      "renews": "Aktuální tarif: {{plan}}. Obnoví se dne {{date}}. Máte plný přístup ke všem funkcím, včetně Společníka, check-inů, nástrojů, postřehů a Komunity.",
+      "activeNoDate": "Aktuální tarif: {{plan}}. Máte plný přístup ke všem funkcím, včetně Společníka, check-inů, nástrojů, postřehů a Komunity.",
+      "cancelled": "Aktuální tarif: {{plan}}. Přístup končí dne {{date}}. Fakturaci můžete kdykoli spravovat nebo si vybrat jiný tarif.",
+      "cancelledNoDate": "Aktuální tarif: {{plan}}. Aktuální předplacené období ještě běží, takže přístup zůstává aktivní.",
+      "billing": "Aktuální tarif: {{plan}}. Zjistili jsme problém s fakturací{{dateText}}. Pro zachování aktivního přístupu spravujte své předplatné v obchodě.",
+      "pending": "Aktuální tarif: {{source}}. Současný tarif zůstává aktivní do {{date}}. Naplánovaný další tarif: {{target}}. Vaše členství {{target}} začne po skončení aktuálního období {{source}} dne {{date}}.",
+      "startTrialBody": "Začněte svou {{trialLength}} zkušební verzi a získejte plný přístup od prvního dne. Zrušit můžete kdykoli před koncem zkušební verze.",
+      "startMembershipBody": "Začněte členství a získejte plný přístup od prvního dne. Zrušit můžete kdykoli.",
+      "membershipActiveTitle": "Členství {{plan}} aktivní",
+      "trialActiveTitle": "Zkušební verze {{plan}} aktivní",
+      "membershipCancelledTitle": "Členství {{plan}} zrušeno"
+    },
+    "actions": {
+      "continue": "Pokračovat do BPD Companion",
+      "manage": "Spravovat stávající předplatné",
+      "scheduled": "Přepnutí na {{plan}} naplánováno",
+      "switch": "Přepnout na {{plan}}",
+      "purchaseTrial": "Spustit {{trialLength}} zkušební verzi",
+      "purchaseMembership": "Začít členství",
+      "loading": "Načítání možností členství..."
+    },
+    "planChange": {
+      "androidDated": "Členství {{source}} si ponecháte do {{date}}. Poté začne vaše členství {{target}}.",
+      "androidGeneric": "Členství {{source}} si ponecháte do konce aktuálního fakturačního období. Poté začne vaše členství {{target}}.",
+      "iosMonthlyToYearly": "Vaše roční členství může začít okamžitě. Apple před potvrzením zobrazí přesnou částku a případné vyrovnání.",
+      "iosYearlyToMonthly": "Vaše měsíční členství se očekává až po skončení vašeho aktuálního ročního období. Apple před potvrzením potvrdí datum účinnosti.",
+      "iosGeneric": "Apple před potvrzením zobrazí, kdy začne nový tarif, a případnou úpravu fakturace."
+    },
+    "personalization": {
+      "relationship": "Zdá se, že v poslední době je aktivní napětí ve vztazích. Členství zpřístupňuje Společníka, Neposílat to a podporu ve vztazích.",
+      "intense": "Zdá se, že to byl náročný týden. Členství zpřístupňuje zklidňující nástroje a podporu Společníka, když je potřebujete.",
+      "practice": "Členství vám pomáhá dál cvičit: porozumět vzorci, pozastavit reakci, zvolit další krok."
+    },
+    "anchors": {
+      "weekly_reflection": "Pokračovat s hlubšími poznatky z týdenní reflexe",
+      "therapist_report": "Uchovávejte kompletní historii svých zpráv od terapeuta",
+      "unlimited_ai": "Pokračovat s neomezenou podporou AI společníka",
+      "relationship_analysis": "Pokračovat s podporou vztahových vzorců",
+      "emotional_profile": "Objevte hlubší inteligenci emočních vzorců",
+      "secure_rewrite": "Pokračovat s klidnými, sebeúctu zachovávajícími přepisy",
+      "message_simulation": "Podívejte se na pravděpodobné důsledky ještě před odesláním",
+      "message_health_scoring": "Získejte podrobnou analýzu kvality zprávy",
+      "communication_insights": "Objevte své komunikační vzorce",
+      "unlimited_rewrites": "Pokračovat s neomezeným přepisováním zpráv",
+      "fallback": "Pokračovat s hlubšími podpůrnými nástroji"
+    },
+    "trialReminder": {
+      "today": "Dnes — Začněte svou {{trialLength}} zkušební verzi",
+      "reminder": "Před koncem — Připomeneme vám to",
+      "day3": "Po zkušební verzi — Pokračujte ve zvoleném tarifu, pokud nezrušíte",
+      "reassurance": "Připomeneme vám to před koncem zkušební verze.",
+      "permissionNote": "Pokud po dokončení nákupu povolíte oznámení, BPD Companion pošle jedno připomenutí přibližně 24 hodin před koncem zkušební verze."
+    }
+  },
+  "today": {
+    "checkInToday": "Proveďte dnešní check-in",
+    "complete": "Dnešní check-in dokončen",
+    "viewInsights": "Zobrazit dnešní poznatky",
+    "intensityQuestion": "Jak intenzivně to teď působí?",
+    "intensityLow": "1 = velmi zvládnutelné",
+    "intensityHigh": "10 = zahlcující",
+    "custom": {
+      "trigger": "Napište, co to spustilo",
+      "emotion": "Napište, co cítíte",
+      "sensation": "Napište, kde to cítíte",
+      "urge": "Napište nutkání",
+      "notes": "Napište cokoli, co potřebujete říct..."
+    },
+    "actions": {
+      "back": "Zpět",
+      "done": "Hotovo",
+      "save": "Uložit",
+      "next": "Další",
+      "lastHint": "Klepněte na nástroj a vyzkoušejte ho, nebo na Hotovo pro zavření.",
+      "notesHint": "Toto se uloží do vašeho deníku",
+      "skipHint": "Můžete to přeskočit — vyberte, co je vám blízké",
+      "talkThrough": "Proberte to s někým",
+      "companionHigh": "Získejte klidnější podporu s AI společníkem",
+      "companionProcess": "Zpracujte, co cítíte, s AI společníkem"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Úzkostný",
+        "e2": "Naštvaný",
+        "e3": "Smutný",
+        "e4": "Prázdný",
+        "e5": "Zahanbený",
+        "e6": "Osamělý",
+        "e7": "Odmítnutý",
+        "e8": "Opuštěný",
+        "e9": "Žárlivý",
+        "e10": "Necitlivý",
+        "e11": "Přetížený",
+        "e12": "Klidný",
+        "e13": "Něco jiného"
+      },
+      "triggers": {
+        "t1": "Zpožděná odpověď",
+        "t2": "Změna tónu",
+        "t3": "Pocit, že jste ignorováni",
+        "t4": "Kritika",
+        "t5": "Konflikt",
+        "t6": "Stud",
+        "t7": "Osamělost",
+        "t8": "Spánek",
+        "t9": "Práce/škola",
+        "t10": "Rodina",
+        "t11": "Peníze",
+        "t12": "Něco jiného"
+      },
+      "body": {
+        "b1": "Hrudník",
+        "b2": "Žaludek",
+        "b3": "Hrdlo",
+        "b4": "Hlava",
+        "b5": "Čelist",
+        "b6": "Ramena",
+        "b7": "Ruce",
+        "b8": "Celé tělo / všude",
+        "b9": "Nevím",
+        "b10": "Někde jinde"
+      },
+      "urges": {
+        "u1": "Napsat znovu",
+        "u2": "Opakovaně volat",
+        "u3": "Hádat se",
+        "u4": "Stáhnout se",
+        "u5": "Příliš se omlouvat",
+        "u6": "Kontrolovat sociální sítě",
+        "u7": "Žádat o ujištění",
+        "u8": "Utrácet peníze",
+        "u9": "Pít / užívat látky",
+        "u10": "Ukončit vztah",
+        "u11": "Říct něco zraňujícího",
+        "u12": "Nevím",
+        "u13": "Něco jiného"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Rodič",
+        "friend": "Přítel",
+        "ex": "Bývalý partner",
+        "coworker": "Spolupracovník",
+        "other": "Jiné"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Co to vyvolalo?",
+      "triggersSubtitle": "Vyberte vše, co platí. Tady se nikoho nesoudí.",
+      "relationshipsTitle": "Koho se to týkalo?",
+      "relationshipsSubtitle": "Volitelné. Pomůže to zpřesnit vhled do vztahů.",
+      "emotionsTitle": "Co cítíte?",
+      "emotionsSubtitle": "Pojmenuj to, zklidni to. Vyberte, co sedí.",
+      "bodyTitle": "Kde to cítíte?",
+      "bodySubtitle": "Tělo ví. Všimněte si, kde.",
+      "urgesTitle": "Jaké nutkání se objevuje?",
+      "urgesSubtitle": "Je v pořádku mít nutkání. Když je pojmenujete, získáte nad nimi moc.",
+      "intensityTitle": "Jak silné je to teď?",
+      "intensitySubtitle": "1 = velmi zvládnutelné · 10 = ohromující",
+      "notesTitle": "Ještě něco?",
+      "notesSubtitle": "Volitelné. Napište cokoli, co ze sebe potřebujete dostat.",
+      "suggestionsTitle": "Tady pro vás",
+      "suggestionsSubtitle": "Podle toho, co jste sdíleli, by teď mohlo pomoci toto."
+    },
+    "intensityLabels": {
+      "manageable": "Zvládnutelné",
+      "difficult": "Těžké",
+      "veryIntense": "Velmi intenzivní",
+      "overwhelming": "Ohromující"
+    },
+    "home": {
+      "today": "Dnes",
+      "subtitle": "Stačí jeden upřímný signál, abyste mohli začít.",
+      "quickCheckIn": "Rychlá kontrola",
+      "checkInTitle": "Jak se teď cítíte?",
+      "completedTitle": "Dnešní check-in je hotový ✓",
+      "notesHeader": "Rychlý dnešní check-in",
+      "whatFeelsClosest": "Co je nejblíž?",
+      "whatInfluenced": "Co to ovlivnilo?",
+      "optionalChoose": "Volitelné. Vyberte cokoli, co sedí.",
+      "customInfluence": "Napište, co to ovlivnilo",
+      "anyoneInvolved": "Byl do toho někdo zapojen?",
+      "contextHint": "Volitelné. Můžete uvést jen sebe, jinou osobu nebo prostředí.",
+      "customContext": "Napište koho nebo jaké prostředí",
+      "recommendedNextStep": "Doporučený další krok",
+      "medicationDue": "Dávka léku",
+      "appointmentToday": "Dnešní schůzka",
+      "upcomingAppointment": "Nadcházející schůzka",
+      "quietWin": "Tichý úspěch",
+      "greetings": {
+        "stillUp": "Ještě vzhůru?",
+        "morning": "Dobré ráno",
+        "afternoon": "Dobré odpoledne",
+        "evening": "Dobrý večer",
+        "windingDown": "Chystáte se ke spánku?"
+      },
+      "saved": {
+        "created": "Dnešní check-in uložen.",
+        "updated": "Dnešní check-in aktualizován."
+      },
+      "actions": {
+        "calmMeDown": "Uklidnit mě",
+        "companion": "Společník",
+        "dontSendIt": "Neodesílat to",
+        "taken": "Hotovo",
+        "talkToCompanion": "Promluvit si se Společníkem",
+        "viewInsights": "Zobrazit vhledy",
+        "editCheckIn": "Upravit check-in",
+        "saveCheckIn": "Uložit check-in",
+        "saveFirst": "Nejprve uložte check-in",
+        "gotIt": "Rozumím",
+        "continue": "Pokračovat"
+      },
+      "spiral": {
+        "kicker": "Rozpoznání spirály",
+        "title": "Už jsme podobné vzorce viděli.",
+        "body": "To připomíná vzorec, který dříve vedl k potížím. Není to jisté, ale zpomalení teď může pomoci.",
+        "evidence": "Signály: {{signals}}. Jistota: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Emoce",
+        "strength": "Síla",
+        "intensity": "Intenzita",
+        "influence": "Vliv",
+        "context": "Souvislost",
+        "time": "Čas"
+      },
+      "empty": {
+        "notAdded": "Nepřidáno",
+        "noInfluence": "Žádný zaznamenaný vliv",
+        "noContext": "Žádný zaznamenaný kontext"
+      },
+      "intensityLabels": {
+        "slight": "Mírná",
+        "noticeable": "Znatelné",
+        "strong": "Silná",
+        "veryStrong": "Velmi silná",
+        "mild": "Lehká",
+        "moderate": "Střední",
+        "intense": "Intenzivní",
+        "veryIntense": "Velmi intenzivní"
+      },
+      "emotions": {
+        "calm": "Klid",
+        "hopeful": "Nadějný",
+        "proud": "Hrdý",
+        "grateful": "Vděčný",
+        "happy": "Šťastný",
+        "connected": "Propojený",
+        "motivated": "Motivovaný",
+        "okay": "V pohodě",
+        "anxious": "Úzkostný",
+        "angry": "Naštvaný",
+        "sad": "Smutný",
+        "empty": "Prázdný",
+        "ashamed": "Zahanbený",
+        "rejected": "Odmítnutý",
+        "abandoned": "Opuštěný",
+        "overwhelmed": "Přetížený",
+        "numb": "Otupělý",
+        "lonely": "Osamělý",
+        "triggered": "Spuštěný",
+        "other": "Jiné/vlastní"
+      },
+      "triggers": {
+        "abandonment_fear": "Strach z opuštění",
+        "relationship_conflict": "Konflikt ve vztahu",
+        "delayed_reply": "Zpožděná odpověď",
+        "feeling_ignored": "Pocit, že mě ignorují",
+        "criticism": "Kritika",
+        "loneliness": "Osamělost",
+        "shame": "Stud",
+        "work": "Práce/škola",
+        "family": "Rodina",
+        "money": "Peníze",
+        "sleep": "Spánek",
+        "good_sleep": "Dobrý spánek",
+        "exercise": "Cvičení",
+        "supportive_conversation": "Podpůrný rozhovor",
+        "felt_connected": "Pocit spojení",
+        "completed_something": "Dokončené něco",
+        "time_outside": "Čas venku",
+        "therapy_session": "Terapie/sezení",
+        "medication_routine": "Režim léků",
+        "self_care": "Péče o sebe",
+        "work_progress": "Pracovní pokrok",
+        "proud_moment": "Něco, na co jsem hrdý/á",
+        "other": "Jiné/vlastní"
+      },
+      "contexts": {
+        "none": "Nikdo / jen já",
+        "partner": "Partner",
+        "friend": "Přítel",
+        "family": "Rodina",
+        "work_school": "Práce/škola",
+        "community": "Komunita",
+        "other": "Jiné/vlastní"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Rodič",
+        "friend": "Přítel",
+        "ex": "Bývalý partner",
+        "coworker": "Kolega",
+        "other": "Jiné"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Začněte zklidněním těla",
+          "body": "Když jsou emoce silné, BPD Companion doporučí nejdřív uzemňovací techniku a teprve potom reflexi.",
+          "cta": "Spustit Uklidni mě"
+        },
+        "pause": {
+          "title": "Zastavte se před reakcí",
+          "body": "Zkontrolujte zprávu nebo odpověď, než ji odešlete.",
+          "cta": "Otevřít Neodesílat to"
+        },
+        "reflect": {
+          "title": "Pojmenujte, co je pod tím",
+          "body": "Pár slov může pomoct proměnit nejasný pocit v něco, o co se můžete postarat.",
+          "cta": "Přidat reflexi"
+        },
+        "positive": {
+          "title": "Všimněte si, co pomohlo",
+          "savedBody": "Vaše kontrola je uložená. Pozitivní a stabilní chvíle pomáhají odhalit, co vás podporuje.",
+          "unsavedBody": "Uložte, co to ovlivnilo, aby vaše budoucí poznatky mohly odhalit, co pomáhá."
+        },
+        "default": {
+          "savedTitle": "Vaše porozumění se rozvíjí",
+          "unsavedTitle": "Zjednodušte to",
+          "savedBody": "Vaše kontrola je uložená. Malé záznamy pomáhají postupně odhalovat vzorce.",
+          "unsavedBody": "Uložte tuto kontrolu. Malé, upřímné záznamy časem dělají aplikaci užitečnější."
+        }
+      },
+      "smallInsight": {
+        "title": "Malý vhled",
+        "moreCheckins": "Vyplňte více kontrol, abyste odemkli svůj první emoční vzorec.",
+        "average": "Vaše poslední kontroly mají průměrnou intenzitu {{average}}/10. Pokračujte v zaznamenávání, aby byl tento vzorec jasnější."
+      },
+      "tutorial": {
+        "title": "Jak BPD Companion pomáhá",
+        "steps": [
+          "Dnes: uložte jeden rychlý emoční záznam",
+          "Companion: proberte, co se stalo",
+          "Nástroje: zklidněte se, zastavte se nebo se zamyslete, než zareagujete",
+          "Poznatky: sledujte, jak se vzorce vyjasňují",
+          "Komunita: spojte se s podporou od lidí s vlastní zkušeností",
+          "Profil: spravujte členství a nastavení"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Co teď potřebujete?",
+    "homeSubtitle": "Vyberte okamžik, ve kterém se právě nacházíte. BPD Companion vás zavede k jedné užitečné akci.",
+    "suggested": "Doporučené",
+    "moreSupport": "Více podpory",
+    "secondary": {
+      "medications": {
+        "title": "Léky",
+        "description": "Sledujte rozpis léků, dávky, poznámky a dnešní užité dávky."
+      },
+      "appointments": {
+        "title": "Schůzky",
+        "description": "Mějte přehled o terapii, psychiatrii, návštěvách lékaře i skupinových schůzkách."
+      },
+      "community": {
+        "title": "Komunita",
+        "description": "Čtěte a sdílejte s lidmi, kteří rozumějí. Podpora od lidí s vlastní zkušeností, ne krizová podpora ani lékařská rada."
+      },
+      "skillLibrary": "Knihovna dovedností",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Academy",
+          "description": "Krátké lekce na 2–5 minut pro skutečné situace"
+        },
+        "relationshipSimulator": {
+          "title": "Simulátor vztahů",
+          "description": "Procvičujte obtížné rozhovory bezpečně"
+        },
+        "rewriteMessage": {
+          "title": "Přepsat zprávu",
+          "description": "Procvičujte klidnou, jasnou komunikaci"
+        },
+        "spotDistortion": {
+          "title": "Rozpoznat zkreslení",
+          "description": "Odhalte čtení myšlenek, katastrofizaci a další"
+        },
+        "emotionalDetective": {
+          "title": "Emoční detektiv",
+          "description": "Procvičujte hledání řetězců spouštěč → výsledek"
+        },
+        "dbt": {
+          "title": "Akademie DBT dovedností",
+          "description": "Praktické scénáře z reálného života"
+        },
+        "grounding": {
+          "title": "Uklidni mě",
+          "description": "2minutový úlevový postup"
+        },
+        "cbtThoughtRecord": {
+          "title": "Záznam myšlenek CBT",
+          "description": "Zpochybněte bolestivou automatickou myšlenku"
+        }
+      }
+    },
+    "calmTitle": "Uklidněte se hned",
+    "calmDescription": "Pro silné emoce, paniku nebo zahlcení. Spusťte Uklidni mě.",
+    "calmAction": "Uklidni mě",
+    "pauseTitle": "Zastavte se před reakcí",
+    "pauseDescription": "Pro psaní zpráv, hádky nebo impulzivní nutkání. Vytvořte si před akcí malý odstup.",
+    "pauseAction": "Nejprve se zastavit",
+    "triggerTitle": "Porozumět spouštěči",
+    "triggerDescription": "Zmapujte, co se stalo, do spouštěče, emoce, strachu a nutkání.",
+    "triggerAction": "Odhalit řetězec",
+    "reflectTitle": "Zamyslet se a učit se",
+    "reflectDescription": "Poté, co se něco stalo, vytěžte z toho poučení a zjistěte, co vyzkoušet příště.",
+    "reflectAction": "Najít poučení",
+    "structured": {
+      "progress": "{{current}} z {{total}}",
+      "purposeLabel": "Tento nástroj odpovídá na",
+      "completionThoughtTitle": "Záznam myšlenek uložen.",
+      "completionReflectionTitle": "Reflexe uložena.",
+      "completionBody": "Bylo to přidáno do vaší emoční mapy, aby to Companion a Insights mohly později použít.",
+      "savedSummary": "Uložené shrnutí",
+      "viewRecords": "Zobrazit v Insights / Záznamech",
+      "talkToCompanion": "Promluvte si o tom s Companionem",
+      "backToTools": "Zpět na Nástroje",
+      "startAgain": "Zamyslet se nad něčím jiným",
+      "pastRecords": "Minulé záznamy",
+      "thoughtRecord": "Záznam myšlenek",
+      "intensity": "intenzita",
+      "askCompanion": "Požádejte Companion, aby vám pomohl s tímto krokem",
+      "saved": "Uloženo",
+      "saveReflection": "Uložit reflexi",
+      "next": "Další",
+      "notRecorded": "Nezaznamenáno",
+      "notSure": "Ještě nevím."
+    },
+    "reflect": {
+      "eyebrow": "Zamysli se a pouč se",
+      "title": "Poučení si vytáhni",
+      "subtitle": "Tohle je pro dobu poté, co se něco stalo. Všimni si, co pomohlo, co to ztížilo a co chceš zkusit příště.",
+      "purpose": "Co si z toho můžu vzít?",
+      "steps": {
+        "event": {
+          "label": "Událost",
+          "question": "Co se stalo?",
+          "placeholder": "Stručně popiš situaci..."
+        },
+        "lesson": {
+          "label": "Poučení",
+          "question": "Co ses naučil/a?",
+          "placeholder": "Příklad: Potřebuji se na chvíli zastavit, než si vyžádám ujištění..."
+        },
+        "different": {
+          "label": "Příště",
+          "question": "Co bys příště udělal/a jinak?",
+          "placeholder": "Příklad: Počkat 20 minut, použít Neodesílej to, zeptat se přímo..."
+        },
+        "helped": {
+          "label": "Pomohlo",
+          "question": "Co pomohlo?",
+          "placeholder": "Příklad: Dýchání, odejít pryč, promluvit si s Companionem..."
+        },
+        "worse": {
+          "label": "Horší",
+          "question": "Co situaci zhoršilo?",
+          "placeholder": "Příklad: Opakované kontrolování telefonu, rychlé posílání zpráv..."
+        },
+        "emotion": {
+          "label": "Emoce",
+          "question": "Jaká emoce byla v tomhle zamyšlení nejdůležitější?",
+          "placeholder": "Příklad: Úzkost, stud, hněv, smutek..."
+        },
+        "intensity": {
+          "label": "Intenzita",
+          "question": "Jak silné to bylo v nejvyšším bodě?",
+          "placeholder": "Vyber 1–10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Co se stalo: {{value}}",
+        "learned": "Co jsem se naučil/a: {{value}}",
+        "different": "Příště chci zkusit: {{value}}",
+        "helped": "Co pomohlo: {{value}}",
+        "worse": "Co situaci zhoršilo: {{value}}"
+      },
+      "companionPrompt": "Pomoz mi převést toto zamyšlení na jedno praktické poučení.\nCo se stalo: {{whatHappened}}\nCo jsem se naučil/a: {{learned}}\nCo bych udělal/a jinak: {{different}}\nCo pomohlo: {{helped}}\nCo to zhoršilo: {{worse}}\nUdrž to prosím krátké a pomoz mi vybrat jeden další experiment."
+    },
+    "trigger": {
+      "eyebrow": "Pochop spouštěč",
+      "title": "Odhalte emoční řetězec",
+      "subtitle": "Zpomal ten okamžik: spouštěč → význam → strach → nutkání. To je pro pochopení toho, co se emocionálně odehrálo.",
+      "purpose": "Čeho se ve mně ten okamžik dotkl?",
+      "steps": {
+        "whatHappened": {
+          "label": "Spouštěč",
+          "question": "Co se stalo?",
+          "placeholder": "Příklad: Odpověděli jedním slovem poté, co jsem celý den čekal/a..."
+        },
+        "meaning": {
+          "label": "Význam",
+          "question": "Co to pro tebe v tu chvíli znamenalo?",
+          "placeholder": "Příklad: Připadalo mi, že jsem udělal/a něco špatně nebo že se vzdalují..."
+        },
+        "fear": {
+          "label": "Strach",
+          "question": "Čeho ses bál/a?",
+          "placeholder": "Příklad: Že odejdou, odmítnou mě nebo jim přestane záležet..."
+        },
+        "emotion": {
+          "label": "Emoce",
+          "question": "Jaká emoce se objevila?",
+          "placeholder": "Příklad: Úzkost, hněv, stud, smutek, prázdnota..."
+        },
+        "intensity": {
+          "label": "Intenzita",
+          "question": "Jak silné to bylo?",
+          "placeholder": "Vyber 1–10"
+        },
+        "urge": {
+          "label": "Nutkání",
+          "question": "Jaké se objevilo nutkání?",
+          "placeholder": "Příklad: Napsat znovu, stáhnout se, hádat se, omlouvat se, kontrolovat sociální sítě..."
+        },
+        "action": {
+          "label": "Akce",
+          "question": "Co jsi udělal/a?",
+          "placeholder": "Příklad: Poslal/a jsem další zprávu, mlčel/a jsem, rozptýlil/a jsem se..."
+        },
+        "outcome": {
+          "label": "Výsledek",
+          "question": "Co se stalo potom?",
+          "placeholder": "Příklad: Na minutu se mi ulevilo, pak jsem byl/a ještě víc úzkostný/á..."
+        }
+      },
+      "summary": {
+        "trigger": "Spouštěč: {{value}}",
+        "meaning": "Význam: {{value}}",
+        "fear": "Strach: {{value}}",
+        "emotion": "Emoce: {{value}}",
+        "urge": "Nutkání: {{value}}",
+        "action": "Akce: {{value}}",
+        "outcome": "Výsledek: {{value}}",
+        "possiblePattern": "Možný vzorec: {{value}}",
+        "patternWithFear": "{{trigger}} se dotklo {{fear}}.",
+        "patternFallback": "Sleduj to dál, aby byl vzorec jasnější.",
+        "suggestedNextStep": "Navržený další krok: vyber jednu uklidňující nebo oddalující akci, než budeš dál reagovat."
+      },
+      "companionPrompt": "Pomoz mi pochopit tenhle spouštěč pomocí emoční časové osy.\nCo se stalo: {{whatHappened}}\nCo to pro mě znamenalo: {{meaning}}\nStrach: {{fear}}\nEmoce: {{emotion}}\nNutkání: {{urge}}\nAkce: {{action}}\nVýsledek: {{outcome}}\nShrň prosím možný strach, možný vzorec a jeden další krok."
+    },
+    "calm": {
+      "headerTitle": "Uklidni mě",
+      "headerSubtitle": "Vyber si krátké zklidnění",
+      "kicker": "Zklidnění na 1, 2 nebo 5 minut",
+      "title": "Uklidni mě",
+      "body": "Zpomalíme dech, ukotvíme smysly a pojmenujeme, co možná pohání tu naléhavost.",
+      "supportItems": [
+        "Vedené dýchání",
+        "Vedené uzemnění",
+        "Průběh Uklidni mě"
+      ],
+      "chooseLength": "Vyber si délku",
+      "durationDescriptions": {
+        "60": "Rychlé zklidnění",
+        "120": "Doporučeno",
+        "300": "Hlubší zklidnění"
+      },
+      "durationAccessibility": "Vyber sezení Uklidni mě {{label}}, {{description}}",
+      "intensityBefore": "Jak intenzivní to je teď?",
+      "intensityAfter": "Jaká je teď tvoje intenzita?",
+      "start": "Začít Uklidni mě",
+      "steps": {
+        "breathe": "Krok 1 ze 4 · dech",
+        "anchor": "Krok 2 ze 4 · ukotvení",
+        "pattern": "Krok 3 ze 4 · přizpůsobení",
+        "after": "Krok 4 ze 4 · potom"
+      },
+      "breath": {
+        "inhale": "Nádech",
+        "hold": "Zadrž",
+        "exhale": "Výdech"
+      },
+      "cycle": "Kolo {{current}} z {{total}}. {{cue}}",
+      "exhaleCue": "Nech výdech pomalý a úplný.",
+      "followCue": "Řiď se pokynem a zachovej jemnost.",
+      "skipBreathing": "Přeskočit dýchání",
+      "anchorTitle": "Vrať se do přítomnosti",
+      "anchors": [
+        "Zatlač chodidly do podlahy a vnímej, co tě podpírá.",
+        "Najdi jednu rovnou čáru, jednu jemnou barvu a jeden předmět, který se nehýbe.",
+        "Polož jednu ruku někam, kde je to pevné. Dej tělu vědět, že je tohle tenhle okamžik, ne každý okamžik."
+      ],
+      "didThis": "Udělal/a jsem to",
+      "patternTitle": "Pojmenuj vlnu, aniž bys jí podléhal/a",
+      "support": {
+        "relationship": "Tlak ve vztahu může způsobit, že naléhavost působí jako nebezpečí. Teď je tvůj jediný úkol zpomalit tělo.",
+        "abandonment": "Strach z opuštění může působit okamžitě a přesvědčivě. Nemusíš ten vztah vyřešit právě teď.",
+        "shame": "Stud může způsobit, že se celé tvoje já zdá být problémem. Teď oddělujeme pocit od toho, kým jsi.",
+        "conflict": "Konflikt může udržovat nervový systém v napětí a připravenosti na zásah. Než se rozhodneš, co dál, nech tělo trochu klesnout.",
+        "default": "Tohle je vlna. Může být silná, aniž by byla trvalá. Projdeme společně další dvě minuty."
+      },
+      "basedOnEntries": "Na základě tvých záznamů",
+      "patternBoth": "{{emotion}} se často objevuje kolem {{trigger}}.",
+      "patternTrigger": "{{trigger}} se objevilo v tvých nedávných check-inech.",
+      "patternEmotion": "{{emotion}} se objevila v tvých nedávných check-inech.",
+      "patternFallback": "Budu to víc přizpůsobovat, až budeš dělat check-iny a zamýšlet se.",
+      "statement": "„Cítím to silně a stejně můžu před jednáním počkat.“",
+      "checkIntensity": "Zkontrolovat intenzitu",
+      "afterBody": "Nemusíš být dokonale klidný/á. I posun o jeden bod se počítá.",
+      "finish": "Dokončit",
+      "completeShift_one": "Klesl/a jsi o {{count}} bodů.",
+      "completeShift_other": "Spadl/a jste o {{count}} bodů.",
+      "completeNoShift": "Zůstal/a jste s tímto okamžikem.",
+      "completeBody": "To je ta praxe: zpomalit tělo, pojmenovat vlnu a vybrat další krok z klidnějšího místa.",
+      "talkTitle": "Promluvte si o tom",
+      "talkBody": "Nechte Companiona, ať vám pomůže rozhodnout, co dál.",
+      "pauseTitle": "Ještě to neodesílejte",
+      "pauseBody": "Než zareagujete, zkontrolujte zprávu.",
+      "okay": "Teď jsem v pohodě",
+      "intensityLabels": {
+        "calmer": "O něco klidnější",
+        "activated": "Stále aktivovaný",
+        "intense": "Velmi intenzivní",
+        "overwhelming": "Drtivé"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Neodesílat",
+      "title": "Zastavte se před odesláním",
+      "subtitle": "Vložte zprávu. Pomůžeme vám ujasnit si, jakého výsledku chcete dosáhnout, a odpovědět z klidnějšího místa.",
+      "inputTitle": "Vložte zprávu sem",
+      "placeholder": "Vložte zprávu sem...",
+      "recipientQuestion": "Pro koho to je?",
+      "outcomeQuestion": "Jakého výsledku chcete ve skutečnosti dosáhnout?",
+      "outcomeHint": "Nejprve zvolte výsledek, aby přepsaná verze byla emočně vyvážená a účinná.",
+      "instructionQuestion": "Upravit přepsání (volitelné)",
+      "analyze": "Analyzovat před odesláním",
+      "noBlock": "To vám nikdy nezabrání v odeslání. Nabízí vám pauzu, kontrolu vzorců a klidnější možnost.",
+      "reactiveTitle": "To může být reaktivní",
+      "groundedTitle": "To působí převážně vyrovnaně",
+      "scoreBody": "Pravděpodobný emoční stav: {{state}} · Riziko impulzivity: {{risk}}",
+      "sections": {
+        "hearing": "Čeho si všímám",
+        "intensity": "Intenzita emocí",
+        "risk": "Proč je úroveň rizika taková",
+        "consequences": "Možné důsledky",
+        "pattern": "Kontrola vzorce",
+        "noticing": "Čeho si všímám",
+        "rewrites": "Klidnější verze",
+        "waiting": "Doporučení k čekání"
+      },
+      "estimatedIntensity": "Odhadováno na {{intensity}}/10. Pravděpodobný emoční stav: {{state}}.",
+      "copied": "Zkopírováno",
+      "copy": "Zkopírovat verzi",
+      "saved": "Uloženo",
+      "saveDraft": "Uložit pozastavený koncept",
+      "saveExplanation": "Uložit pozastavený koncept uloží původní text i vybranou přepsanou verzi jako neodeslané, abyste si je mohli později zkontrolovat v historii zpráv.",
+      "discuss": "Probrat s Companionem",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Rodič",
+        "friend": "Přítel",
+        "ex": "Bývalý partner",
+        "coworker": "Spolupracovník",
+        "other": "Jiné"
+      },
+      "outcomes": {
+        "express_hurt": "Vyjádřit zranění",
+        "set_boundary": "Stanovit hranici",
+        "start_conversation": "Začít rozhovor",
+        "get_response": "Dostat odpověď",
+        "end_relationship": "Ukončit vztah",
+        "vent_only": "Jen se vypsat"
+      },
+      "instructions": {
+        "more_direct": "Přímější",
+        "less_direct": "Méně přímé",
+        "more_compassionate": "Soucitnější",
+        "more_assertive": "Asertivnější",
+        "shorter": "Kratší",
+        "longer": "Delší"
+      },
+      "risk": {
+        "low": "Nízké",
+        "medium": "Střední",
+        "high": "Vysoké",
+        "very_high": "Velmi vysoké"
+      },
+      "signals": {
+        "threatening language": "vyhrožující jazyk",
+        "personal attack": "osobní útok",
+        "hostility": "nepřátelství",
+        "repeated accusations": "opakovaná obvinění",
+        "urgency or pressure": "naléhavost nebo tlak",
+        "contempt or cutoff language": "opovržení nebo odmítavý jazyk",
+        "high activation in tone": "silné emoční zabarvení tónu",
+        "emotional venting": "emoční vybití"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 hodina",
+        "Tomorrow": "Zítra"
+      },
+      "companionPrompt": "Použil/a jsem Neodesílat a chci si o tom promluvit předtím, než odpovím.\n\nPůvodní zpráva: {{message}}\n\nIntenzita emocí: {{intensity}}/10\nPravděpodobný emoční stav: {{state}}\nRiziko impulzivity: {{risk}}\nProč: {{reason}}\nPro koho to je: {{recipient}}\nPožadovaný výsledek: {{outcome}}\nKontrola vzorců: {{patterns}}\n\nMožnosti přepisu: {{rewrites}}\nDoporučení, jak dlouho počkat: {{waiting}}\n\nPomozte mi prosím pochopit, co vlastně potřebuji, a jestli mám před odesláním čehokoli počkat."
+    }
+  }
+}

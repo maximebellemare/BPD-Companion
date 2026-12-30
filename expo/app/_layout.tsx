@@ -22,11 +22,15 @@ import { RewardsProvider } from "@/providers/RewardsProvider";
 import { MovementProvider } from "@/providers/MovementProvider";
 import { JournalProvider } from "@/providers/JournalProvider";
 import { SpiralPreventionProvider } from "@/providers/SpiralPreventionProvider";
-import Colors from "@/constants/colors";
+import { ReviewPromptProvider } from "@/providers/ReviewPromptProvider";
+import { LocalizationProvider } from "@/providers/LocalizationProvider";
 import DeferredProviders from "@/components/DeferredProviders";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { ThemeProvider, useAppTheme } from "@/providers/ThemeProvider";
 import { runCareDataNormalizerSmokeTest } from "@/services/care/careDataNormalizer.smoke";
+import { initializeSingular } from "@/lib/singular";
+import "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 const NotificationManagerLazy = Platform.OS !== 'web' 
   ? lazy(() => import("@/components/NotificationManager"))
   : null;
@@ -39,10 +43,11 @@ const queryClient = new QueryClient();
 
 function RootLayoutNav() {
   const { colors } = useAppTheme();
+  const { t } = useTranslation('common');
   return (
     <Stack
       screenOptions={{
-        headerBackTitle: "Back",
+        headerBackTitle: t('back'),
         contentStyle: { backgroundColor: colors.background },
         headerTintColor: colors.brandTeal,
         headerTitleStyle: {
@@ -116,6 +121,20 @@ function RootLayoutNav() {
       />
       <Stack.Screen
         name="upgrade"
+        options={{
+          presentation: "modal",
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="trial-activation"
+        options={{
+          presentation: "modal",
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="trial-first-win"
         options={{
           presentation: "modal",
           headerShown: false,
@@ -624,6 +643,8 @@ function RootLayoutNav() {
 
 export default function RootLayout() {
   useEffect(() => {
+    void initializeSingular();
+
     if (__DEV__) {
       console.log('[CareDataSmokeTest] normalizer guard passed:', runCareDataNormalizerSmokeTest());
     }
@@ -633,6 +654,7 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <GestureHandlerRootView>
         <ErrorBoundary>
+        <LocalizationProvider>
         <AuthProvider>
         <AppProvider>
         <UserProfileProvider>
@@ -641,6 +663,7 @@ export default function RootLayout() {
               <SubscriptionProvider>
                 <ProfileProvider>
                   <ThemeProvider>
+                  <ReviewPromptProvider>
                   <DeferredProviders>
                     <MedicationProvider>
                     <AppointmentProvider>
@@ -668,6 +691,7 @@ export default function RootLayout() {
                     </AppointmentProvider>
                     </MedicationProvider>
                   </DeferredProviders>
+                  </ReviewPromptProvider>
                   </ThemeProvider>
                 </ProfileProvider>
               </SubscriptionProvider>
@@ -676,6 +700,7 @@ export default function RootLayout() {
         </UserProfileProvider>
         </AppProvider>
         </AuthProvider>
+        </LocalizationProvider>
         </ErrorBoundary>
       </GestureHandlerRootView>
     </QueryClientProvider>

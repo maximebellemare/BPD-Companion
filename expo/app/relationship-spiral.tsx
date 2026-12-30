@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -43,19 +44,21 @@ import {
   GuardSignalSummary,
   ResponseSimulation,
 } from '@/types/relationshipSpiral';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const RISK_THEME: Record<SpiralRiskLevel, { bg: string; accent: string; label: string; icon: string }> = {
-  calm: { bg: Colors.primaryLight, accent: Colors.primary, label: 'Calm', icon: '🌿' },
-  watchful: { bg: '#FFFFFF', accent: '#67E8F9', label: 'Watchful', icon: '👀' },
-  rising: { bg: '#FFFFFF', accent: '#3B82F6', label: 'Rising', icon: '🌊' },
-  urgent: { bg: '#FFFFFF', accent: '#3B82F6', label: 'Needs Attention', icon: '⚡' },
+  calm: { bg: Colors.primaryLight, accent: Colors.primary, get label() { return localizedText('Calm', 'Calma'); }, icon: '🌿' },
+  watchful: { bg: '#FFFFFF', accent: '#67E8F9', get label() { return localizedText('Watchful', 'Atento/a'); }, icon: '👀' },
+  rising: { bg: '#FFFFFF', accent: '#3B82F6', get label() { return localizedText('Rising', 'Subiendo'); }, icon: '🌊' },
+  urgent: { bg: '#FFFFFF', accent: '#3B82F6', get label() { return localizedText('Needs Attention', 'Necesita atencion'); }, icon: '⚡' },
 };
 
 const ALERT_THEME: Record<GuardAlertLevel, { bg: string; accent: string; label: string }> = {
-  none: { bg: Colors.primaryLight, accent: Colors.primary, label: 'Clear' },
-  gentle: { bg: '#FFFFFF', accent: '#14B8A6', label: 'Gentle notice' },
-  moderate: { bg: '#FFFFFF', accent: '#67E8F9', label: 'Take care' },
-  strong: { bg: '#FFFFFF', accent: '#3B82F6', label: 'Slow down' },
+  none: { bg: Colors.primaryLight, accent: Colors.primary, get label() { return localizedText('Clear', 'Claro'); } },
+  gentle: { bg: '#FFFFFF', accent: '#14B8A6', get label() { return localizedText('Gentle notice', 'Aviso suave'); } },
+  moderate: { bg: '#FFFFFF', accent: '#67E8F9', get label() { return localizedText('Take care', 'Cuidate'); } },
+  strong: { bg: '#FFFFFF', accent: '#3B82F6', get label() { return localizedText('Slow down', 'Ve mas despacio'); } },
 };
 
 const INTERVENTION_ICONS: Record<string, typeof Timer> = {
@@ -70,6 +73,7 @@ const INTERVENTION_ICONS: Record<string, typeof Timer> = {
 };
 
 export default function RelationshipSpiralScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const spiral = useRelationshipSpiral();
@@ -139,10 +143,8 @@ export default function RelationshipSpiralScreen() {
             <View style={[styles.heroIcon, { backgroundColor: alertTheme.accent + '14' }]}>
               <HeartCrack size={28} color={alertTheme.accent} />
             </View>
-            <Text style={styles.heroTitle}>Relationship Spiral Guard</Text>
-            <Text style={styles.heroSubtitle}>
-              Detecting patterns that may lead to impulsive communication or emotional spirals
-            </Text>
+            <Text style={styles.heroTitle}>{localizedText('Relationship Spiral Guard', 'Proteccion de espirales relacionales')}</Text>
+            <Text style={styles.heroSubtitle}><StaticCopy english={"Detecting patterns that may lead to impulsive communication or emotional spirals"} lookup={"Detecting patterns that may lead to impulsive communication or emotional spirals"} /></Text>
 
             <View style={[styles.alertIndicator, { backgroundColor: alertTheme.accent + '12' }]}>
               <View style={[styles.alertDot, { backgroundColor: alertTheme.accent }]} />
@@ -179,18 +181,14 @@ export default function RelationshipSpiralScreen() {
                 onPress={() => setActiveTab('guard')}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.tabText, activeTab === 'guard' && styles.tabTextActive]}>
-                  Guard
-                </Text>
+                <Text style={[styles.tabText, activeTab === 'guard' && styles.tabTextActive]}><StaticCopy english={"Guard"} lookup={"Guard"} /></Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.tab, activeTab === 'signals' && styles.tabActive]}
                 onPress={() => setActiveTab('signals')}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.tabText, activeTab === 'signals' && styles.tabTextActive]}>
-                  Signals
-                </Text>
+                <Text style={[styles.tabText, activeTab === 'signals' && styles.tabTextActive]}><StaticCopy english={"Signals"} lookup={"Signals"} /></Text>
               </TouchableOpacity>
             </View>
           )}
@@ -199,7 +197,7 @@ export default function RelationshipSpiralScreen() {
             <>
               {guard.interventions.length > 0 && (
                 <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>What may help right now</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('What may help right now', 'Que puede ayudar ahora')}</Text>
                   {guard.interventions.slice(0, 4).map(intervention => (
                     <GuardInterventionCard
                       key={intervention.id}
@@ -214,11 +212,9 @@ export default function RelationshipSpiralScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeaderRow}>
                     <Eye size={16} color={Colors.textMuted} />
-                    <Text style={styles.sectionTitle}>Response Simulations</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Response Simulations"} lookup={"Response Simulations"} /></Text>
                   </View>
-                  <Text style={styles.sectionHint}>
-                    See how different responses might feel and affect the relationship
-                  </Text>
+                  <Text style={styles.sectionHint}><StaticCopy english={"See how different responses might feel and affect the relationship"} lookup={"See how different responses might feel and affect the relationship"} /></Text>
                   {guard.simulations.map(sim => (
                     <SimulationCard
                       key={sim.id}
@@ -234,7 +230,7 @@ export default function RelationshipSpiralScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeaderRow}>
                     <TrendingUp size={16} color={Colors.textMuted} />
-                    <Text style={styles.sectionTitle}>Active Guard Signals</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Active Guard Signals"} lookup={"Active Guard Signals"} /></Text>
                   </View>
                   {guard.signals.map(signal => (
                     <GuardSignalCard
@@ -252,7 +248,7 @@ export default function RelationshipSpiralScreen() {
             <>
               {spiral.interventions.length > 0 && (
                 <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Interventions</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Interventions"} lookup={"Interventions"} /></Text>
                   {spiral.interventions.map(intervention => (
                     <SpiralInterventionCard
                       key={intervention.id}
@@ -267,7 +263,7 @@ export default function RelationshipSpiralScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeaderRow}>
                     <TrendingUp size={16} color={Colors.textMuted} />
-                    <Text style={styles.sectionTitle}>Spiral Signals</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Spiral Signals"} lookup={"Spiral Signals"} /></Text>
                   </View>
                   {spiral.signals.map(signal => (
                     <SignalCard key={signal.id} signal={signal} accentColor={theme.accent} />
@@ -279,11 +275,9 @@ export default function RelationshipSpiralScreen() {
                 <View style={styles.section}>
                   <View style={styles.sectionHeaderRow}>
                     <Link2 size={16} color={Colors.textMuted} />
-                    <Text style={styles.sectionTitle}>Common Spiral Chains</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Common Spiral Chains"} lookup={"Common Spiral Chains"} /></Text>
                   </View>
-                  <Text style={styles.sectionHint}>
-                    Patterns that tend to appear together in your data
-                  </Text>
+                  <Text style={styles.sectionHint}><StaticCopy english={"Patterns that tend to appear together in your data"} lookup={"Patterns that tend to appear together in your data"} /></Text>
                   {spiral.chains.map(chain => (
                     <ChainCard key={chain.id} chain={chain} />
                   ))}
@@ -292,7 +286,7 @@ export default function RelationshipSpiralScreen() {
 
               {spiral.interpretations.length > 0 && (
                 <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>What this means</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('What this means', 'Que significa esto')}</Text>
                   {spiral.interpretations.map(interp => (
                     <InterpretationCard key={interp.id} interpretation={interp} />
                   ))}
@@ -306,18 +300,14 @@ export default function RelationshipSpiralScreen() {
               <View style={styles.emptyIcon}>
                 <ShieldCheck size={32} color={Colors.primary} />
               </View>
-              <Text style={styles.emptyTitle}>No signals right now</Text>
-              <Text style={styles.emptyDesc}>
-                As you use the app more, this screen will detect relationship-triggered emotional patterns and help you intervene before spirals build.
-              </Text>
+              <Text style={styles.emptyTitle}>{localizedText('No signals right now', 'No hay senales ahora')}</Text>
+              <Text style={styles.emptyDesc}><StaticCopy english={"As you use the app more, this screen will detect relationship-triggered emotional patterns and help you intervene before spirals build."} lookup={"As you use the app more, this screen will detect relationship-triggered emotional patterns and help you intervene before spirals build."} /></Text>
             </View>
           )}
 
           <View style={styles.disclaimer}>
             <AlertTriangle size={13} color={Colors.textMuted} />
-            <Text style={styles.disclaimerText}>
-              This is based on your recent patterns and is not a diagnosis. These signals are designed to help you pause and reflect, not to judge your behavior.
-            </Text>
+            <Text style={styles.disclaimerText}><StaticCopy english={"This is based on your recent patterns and is not a diagnosis. These signals are designed to help you pause and reflect, not to judge your behavior."} lookup={"This is based on your recent patterns and is not a diagnosis. These signals are designed to help you pause and reflect, not to judge your behavior."} /></Text>
           </View>
         </Animated.View>
       </ScrollView>
@@ -360,7 +350,7 @@ function SimulationCard({
             <Text style={[styles.simLabel, { color: simulation.color }]}>{simulation.label}</Text>
             {simulation.isRecommended && (
               <View style={[styles.recommendedBadge, { backgroundColor: simulation.color + '18' }]}>
-                <Text style={[styles.recommendedText, { color: simulation.color }]}>recommended</Text>
+                <Text style={[styles.recommendedText, { color: simulation.color }]}><StaticCopy english={"recommended"} lookup={"recommended"} /></Text>
               </View>
             )}
           </View>
@@ -375,17 +365,17 @@ function SimulationCard({
       {expanded && (
         <View style={styles.simBody}>
           <View style={styles.simMessageWrap}>
-            <Text style={styles.simMessageLabel}>Example message</Text>
-            <Text style={styles.simMessage}>"{simulation.exampleMessage}"</Text>
+            <Text style={styles.simMessageLabel}>{localizedText('Example message', 'Mensaje de ejemplo')}</Text>
+            <Text style={styles.simMessage}>{`"${simulation.exampleMessage}"`}</Text>
           </View>
 
           <View style={styles.simImpactRow}>
             <View style={styles.simImpactCard}>
-              <Text style={styles.simImpactLabel}>Emotional impact</Text>
+              <Text style={styles.simImpactLabel}>{localizedText('Emotional impact', 'Impacto emocional')}</Text>
               <Text style={styles.simImpactText}>{simulation.emotionalImpact}</Text>
             </View>
             <View style={styles.simImpactCard}>
-              <Text style={styles.simImpactLabel}>Relationship impact</Text>
+              <Text style={styles.simImpactLabel}>{localizedText('Relationship impact', 'Impacto relacional')}</Text>
               <Text style={styles.simImpactText}>{simulation.relationshipImpact}</Text>
             </View>
           </View>
@@ -516,24 +506,23 @@ function ChainCard({ chain }: { chain: SpiralChain }) {
     <View style={styles.chainCard}>
       <View style={styles.chainFlow}>
         <View style={styles.chainNode}>
-          <Text style={styles.chainNodeLabel}>Trigger</Text>
+          <Text style={styles.chainNodeLabel}>{localizedText('Trigger', 'Disparador')}</Text>
           <Text style={styles.chainNodeValue}>{chain.trigger}</Text>
         </View>
         <ArrowRight size={14} color={Colors.textMuted} />
         <View style={styles.chainNode}>
-          <Text style={styles.chainNodeLabel}>Emotion</Text>
+          <Text style={styles.chainNodeLabel}><StaticCopy english={"Emotion"} lookup={"Emotion"} /></Text>
           <Text style={styles.chainNodeValue}>{chain.emotion}</Text>
         </View>
         <ArrowRight size={14} color={Colors.textMuted} />
         <View style={styles.chainNode}>
-          <Text style={styles.chainNodeLabel}>Urge</Text>
+          <Text style={styles.chainNodeLabel}>{localizedText('Urge', 'Impulso')}</Text>
           <Text style={styles.chainNodeValue}>{chain.urge}</Text>
         </View>
       </View>
       <View style={styles.chainFooter}>
         <Text style={styles.chainFrequency}>
-          {chain.frequencyThisWeek}x this week
-        </Text>
+          {chain.frequencyThisWeek}<StaticCopy english={"x this week"} lookup={"x this week"} /></Text>
         <View style={styles.chainHelpRow}>
           <Sparkles size={12} color={Colors.primary} />
           <Text style={styles.chainHelp}>{chain.whatHelps}</Text>

@@ -1,3 +1,5 @@
+import { localizedText } from '@/lib/i18n/staticText';
+import { i18n } from '@/lib/i18n';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DAILY_INSIGHTS_LIBRARY } from '@/data/learn/insightsLibrary';
 import {
@@ -9,6 +11,8 @@ import {
   WeeklyLearningSummary,
 } from '@/types/dailyInsight';
 import { JournalEntry } from '@/types';
+
+const copy = (text: string) => localizedText(text, text);
 
 const STORAGE_KEY = 'daily_insight_state';
 const WEEKLY_SUMMARY_KEY = 'weekly_learning_summary';
@@ -65,7 +69,7 @@ function extractRecentEmotionTags(journalEntries: JournalEntry[]): InsightCatego
   for (const entry of recent) {
     for (const emotion of entry.checkIn.emotions) {
       const label = emotion.label.toLowerCase();
-      const mapped = mapEmotionToCategory(label);
+      const mapped = mapEmotionToCategory(emotion.id.toLowerCase()) ?? mapEmotionToCategory(label);
       if (mapped) {
         tagCounts[mapped] = (tagCounts[mapped] ?? 0) + 1;
       }
@@ -197,7 +201,7 @@ export function selectDailyInsight(
 
   return {
     insight: selected,
-    reason,
+    reason: copy(reason),
     isPatternTriggered,
     patternMessage,
   };
@@ -226,7 +230,7 @@ function getPatternMessage(tag: InsightCategory): string {
     anger: 'Anger has been present in recent reflections.',
     numbness: 'Emotional numbness may be present lately.',
   };
-  return messages[tag] ?? 'This insight relates to patterns in your recent reflections.';
+  return copy(messages[tag] ?? 'This insight relates to patterns in your recent reflections.');
 }
 
 export async function recordInsightFeedback(
@@ -316,9 +320,10 @@ export function generateWeeklyLearningSummary(
     .slice(0, 5);
 
   const themeLabels = dominantThemes.map(formatCategoryLabel);
+  const themeList = themeLabels.join(i18n.language === 'en' ? ' and ' : ', ');
   const message = dominantThemes.length > 0
-    ? `This week, ${themeLabels.join(' and ')} appeared in your reflections. These insights may help you understand what is happening.`
-    : 'Keep journaling to receive personalized learning recommendations each week.';
+    ? copy('This week, {{themes}} appeared in your reflections. These insights may help you understand what is happening.').replace('{{themes}}', themeList)
+    : copy('Keep journaling to receive personalized learning recommendations each week.');
 
   return {
     id: `wls_${getWeekStartStr()}`,
@@ -354,12 +359,12 @@ function formatCategoryLabel(category: InsightCategory): string {
     anger: 'anger',
     numbness: 'emotional numbness',
   };
-  return labels[category] ?? category;
+  return copy(labels[category] ?? category);
 }
 
 export async function getWeeklyLearningSummary(): Promise<WeeklyLearningSummary | null> {
   try {
-    const raw = await AsyncStorage.getItem(WEEKLY_SUMMARY_KEY);
+    const raw = await AsyncStorage.getItem(`${WEEKLY_SUMMARY_KEY}_${i18n.language ?? 'en'}`);
     if (raw) {
       const summary = JSON.parse(raw) as WeeklyLearningSummary;
       if (summary.weekStart === getWeekStartStr()) {
@@ -374,7 +379,7 @@ export async function getWeeklyLearningSummary(): Promise<WeeklyLearningSummary 
 
 export async function saveWeeklyLearningSummary(summary: WeeklyLearningSummary): Promise<void> {
   try {
-    await AsyncStorage.setItem(WEEKLY_SUMMARY_KEY, JSON.stringify(summary));
+    await AsyncStorage.setItem(`${WEEKLY_SUMMARY_KEY}_${i18n.language ?? 'en'}`, JSON.stringify(summary));
   } catch (e) {
     console.log('[DailyInsight] Error saving weekly summary:', e);
   }

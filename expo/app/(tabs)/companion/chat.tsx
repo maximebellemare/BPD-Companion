@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useRef, useEffect, useState, useMemo } from 'react';
 import {
   View,
@@ -33,10 +34,10 @@ import {
   Square,
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
+import { useTranslation } from 'react-i18next';
 import Colors from '@/constants/colors';
 import { useAICompanion } from '@/providers/AICompanionProvider';
 import { useEntitlements } from '@/hooks/useEntitlements';
-import { Crown } from 'lucide-react-native';
 import { AIMessage } from '@/types/ai';
 import { AIMode } from '@/types/aiModes';
 import { getManualModeOptions, getModeConfig } from '@/services/ai/aiModeService';
@@ -50,11 +51,11 @@ import {
 import { useCompanionSpeechInput } from '@/hooks/useCompanionSpeechInput';
 
 const STARTER_CHIPS = [
-  { id: 's1', label: 'I feel abandoned', icon: '💔', prompt: 'I feel abandoned. Help me slow down and understand what this is touching in me.' },
-  { id: 's2', label: 'I want to text them again', icon: '📱', prompt: 'I want to text them again. Help me name what happened, what I feel, and what I usually do next.' },
-  { id: 's3', label: 'I feel empty', icon: '🌫️', prompt: 'I feel empty and disconnected. Sit with me and help me name what might be happening.' },
-  { id: 's4', label: 'I might say something I regret', icon: '🔥', prompt: 'I am angry and might say something I regret. Help me identify what happened right before the anger.' },
-  { id: 's5', label: 'Help me understand this trigger', icon: '🔍', prompt: 'Help me trace this trigger: what happened, what it meant to me, what fear showed up, and what urge came next.' },
+  { id: 's1', icon: '💔' },
+  { id: 's2', icon: '📱' },
+  { id: 's3', icon: '🌫️' },
+  { id: 's4', icon: '🔥' },
+  { id: 's5', icon: '🔍' },
 ];
 
 type ContextSuggestionChip = {
@@ -63,7 +64,7 @@ type ContextSuggestionChip = {
   prompt: string;
 };
 
-function buildContextSuggestions(messages: AIMessage[]): ContextSuggestionChip[] {
+function buildContextSuggestions(messages: AIMessage[], translate: (key: string, options?: Record<string, unknown>) => string): ContextSuggestionChip[] {
   const safeMessages = Array.isArray(messages) ? messages : [];
   const lastUserMessage = [...safeMessages].reverse().find(message => message?.role === 'user')?.content ?? '';
   const lower = lastUserMessage.toLowerCase();
@@ -74,27 +75,27 @@ function buildContextSuggestions(messages: AIMessage[]): ContextSuggestionChip[]
   };
 
   if (/(girlfriend|boyfriend|partner|wife|husband|date|relationship|reply|answered|text|message|ignored|left on read)/.test(lower)) {
-    add('facts', 'What happened?', 'Help me start with the facts of what happened.');
-    add('emotion', 'Name the emotion', 'Help me name the strongest emotion right now.');
-    add('urge', 'What do I want to do?', 'Help me name what I feel pulled to do next.');
+    add('facts', translate('chat.contextSuggestions.factsLabel', { defaultValue: 'What happened?' }), translate('chat.contextSuggestions.factsPrompt', { defaultValue: 'Help me start with the facts of what happened.' }));
+    add('emotion', translate('chat.contextSuggestions.emotionLabel', { defaultValue: 'Name the emotion' }), translate('chat.contextSuggestions.emotionPrompt', { defaultValue: 'Help me name the strongest emotion right now.' }));
+    add('urge', translate('chat.contextSuggestions.urgeLabel', { defaultValue: 'What do I want to do?' }), translate('chat.contextSuggestions.urgePrompt', { defaultValue: 'Help me name what I feel pulled to do next.' }));
   }
   if (/(angry|mad|rage|furious|snap|yell|fight|argument|conflict)/.test(lower)) {
-    add('body-first', 'Calm my body first', 'Help me calm my body before I decide what to say or do.');
-    add('before-anger', 'What happened first?', 'Help me identify what happened right before the anger.');
+    add('body-first', translate('chat.contextSuggestions.bodyFirstLabel', { defaultValue: 'Calm my body first' }), translate('chat.contextSuggestions.bodyFirstPrompt', { defaultValue: 'Help me calm my body before I decide what to say or do.' }));
+    add('before-anger', translate('chat.contextSuggestions.beforeAngerLabel', { defaultValue: 'What happened first?' }), translate('chat.contextSuggestions.beforeAngerPrompt', { defaultValue: 'Help me identify what happened right before the anger.' }));
   }
   if (/(abandon|rejected|ignored|not answer|no reply|pulling away|leave me|doesn.t care)/.test(lower)) {
-    add('emotion', 'Name the emotion', 'Help me name the strongest emotion right now.');
-    add('wait', 'What did I notice?', 'Help me name the concrete thing I noticed before the feeling got stronger.');
+    add('emotion', translate('chat.contextSuggestions.emotionLabel', { defaultValue: 'Name the emotion' }), translate('chat.contextSuggestions.emotionPrompt', { defaultValue: 'Help me name the strongest emotion right now.' }));
+    add('wait', translate('chat.contextSuggestions.waitLabel', { defaultValue: 'What did I notice?' }), translate('chat.contextSuggestions.waitPrompt', { defaultValue: 'Help me name the concrete thing I noticed before the feeling got stronger.' }));
   }
   if (/(empty|numb|alone|lonely|disconnected|nothing)/.test(lower)) {
-    add('empty-type', 'What kind of empty?', 'Help me tell whether this feels like numb, lonely, disconnected, bored, or hopeless.');
-    add('when-started', 'When did it start?', 'Help me identify when this feeling started.');
+    add('empty-type', translate('chat.contextSuggestions.emptyTypeLabel', { defaultValue: 'What kind of empty?' }), translate('chat.contextSuggestions.emptyTypePrompt', { defaultValue: 'Help me tell whether this feels like numb, lonely, disconnected, bored, or hopeless.' }));
+    add('when-started', translate('chat.contextSuggestions.whenStartedLabel', { defaultValue: 'When did it start?' }), translate('chat.contextSuggestions.whenStartedPrompt', { defaultValue: 'Help me identify when this feeling started.' }));
   }
   if (/(send|text|reply|email|message|whatsapp|dm|react)/.test(lower)) {
-    add('rewrite', 'Help me rewrite it', 'Help me rewrite what I want to say in a calmer, clearer way.');
+    add('rewrite', translate('chat.contextSuggestions.rewriteLabel', { defaultValue: 'Help me rewrite it' }), translate('chat.contextSuggestions.rewritePrompt', { defaultValue: 'Help me rewrite what I want to say in a calmer, clearer way.' }));
   }
   if (/(pattern|again|always|keeps happening|same thing)/.test(lower)) {
-    add('pattern', 'What usually happens?', 'Help me name what usually happens when this starts.');
+    add('pattern', translate('chat.contextSuggestions.patternLabel', { defaultValue: 'What usually happens?' }), translate('chat.contextSuggestions.patternPrompt', { defaultValue: 'Help me name what usually happens when this starts.' }));
   }
 
   return suggestions.slice(0, 4);
@@ -183,6 +184,7 @@ function FormattedAssistantMessage({ content }: { content: string }) {
 }
 
 function TypingIndicator() {
+  const { t } = useTranslation('companion');
   const dot1 = useRef(new Animated.Value(0.3)).current;
   const dot2 = useRef(new Animated.Value(0.3)).current;
   const dot3 = useRef(new Animated.Value(0.3)).current;
@@ -217,7 +219,7 @@ function TypingIndicator() {
     <View style={styles.typingContainer}>
       <View style={styles.typingLabel}>
         <Sparkles size={12} color={Colors.primary} />
-        <Text style={styles.typingLabelText}>Companion is thinking...</Text>
+        <Text style={styles.typingLabelText}>{t('chat.thinking')}</Text>
       </View>
       <View style={styles.typingBubble}>
         <Animated.View style={[styles.typingDot, { opacity: dot1 }]} />
@@ -234,6 +236,7 @@ interface QuickActionsProps {
 }
 
 const QuickActions = React.memo(({ actions, onAction }: QuickActionsProps) => {
+  const { t } = useTranslation('companion');
   if (!actions || actions.length === 0) return null;
 
   return (
@@ -248,13 +251,14 @@ const QuickActions = React.memo(({ actions, onAction }: QuickActionsProps) => {
             activeOpacity={0.7}
           >
             {config?.icon}
-            <Text style={styles.quickActionText}>{action}</Text>
+            <Text style={styles.quickActionText}>{t(`chat.quickActions.${action}`, { defaultValue: action })}</Text>
           </TouchableOpacity>
         );
       })}
     </View>
   );
 });
+QuickActions.displayName = 'QuickActions';
 
 interface MessageBubbleProps {
   message: AIMessage;
@@ -277,6 +281,7 @@ const MessageBubble = React.memo(({
   onSaveInsight,
   onRateResponse,
 }: MessageBubbleProps) => {
+  const { t } = useTranslation('companion');
   const isUser = message.role === 'user';
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(isUser ? 10 : -10)).current;
@@ -314,7 +319,7 @@ const MessageBubble = React.memo(({
           <View style={styles.assistantAvatar}>
             <Sparkles size={11} color={Colors.primary} />
           </View>
-          <Text style={styles.assistantLabel}>Companion</Text>
+          <Text style={styles.assistantLabel}><StaticCopy english={"Companion"} lookup={"Companion"} /></Text>
           <Text style={styles.messageTimeInline}>{timeStr}</Text>
         </View>
       )}
@@ -339,13 +344,13 @@ const MessageBubble = React.memo(({
           >
             {isSavedInsight ? <Check size={13} color={Colors.success} /> : <Bookmark size={13} color={Colors.primary} />}
             <Text style={[styles.responseLearningText, isSavedInsight && styles.responseLearningTextActive]}>
-              {isSavedInsight ? 'Insight saved to Insights' : '⭐ Save Insight'}
+              {isSavedInsight ? t('chat.savedInsight') : t('chat.saveInsight')}
             </Text>
           </TouchableOpacity>
           {!isSavedInsight ? (
-            <Text style={styles.responseLearningHint}>Save this conversation insight so it appears in Insights later.</Text>
+            <Text style={styles.responseLearningHint}>{t('chat.saveInsightHint')}</Text>
           ) : null}
-          <Text style={styles.responseFeedbackLabel}>Was this useful?</Text>
+          <Text style={styles.responseFeedbackLabel}>{t('chat.feedback')}</Text>
           <TouchableOpacity
             style={[styles.feedbackIconButton, feedback === 'useful' && styles.feedbackIconButtonActive]}
             onPress={() => onRateResponse(message, 'useful')}
@@ -370,8 +375,10 @@ const MessageBubble = React.memo(({
     </Animated.View>
   );
 });
+MessageBubble.displayName = 'MessageBubble';
 
 function EmptyState({ onPrompt }: { onPrompt: (prompt: string) => void }) {
+  const { t } = useTranslation('companion');
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
 
@@ -399,27 +406,30 @@ function EmptyState({ onPrompt }: { onPrompt: (prompt: string) => void }) {
           </View>
         </View>
       </View>
-      <Text style={styles.emptyTitle}>Start with what feels urgent</Text>
+      <Text style={styles.emptyTitle}>{t('chat.emptyTitle')}</Text>
       <Text style={styles.emptySubtitle}>
-        I can use your recent check-ins, triggers, and goals to help you slow down, reflect, or pause before reacting.
+        {t('chat.emptySubtitle')}
       </Text>
       <View style={styles.emptyDivider}>
         <View style={styles.emptyDividerLine} />
-        <Text style={styles.emptyDividerText}>or start with</Text>
+        <Text style={styles.emptyDividerText}>{t('chat.orStartWith')}</Text>
         <View style={styles.emptyDividerLine} />
       </View>
       <View style={styles.emptyPrompts}>
-        {STARTER_CHIPS.map((chip) => (
+        {STARTER_CHIPS.map((chip, index) => {
+          const starter = t(`chat.starterChips.${index}`, { returnObjects: true }) as [string, string];
+          return (
           <TouchableOpacity
             key={chip.id}
             style={styles.emptyPromptChip}
-            onPress={() => onPrompt(chip.prompt)}
+            onPress={() => onPrompt(starter[1])}
             activeOpacity={0.7}
           >
             <Text style={styles.emptyPromptIcon}>{chip.icon}</Text>
-            <Text style={styles.emptyPromptText}>{chip.label}</Text>
+            <Text style={styles.emptyPromptText}>{starter[0]}</Text>
           </TouchableOpacity>
-        ))}
+          );
+        })}
       </View>
     </Animated.View>
   );
@@ -436,6 +446,7 @@ function ChatMenu({
   onNewChat: () => void;
   onDelete: () => void;
 }) {
+  const { t } = useTranslation('companion');
   if (!visible) return null;
 
   return (
@@ -447,11 +458,11 @@ function ChatMenu({
       <View style={styles.menuContainer}>
         <TouchableOpacity style={styles.menuItem} onPress={() => { onNewChat(); onClose(); }}>
           <Plus size={16} color={Colors.text} />
-          <Text style={styles.menuItemText}>New conversation</Text>
+          <Text style={styles.menuItemText}>{t('chat.newConversation')}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.menuItem} onPress={() => { onDelete(); onClose(); }}>
           <Trash2 size={16} color={Colors.danger} />
-          <Text style={[styles.menuItemText, { color: Colors.danger }]}>Delete conversation</Text>
+          <Text style={[styles.menuItemText, { color: Colors.danger }]}>{t('chat.deleteConversation')}</Text>
         </TouchableOpacity>
       </View>
     </TouchableOpacity>
@@ -468,6 +479,7 @@ interface ModeSelectorProps {
 }
 
 const ModeSelector = React.memo(({ activeMode, manualMode, onSelectMode, visible }: ModeSelectorProps) => {
+  const { t } = useTranslation('companion');
   const [expanded, setExpanded] = useState<boolean>(false);
 
   const handleToggle = useCallback(() => {
@@ -519,7 +531,7 @@ const ModeSelector = React.memo(({ activeMode, manualMode, onSelectMode, visible
           testID="mode-toggle"
         >
           <Text style={styles.modeIndicatorIcon}>🎯</Text>
-          <Text style={styles.modeIndicatorLabelDefault}>Choose support style</Text>
+          <Text style={styles.modeIndicatorLabelDefault}>{t('chat.chooseSupportStyle')}</Text>
         </TouchableOpacity>
       )}
       {expanded && (
@@ -553,7 +565,7 @@ const ModeSelector = React.memo(({ activeMode, manualMode, onSelectMode, visible
               activeOpacity={0.7}
               testID="mode-clear"
             >
-              <Text style={styles.modeClearText}>Auto-detect</Text>
+              <Text style={styles.modeClearText}>{t('chat.autoDetect')}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -561,8 +573,10 @@ const ModeSelector = React.memo(({ activeMode, manualMode, onSelectMode, visible
     </View>
   );
 });
+ModeSelector.displayName = 'ModeSelector';
 
 export default function ChatScreen() {
+  const { t } = useTranslation('companion');
   const router = useRouter();
   const searchParams = useLocalSearchParams<{
     prefill?: string;
@@ -584,7 +598,7 @@ export default function ChatScreen() {
     latestSafetyAssessment,
   } = useAICompanion();
 
-  const { aiLimitReached, remainingAIMessages, trackAIUsage, isPremium } = useEntitlements();
+  const { trackAIUsage } = useEntitlements();
   const [inputText, setInputText] = useState<string>('');
   const [menuVisible, setMenuVisible] = useState<boolean>(false);
   const [initialMessageHandled, setInitialMessageHandled] = useState<boolean>(false);
@@ -663,13 +677,6 @@ export default function ChatScreen() {
     const text = inputText.trim();
     if (!text || isGenerating) return;
 
-    if (aiLimitReached) {
-      if (Platform.OS !== 'web') {
-        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-      }
-      return;
-    }
-
     if (Platform.OS !== 'web') {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
@@ -686,7 +693,6 @@ export default function ChatScreen() {
     inputText,
     isGenerating,
     sendMessage,
-    aiLimitReached,
     trackAIUsage,
     router,
     startNewConversation,
@@ -734,18 +740,18 @@ export default function ChatScreen() {
     const parts: string[] = [];
     const activeTitle = activeConversation?.title;
     if (activeTitle && activeTitle !== 'New Chat') {
-      parts.push(`Topic: ${activeTitle}`);
+      parts.push(t('chat.contextLabels.topic', { value: activeTitle }));
     }
     if (userMessages.length > 0) {
       const summary = userMessages.slice(-2).join(' ').slice(0, 300);
-      parts.push(`What I was sharing: ${summary}`);
+      parts.push(t('chat.contextLabels.sharing', { value: summary }));
     }
     if (lastAssistant) {
       const snippet = lastAssistant.content.slice(0, 200);
-      parts.push(`Companion noted: ${snippet}`);
+      parts.push(t('chat.contextLabels.noted', { value: snippet }));
     }
     return parts.join('\n');
-  }, [activeConversation]);
+  }, [activeConversation, t]);
 
   const handleQuickAction = useCallback((action: string) => {
     if (Platform.OS !== 'web') {
@@ -759,14 +765,14 @@ export default function ChatScreen() {
       if (targetConversationId !== activeConversationId) {
         setActiveConversationId(targetConversationId);
       }
-      void sendMessage(config.message, targetConversationId);
+      void sendMessage(t(`chat.quickActionMessages.${action}`, { defaultValue: config.message }), targetConversationId);
       return;
     }
 
     if (action === 'Journal this') {
       const context = getConversationContext();
       const prefillNotes = context
-        ? `From companion conversation:\n${context}`
+        ? t('chat.contextLabels.prefill', { context })
         : '';
       router.push({
         pathname: '/check-in',
@@ -785,7 +791,7 @@ export default function ChatScreen() {
       setActiveConversationId(targetConversationId);
     }
     void sendMessage(action, targetConversationId);
-  }, [activeConversationId, sendMessage, router, getConversationContext, setActiveConversationId, startNewConversation]);
+  }, [activeConversationId, sendMessage, router, getConversationContext, setActiveConversationId, startNewConversation, t]);
 
   const handleSaveInsight = useCallback((message: AIMessage) => {
     if (!activeConversation) return;
@@ -840,7 +846,7 @@ export default function ChatScreen() {
   const messages = Array.isArray(activeConversation?.messages) ? activeConversation.messages : [];
   const hasMessages = messages.length > 0;
   const hasMemoryData = (memoryProfile?.recentCheckInCount ?? 0) > 0;
-  const contextSuggestions = useMemo(() => buildContextSuggestions(messages), [messages]);
+  const contextSuggestions = useMemo(() => buildContextSuggestions(messages, t), [messages, t]);
 
   const lastAssistantId = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -878,7 +884,7 @@ export default function ChatScreen() {
           headerTitle: () => (
             <View style={styles.headerTitleContainer}>
               <Text style={styles.headerTitleText} numberOfLines={1}>
-                {activeConversation?.title || 'New Chat'}
+                {activeConversation?.title || t('chat.newConversation')}
               </Text>
               {currentModeConfig ? (
                 <View style={[styles.memoryIndicator, { gap: 4 }]}>
@@ -890,7 +896,7 @@ export default function ChatScreen() {
               ) : hasMemoryData ? (
                 <View style={styles.memoryIndicator}>
                   <Brain size={10} color={Colors.primary} />
-                  <Text style={styles.memoryIndicatorText}>Memory active</Text>
+                  <Text style={styles.memoryIndicatorText}>{t('chat.memoryActive')}</Text>
                 </View>
               ) : null}
             </View>
@@ -924,9 +930,9 @@ export default function ChatScreen() {
           <View style={styles.safetyContextBanner}>
             <Shield size={16} color={Colors.danger} />
             <View style={styles.safetyContextTextWrap}>
-              <Text style={styles.safetyContextTitle}>Immediate support may help</Text>
+              <Text style={styles.safetyContextTitle}>{t('chat.safetyTitle')}</Text>
               <Text style={styles.safetyContextText}>
-                If you may hurt yourself or someone else, contact local emergency services or a crisis line now.
+                {t('chat.safetyText')}
               </Text>
             </View>
           </View>
@@ -975,54 +981,20 @@ export default function ChatScreen() {
         )}
 
         <View style={styles.inputBar}>
-          {aiLimitReached && (
-            <View style={styles.aiLimitCard} testID="companion-limit-card">
-              <View style={styles.aiLimitHeader}>
-                <Crown size={18} color={Colors.primary} />
-                <Text style={styles.aiLimitTitle}>You’ve used today’s 5 free Companion messages.</Text>
-              </View>
-              <Text style={styles.aiLimitBody}>Upgrade to Premium for unlimited Companion support.</Text>
-              <View style={styles.aiLimitActions}>
-                <TouchableOpacity
-                  style={styles.aiLimitUpgradeButton}
-                  onPress={() => router.push({ pathname: '/upgrade', params: { anchor: 'unlimited_ai' } } as never)}
-                  activeOpacity={0.82}
-                  testID="companion-limit-upgrade"
-                >
-                  <Text style={styles.aiLimitUpgradeText}>Upgrade to Premium</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.aiLimitTomorrowButton}
-                  onPress={() => router.back()}
-                  activeOpacity={0.76}
-                  testID="companion-limit-tomorrow"
-                >
-                  <Text style={styles.aiLimitTomorrowText}>Come back tomorrow</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-          {!isPremium && !aiLimitReached && remainingAIMessages !== null && remainingAIMessages <= 2 && (
-            <View style={styles.aiRemainingBanner}>
-              <Text style={styles.aiRemainingText}>
-                {remainingAIMessages} message{remainingAIMessages !== 1 ? 's' : ''} remaining today
-              </Text>
-            </View>
-          )}
           <View style={styles.inputRow}>
             <TextInput
               ref={inputRef}
               style={styles.textInput}
               value={inputText}
               onChangeText={setInputText}
-              placeholder="Share what's on your mind..."
+              placeholder={t('chat.inputPlaceholder')}
               placeholderTextColor={Colors.textMuted}
               multiline
               maxLength={2000}
               testID="chat-input"
               onSubmitEditing={handleSend}
               blurOnSubmit={false}
-              editable={!isGenerating && !aiLimitReached}
+              editable={!isGenerating}
             />
             {speechInput.isAvailable && (
               <TouchableOpacity
@@ -1036,7 +1008,7 @@ export default function ChatScreen() {
                 activeOpacity={0.74}
                 testID="companion-mic-button"
                 accessibilityRole="button"
-                accessibilityLabel={speechInput.isListening ? 'Stop voice input' : 'Start voice input'}
+                accessibilityLabel={speechInput.isListening ? t('chat.voiceStop') : t('chat.voiceStart')}
                 accessibilityState={{ selected: speechInput.isListening, disabled: isGenerating }}
               >
                 {speechInput.isListening ? (
@@ -1049,10 +1021,10 @@ export default function ChatScreen() {
             <TouchableOpacity
               style={[
                 styles.sendButton,
-                (!inputText.trim() || isGenerating || aiLimitReached) && styles.sendButtonDisabled,
+                (!inputText.trim() || isGenerating) && styles.sendButtonDisabled,
               ]}
               onPress={handleSend}
-              disabled={!inputText.trim() || isGenerating || aiLimitReached}
+              disabled={!inputText.trim() || isGenerating}
               activeOpacity={0.7}
               testID="send-btn"
             >
@@ -1065,7 +1037,7 @@ export default function ChatScreen() {
           </View>
           {!hasMessages && (
             <Text style={styles.inputHelperText}>
-              Everything here is private and supportive
+              {t('chat.privateHelper')}
             </Text>
           )}
           {speechInput.message && (
@@ -1667,76 +1639,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500' as const,
     color: Colors.primary,
-  },
-  aiLimitCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    marginHorizontal: 14,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: Colors.borderLight,
-  },
-  aiLimitHeader: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    gap: 8,
-  },
-  aiLimitTitle: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: '900' as const,
-    color: Colors.text,
-    lineHeight: 19,
-  },
-  aiLimitBody: {
-    marginTop: 5,
-    fontSize: 13,
-    fontWeight: '700' as const,
-    color: Colors.textSecondary,
-    lineHeight: 18,
-  },
-  aiLimitActions: {
-    flexDirection: 'row' as const,
-    gap: 8,
-    marginTop: 10,
-  },
-  aiLimitUpgradeButton: {
-    flex: 1,
-    minHeight: 42,
-    borderRadius: 13,
-    backgroundColor: Colors.primary,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingHorizontal: 10,
-  },
-  aiLimitUpgradeText: {
-    color: Colors.white,
-    fontSize: 13,
-    fontWeight: '900' as const,
-  },
-  aiLimitTomorrowButton: {
-    minHeight: 42,
-    borderRadius: 13,
-    backgroundColor: Colors.surface,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingHorizontal: 12,
-  },
-  aiLimitTomorrowText: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    fontWeight: '800' as const,
-  },
-  aiRemainingBanner: {
-    alignItems: 'center' as const,
-    paddingVertical: 6,
-    marginBottom: 4,
-  },
-  aiRemainingText: {
-    fontSize: 11,
-    color: Colors.textMuted,
-    fontWeight: '500' as const,
   },
 });

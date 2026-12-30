@@ -1,0 +1,566 @@
+[
+  {
+    "location": "app/(tabs)/community/new-post.tsx:399",
+    "reason": "conditional/nested interpolation",
+    "source": "`Add emotions${selectedEmotions.length > 0 ? ` (${selectedEmotions.length})` : ''}`",
+    "pattern": "Add emotions{{v0}}",
+    "values": [
+      "selectedEmotions.length > 0 ? ' (' + selectedEmotions.length + ')' : ''"
+    ]
+  },
+  {
+    "location": "app/(tabs)/community/post-detail.tsx:701",
+    "reason": "conditional/nested interpolation",
+    "source": "`${replies.length} ${replies.length === 1 ? 'Reply' : 'Replies'}`",
+    "pattern": "Replies: {{v0}}",
+    "values": [
+      "replies.length"
+    ]
+  },
+  {
+    "location": "app/(tabs)/companion/saved.tsx:83",
+    "reason": "conditional/nested interpolation",
+    "source": "`${messageCount} message${messageCount !== 1 ? 's' : ''}`",
+    "pattern": "Messages: {{v0}}",
+    "values": [
+      "messageCount"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-coach.tsx:202",
+    "reason": "conditional/nested interpolation",
+    "source": "`Best streak: ${progress.longestStreak} day${progress.longestStreak === 1 ? '' : 's'}`",
+    "pattern": "Best streak (days): {{v0}}",
+    "values": [
+      "progress.longestStreak"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-skill.tsx:235",
+    "reason": "conditional/nested interpolation",
+    "source": "`Start ${practiceMode === 'quick' ? 'Quick' : 'Full'} Practice`",
+    "pattern": "Start practice: {{v0}}",
+    "values": [
+      "practiceMode === 'quick' ? localizedText('Quick', 'Rápida') : localizedText('Full', 'Completa')"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-skill.tsx:277",
+    "reason": "conditional/nested interpolation",
+    "source": "`Distress reduced by ${distressBefore - distressAfter} point${distressBefore - distressAfter > 1 ? 's' : ''}`",
+    "pattern": "Distress reduction (points): {{v0}}",
+    "values": [
+      "distressBefore - distressAfter"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-skill.tsx:345",
+    "reason": "conditional/nested interpolation",
+    "source": "`Distress went from ${distressBefore} to ${distressAfter} (${reduction > 0 ? '-' : ''}${reduction})`",
+    "pattern": "Distress went from {{v0}} to {{v1}} ({{v2}})",
+    "values": [
+      "distressBefore",
+      "distressAfter",
+      "(reduction > 0 ? '-' : '') + reduction"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-skill.tsx:351",
+    "reason": "conditional/nested interpolation",
+    "source": "`Practiced ${practiceCount + 1} time${practiceCount !== 0 ? 's' : ''} total`",
+    "pattern": "Total practice sessions: {{v0}}",
+    "values": [
+      "practiceCount + 1"
+    ]
+  },
+  {
+    "location": "app/(tabs)/tools/dbt-skill.tsx:523",
+    "reason": "conditional/nested interpolation",
+    "source": "`Avg distress reduction: ${insightData.avgDistressReduction > 0 ? '-' : ''}${insightData.avgDistressReduction} points across ${insightData.totalUses} practices`",
+    "pattern": "Average distress reduction (points): {{v0}}. Practice sessions: {{v1}}",
+    "values": [
+      "(insightData.avgDistressReduction > 0 ? '-' : '') + insightData.avgDistressReduction",
+      "insightData.totalUses"
+    ]
+  },
+  {
+    "location": "app/appointments.tsx:97",
+    "reason": "conditional/nested interpolation",
+    "source": "`${appointment.topicsToDiscuss.length} topic${appointment.topicsToDiscuss.length !== 1 ? 's' : ''} to discuss`",
+    "pattern": "Topics to discuss: {{v0}}",
+    "values": [
+      "appointment.topicsToDiscuss.length"
+    ]
+  },
+  {
+    "location": "app/appointments.tsx:180",
+    "reason": "conditional/nested interpolation",
+    "source": "`${needsPostSession.length} session${needsPostSession.length !== 1 ? 's' : ''} awaiting reflection`",
+    "pattern": "Sessions awaiting reflection: {{v0}}",
+    "values": [
+      "needsPostSession.length"
+    ]
+  },
+  {
+    "location": "app/daily-rituals.tsx:516",
+    "reason": "conditional/nested interpolation",
+    "source": "`${step.count} thing${step.count > 1 ? 's' : ''} you can ${step.sense}`",
+    "pattern": "Things you can {{v0}}: {{v1}}",
+    "values": [
+      "step.sense",
+      "step.count"
+    ]
+  },
+  {
+    "location": "app/draft-vault.tsx:158",
+    "reason": "conditional/nested interpolation",
+    "source": "`You have ${entries.length} saved ${entries.length === 1 ? 'draft' : 'drafts'}.`",
+    "pattern": "Saved drafts: {{v0}}",
+    "values": [
+      "entries.length"
+    ]
+  },
+  {
+    "location": "app/draft-vault.tsx:163",
+    "reason": "conditional/nested interpolation",
+    "source": "` Not sending helped ${entries.filter(e => e.notSendingHelped === true).length} time${entries.filter(e => e.notSendingHelped === true).length === 1 ? '' : 's'}.`",
+    "pattern": " Not sending helped on these occasions: {{v0}}.",
+    "values": [
+      "entries.filter(e => e.notSendingHelped === true).length"
+    ]
+  },
+  {
+    "location": "app/emotional-loops.tsx:179",
+    "reason": "conditional/nested interpolation",
+    "source": "`${plans.length} plan${plans.length !== 1 ? 's' : ''} saved${favoritePlans.length > 0 ? ` · ${favoritePlans.length} favorite${favoritePlans.length !== 1 ? 's' : ''}` : ''}`",
+    "pattern": "Saved plans: {{v0}} · Favorites: {{v1}}",
+    "values": [
+      "plans.length",
+      "favoritePlans.length"
+    ]
+  },
+  {
+    "location": "app/emotional-loops.tsx:326",
+    "reason": "conditional/nested interpolation",
+    "source": "`Seen ${loop.occurrences} time${loop.occurrences !== 1 ? 's' : ''}`",
+    "pattern": "Occurrences: {{v0}}",
+    "values": [
+      "loop.occurrences"
+    ]
+  },
+  {
+    "location": "app/emotional-timeline.tsx:225",
+    "reason": "conditional/nested interpolation",
+    "source": "`${episode.triggers.length} trigger${episode.triggers.length !== 1 ? 's' : ''}`",
+    "pattern": "Triggers: {{v0}}",
+    "values": [
+      "episode.triggers.length"
+    ]
+  },
+  {
+    "location": "app/movement-add.tsx:271",
+    "reason": "conditional/nested interpolation",
+    "source": "`Movement helped — you went from ${MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji} to ${MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji}`",
+    "pattern": "Movement helped — you went from {{v0}} to {{v1}}",
+    "values": [
+      "MOOD_LEVELS.find(m => m.value === moodBefore)?.emoji",
+      "MOOD_LEVELS.find(m => m.value === moodAfter)?.emoji"
+    ]
+  },
+  {
+    "location": "app/relationship-insights.tsx:107",
+    "reason": "conditional/nested interpolation",
+    "source": "`${pattern.totalInteractions} message${pattern.totalInteractions !== 1 ? 's' : ''} analyzed`",
+    "pattern": "Messages analyzed: {{v0}}",
+    "values": [
+      "pattern.totalInteractions"
+    ]
+  },
+  {
+    "location": "app/relationship-insights.tsx:535",
+    "reason": "conditional/nested interpolation",
+    "source": "`You chose to pause or not send ${pauseCount} time${pauseCount !== 1 ? 's' : ''}. That takes real self-awareness.`",
+    "pattern": "Times you chose to pause or not send: {{v0}}. That takes real self-awareness.",
+    "values": [
+      "pauseCount"
+    ]
+  },
+  {
+    "location": "app/relationship-profiles.tsx:310",
+    "reason": "conditional/nested interpolation",
+    "source": "`${eventCount} data point${eventCount !== 1 ? 's' : ''}`",
+    "pattern": "Data points: {{v0}}",
+    "values": [
+      "eventCount"
+    ]
+  },
+  {
+    "location": "app/weekly-reflection.tsx:271",
+    "reason": "conditional/nested interpolation",
+    "source": "`Generated from ${weeklyDiscoveries.weekEntryCount} check-in${weeklyDiscoveries.weekEntryCount === 1 ? '' : 's'} and ${weeklyDiscoveries.weekDraftCount} message moment${weeklyDiscoveries.weekDraftCount === 1 ? '' : 's'} this week.`",
+    "pattern": "Based on this week’s check-ins ({{v0}}) and messaging moments ({{v1}}).",
+    "values": [
+      "weeklyDiscoveries.weekEntryCount",
+      "weeklyDiscoveries.weekDraftCount"
+    ]
+  },
+  {
+    "location": "components/CorrelationInsightsCard.tsx:48",
+    "reason": "conditional/nested interpolation",
+    "source": "`pattern${insights.length !== 1 ? 's' : ''} detected`",
+    "pattern": "Patterns detected",
+    "values": []
+  },
+  {
+    "location": "components/CrisisModeCard.tsx:128",
+    "reason": "conditional/nested interpolation",
+    "source": "`signal${signals.length !== 1 ? 's' : ''} detected`",
+    "pattern": "Signals detected",
+    "values": []
+  },
+  {
+    "location": "components/EmotionalLoopsCard.tsx:56",
+    "reason": "conditional/nested interpolation",
+    "source": "`${report.totalPatternsDetected} pattern${report.totalPatternsDetected !== 1 ? 's' : ''} detected`",
+    "pattern": "Patterns detected: {{v0}}",
+    "values": [
+      "report.totalPatternsDetected"
+    ]
+  },
+  {
+    "location": "components/EmotionalTimelineCard.tsx:36",
+    "reason": "conditional/nested interpolation",
+    "source": "`${replayState.episodes.length} episode${replayState.episodes.length !== 1 ? 's' : ''} recorded`",
+    "pattern": "Episodes recorded: {{v0}}",
+    "values": [
+      "replayState.episodes.length"
+    ]
+  },
+  {
+    "location": "components/EmotionalTrendsCard.tsx:160",
+    "reason": "conditional/nested interpolation",
+    "source": "`check-in${trend.checkInsThisWeek !== 1 ? 's' : ''} this week`",
+    "pattern": "Check-ins this week",
+    "values": []
+  },
+  {
+    "location": "components/MilestoneHomeCard.tsx:101",
+    "reason": "conditional/nested interpolation",
+    "source": "`Milestone${totalUnlocked !== 1 ? 's' : ''} Earned`",
+    "pattern": "Milestones earned",
+    "values": []
+  },
+  {
+    "location": "components/PlaybookCard.tsx:76",
+    "reason": "conditional/nested interpolation",
+    "source": "`${strategyCount} strateg${strategyCount === 1 ? 'y' : 'ies'} personalized for you`",
+    "pattern": "Personalized strategies: {{v0}}",
+    "values": [
+      "strategyCount"
+    ]
+  },
+  {
+    "location": "components/ReflectionMirrorCard.tsx:66",
+    "reason": "conditional/nested interpolation",
+    "source": "`${growthCount} growth signal${growthCount !== 1 ? 's' : ''} detected`",
+    "pattern": "Growth signals detected: {{v0}}",
+    "values": [
+      "growthCount"
+    ]
+  },
+  {
+    "location": "components/RelationshipCopilotCard.tsx:65",
+    "reason": "conditional/nested interpolation",
+    "source": "`${relationshipTriggerCount} relationship trigger${relationshipTriggerCount !== 1 ? 's' : ''} this week`",
+    "pattern": "Relationship triggers this week: {{v0}}",
+    "values": [
+      "relationshipTriggerCount"
+    ]
+  },
+  {
+    "location": "components/RelationshipHubCard.tsx:80",
+    "reason": "conditional/nested interpolation",
+    "source": "`${profiles.length} profile${profiles.length !== 1 ? 's' : ''} · ${totalEvents} data points`",
+    "pattern": "Profiles: {{v0}} · Data points: {{v1}}",
+    "values": [
+      "profiles.length",
+      "totalEvents"
+    ]
+  },
+  {
+    "location": "components/TherapistReportCard.tsx:104",
+    "reason": "conditional/nested interpolation",
+    "source": "`check-in${checkInCount !== 1 ? 's' : ''}`",
+    "pattern": "Check-ins",
+    "values": []
+  },
+  {
+    "location": "components/TherapistReportCard.tsx:114",
+    "reason": "conditional/nested interpolation",
+    "source": "`discussion topic${discussionPromptCount !== 1 ? 's' : ''}`",
+    "pattern": "Discussion topics",
+    "values": []
+  },
+  {
+    "location": "components/TrustedSupportCard.tsx:191",
+    "reason": "conditional/nested interpolation",
+    "source": "`+${displayContacts.length - maxContacts} more contact${displayContacts.length - maxContacts !== 1 ? 's' : ''}`",
+    "pattern": "Additional contacts: {{v0}}",
+    "values": [
+      "displayContacts.length - maxContacts"
+    ]
+  },
+  {
+    "location": "components/WeeklyReflectionCard.tsx:98",
+    "reason": "conditional/nested interpolation",
+    "source": "`growth signal${improvementCount !== 1 ? 's' : ''} detected`",
+    "pattern": "Growth signals detected",
+    "values": []
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:214",
+    "reason": "conditional/nested interpolation",
+    "source": "`Feeling rejected has appeared in ${signalCounts.rejected} recent entr${signalCounts.rejected === 1 ? 'y' : 'ies'}.`",
+    "pattern": "Recent entries mentioning rejection: {{v0}}.",
+    "values": [
+      "signalCounts.rejected"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:527",
+    "reason": "conditional/nested interpolation",
+    "source": "`${report.weeklyChange >= 0 ? '+' : ''}${report.weeklyChange} this week`",
+    "pattern": "Change this week: {{v0}}",
+    "values": [
+      "(report.weeklyChange >= 0 ? '+' : '') + report.weeklyChange"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:781",
+    "reason": "conditional/nested interpolation",
+    "source": "`${topEmotion.label} appeared in ${topEmotion.count} recent check-in${topEmotion.count === 1 ? '' : 's'}.`",
+    "pattern": "Recent check-ins mentioning {{v0}}: {{v1}}.",
+    "values": [
+      "topEmotion.label",
+      "topEmotion.count"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:790",
+    "reason": "conditional/nested interpolation",
+    "source": "`${topTrigger.label} appeared in ${topTrigger.count} recent check-in${topTrigger.count === 1 ? '' : 's'}.`",
+    "pattern": "Recent check-ins mentioning {{v0}}: {{v1}}.",
+    "values": [
+      "topTrigger.label",
+      "topTrigger.count"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:920",
+    "reason": "conditional/nested interpolation",
+    "source": "`Complete ${remainingForFirstInsight} more check-in${remainingForFirstInsight === 1 ? '' : 's'} to unlock your first insight.`",
+    "pattern": "To unlock your first insight, complete the remaining check-ins: {{v0}}.",
+    "values": [
+      "remainingForFirstInsight"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:978",
+    "reason": "conditional/nested interpolation",
+    "source": "`You added ${medicationConsistency.activeMedicationCount} active medication${medicationConsistency.activeMedicationCount === 1 ? '' : 's'}.`",
+    "pattern": "Active medications added: {{v0}}.",
+    "values": [
+      "medicationConsistency.activeMedicationCount"
+    ]
+  },
+  {
+    "location": "components/insights/PremiumInsightsScreen.tsx:1228",
+    "reason": "conditional/nested interpolation",
+    "source": "`Complete ${remainingForFullReport} more check-in${remainingForFullReport === 1 ? '' : 's'} to unlock your first week report.`",
+    "pattern": "To unlock your first weekly report, complete the remaining check-ins: {{v0}}.",
+    "values": [
+      "remainingForFullReport"
+    ]
+  },
+  {
+    "location": "services/coaching/coachingPromptBuilder.ts:62",
+    "reason": "conditional/nested interpolation",
+    "source": "`When you pause before sending, it seems to help — you chose not to send ${messageUsage.notSentAfterPause} time${messageUsage.notSentAfterPause !== 1 ? 's' : ''} after pausing. That's real emotional regulation.`",
+    "pattern": "Pausing before sending seems to help. Times you chose not to send after pausing: {{v0}}. That is real emotional regulation.",
+    "values": [
+      "messageUsage.notSentAfterPause"
+    ]
+  },
+  {
+    "location": "services/coaching/coachingPromptBuilder.ts:154",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've used it ${best.timesUsed} time${best.timesUsed !== 1 ? 's' : ''}. Leaning into what works is a form of self-knowledge.`",
+    "pattern": "Times you used this tool: {{v0}}. Leaning into what works is a form of self-knowledge.",
+    "values": [
+      "best.timesUsed"
+    ]
+  },
+  {
+    "location": "services/coaching/coachingPromptBuilder.ts:225",
+    "reason": "conditional/nested interpolation",
+    "source": "`\"${abandonmentChain.trigger.label}\" tends to bring up ${emotions.join(' and ')}. ${copingTools.length > 0 ? `${copingTools[0]} may help in those moments.` : 'A grounding exercise may help before acting.'}`",
+    "pattern": "“{{v0}}” tends to bring up these emotions: {{v1}}. {{v2}}",
+    "values": [
+      "abandonmentChain.trigger.label",
+      "emotions.join(', ')",
+      "copingTools.length > 0 ? localizedTemplate(['', ' may help in those moments.'], [copingTools[0]], copingTools[0] + ' puede ayudar en esos momentos.') : localizedText('A grounding exercise may help before acting.', 'Un ejercicio de anclaje puede ayudar antes de actuar.')"
+    ]
+  },
+  {
+    "location": "services/coaching/coachingPromptBuilder.ts:409",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've paused before reacting ${profile.messageUsage.totalPauses} time${profile.messageUsage.totalPauses !== 1 ? 's' : ''}. That takes real strength.`",
+    "pattern": "Times you paused before reacting: {{v0}}. That takes real strength.",
+    "values": [
+      "profile.messageUsage.totalPauses"
+    ]
+  },
+  {
+    "location": "services/progress/progressService.ts:443",
+    "reason": "conditional/nested interpolation",
+    "source": "`You paused before sending ${metrics.successfulMessagePauses} message${metrics.successfulMessagePauses !== 1 ? 's' : ''}. That takes real strength.`",
+    "pattern": "Messages you paused before sending: {{v0}}. That takes real strength.",
+    "values": [
+      "metrics.successfulMessagePauses"
+    ]
+  },
+  {
+    "location": "services/recommendation/copingRecommendationService.ts:123",
+    "reason": "conditional/nested interpolation",
+    "source": "`Your distress has been elevated (${latestDistress >= 7 ? 'latest: ' + latestDistress : 'avg: ' + avgDistress.toFixed(1)}/10)`",
+    "pattern": "Your distress has been elevated ({{v0}}: {{v1}}/10).",
+    "values": [
+      "latestDistress >= 7 ? localizedText('Latest', 'Último') : localizedText('Average', 'Promedio')",
+      "latestDistress >= 7 ? latestDistress : avgDistress.toFixed(1)"
+    ]
+  },
+  {
+    "location": "services/recommendation/toolMatchingService.ts:179",
+    "reason": "conditional/nested interpolation",
+    "source": "`Appointment within ${ctx.appointmentWithinHours <= 4 ? 'a few hours' : '24 hours'}`",
+    "pattern": "Appointment within {{v0}}",
+    "values": [
+      "ctx.appointmentWithinHours <= 4 ? localizedText('a few hours','unas horas') : localizedText('24 hours','24 horas')"
+    ]
+  },
+  {
+    "location": "services/reflection/reflectionGenerator.ts:418",
+    "reason": "conditional/nested interpolation",
+    "source": "`You paused before responding ${pauseCount} time${pauseCount !== 1 ? 's' : ''} — that takes real strength.`",
+    "pattern": "Times you paused before responding: {{v0}}. That takes real strength.",
+    "values": [
+      "pauseCount"
+    ]
+  },
+  {
+    "location": "services/relationships/relationshipPatternAnalyzer.ts:206",
+    "reason": "conditional/nested interpolation",
+    "source": "`You seem to feel ${topEmotion.toLowerCase()} around ${profile.name} frequently (${count} time${count !== 1 ? 's' : ''} recently). This awareness may help you prepare.`",
+    "pattern": "You seem to feel {{v0}} around {{v1}} frequently (recent occurrences: {{v2}}). This awareness may help you prepare.",
+    "values": [
+      "topEmotion.toLowerCase()",
+      "profile.name",
+      "count"
+    ]
+  },
+  {
+    "location": "services/relationships/relationshipPatternAnalyzer.ts:259",
+    "reason": "conditional/nested interpolation",
+    "source": "`You paused before sending ${pausedCount} time${pausedCount !== 1 ? 's' : ''} with ${profile.name}. That takes real self-awareness and strength.`",
+    "pattern": "Times you paused before sending to {{v0}}: {{v1}}. That takes real self-awareness and strength.",
+    "values": [
+      "profile.name",
+      "pausedCount"
+    ]
+  },
+  {
+    "location": "services/relationships/relationshipPatternAnalyzer.ts:274",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've used message support ${rewriteEvents.length} time${rewriteEvents.length !== 1 ? 's' : ''} for messages related to ${profile.name}. This shows you're being thoughtful about communication.`",
+    "pattern": "Uses of message support related to {{v0}}: {{v1}}. This shows you are being thoughtful about communication.",
+    "values": [
+      "profile.name",
+      "rewriteEvents.length"
+    ]
+  },
+  {
+    "location": "services/relationships/relationshipPatternAnalyzer.ts:292",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've used \"${topCoping}\" ${count} time${count !== 1 ? 's' : ''} around situations involving ${profile.name}. It may be worth keeping this tool close.`",
+    "pattern": "Uses of “{{v0}}” around situations involving {{v1}}: {{v2}}. It may be worth keeping this tool close.",
+    "values": [
+      "topCoping",
+      "profile.name",
+      "count"
+    ]
+  },
+  {
+    "location": "services/relationships/relationshipPatternAnalyzer.ts:308",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've recorded ${profile.positiveInteractions.length} positive interaction${profile.positiveInteractions.length !== 1 ? 's' : ''} with ${profile.name}. Holding onto these may help during harder moments.`",
+    "pattern": "Positive interactions recorded with {{v0}}: {{v1}}. Holding onto these may help during harder moments.",
+    "values": [
+      "profile.name",
+      "profile.positiveInteractions.length"
+    ]
+  },
+  {
+    "location": "services/therapy/adaptiveTherapyService.ts:194",
+    "reason": "conditional/nested interpolation",
+    "source": "`You've paused ${analysis.pausedMessages} message${analysis.pausedMessages > 1 ? 's' : ''} recently — that takes real strength.`",
+    "pattern": "Messages you paused recently: {{v0}}. That takes real strength.",
+    "values": [
+      "analysis.pausedMessages"
+    ]
+  },
+  {
+    "location": "services/therapy/therapySummaryService.ts:175",
+    "reason": "conditional/nested interpolation",
+    "source": "`You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}. That shows real self-regulation.`",
+    "pattern": "Messages you paused before sending: {{v0}}. That shows real self-regulation.",
+    "values": [
+      "pauseCount"
+    ]
+  },
+  {
+    "location": "services/therapy/therapySummaryService.ts:189",
+    "reason": "conditional/nested interpolation",
+    "source": "`You used coping tools ${copingCount} time${copingCount !== 1 ? 's' : ''} recently. Reaching for support is a strength.`",
+    "pattern": "Recent uses of coping tools: {{v0}}. Reaching for support is a strength.",
+    "values": [
+      "copingCount"
+    ]
+  },
+  {
+    "location": "services/therapy/therapySummaryService.ts:202",
+    "reason": "conditional/nested interpolation",
+    "source": "`You completed ${recent.length} check-in${recent.length !== 1 ? 's' : ''} recently. Showing up for yourself matters.`",
+    "pattern": "Recent check-ins completed: {{v0}}. Showing up for yourself matters.",
+    "values": [
+      "recent.length"
+    ]
+  },
+  {
+    "location": "services/therapy/therapySummaryService.ts:230",
+    "reason": "conditional/nested interpolation",
+    "source": "`You rewrote ${rewriteCount} message${rewriteCount !== 1 ? 's' : ''} for clarity. That takes intentional effort.`",
+    "pattern": "Messages rewritten for clarity: {{v0}}. That takes intentional effort.",
+    "values": [
+      "rewriteCount"
+    ]
+  },
+  {
+    "location": "services/therapy/therapySummaryService.ts:449",
+    "reason": "conditional/nested interpolation",
+    "source": "`You paused before sending ${pauseCount} message${pauseCount !== 1 ? 's' : ''}, showing increasing awareness in communication.`",
+    "pattern": "Messages you paused before sending: {{v0}}, showing increasing awareness in communication.",
+    "values": [
+      "pauseCount"
+    ]
+  }
+]

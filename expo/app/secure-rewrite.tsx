@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -49,10 +50,13 @@ import { scoreSecureRewrite, scoreOriginalDraft } from '@/services/messages/secu
 import { saveSecureSession } from '@/services/messages/secureRewriteOutcomeService';
 import { saveToDraftVault } from '@/services/messages/messageOutcomeService';
 import { trackSecureRewrite } from '@/services/analytics/analyticsService';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 type ViewMode = 'rewrites' | 'comparison' | 'teaching' | 'outcome';
 
 export default function SecureRewriteScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{
@@ -226,7 +230,7 @@ export default function SecureRewriteScreen() {
             {rewrite.isRecommended && (
               <View style={styles.recommendedBadge}>
                 <Shield size={10} color={Colors.brandSage} />
-                <Text style={styles.recommendedText}>Best match</Text>
+                <Text style={styles.recommendedText}><StaticCopy english={"Best match"} lookup={"Best match"} /></Text>
               </View>
             )}
           </View>
@@ -254,13 +258,13 @@ export default function SecureRewriteScreen() {
             <View style={styles.whySecureSection}>
               <View style={styles.whySecureHeader}>
                 <Shield size={12} color={Colors.brandSage} />
-                <Text style={styles.whySecureTitle}>Why this is secure</Text>
+                <Text style={styles.whySecureTitle}>{localizedText('Why this is secure', 'Por que esto es seguro')}</Text>
               </View>
               <Text style={styles.whySecureText}>{rewrite.whySecure}</Text>
             </View>
 
             <View style={styles.whenBestSection}>
-              <Text style={styles.whenBestLabel}>Best for</Text>
+              <Text style={styles.whenBestLabel}><StaticCopy english={"Best for"} lookup={"Best for"} /></Text>
               <Text style={styles.whenBestText}>{rewrite.whenBestUsed}</Text>
             </View>
 
@@ -275,12 +279,12 @@ export default function SecureRewriteScreen() {
                   {copied ? (
                     <>
                       <Check size={14} color={Colors.success} />
-                      <Text style={[styles.copyBtnText, { color: Colors.success }]}>Copied</Text>
+                      <Text style={[styles.copyBtnText, { color: Colors.success }]}><StaticCopy english={"Copied"} lookup={"Copied"} /></Text>
                     </>
                   ) : (
                     <>
                       <Copy size={14} color={Colors.primary} />
-                      <Text style={styles.copyBtnText}>Copy message</Text>
+                      <Text style={styles.copyBtnText}><StaticCopy english={"Copy message"} lookup={"Copy message"} /></Text>
                     </>
                   )}
                 </TouchableOpacity>
@@ -296,15 +300,15 @@ export default function SecureRewriteScreen() {
     <View style={styles.comparisonContainer}>
       <View style={styles.sectionHeaderRow}>
         <GitCompare size={16} color={Colors.primary} />
-        <Text style={styles.sectionHeaderTitle}>Before & After</Text>
+        <Text style={styles.sectionHeaderTitle}>{localizedText('Before & After', 'Antes y después')}</Text>
       </View>
 
       <View style={styles.comparisonDraftCard}>
-        <Text style={styles.comparisonDraftLabel}>Your original</Text>
+        <Text style={styles.comparisonDraftLabel}>{localizedText('Your original', 'Tu original')}</Text>
         <Text style={styles.comparisonDraftText}>{input.originalDraft}</Text>
         <View style={styles.comparisonScorePill}>
           <Text style={[styles.comparisonScoreText, { color: originalScore.overall <= 4 ? Colors.danger : Colors.accent }]}>
-            Quality: {originalScore.overall}/10
+            {localizedText('Quality', 'Calidad')}: {originalScore.overall}/10
           </Text>
         </View>
       </View>
@@ -313,20 +317,19 @@ export default function SecureRewriteScreen() {
         <View style={[styles.comparisonDraftCard, styles.comparisonSecureCard]}>
           <View style={styles.comparisonSecureLabel}>
             <Shield size={12} color={Colors.brandSage} />
-            <Text style={styles.comparisonSecureLabelText}>Secure version</Text>
+            <Text style={styles.comparisonSecureLabelText}><StaticCopy english={"Secure version"} lookup={"Secure version"} /></Text>
           </View>
           <Text style={styles.comparisonDraftText}>{selectedRewrite.text}</Text>
           {secureScore && (
             <View style={styles.comparisonScorePill}>
-              <Text style={[styles.comparisonScoreText, { color: Colors.success }]}>
-                Quality: {secureScore.overall}/10
+              <Text style={[styles.comparisonScoreText, { color: Colors.success }]}><StaticCopy english={"Quality: "} lookup={"Quality:"} />{secureScore.overall}/10
               </Text>
             </View>
           )}
         </View>
       )}
 
-      <Text style={styles.improvementsTitle}>What improved</Text>
+      <Text style={styles.improvementsTitle}>{localizedText('What improved', 'Que mejoro')}</Text>
       {comparison.map((point, i) => (
         <View key={i} style={styles.improvementRow}>
           <Text style={styles.improvementEmoji}>{point.emoji}</Text>
@@ -356,11 +359,9 @@ export default function SecureRewriteScreen() {
     <View style={styles.teachingContainer}>
       <View style={styles.sectionHeaderRow}>
         <Lightbulb size={16} color={Colors.accent} />
-        <Text style={styles.sectionHeaderTitle}>Why this matters</Text>
+        <Text style={styles.sectionHeaderTitle}>{localizedText('Why this matters', 'Por que importa')}</Text>
       </View>
-      <Text style={styles.teachingIntro}>
-        Understanding why certain language patterns work helps you build secure communication habits over time.
-      </Text>
+      <Text style={styles.teachingIntro}><StaticCopy english={"Understanding why certain language patterns work helps you build secure communication habits over time."} lookup={"Understanding why certain language patterns work helps you build secure communication habits over time."} /></Text>
 
       {teachingPoints.map((point) => (
         <View key={point.id} style={styles.teachingCard}>
@@ -379,22 +380,20 @@ export default function SecureRewriteScreen() {
       {outcomeRecorded ? (
         <View style={styles.outcomeRecordedCard}>
           <Check size={24} color={Colors.success} />
-          <Text style={styles.outcomeRecordedTitle}>Recorded</Text>
-          <Text style={styles.outcomeRecordedText}>
-            Your response helps the system learn what works best for you.
-          </Text>
+          <Text style={styles.outcomeRecordedTitle}><StaticCopy english={"Recorded"} lookup={"Recorded"} /></Text>
+          <Text style={styles.outcomeRecordedText}><StaticCopy english={"Your response helps the system learn what works best for you."} lookup={"Your response helps the system learn what works best for you."} /></Text>
           <TouchableOpacity
             style={styles.outcomeDoneBtn}
             onPress={() => router.back()}
             activeOpacity={0.8}
           >
-            <Text style={styles.outcomeDoneBtnText}>Done</Text>
+            <Text style={styles.outcomeDoneBtnText}>{localizedText('Done', 'Listo')}</Text>
           </TouchableOpacity>
         </View>
       ) : (
         <>
-          <Text style={styles.outcomeTitle}>What happened?</Text>
-          <Text style={styles.outcomeHint}>This helps improve future suggestions.</Text>
+          <Text style={styles.outcomeTitle}>{localizedText('What happened?', '¿Que paso?')}</Text>
+          <Text style={styles.outcomeHint}><StaticCopy english={"This helps improve future suggestions."} lookup={"This helps improve future suggestions."} /></Text>
           <View style={styles.outcomeGrid}>
             {SECURE_OUTCOME_OPTIONS.map((opt) => (
               <TouchableOpacity
@@ -414,7 +413,7 @@ export default function SecureRewriteScreen() {
             onPress={() => router.back()}
             activeOpacity={0.7}
           >
-            <Text style={styles.outcomeSkipText}>Skip</Text>
+            <Text style={styles.outcomeSkipText}><StaticCopy english={"Skip"} lookup={"Skip"} /></Text>
           </TouchableOpacity>
         </>
       )}
@@ -437,7 +436,7 @@ export default function SecureRewriteScreen() {
         </TouchableOpacity>
         <View style={styles.headerTitleWrap}>
           <Shield size={16} color={Colors.brandSage} />
-          <Text style={styles.headerTitle}>Secure Rewrite</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Secure Rewrite"} lookup={"Secure Rewrite"} /></Text>
         </View>
       </View>
 
@@ -447,28 +446,28 @@ export default function SecureRewriteScreen() {
           onPress={() => setViewMode('rewrites')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabText, viewMode === 'rewrites' && styles.tabTextActive]}>Rewrites</Text>
+          <Text style={[styles.tabText, viewMode === 'rewrites' && styles.tabTextActive]}><StaticCopy english={"Rewrites"} lookup={"Rewrites"} /></Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.tab, viewMode === 'comparison' && styles.tabActive]}
           onPress={handleViewComparison}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabText, viewMode === 'comparison' && styles.tabTextActive]}>Compare</Text>
+          <Text style={[styles.tabText, viewMode === 'comparison' && styles.tabTextActive]}><StaticCopy english={"Compare"} lookup={"Compare"} /></Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.tab, viewMode === 'teaching' && styles.tabActive]}
           onPress={handleViewTeaching}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabText, viewMode === 'teaching' && styles.tabTextActive]}>Learn</Text>
+          <Text style={[styles.tabText, viewMode === 'teaching' && styles.tabTextActive]}><StaticCopy english={"Learn"} lookup={"Learn"} /></Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.tab, viewMode === 'outcome' && styles.tabActive]}
           onPress={() => setViewMode('outcome')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabText, viewMode === 'outcome' && styles.tabTextActive]}>Outcome</Text>
+          <Text style={[styles.tabText, viewMode === 'outcome' && styles.tabTextActive]}><StaticCopy english={"Outcome"} lookup={"Outcome"} /></Text>
         </TouchableOpacity>
       </View>
 
@@ -480,9 +479,7 @@ export default function SecureRewriteScreen() {
           {viewMode === 'rewrites' && (
             <>
               <View style={styles.introBanner}>
-                <Text style={styles.introBannerText}>
-                  These versions protect your dignity, reduce regret, and communicate clearly.
-                </Text>
+                <Text style={styles.introBannerText}><StaticCopy english={"These versions protect your dignity, reduce regret, and communicate clearly."} lookup={"These versions protect your dignity, reduce regret, and communicate clearly."} /></Text>
               </View>
 
               {rewrites.map(renderRewriteCard)}
@@ -495,7 +492,7 @@ export default function SecureRewriteScreen() {
                   testID="compare-btn"
                 >
                   <GitCompare size={14} color={Colors.primary} />
-                  <Text style={styles.bottomActionText}>Compare original vs secure</Text>
+                  <Text style={styles.bottomActionText}><StaticCopy english={"Compare original vs secure"} lookup={"Compare original vs secure"} /></Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
@@ -505,7 +502,7 @@ export default function SecureRewriteScreen() {
                   testID="teach-btn"
                 >
                   <BookOpen size={14} color={Colors.accent} />
-                  <Text style={[styles.bottomActionText, { color: Colors.accent }]}>Teach me why</Text>
+                  <Text style={[styles.bottomActionText, { color: Colors.accent }]}><StaticCopy english={"Teach me why"} lookup={"Teach me why"} /></Text>
                 </TouchableOpacity>
 
                 <View style={styles.utilityRow}>
@@ -515,7 +512,7 @@ export default function SecureRewriteScreen() {
                     activeOpacity={0.7}
                   >
                     <Archive size={13} color={Colors.textSecondary} />
-                    <Text style={styles.utilityBtnText}>Save to vault</Text>
+                    <Text style={styles.utilityBtnText}>{localizedText('Save to vault', 'Guardar en borradores')}</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -527,7 +524,7 @@ export default function SecureRewriteScreen() {
                     activeOpacity={0.7}
                   >
                     <Pause size={13} color={Colors.textSecondary} />
-                    <Text style={styles.utilityBtnText}>Pause first</Text>
+                    <Text style={styles.utilityBtnText}><StaticCopy english={"Pause first"} lookup={"Pause first"} /></Text>
                   </TouchableOpacity>
                 </View>
               </View>

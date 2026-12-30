@@ -1,3 +1,4 @@
+import { localizedText as translatePaywallCopy, localizedTemplate as translatePaywallTemplate } from '@/lib/i18n/staticText';
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -9,56 +10,76 @@ import {
   Platform,
   Alert,
   Linking,
+  AppState,
 } from 'react-native';
 import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
+import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   X,
   Sparkles,
-  Eye,
-  Calendar,
   Heart,
-  FileText,
-  TrendingUp,
-  GitBranch,
+  HeartHandshake,
   Check,
   Crown,
   Shield,
-  Zap,
   Brain,
   Clipboard,
-  Compass,
-  BarChart3,
-  Lightbulb,
   Activity,
+  Users,
+  Clock,
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
 import { useSubscription } from '@/providers/SubscriptionProvider';
 import { useAnalytics } from '@/providers/AnalyticsProvider';
-import { PREMIUM_FEATURES } from '@/types/subscription';
+import { useAuth } from '@/providers/AuthProvider';
 import { usePersonalization } from '@/hooks/usePersonalization';
 import BrandLogo from '@/components/branding/BrandLogo';
-import { isNativePurchasesPlatform, PURCHASES_UNAVAILABLE_MESSAGE } from '@/services/subscription/purchasesService';
+import {
+  PURCHASE_SYNC_PENDING_MESSAGE,
+  isNativePurchasesPlatform,
+} from '@/services/subscription/purchasesService';
+import type { RevenueCatAccessKind } from '@/services/subscription/purchasesService';
 import { useAppTheme } from '@/providers/ThemeProvider';
+import { trackSingularEvent } from '@/lib/singular';
+import { createAccessFlowTimer } from '@/services/performance/accessFlowTiming';
+import { computePaywallLoadingState } from '@/services/subscription/paywallLoadingModel';
+import {
+  getAndroidActivePeriodFromProductIdentifier,
+  getIosActivePeriodFromProductIdentifier,
+  getInitialManageSelectedPlanId,
+  getMembershipPrimaryAction,
+} from '@/services/subscription/membershipPrimaryActionModel';
+import {
+  openBillingPaymentManagement,
+  openCustomerCenterAfterModalDismiss,
+  openCustomerCenterOrSubscriptionManagement,
+} from '@/services/subscription/manageSubscriptionService';
+import {
+  shouldRefreshMembershipPricingOnAppStateChange,
+  shouldRefreshMembershipPricingOnManageOpen,
+} from '@/services/subscription/membershipPricingRefreshModel';
+import { trackBillingIssueBannerViewedOnce } from '@/services/subscription/billingIssueRecoveryAnalytics';
+import { getBillingIssueAnalyticsMetadata } from '@/services/subscription/billingIssueRecoveryModel';
+import { BILLING_ISSUE_MANAGEMENT_RETURN_REASON } from '@/services/subscription/customerInfoRefreshModel';
+import {
+  getTrialLengthLabel,
+  shouldShowTrialCopyForSelectedPlan,
+  shouldShowTrialEndingReminderCopy,
+} from '@/services/subscription/trialReminderModel';
+import {
+  shouldPrepareTrialActivationRoadmap,
+  shouldRouteTrialActivationRoadmapFromPurchase,
+} from '@/services/subscription/trialActivationModel';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/hooks/useLanguage';
+import { formatDateForLanguage } from '@/lib/i18n';
+import type { SubscriptionPlan, SubscriptionPeriod, SubscriptionPlanPeriod } from '@/types/subscription';
+import RevenueCatUI from 'react-native-purchases-ui';
+import type { CustomerInfo, PurchasesPackage } from 'react-native-purchases';
 
-const ICON_MAP: Record<string, React.ComponentType<{ size: number; color: string }>> = {
-  sparkles: Sparkles,
-  eye: Eye,
-  calendar: Calendar,
-  heart: Heart,
-  'file-text': FileText,
-  'trending-up': TrendingUp,
-  'git-branch': GitBranch,
-  brain: Brain,
-  clipboard: Clipboard,
-  shield: Shield,
-  compass: Compass,
-  'bar-chart-3': BarChart3,
-  lightbulb: Lightbulb,
-  activity: Activity,
-  zap: Zap,
-};
+const OUTCOME_PAYWALL_OFFERING_ID = 'paywall_outcome_v1';
 
 const TESTIMONIALS = [
   {
@@ -76,6 +97,25 @@ const TESTIMONIALS = [
   {
     text: "Seeing response paths before sending changed how I communicate completely.",
     label: 'Response simulation',
+  },
+];
+
+const TESTIMONIALS_ES = [
+  {
+    text: 'La herramienta para reescribir me evitó enviar algo de lo que me habría arrepentido mucho.',
+    label: 'Seguridad al comunicar',
+  },
+  {
+    text: 'Las reflexiones semanales me ayudaron a ver patrones que no podía ver por mi cuenta.',
+    label: 'Conciencia de patrones',
+  },
+  {
+    text: 'Que la IA recordara mis desencadenantes hizo que se sintiera como apoyo real.',
+    label: 'Apoyo personalizado',
+  },
+  {
+    text: 'Ver opciones de respuesta antes de enviar cambió por completo cómo me comunico.',
+    label: 'Simulación de respuestas',
   },
 ];
 
@@ -100,34 +140,331 @@ const PAYWALL_VALUE_ITEMS = [
   },
 ];
 
+const MEMBERSHIP_FEATURES = [
+  {
+    id: 'companion',
+    title: 'Unlimited AI Companion',
+    description: 'Talk through hard moments with personalized context and memory.',
+    icon: Sparkles,
+  },
+  {
+    id: 'checkins',
+    title: 'Daily check-ins and emotional tracking',
+    description: 'Track intensity, emotions, triggers, urges, relationships, and notes.',
+    icon: Heart,
+  },
+  {
+    id: 'insights',
+    title: 'Personalized insights and emotional map',
+    description: 'See saved insights, recurring patterns, triggers, and progress over time.',
+    icon: Brain,
+  },
+  {
+    id: 'cbt-dbt',
+    title: 'CBT Thought Record and DBT tools',
+    description: 'Practice thought reframing, distress tolerance, STOP, and coping skills.',
+    icon: Clipboard,
+  },
+  {
+    id: 'calm',
+    title: 'Calm Me Down',
+    description: 'Use guided regulation tools when emotions feel intense.',
+    icon: Activity,
+  },
+  {
+    id: 'pause',
+    title: 'Pause Before You Send',
+    description: 'Review reactive messages before texting, emailing, or replying.',
+    icon: Shield,
+  },
+  {
+    id: 'relationships',
+    title: 'Relationship support and trigger understanding',
+    description: 'Understand conflict, abandonment fear, rejection, shame, and repair.',
+    icon: HeartHandshake,
+  },
+  {
+    id: 'community',
+    title: 'Community and reflection tools',
+    description: 'Feel less alone while keeping crisis and medical support boundaries clear.',
+    icon: Users,
+  },
+];
+
+function getLocalizedPlanName(t: (key: string, options?: Record<string, unknown>) => string, period: SubscriptionPlanPeriod | null | undefined): string | null {
+  if (period === 'monthly') return t('plans.monthly');
+  if (period === 'yearly') return t('plans.yearly');
+  if (period === 'lifetime') return t('plans.lifetime');
+  return null;
+}
+
+function getPlanBadgeLabel(
+  t: (key: string, options?: Record<string, unknown>) => string,
+  badge: SubscriptionPlan['badge'],
+): string {
+  const fallback = badge === 'mostPopular' ? 'Most Popular' : 'Best Value';
+  const translated = t(badge === 'mostPopular' ? 'mostPopular' : 'bestValue', { defaultValue: fallback });
+  return translated.trim().length > 0 ? translated : fallback;
+}
+
+function getLocalizedPrimaryActionLabel(
+  t: (key: string, options?: Record<string, unknown>) => string,
+  primaryAction: ReturnType<typeof getMembershipPrimaryAction>,
+  selectedPlan: SubscriptionPlan | undefined,
+  shouldShowTrialCopy: boolean,
+  trialLengthLabel: string,
+): string {
+  const plan = getLocalizedPlanName(t, selectedPlan?.period) ?? selectedPlan?.name ?? '';
+  if (primaryAction.kind === 'continue') return t('actions.continue');
+  if (primaryAction.kind === 'manage') return t('actions.manage');
+  if (primaryAction.kind === 'owned') return t('actions.lifetimeActive');
+  if (primaryAction.kind === 'scheduled') return t('actions.scheduled', { plan });
+  if (primaryAction.kind === 'switch') return t('actions.switch', { plan });
+  if (selectedPlan?.period === 'lifetime' && primaryAction.kind === 'purchase') return t('actions.purchaseLifetime');
+  if (primaryAction.kind === 'purchase') return shouldShowTrialCopy ? t('actions.purchaseTrial', { trialLength: trialLengthLabel }) : t('actions.purchaseMembership');
+  return t('actions.loading');
+}
+
+function getPlanCadenceLabel(
+  t: (key: string, options?: Record<string, unknown>) => string,
+  period: SubscriptionPlanPeriod,
+): string {
+  if (period === 'monthly') return t('perMonth');
+  if (period === 'yearly') return t('perYear');
+  return t('payOnce');
+}
+
+function getLocalizedTrialLengthLabel(language: string, trialDays: number | null | undefined): string {
+  if (language === 'en') return getTrialLengthLabel(trialDays);
+  if (trialDays && Number.isFinite(trialDays) && trialDays > 0) {
+    return translatePaywallTemplate(['', '-day free'], [trialDays], `${trialDays} días gratis`);
+  }
+  return translatePaywallCopy('free', 'gratis');
+}
+
+function getMembershipFeatureTranslationKey(id: string): string {
+  if (id === 'cbt-dbt') return 'cbtDbt';
+  return id;
+}
+
+function getLocalizedStatusCopy(params: {
+  t: (key: string, options?: Record<string, unknown>) => string;
+  hasStoreAccess: boolean;
+  isEntitlementActive: boolean;
+  isTrialActive: boolean;
+  currentPeriod: SubscriptionPlanPeriod | null;
+  pendingTargetPeriod?: SubscriptionPeriod | null;
+  pendingEffectiveDateLabel?: string | null;
+  activeExpirationDateLabel?: string | null;
+  activeWillRenew?: boolean | null;
+  billingIssueDateLabel?: string | null;
+  billingIssueRecoveryKind?: 'active_grace' | 'inactive_billing_issue' | null;
+  billingIssueRecoveryStore?: string | null;
+  accessKind?: RevenueCatAccessKind;
+  inactiveExpirationDateLabel?: string | null;
+  trialDaysRemaining: number;
+  shouldShowTrialCopy: boolean;
+  trialLengthLabel: string;
+  isSubscriptionManagement?: boolean;
+  isMembershipLoading?: boolean;
+}): { title: string; body: string; heroTitle: string; plansTitle: string } {
+  const t = params.t;
+  const currentPlanLabel = getLocalizedPlanName(t, params.currentPeriod);
+  const pendingTargetLabel = getLocalizedPlanName(t, params.pendingTargetPeriod);
+  const accessKind = params.accessKind ?? 'none';
+  const heroTitle = params.hasStoreAccess || (params.isSubscriptionManagement && params.isMembershipLoading)
+    ? t('status.yourMembership')
+    : params.shouldShowTrialCopy
+      ? t('status.startTrialHero', { trialLength: params.trialLengthLabel })
+      : t('status.startMembershipHero');
+  const plansTitle = params.hasStoreAccess || params.isSubscriptionManagement ? t('status.managePlan') : t('status.choosePlan');
+
+  if (params.isSubscriptionManagement && params.isMembershipLoading && !params.hasStoreAccess) {
+    return { heroTitle, plansTitle, title: t('status.checkingTitle'), body: t('status.checkingBody') };
+  }
+
+  if (params.hasStoreAccess && currentPlanLabel && pendingTargetLabel) {
+    const date = params.pendingEffectiveDateLabel ?? params.activeExpirationDateLabel ?? t('status.renewalDate', { defaultValue: 'your renewal date' });
+    return {
+      heroTitle,
+      plansTitle,
+      title: params.isTrialActive ? t('status.trialActiveTitle', { plan: currentPlanLabel }) : t('status.membershipActiveTitle', { plan: currentPlanLabel }),
+      body: t('status.pending', { source: currentPlanLabel, target: pendingTargetLabel, date }),
+    };
+  }
+
+  if (params.hasStoreAccess && accessKind === 'support_grant') {
+    return {
+      heroTitle,
+      plansTitle,
+      title: t('status.membershipActive'),
+      body: params.activeExpirationDateLabel
+        ? t('status.supportGrantActiveUntil', { date: params.activeExpirationDateLabel })
+        : t('status.supportGrantActive'),
+    };
+  }
+
+  if (params.hasStoreAccess && currentPlanLabel) {
+    if (params.currentPeriod === 'lifetime' || accessKind === 'purchased_lifetime') {
+      return {
+        heroTitle,
+        plansTitle,
+        title: t('status.membershipActive'),
+        body: t('status.lifetimeActive'),
+      };
+    }
+
+    if (params.billingIssueDateLabel) {
+      return {
+        heroTitle,
+        plansTitle,
+        title: t('status.billingIssue'),
+        body: t('status.billing', {
+          plan: currentPlanLabel,
+          dateText: params.billingIssueDateLabel ? t('status.billingDateText', { date: params.billingIssueDateLabel }) : '',
+        }),
+      };
+    }
+    if (params.activeWillRenew === false) {
+      return {
+        heroTitle,
+        plansTitle,
+        title: t('status.membershipCancelledTitle', { plan: currentPlanLabel }),
+        body: params.activeExpirationDateLabel
+          ? t('status.cancelled', { plan: currentPlanLabel, date: params.activeExpirationDateLabel })
+          : t('status.cancelledNoDate', { plan: currentPlanLabel }),
+      };
+    }
+    return {
+      heroTitle,
+      plansTitle,
+      title: params.isTrialActive ? t('status.trialActiveTitle', { plan: currentPlanLabel }) : t('status.membershipActiveTitle', { plan: currentPlanLabel }),
+      body: params.isTrialActive
+        ? params.activeExpirationDateLabel
+          ? t('status.trial', { plan: currentPlanLabel, date: params.activeExpirationDateLabel })
+          : params.trialDaysRemaining === 1
+            ? t('status.trialOneDay', { plan: currentPlanLabel })
+            : t('status.trialDays', { plan: currentPlanLabel, count: params.trialDaysRemaining })
+        : params.activeExpirationDateLabel
+          ? t('status.renews', { plan: currentPlanLabel, date: params.activeExpirationDateLabel })
+          : t('status.activeNoDate', { plan: currentPlanLabel }),
+    };
+  }
+
+  if (params.isEntitlementActive) {
+    return { heroTitle, plansTitle, title: t('status.membershipActive'), body: t('status.fullAccess') };
+  }
+
+  if (params.billingIssueRecoveryKind === 'inactive_billing_issue') {
+    const bodyKey = params.billingIssueRecoveryStore === 'APP_STORE'
+      ? 'status.inactiveBillingIssueBodyApple'
+      : 'status.inactiveBillingIssueBody';
+    return {
+      heroTitle: t('status.yourMembership'),
+      plansTitle: t('status.recoveryPlan'),
+      title: t('status.inactiveBillingIssueTitle'),
+      body: t(bodyKey),
+    };
+  }
+
+  if (params.inactiveExpirationDateLabel) {
+    return {
+      heroTitle,
+      plansTitle,
+      title: t('status.membershipExpired'),
+      body: t('status.expired', { date: params.inactiveExpirationDateLabel }),
+    };
+  }
+
+  return {
+    heroTitle,
+    plansTitle,
+    title: params.shouldShowTrialCopy ? t('status.startTrialTitle', { trialLength: params.trialLengthLabel }) : t('status.startMembershipTitle'),
+    body: params.shouldShowTrialCopy ? t('status.startTrialBody', { trialLength: params.trialLengthLabel }) : t('status.startMembershipBody'),
+  };
+}
+
 export default function UpgradeScreen() {
   const router = useRouter();
-  const { anchor } = useLocalSearchParams<{ anchor?: string }>();
+  const { t } = useTranslation('subscription');
+  const { language } = useLanguage();
+  const isExpoGo = Constants.appOwnership === 'expo';
+  const { anchor, mode } = useLocalSearchParams<{ anchor?: string; mode?: string }>();
   const insets = useSafeAreaInsets();
   const { colors } = useAppTheme();
   const {
     isPremium,
+    isEntitlementActive,
+    activeProductIdentifier,
+    activeManagementUrl,
+    activeWillRenew,
+    activeBillingIssueDetectedAt,
+    billingIssueRecoveryState,
+    inactiveExpirationAt,
+    revenueCatAccessKind,
     subscribe,
     restore,
     isLoading,
     isSubscribing,
     isRestoring,
     state,
+    pendingPlanChange,
     plans,
+    customerInfo,
+    offeringIdentifier,
     offeringStatus,
-    offeringsError,
     purchaseError,
     restoreError,
-    remainingAIMessages,
-    dailyAIUsage,
-    revenueCatDiagnostics,
-    refreshRevenueCatDiagnostics,
+    retryMembershipOptions,
+    refreshMembershipOptions,
   } = useSubscription();
+  const { user } = useAuth();
   const personalization = usePersonalization();
   const { trackEvent } = useAnalytics();
   const [selectedPlanId, setSelectedPlanId] = useState<string>('yearly');
   const [restoreNotice, setRestoreNotice] = useState<string | null>(null);
+  const [useRevenueCatAcquisitionPaywall, setUseRevenueCatAcquisitionPaywall] =
+    useState<boolean>(false);
+  const [membershipOptionsTimedOut, setMembershipOptionsTimedOut] = useState<boolean>(false);
   const isNativePurchases = isNativePurchasesPlatform();
+  const hasNavigatedAfterAccessRef = useRef<boolean>(false);
+  const routeNewTrialToActivationRef = useRef<boolean>(false);
+  const timingRef = useRef(createAccessFlowTimer('paywall'));
+  const paywallRenderMarkedRef = useRef<boolean>(false);
+  const controlPaywallImpressionTrackedRef = useRef<boolean>(false);
+  const offeringsReadyMarkedRef = useRef<boolean>(false);
+  const managementInitialPlanAppliedRef = useRef<boolean>(false);
+  const hasUserSelectedPlanRef = useRef<boolean>(false);
+  const activeAccountRef = useRef<string | null>(null);
+  const manageModeRefreshStartedRef = useRef<boolean>(false);
+  const awaitingBillingManagementReturnRef = useRef<boolean>(false);
+  const appStateRef = useRef(AppState.currentState);
+  const membershipActive = isEntitlementActive || state.isTrialActive;
+  const hasStoreAccess = membershipActive;
+  const isSubscriptionManagement = mode === 'manage';
+  const fallbackActivePeriod = state.plan?.period === 'monthly' || state.plan?.period === 'yearly'
+    ? state.plan.period
+    : null;
+  const activePeriodForPrimaryAction: SubscriptionPlanPeriod | null = state.plan?.period === 'lifetime'
+    ? 'lifetime'
+    : revenueCatAccessKind === 'support_grant'
+      ? null
+      : Platform.OS === 'android'
+        ? getAndroidActivePeriodFromProductIdentifier(activeProductIdentifier)
+        : Platform.OS === 'ios'
+          ? getIosActivePeriodFromProductIdentifier(activeProductIdentifier)
+          : fallbackActivePeriod;
+  const hasEntitlementBackedActivePlan = isEntitlementActive && !!activePeriodForPrimaryAction;
+  const hasStoreAccessForPresentation = hasStoreAccess || hasEntitlementBackedActivePlan;
+  const inactiveBillingIssueRecovery = billingIssueRecoveryState?.kind === 'inactive_billing_issue'
+    ? billingIssueRecoveryState
+    : null;
+
+  const navigateToAppOnce = useCallback(() => {
+    if (hasNavigatedAfterAccessRef.current) return;
+    hasNavigatedAfterAccessRef.current = true;
+    router.replace('/(tabs)/(home)');
+  }, [router]);
 
   useEffect(() => {
     if (plans.length > 0 && !plans.some(plan => plan.id === selectedPlanId)) {
@@ -136,19 +473,202 @@ export default function UpgradeScreen() {
   }, [plans, selectedPlanId]);
 
   useEffect(() => {
+    if (!shouldRefreshMembershipPricingOnManageOpen({
+      isSubscriptionManagement,
+      hasAlreadyRefreshed: manageModeRefreshStartedRef.current,
+    })) return;
+    manageModeRefreshStartedRef.current = true;
+    void refreshMembershipOptions('manage_screen_open').catch((error) => {
+      if (__DEV__) {
+        console.log('[Upgrade] manage-mode membership refresh failed', {
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+    });
+  }, [isSubscriptionManagement, refreshMembershipOptions]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      const previousState = appStateRef.current;
+      appStateRef.current = nextState;
+      if (!shouldRefreshMembershipPricingOnAppStateChange({
+        previousState,
+        nextState,
+      })) return;
+      const refreshReason = awaitingBillingManagementReturnRef.current
+        ? BILLING_ISSUE_MANAGEMENT_RETURN_REASON
+        : 'app_foreground';
+      awaitingBillingManagementReturnRef.current = false;
+      void refreshMembershipOptions(refreshReason).catch((error) => {
+        if (__DEV__) {
+          console.log('[Upgrade] foreground membership refresh failed', {
+            message: error instanceof Error ? error.message : String(error),
+          });
+        }
+      });
+    });
+    return () => subscription.remove();
+  }, [refreshMembershipOptions]);
+
+  useEffect(() => {
+    const accountKey = user?.id ?? null;
+    if (activeAccountRef.current === accountKey) return;
+    activeAccountRef.current = accountKey;
+    hasUserSelectedPlanRef.current = false;
+    managementInitialPlanAppliedRef.current = false;
+    controlPaywallImpressionTrackedRef.current = false;
+    setUseRevenueCatAcquisitionPaywall(false);
+  }, [user?.id]);
+
+  useEffect(() => {
+    const nextSelectedPlanId = getInitialManageSelectedPlanId({
+      isSubscriptionManagement,
+      hasAppliedInitialSelection: managementInitialPlanAppliedRef.current,
+      hasUserSelectedPlan: hasUserSelectedPlanRef.current,
+      activePeriod: activePeriodForPrimaryAction,
+      availablePlanIds: plans.map(plan => plan.id),
+      currentSelectedPlanId: selectedPlanId,
+    });
+    if (nextSelectedPlanId === selectedPlanId) return;
+    managementInitialPlanAppliedRef.current = true;
+    setSelectedPlanId(nextSelectedPlanId);
+  }, [activePeriodForPrimaryAction, isSubscriptionManagement, plans, selectedPlanId]);
+
+  useEffect(() => {
+    if (!paywallRenderMarkedRef.current) {
+      paywallRenderMarkedRef.current = true;
+      timingRef.current.mark('paywall_first_render');
+    }
     trackEvent('upgrade_screen_viewed');
+    void trackSingularEvent('paywall_view');
     trackEvent('screen_view', { screen: 'upgrade' });
     if (anchor) {
       trackEvent('upgrade_screen_anchored', { anchor });
     }
   }, [trackEvent, anchor]);
+
+  useEffect(() => {
+    if (controlPaywallImpressionTrackedRef.current) return;
+    if (isSubscriptionManagement) return;
+    if (isExpoGo) return;
+    if (!isNativePurchases) return;
+    if (isLoading) return;
+    if (hasStoreAccess) return;
+    if (offeringStatus !== 'ready') return;
+
+    // Variant B uses RevenueCat Paywalls, which tracks impressions automatically.
+    if (offeringIdentifier === OUTCOME_PAYWALL_OFFERING_ID) return;
+
+    controlPaywallImpressionTrackedRef.current = true;
+
+    void import('react-native-purchases')
+      .then(({ default: Purchases }) =>
+        Purchases.trackCustomPaywallImpression({
+          paywallId: 'bpd_current_paywall_control_v1',
+        }),
+      )
+      .catch((error) => {
+        if (__DEV__) {
+          console.log('[Upgrade] custom paywall impression failed', {
+            message: error instanceof Error ? error.message : String(error),
+          });
+        }
+      });
+  }, [
+    hasStoreAccess,
+    isExpoGo,
+    isLoading,
+    isNativePurchases,
+    isSubscriptionManagement,
+    offeringIdentifier,
+    offeringStatus,
+  ]);
+
+  useEffect(() => {
+    if (offeringsReadyMarkedRef.current || offeringStatus !== 'ready') return;
+    offeringsReadyMarkedRef.current = true;
+    timingRef.current.mark('offerings_ready');
+  }, [offeringStatus]);
+
+  useEffect(() => {
+    if (offeringStatus !== 'loading') {
+      setMembershipOptionsTimedOut(false);
+      return;
+    }
+    const timeout = setTimeout(() => {
+      setMembershipOptionsTimedOut(true);
+      timingRef.current.mark('offerings_timeout');
+    }, 20_000);
+    return () => clearTimeout(timeout);
+  }, [offeringStatus]);
+
+  useEffect(() => {
+    if (useRevenueCatAcquisitionPaywall) return;
+    if (isSubscriptionManagement) return;
+    if (isExpoGo) return;
+    if (!isNativePurchases) return;
+    if (isLoading) return;
+    if (hasStoreAccess) return;
+    if (offeringStatus !== 'ready') return;
+    if (offeringIdentifier !== OUTCOME_PAYWALL_OFFERING_ID) return;
+
+    setUseRevenueCatAcquisitionPaywall(true);
+  }, [
+    hasStoreAccess,
+    isExpoGo,
+    isLoading,
+    isNativePurchases,
+    isSubscriptionManagement,
+    offeringIdentifier,
+    offeringStatus,
+    useRevenueCatAcquisitionPaywall,
+  ]);
+
+  useEffect(() => {
+    // Never navigate from the paywall until RevenueCat access for the
+    // current signed-in account has finished resolving.
+    if (isLoading) return;
+    if (useRevenueCatAcquisitionPaywall) return;
+    if (!hasStoreAccess) return;
+    if (isSubscriptionManagement) return;
+
+    if (routeNewTrialToActivationRef.current) {
+      routeNewTrialToActivationRef.current = false;
+
+      if (!shouldRouteTrialActivationRoadmapFromPurchase({
+        customerInfo,
+        purchaseCompleted: true,
+      })) {
+        navigateToAppOnce();
+        return;
+      }
+
+      if (hasNavigatedAfterAccessRef.current) return;
+
+      hasNavigatedAfterAccessRef.current = true;
+      trackEvent('trial_activation_started');
+      router.replace('/trial-activation' as never);
+      return;
+    }
+
+    navigateToAppOnce();
+  }, [
+    hasStoreAccess,
+    isLoading,
+    isSubscriptionManagement,
+    useRevenueCatAcquisitionPaywall,
+    customerInfo,
+    navigateToAppOnce,
+    router,
+    trackEvent,
+  ]);
   const [testimonialIndex, setTestimonialIndex] = useState<number>(0);
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
   const shimmerAnim = useRef(new Animated.Value(0)).current;
   const testimonialFade = useRef(new Animated.Value(1)).current;
-  const featureAnims = useRef(PREMIUM_FEATURES.map(() => new Animated.Value(0))).current;
+  const featureAnims = useRef(MEMBERSHIP_FEATURES.map(() => new Animated.Value(0))).current;
 
   useEffect(() => {
     Animated.parallel([
@@ -210,129 +730,361 @@ export default function UpgradeScreen() {
     }
   }, []);
 
+  const handleRevenueCatPaywallPurchaseStarted = useCallback(
+    ({ packageBeingPurchased }: { packageBeingPurchased: PurchasesPackage }) => {
+      trackEvent('upgrade_clicked', {
+        plan_id: packageBeingPurchased.identifier,
+        source: 'revenuecat_paywall',
+        package_type: packageBeingPurchased.packageType,
+      });
+    },
+    [trackEvent],
+  );
+
+  const handleRevenueCatPaywallPurchaseCompleted = useCallback(
+    ({ customerInfo }: { customerInfo: CustomerInfo }) => {
+      if (hasNavigatedAfterAccessRef.current) return;
+      hasNavigatedAfterAccessRef.current = true;
+
+      if (shouldRouteTrialActivationRoadmapFromPurchase({
+        customerInfo,
+        purchaseCompleted: true,
+      })) {
+        trackEvent('trial_activation_started', {
+          source: 'revenuecat_paywall',
+        });
+        router.replace('/trial-activation' as never);
+        return;
+      }
+
+      router.replace('/(tabs)/(home)');
+    },
+    [router, trackEvent],
+  );
+
+  const handleRevenueCatPaywallRestoreCompleted = useCallback(
+    ({ customerInfo }: { customerInfo: CustomerInfo }) => {
+      const hasActiveEntitlement =
+        Object.keys(customerInfo.entitlements.active ?? {}).length > 0;
+
+      if (!hasActiveEntitlement) return;
+      if (hasNavigatedAfterAccessRef.current) return;
+
+      hasNavigatedAfterAccessRef.current = true;
+      router.replace('/(tabs)/(home)');
+    },
+    [router],
+  );
+
   const handleSubscribe = useCallback(() => {
     if (Platform.OS !== 'web') {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
-    if (isPremium) {
-      const url = Platform.OS === 'ios'
-        ? 'https://apps.apple.com/account/subscriptions'
-        : 'https://play.google.com/store/account/subscriptions';
-      void Linking.openURL(url).catch(() => {
-        Alert.alert('Manage subscription', 'Open your App Store or Google Play subscription settings to manage Premium.');
+    if (isExpoGo) {
+      router.replace('/');
+      return;
+    }
+    if (inactiveBillingIssueRecovery) {
+      trackEvent('billing_issue_fix_payment_tapped', getBillingIssueAnalyticsMetadata(inactiveBillingIssueRecovery));
+      awaitingBillingManagementReturnRef.current = true;
+      void openBillingPaymentManagement(
+        Platform.OS,
+        Linking,
+        inactiveBillingIssueRecovery.productIdentifier,
+        inactiveBillingIssueRecovery.managementUrl ?? activeManagementUrl,
+      ).then((result) => {
+        if (!result.opened) {
+          awaitingBillingManagementReturnRef.current = false;
+          Alert.alert(t('billingRecovery.fixPaymentTitle'), t('manageFallback'));
+        }
+      }).catch(() => {
+        awaitingBillingManagementReturnRef.current = false;
+        Alert.alert(t('billingRecovery.fixPaymentTitle'), t('manageFallback'));
       });
       return;
     }
     const selected = plans.find(p => p.id === selectedPlanId);
+    const selectedShowsTrialCopy = shouldShowTrialCopyForSelectedPlan({
+      platform: Platform.OS,
+      androidTrialCopy: Platform.OS === 'android' ? selected?.androidTrialCopy ?? null : null,
+      trialEligibilityStatus: selected?.trialEligibilityStatus ?? 'unknown',
+    });
+    const primaryAction = getMembershipPrimaryAction({
+      isExpoGo,
+      platform: Platform.OS,
+      hasStoreAccess,
+      activePeriod: activePeriodForPrimaryAction,
+      selectedPeriod: selected?.period ?? null,
+      pendingTargetPeriod: pendingPlanChange?.targetPeriod ?? null,
+      canSubscribe: !isExpoGo && isNativePurchases && !!selected && !selected.isFallbackPrice && offeringStatus === 'ready',
+      shouldShowTrialCopy: selectedShowsTrialCopy,
+      trialLengthLabel: getLocalizedTrialLengthLabel(language, selected?.trialDays ?? null),
+      selectedPriceLabel: selected?.priceLabel ?? '',
+    });
+    if (primaryAction.kind === 'manage') {
+      const logManageFlow = (event: string, metadata?: Record<string, unknown>) => {
+        if (!__DEV__) return;
+        console.log('[Upgrade] Membership management flow', {
+          event,
+          platform: Platform.OS,
+          activeProductIdentifier,
+          hasManagementUrl: !!activeManagementUrl,
+          ...(metadata ?? {}),
+        });
+      };
+      void openCustomerCenterAfterModalDismiss({
+        dismissModal: () => {
+          router.back();
+        },
+        openAfterDismiss: () => openCustomerCenterOrSubscriptionManagement(
+          Platform.OS,
+          Linking,
+          activeProductIdentifier,
+          activeManagementUrl,
+        ),
+        onLog: logManageFlow,
+      }).then((result) => {
+        if (!result.opened) {
+          Alert.alert(t('manageTitle'), t('manageFallback'));
+        }
+      }).catch((error) => {
+        if (__DEV__) {
+          console.log('[Upgrade] Membership management flow', {
+            event: 'store_fallback_error',
+            message: error instanceof Error ? error.message : String(error),
+          });
+        }
+        Alert.alert(t('manageTitle'), t('manageFallback'));
+      });
+      return;
+    }
     if (!selected) return;
     if (!isNativePurchases) {
-      Alert.alert('Purchases unavailable', PURCHASES_UNAVAILABLE_MESSAGE);
+      Alert.alert(t('loadingAlertTitle'), t('loadingAlertBody'));
       return;
     }
     if (selected.isFallbackPrice || offeringStatus !== 'ready') {
-      Alert.alert('Subscriptions unavailable', offeringsError ?? 'Subscription plans could not be loaded. Please try again shortly.');
+      Alert.alert(t('loadingAlertTitle'), t('loadingAlertBody'));
       return;
     }
     trackEvent('upgrade_clicked', { plan_id: selectedPlanId });
+
+    routeNewTrialToActivationRef.current = shouldPrepareTrialActivationRoadmap({
+      primaryAction,
+      hasStoreAccess,
+      selectedPeriod: selected.period,
+      shouldShowTrialCopy: selectedShowsTrialCopy,
+    });
     subscribe(selected);
-  }, [isPremium, selectedPlanId, subscribe, trackEvent, plans, offeringStatus, offeringsError, isNativePurchases]);
+  }, [activeManagementUrl, activePeriodForPrimaryAction, activeProductIdentifier, hasStoreAccess, inactiveBillingIssueRecovery, isExpoGo, language, pendingPlanChange?.targetPeriod, router, selectedPlanId, subscribe, t, trackEvent, plans, offeringStatus, isNativePurchases]);
+
+  const handleClose = useCallback(() => {
+    if (isExpoGo) {
+      router.replace('/');
+      return;
+    }
+    if (!hasStoreAccess) {
+      setRestoreNotice(t('closeRequiresTrial'));
+      return;
+    }
+    router.back();
+  }, [hasStoreAccess, isExpoGo, router, t]);
 
   const handleRestore = useCallback(() => {
     handleHaptic();
     setRestoreNotice(null);
+    if (inactiveBillingIssueRecovery) {
+      trackEvent('billing_issue_restore_tapped', getBillingIssueAnalyticsMetadata(inactiveBillingIssueRecovery));
+    }
+    if (isExpoGo) {
+      router.replace('/');
+      return;
+    }
+    routeNewTrialToActivationRef.current = false;
     restore()
       .then((active) => {
-        setRestoreNotice(
-          active
-            ? 'Purchase restored. Premium access is active.'
-            : 'No active subscription was found for this store account.',
-        );
+        if (active) {
+          setRestoreNotice(t('restoreActive'));
+          navigateToAppOnce();
+          return;
+        }
+        setRestoreNotice(t('restoreNone'));
       })
-      .catch(() => {
-        setRestoreNotice(null);
+      .catch((error) => {
+        setRestoreNotice(error instanceof Error ? error.message : t('restoreFailed'));
       });
-  }, [handleHaptic, restore]);
+  }, [handleHaptic, inactiveBillingIssueRecovery, isExpoGo, restore, router, navigateToAppOnce, t, trackEvent]);
+
+  const handleRetryMembershipOptions = useCallback(() => {
+    handleHaptic();
+    setMembershipOptionsTimedOut(false);
+    setRestoreNotice(null);
+    timingRef.current.mark('offerings_retry');
+    void retryMembershipOptions().catch((error) => {
+      if (__DEV__) {
+        console.log('[Upgrade] membership options retry failed', {
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+    });
+  }, [handleHaptic, retryMembershipOptions]);
 
   const selectedPlan = plans.find(p => p.id === selectedPlanId);
-  const canSubscribe = isNativePurchases && offeringStatus === 'ready' && !!selectedPlan && !selectedPlan.isFallbackPrice;
+  const selectedIsLifetime = selectedPlan?.period === 'lifetime';
+  const selectedTrialLengthLabel = getLocalizedTrialLengthLabel(language, selectedPlan?.trialDays ?? null);
+  const selectedAndroidTrialCopy = Platform.OS === 'android' ? selectedPlan?.androidTrialCopy ?? null : null;
+  const shouldShowTrialCopy = shouldShowTrialCopyForSelectedPlan({
+    platform: Platform.OS,
+    androidTrialCopy: selectedAndroidTrialCopy,
+    trialEligibilityStatus: selectedPlan?.trialEligibilityStatus ?? 'unknown',
+  });
+  const showTrialEndingReminderCopy = shouldShowTrialEndingReminderCopy({
+    hasStoreAccess: hasStoreAccessForPresentation,
+    inactiveBillingRecovery: !!inactiveBillingIssueRecovery,
+    shouldShowTrialCopy,
+  });
+  const hasValidSelectedPackage = !isExpoGo && isNativePurchases && !!selectedPlan && !selectedPlan.isFallbackPrice;
+  const paywallLoadingState = useMemo(() => computePaywallLoadingState({
+    offeringStatus,
+    timedOut: membershipOptionsTimedOut,
+    hasValidPlan: hasValidSelectedPackage,
+  }), [hasValidSelectedPackage, membershipOptionsTimedOut, offeringStatus]);
+  const canSubscribe = !isExpoGo && isNativePurchases && paywallLoadingState.canSubscribe;
+  const primaryAction = useMemo(() => getMembershipPrimaryAction({
+    isExpoGo,
+    platform: Platform.OS,
+    hasStoreAccess,
+    accessKind: revenueCatAccessKind,
+    activePeriod: activePeriodForPrimaryAction,
+    selectedPeriod: selectedPlan?.period ?? null,
+    pendingTargetPeriod: pendingPlanChange?.targetPeriod ?? null,
+    canSubscribe,
+    shouldShowTrialCopy,
+    trialLengthLabel: selectedTrialLengthLabel,
+    selectedPriceLabel: selectedPlan?.priceLabel ?? '',
+  }), [
+    canSubscribe,
+    hasStoreAccess,
+    isExpoGo,
+    revenueCatAccessKind,
+    pendingPlanChange?.targetPeriod,
+    activePeriodForPrimaryAction,
+    selectedPlan?.period,
+    selectedPlan?.priceLabel,
+    selectedTrialLengthLabel,
+    shouldShowTrialCopy,
+  ]);
+  const canUsePrimaryCta = primaryAction.kind === 'continue' ||
+    primaryAction.kind === 'manage' ||
+    !!inactiveBillingIssueRecovery ||
+    (primaryAction.requiresPurchasablePlan && canSubscribe);
+  const pendingEffectiveDateLabel = formatDateForLanguage(pendingPlanChange?.effectiveAt ?? null, language);
   const trialDaysRemaining = state.trialEndsAt
     ? Math.max(0, Math.ceil((state.trialEndsAt - Date.now()) / (24 * 60 * 60 * 1000)))
     : 0;
-  const accessStatusTitle = isPremium
-    ? 'Premium active.'
-    : state.isTrialActive
-      ? trialDaysRemaining === 1
-        ? 'Trial active — 1 day left.'
-        : `Trial active — ${trialDaysRemaining} days left.`
-      : 'Premium unlocks continued access.';
-  const accessStatusBody = isPremium
-    ? 'You have unlimited Companion messages and Premium insights.'
-    : state.isTrialActive
-      ? 'Trial active — upgrade anytime to unlock unlimited Companion and Premium insights.'
-      : 'Your 7-day trial controls app access. Premium keeps the app available after trial expiration.';
-  const statusMessage = useMemo(() => {
-    if (offeringStatus === 'loading') return 'Loading secure App Store and Google Play plans...';
-    if (offeringStatus === 'preview') return isNativePurchases ? null : PURCHASES_UNAVAILABLE_MESSAGE;
-    if (offeringStatus === 'empty') return 'No subscription offering is configured yet. Check the RevenueCat offering and package setup.';
-    if (offeringStatus === 'error') return offeringsError ?? 'Subscription plans could not be loaded.';
+  const statusCopy = getLocalizedStatusCopy({
+    t,
+    hasStoreAccess: hasStoreAccessForPresentation,
+    isEntitlementActive: isEntitlementActive || hasEntitlementBackedActivePlan,
+    isTrialActive: state.isTrialActive,
+    currentPeriod: activePeriodForPrimaryAction,
+    pendingTargetPeriod: pendingPlanChange?.targetPeriod ?? null,
+    pendingEffectiveDateLabel,
+    activeExpirationDateLabel: formatDateForLanguage(state.expiresAt, language),
+    activeWillRenew,
+    accessKind: revenueCatAccessKind,
+    billingIssueDateLabel: formatDateForLanguage(activeBillingIssueDetectedAt, language),
+    billingIssueRecoveryKind: billingIssueRecoveryState?.kind ?? null,
+    billingIssueRecoveryStore: billingIssueRecoveryState?.store ?? null,
+    inactiveExpirationDateLabel: formatDateForLanguage(inactiveExpirationAt, language),
+    trialDaysRemaining,
+    shouldShowTrialCopy,
+    trialLengthLabel: selectedTrialLengthLabel,
+    isSubscriptionManagement,
+    isMembershipLoading: isLoading,
+  });
+  const planChangeTimingMessage = useMemo(() => {
+    if (selectedPlan?.period === 'lifetime') return null;
+    const activeLabel = getLocalizedPlanName(t, activePeriodForPrimaryAction);
+    const selectedLabel = getLocalizedPlanName(t, selectedPlan?.period);
+    if (!hasStoreAccessForPresentation || !activeLabel || !selectedLabel || activePeriodForPrimaryAction === selectedPlan?.period) {
+      return null;
+    }
+    if (pendingPlanChange?.targetPeriod === selectedPlan?.period) return null;
+    if (Platform.OS === 'ios') {
+      if (activePeriodForPrimaryAction === 'monthly' && selectedPlan?.period === 'yearly') return t('planChange.iosMonthlyToYearly');
+      if (activePeriodForPrimaryAction === 'yearly' && selectedPlan?.period === 'monthly') return t('planChange.iosYearlyToMonthly');
+      return t('planChange.iosGeneric');
+    }
+    if (Platform.OS === 'android') {
+      const date = formatDateForLanguage(state.expiresAt, language);
+      return date
+        ? t('planChange.androidDated', { source: activeLabel, target: selectedLabel, date })
+        : t('planChange.androidGeneric', { source: activeLabel, target: selectedLabel });
+    }
     return null;
-  }, [offeringStatus, offeringsError, isNativePurchases]);
+  }, [activePeriodForPrimaryAction, hasStoreAccessForPresentation, language, pendingPlanChange?.targetPeriod, selectedPlan?.period, state.expiresAt, t]);
+  const statusMessage = useMemo(() => {
+    if (paywallLoadingState.message) return paywallLoadingState.canShowRetry ? t('unavailableTitle') : t('loadingTitle');
+    if (offeringStatus === 'preview') return isNativePurchases ? null : t('loadingTitle');
+    return null;
+  }, [isNativePurchases, offeringStatus, paywallLoadingState.canShowRetry, paywallLoadingState.message, t]);
 
   const anchorMessage = useMemo(() => {
-    const map: Record<string, string> = {
-      weekly_reflection: 'Unlock deeper weekly reflection insights',
-      therapist_report: 'Keep a complete history of your therapy reports',
-      unlimited_ai: 'Continue with unlimited AI companion support',
-      relationship_analysis: 'Unlock advanced relationship pattern analysis',
-      emotional_profile: 'Discover deeper emotional pattern intelligence',
-      secure_rewrite: 'Unlock calm, self-respecting secure rewrites',
-      message_simulation: 'See likely outcomes before you send',
-      message_health_scoring: 'Get detailed message health analysis',
-      communication_insights: 'Discover your communication patterns',
-      unlimited_rewrites: 'Continue with unlimited message rewrites',
-    };
     if (!anchor) return '';
-    return map[anchor] ?? 'Unlock deeper support tools';
-  }, [anchor]);
+    return t(`anchors.${anchor}`, { defaultValue: t('anchors.fallback') });
+  }, [anchor, t]);
 
   const shimmerOpacity = shimmerAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [0.7, 1],
   });
-  const diagnosticRows = __DEV__ && revenueCatDiagnostics
-    ? [
-        ['RevenueCat configured?', revenueCatDiagnostics.configured ? 'true' : 'false'],
-        ['API key detected?', revenueCatDiagnostics.apiKeyDetected ? 'true' : 'false'],
-        ['API key prefix', revenueCatDiagnostics.apiKeyPrefix ?? '(none)'],
-        ['configure() success?', revenueCatDiagnostics.configureSucceeded ? 'true' : 'false'],
-        ['configure() exception', revenueCatDiagnostics.configureExceptionMessage ?? '(none)'],
-        ['initialization completed?', revenueCatDiagnostics.initializationCompleted ? 'true' : 'false'],
-        ['Current appUserID', revenueCatDiagnostics.currentAppUserId ?? '(none)'],
-        ['Customer original appUserID', revenueCatDiagnostics.customerInfoOriginalAppUserId ?? '(none)'],
-        ['Offerings fetched?', revenueCatDiagnostics.offeringsFetched ? 'true' : 'false'],
-        ['offerings.current exists?', revenueCatDiagnostics.offeringsCurrentExists ? 'true' : 'false'],
-        ['offerings.all keys', revenueCatDiagnostics.offeringsAllKeys.length > 0 ? revenueCatDiagnostics.offeringsAllKeys.join(', ') : '(none)'],
-        ['Package count', String(revenueCatDiagnostics.packageCount)],
-        ['Current offering identifier', revenueCatDiagnostics.currentOfferingIdentifier ?? '(none)'],
-        ['Monthly package found?', revenueCatDiagnostics.monthlyPackageFound ? 'true' : 'false'],
-        ['Annual package found?', revenueCatDiagnostics.annualPackageFound ? 'true' : 'false'],
-        ['Monthly product ID', revenueCatDiagnostics.monthlyProductIdentifier ?? '(none)'],
-        ['Annual product ID', revenueCatDiagnostics.annualProductIdentifier ?? '(none)'],
-        ['Expected offering ID', revenueCatDiagnostics.expectedOfferingId],
-        ['Expected entitlement ID', revenueCatDiagnostics.expectedEntitlementId],
-        ['Expected monthly product ID', revenueCatDiagnostics.expectedMonthlyProductId],
-        ['Expected yearly product ID', revenueCatDiagnostics.expectedYearlyProductId],
-        ['Platform', revenueCatDiagnostics.platform],
-        ['Error', revenueCatDiagnostics.error ?? '(none)'],
-      ]
-    : [];
+  const visibleTestimonials = language === 'en' ? TESTIMONIALS : TESTIMONIALS.map((item, index) => ({
+    text: translatePaywallCopy(item.text, TESTIMONIALS_ES[index].text),
+    label: translatePaywallCopy(item.label, TESTIMONIALS_ES[index].label),
+  }));
+  const primaryActionLabel = getLocalizedPrimaryActionLabel(t, primaryAction, selectedPlan, shouldShowTrialCopy, selectedTrialLengthLabel);
+  const visiblePrimaryActionLabel = inactiveBillingIssueRecovery
+    ? t('billingRecovery.fixPayment')
+    : primaryActionLabel;
+  const isPurchaseSyncPending = purchaseError === PURCHASE_SYNC_PENDING_MESSAGE;
+  const primaryCtaDisabled = !canUsePrimaryCta ||
+    isSubscribing ||
+    (!inactiveBillingIssueRecovery && !isExpoGo && !isPremium && isLoading);
+
+  useEffect(() => {
+    if (!inactiveBillingIssueRecovery) return;
+    trackBillingIssueBannerViewedOnce({
+      state: inactiveBillingIssueRecovery,
+      surface: 'upgrade_recovery',
+      trackEvent,
+    });
+  }, [inactiveBillingIssueRecovery, trackEvent]);
+
+  if (useRevenueCatAcquisitionPaywall) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.background }}>
+        <Stack.Screen options={{ headerShown: false }} />
+
+        <RevenueCatUI.Paywall
+          style={{ flex: 1 }}
+          options={{
+            displayCloseButton: false,
+          }}
+          onPurchaseStarted={handleRevenueCatPaywallPurchaseStarted}
+          onPurchaseCompleted={handleRevenueCatPaywallPurchaseCompleted}
+          onRestoreCompleted={handleRevenueCatPaywallRestoreCompleted}
+        />
+      </View>
+    );
+  }
 
   return (
     <View style={[styles.container, { paddingTop: insets.top, backgroundColor: colors.background }]}>
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={styles.closeRow}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.closeBtn} testID="close-btn">
+        <TouchableOpacity onPress={handleClose} style={styles.closeBtn} testID="close-btn">
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
       </View>
@@ -345,36 +1097,30 @@ export default function UpgradeScreen() {
           <Animated.View style={[styles.heroIconWrap, { opacity: shimmerOpacity }]}>
             <BrandLogo size={56} />
           </Animated.View>
-          <Text style={[styles.heroTitle, { color: colors.text }]}>Understand patterns. Pause reactions. Build skills.</Text>
+          <Text style={[styles.heroTitle, { color: colors.text }]}>
+            {statusCopy.heroTitle}
+          </Text>
           <Text style={[styles.heroSubtitle, { color: colors.textSecondary }]}>
-            Premium keeps your Companion, calming tools, Don't Send It, and emotional map available after your trial.
+            {t('heroSubtitle')}
           </Text>
         </Animated.View>
 
         <Animated.View style={[styles.accessStatusCard, { opacity: fadeAnim }]}>
           <View style={styles.accessStatusTopRow}>
             <View style={styles.accessStatusIcon}>
-              <Crown size={18} color={isPremium ? Colors.brandTeal : Colors.primary} />
+              <Crown size={18} color={isEntitlementActive ? Colors.brandTeal : Colors.primary} />
             </View>
             <View style={styles.accessStatusTextWrap}>
-              <Text style={styles.accessStatusTitle}>{accessStatusTitle}</Text>
-              <Text style={styles.accessStatusBody}>{accessStatusBody}</Text>
+              <Text style={styles.accessStatusTitle}>{statusCopy.title}</Text>
+              <Text style={styles.accessStatusBody}>{statusCopy.body}</Text>
             </View>
-          </View>
-          <View style={styles.accessStatusMetaRow}>
-            <Text style={styles.accessStatusMetaLabel}>Companion today</Text>
-            <Text style={styles.accessStatusMetaValue}>
-              {isPremium
-                ? 'Unlimited'
-                : `${dailyAIUsage}/5 used${remainingAIMessages !== null ? ` · ${remainingAIMessages} left` : ''}`}
-            </Text>
           </View>
         </Animated.View>
 
         <Animated.View
           style={[styles.featuresSection, { opacity: fadeAnim }]}
         >
-          <Text style={[styles.comparisonTitle, { color: colors.text }]}>What Premium helps with</Text>
+          <Text style={[styles.comparisonTitle, { color: colors.text }]}>{t('whatHelpsWith')}</Text>
           {PAYWALL_VALUE_ITEMS.map((item, index) => {
             const IconComponent = item.icon;
             return (
@@ -397,8 +1143,8 @@ export default function UpgradeScreen() {
                   <IconComponent size={16} color={Colors.primary} />
                 </View>
                 <View style={styles.insightEngineTextWrap}>
-                  <Text style={styles.insightEngineTitle}>{item.title}</Text>
-                  <Text style={styles.insightEngineDesc}>{item.description}</Text>
+                  <Text style={styles.insightEngineTitle}>{t(`valueItems.${item.id}Title`)}</Text>
+                  <Text style={styles.insightEngineDesc}>{t(`valueItems.${item.id}Description`)}</Text>
                 </View>
                 <View style={styles.featureCheck}>
                   <Check size={11} color={Colors.brandTeal} />
@@ -413,42 +1159,44 @@ export default function UpgradeScreen() {
             <Sparkles size={14} color={Colors.primary} />
             <Text style={styles.personalizationText}>
               {personalization.isRelationshipActivated
-                ? "Relationship stress seems active lately. Premium keeps Companion, Don't Send It, and relationship support available."
+                ? t('personalization.relationship')
                 : personalization.recentDistressAvg >= 6
-                  ? 'It seems like an intense week. Premium keeps calming tools and Companion support available when you need them.'
-                  : 'Premium helps you keep practicing: understand the pattern, pause the reaction, choose the next step.'}
+                  ? t('personalization.intense')
+                  : t('personalization.practice')}
             </Text>
           </Animated.View>
         )}
 
         <Animated.View style={[styles.testimonialCard, { opacity: fadeAnim }]}>
           <Animated.View style={{ opacity: testimonialFade }} key={testimonialIndex}>
-            <Text style={styles.testimonialText}>{`"${TESTIMONIALS[testimonialIndex].text}"`}</Text>
-            <Text style={styles.testimonialLabel}>{TESTIMONIALS[testimonialIndex].label}</Text>
+            <Text style={styles.testimonialText}>{`"${visibleTestimonials[testimonialIndex].text}"`}</Text>
+            <Text style={styles.testimonialLabel}>{visibleTestimonials[testimonialIndex].label}</Text>
           </Animated.View>
         </Animated.View>
 
         <Animated.View style={[styles.freeVsPremiumSection, { opacity: fadeAnim }]}>
-          <Text style={[styles.comparisonTitle, { color: colors.text }]}>Included during your trial</Text>
+          <Text style={[styles.comparisonTitle, { color: colors.text }]}>{t('fullAccessIncludes')}</Text>
           <View style={styles.freeList}>
-            {[
-              'Check-ins & basic journaling',
-              'Basic coping tools & grounding',
-              'Safety mode & crisis support',
-              `${5} AI conversations per day`,
-              `${3} message rewrites per day`,
-              'Draft vault & pause timer',
-              'Do-not-send recommendations',
-            ].map((item, i) => (
+            {(t('includes', { returnObjects: true }) as string[]).map((item, i) => (
               <View key={i} style={styles.freeRow}>
                 <Check size={13} color={Colors.success} />
                 <Text style={styles.freeRowText}>{item}</Text>
               </View>
             ))}
           </View>
-          <Text style={styles.trialClarifier}>
-            After the 7-day trial, Premium keeps BPD Companion available when emotions feel intense.
-          </Text>
+          {shouldShowTrialCopy ? (
+            <Text style={styles.trialClarifier}>
+              {t('trialClarifier', { trialLength: selectedTrialLengthLabel })}
+            </Text>
+          ) : selectedIsLifetime ? (
+            <Text style={styles.trialClarifier}>
+              {t('lifetimeClarifier')}
+            </Text>
+          ) : (
+            <Text style={styles.trialClarifier}>
+              {t('settingsClarifier')}
+            </Text>
+          )}
         </Animated.View>
 
         <Animated.View
@@ -460,9 +1208,9 @@ export default function UpgradeScreen() {
               <Text style={styles.anchorHighlightText}>{anchorMessage}</Text>
             </View>
           ) : null}
-          <Text style={styles.comparisonTitle}>Also included</Text>
-          {PREMIUM_FEATURES.slice(0, 7).map((feature, index) => {
-            const IconComponent = ICON_MAP[feature.icon] ?? Sparkles;
+          <Text style={styles.comparisonTitle}>{t('alsoIncluded')}</Text>
+          {MEMBERSHIP_FEATURES.map((feature, index) => {
+            const IconComponent = feature.icon;
             return (
               <Animated.View
                 key={feature.id}
@@ -483,8 +1231,8 @@ export default function UpgradeScreen() {
                   <IconComponent size={16} color={Colors.primary} />
                 </View>
                 <View style={styles.featureTextWrap}>
-                  <Text style={styles.featureTitle}>{feature.title}</Text>
-                  <Text style={styles.featureDesc}>{feature.description}</Text>
+                  <Text style={styles.featureTitle}>{t(`features.${getMembershipFeatureTranslationKey(feature.id)}Title`)}</Text>
+                  <Text style={styles.featureDesc}>{t(`features.${getMembershipFeatureTranslationKey(feature.id)}Description`)}</Text>
                 </View>
                 <View style={styles.featureCheck}>
                   <Crown size={11} color={Colors.brandTeal} />
@@ -495,42 +1243,31 @@ export default function UpgradeScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.plansSection, { opacity: fadeAnim }]}>
-          <Text style={styles.plansTitle}>Choose your plan</Text>
-          {__DEV__ && (
-            <View style={styles.diagnosticsCard}>
-              <View style={styles.diagnosticsHeader}>
-                <Text style={styles.diagnosticsTitle}>RevenueCat diagnostics</Text>
-                <TouchableOpacity
-                  style={styles.diagnosticsRefresh}
-                  onPress={refreshRevenueCatDiagnostics}
-                  activeOpacity={0.75}
-                  testID="revenuecat-diagnostics-refresh"
-                >
-                  <Text style={styles.diagnosticsRefreshText}>Refresh</Text>
-                </TouchableOpacity>
-              </View>
-              {diagnosticRows.length > 0 ? (
-                diagnosticRows.map(([label, value]) => (
-                  <View key={label} style={styles.diagnosticsRow}>
-                    <Text style={styles.diagnosticsLabel}>{label}</Text>
-                    <Text style={styles.diagnosticsValue}>{value}</Text>
-                  </View>
-                ))
-              ) : (
-                <Text style={styles.diagnosticsEmpty}>Diagnostics loading…</Text>
-              )}
-            </View>
-          )}
+          <Text style={styles.plansTitle}>{statusCopy.plansTitle}</Text>
           {statusMessage ? (
             <View style={styles.offeringStatusCard}>
               <Shield size={16} color={Colors.brandTeal} />
               <Text style={styles.offeringStatusText}>{statusMessage}</Text>
+              {paywallLoadingState.canShowRetry ? (
+                <TouchableOpacity
+                  onPress={handleRetryMembershipOptions}
+                  style={styles.retryOptionsBtn}
+                  activeOpacity={0.75}
+                  testID="retry-membership-options-btn"
+                >
+                  <Text style={styles.retryOptionsText}>{t('tryAgain')}</Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           ) : null}
           {plans.length > 0 ? (
-            <View style={styles.plansRow}>
+            <View style={styles.plansList}>
               {plans.map((plan) => {
                 const isSelected = plan.id === selectedPlanId;
+                const isCurrentPlan = hasStoreAccessForPresentation && activePeriodForPrimaryAction === plan.period;
+                const isScheduledPlan = pendingPlanChange?.targetPeriod === plan.period;
+                const cadenceLabel = getPlanCadenceLabel(t, plan.period);
+                const badgeLabel = plan.badge ? getPlanBadgeLabel(t, plan.badge) : null;
                 return (
                   <TouchableOpacity
                     key={plan.id}
@@ -540,34 +1277,60 @@ export default function UpgradeScreen() {
                     ]}
                     onPress={() => {
                       handleHaptic();
+                      hasUserSelectedPlanRef.current = true;
                       setSelectedPlanId(plan.id);
                     }}
                     activeOpacity={0.7}
                     testID={`plan-${plan.id}`}
                   >
-                    {plan.popular && (
-                      <View style={styles.popularBadge}>
-                        <Text style={styles.popularBadgeText}>Best Value</Text>
+                    <View style={styles.planContent}>
+                      <View style={styles.planTextColumn}>
+                        <View style={styles.planHeaderRow}>
+                          <Text style={[styles.planName, isSelected && styles.planNameSelected]}>
+                            {getLocalizedPlanName(t, plan.period) ?? plan.name}
+                          </Text>
+                          <View style={styles.planBadgeRow}>
+                            {badgeLabel ? (
+                              <View style={styles.popularBadge}>
+                                <Text style={styles.popularBadgeText} numberOfLines={1}>
+                                  {badgeLabel}
+                                </Text>
+                              </View>
+                            ) : null}
+                            {isScheduledPlan ? (
+                              <View style={styles.scheduledBadge}>
+                                <Text style={styles.scheduledBadgeText}>{t('scheduled')}</Text>
+                              </View>
+                            ) : null}
+                            {isCurrentPlan ? (
+                              <View style={styles.currentPlanBadge}>
+                                <Text style={styles.currentPlanBadgeText}>{t('currentPlan')}</Text>
+                              </View>
+                            ) : null}
+                          </View>
+                        </View>
+                        <View style={styles.planPriceRow}>
+                          <Text
+                            style={[styles.planPrice, isSelected && styles.planPriceSelected]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.86}
+                          >
+                            {plan.priceLabel}
+                          </Text>
+                          <Text style={[styles.planCadenceText, isSelected && styles.planCadenceTextSelected]}>
+                            {cadenceLabel}
+                          </Text>
+                        </View>
+                        {Platform.OS === 'android' && plan.androidTrialCopy ? (
+                          <Text style={[styles.planTrialText, isSelected && styles.planTrialTextSelected]}>
+                            {plan.androidTrialCopy}
+                          </Text>
+                        ) : null}
                       </View>
-                    )}
-                    <Text style={[styles.planName, isSelected && styles.planNameSelected]}>
-                      {plan.name}
-                    </Text>
-                    <Text style={[styles.planPrice, isSelected && styles.planPriceSelected]}>
-                      {plan.priceLabel}
-                    </Text>
-                    {plan.savings && (
-                      <Text style={[styles.planSavings, isSelected && styles.planSavingsSelected]}>
-                        {plan.savings}
-                      </Text>
-                    )}
-                    {plan.isFallbackPrice && (
-                      <Text style={[styles.planFallback, isSelected && styles.planSavingsSelected]}>
-                        Preview price
-                      </Text>
-                    )}
-                    <View style={[styles.planRadio, isSelected && styles.planRadioSelected]}>
-                      {isSelected && <View style={styles.planRadioInner} />}
+                      <View style={[styles.planRadio, isSelected && styles.planRadioSelected]}>
+                        {isSelected && <View style={styles.planRadioInner} />}
+                      </View>
                     </View>
                   </TouchableOpacity>
                 );
@@ -575,44 +1338,88 @@ export default function UpgradeScreen() {
             </View>
           ) : (
             <View style={styles.emptyPlansCard}>
-              <Text style={styles.emptyPlansTitle}>Plans unavailable</Text>
-              <Text style={styles.emptyPlansText}>
-                Subscription plans could not be loaded. You can still restore an existing purchase.
+              <Text style={styles.emptyPlansTitle}>
+                {paywallLoadingState.canShowRetry ? t('unavailableTitle') : t('loadingTitle')}
               </Text>
+              <Text style={styles.emptyPlansText}>
+                {paywallLoadingState.canShowRetry
+                  ? t('unavailableBody')
+                  : t('loadingBody')}
+              </Text>
+              {paywallLoadingState.canShowRetry ? (
+                <TouchableOpacity
+                  onPress={handleRetryMembershipOptions}
+                  style={styles.emptyPlansRetryBtn}
+                  activeOpacity={0.75}
+                  testID="empty-plans-retry-btn"
+                >
+                  <Text style={styles.emptyPlansRetryText}>{t('tryAgain')}</Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           )}
         </Animated.View>
 
         <Animated.View style={[styles.ctaSection, { opacity: fadeAnim }]}>
+          {planChangeTimingMessage ? (
+            <View style={styles.planChangeTimingCard}>
+              <Clock size={15} color={Colors.primary} />
+              <Text style={styles.planChangeTimingText}>{planChangeTimingMessage}</Text>
+            </View>
+          ) : null}
+          {showTrialEndingReminderCopy ? (
+            <View style={styles.trialReminderCard}>
+              <Clock size={15} color={Colors.primary} />
+              <View style={styles.trialReminderTextWrap}>
+                <Text style={styles.trialReminderLine}>{t('trialReminder.today', { trialLength: selectedTrialLengthLabel })}</Text>
+                <Text style={styles.trialReminderLine}>{t('trialReminder.reminder')}</Text>
+                <Text style={styles.trialReminderLine}>{t('trialReminder.day3')}</Text>
+                <Text style={styles.trialReminderNote}>{t('trialReminder.permissionNote')}</Text>
+              </View>
+            </View>
+          ) : null}
           <TouchableOpacity
-            style={[styles.ctaButton, (!isPremium && (!canSubscribe || isSubscribing || isLoading)) && styles.ctaButtonDisabled]}
+            style={[styles.ctaButton, primaryCtaDisabled && styles.ctaButtonDisabled]}
             onPress={handleSubscribe}
             activeOpacity={0.8}
-            disabled={!isPremium && (!canSubscribe || isSubscribing || isLoading)}
+            disabled={primaryCtaDisabled}
             testID="subscribe-btn"
           >
             <Crown size={18} color={Colors.white} />
             <Text style={styles.ctaButtonText}>
-              {isSubscribing
-                ? 'Processing...'
-                : canSubscribe
-                  ? isPremium
-                    ? 'Manage existing subscription'
-                    : `Upgrade to Premium ${selectedPlan?.priceLabel ?? ''}`
-                  : 'Subscriptions unavailable'}
+              {isSubscribing ? t('processing') : visiblePrimaryActionLabel}
             </Text>
           </TouchableOpacity>
 
           {purchaseError ? <Text style={styles.inlineErrorText}>{purchaseError}</Text> : null}
+          {showTrialEndingReminderCopy ? (
+            <Text style={styles.trialReminderReassurance}>{t('trialReminder.reassurance')}</Text>
+          ) : null}
+          {isPurchaseSyncPending || inactiveBillingIssueRecovery ? (
+            <TouchableOpacity
+              onPress={handleRestore}
+              style={styles.syncPurchaseButton}
+              activeOpacity={0.75}
+              testID="sync-purchase-btn"
+            >
+              <Text style={styles.syncPurchaseButtonText}>{t('syncPurchase')}</Text>
+            </TouchableOpacity>
+          ) : null}
         </Animated.View>
 
         <View style={styles.trustSection}>
           <View style={styles.trustRow}>
             <Shield size={13} color={Colors.textMuted} />
-            <Text style={styles.trustText}>7-day free trial · Cancel anytime</Text>
+            <Text style={styles.trustText}>
+              {shouldShowTrialCopy
+                ? t('trialEligible', { trialLength: selectedTrialLengthLabel })
+                : selectedIsLifetime
+                  ? t('lifetimeTrust')
+                : t('cancelAnytime')}
+            </Text>
           </View>
           <TouchableOpacity onPress={handleRestore} style={styles.restoreBtn} testID="restore-btn" hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-            <Text style={styles.restoreText}>{isRestoring ? 'Restoring...' : 'Restore purchase'}</Text>
+            <Text style={styles.restoreText}>{isRestoring ? t('restoring') : t('restore')}</Text>
           </TouchableOpacity>
         </View>
         {restoreError ? <Text style={styles.inlineErrorText}>{restoreError}</Text> : null}
@@ -620,15 +1427,15 @@ export default function UpgradeScreen() {
 
         <View style={styles.disclaimerSection}>
           <Text style={styles.disclaimerText}>
-            Payment will be charged to your Apple ID account at confirmation of purchase. Subscription automatically renews unless canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscription in your App Store account settings. This is a companion app, not a replacement for therapy or medical advice.
+            {selectedIsLifetime ? t('lifetimeDisclaimer') : t('disclaimer')}
           </Text>
           <View style={styles.legalLinksRow}>
             <TouchableOpacity onPress={() => router.push('/terms-of-service')} testID="terms-link">
-              <Text style={styles.legalLinkText}>Terms of Service</Text>
+              <Text style={styles.legalLinkText}>{t('common:termsOfService', { ns: 'common' })}</Text>
             </TouchableOpacity>
             <Text style={styles.legalLinkDot}>·</Text>
             <TouchableOpacity onPress={() => router.push('/privacy-policy')} testID="privacy-link">
-              <Text style={styles.legalLinkText}>Privacy Policy</Text>
+              <Text style={styles.legalLinkText}>{t('common:privacyPolicy', { ns: 'common' })}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -948,63 +1755,6 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     letterSpacing: -0.2,
   },
-  diagnosticsCard: {
-    backgroundColor: Colors.surface,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 14,
-    borderWidth: 1,
-    borderColor: Colors.borderLight,
-  },
-  diagnosticsHeader: {
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'space-between' as const,
-    gap: 12,
-    marginBottom: 10,
-  },
-  diagnosticsTitle: {
-    color: Colors.text,
-    fontSize: 14,
-    fontWeight: '900' as const,
-  },
-  diagnosticsRefresh: {
-    minHeight: 34,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    backgroundColor: Colors.primary,
-  },
-  diagnosticsRefreshText: {
-    color: Colors.white,
-    fontSize: 12,
-    fontWeight: '900' as const,
-  },
-  diagnosticsRow: {
-    paddingVertical: 7,
-    borderTopWidth: 1,
-    borderTopColor: Colors.borderLight,
-  },
-  diagnosticsLabel: {
-    color: Colors.textMuted,
-    fontSize: 11,
-    fontWeight: '800' as const,
-    textTransform: 'uppercase' as const,
-    marginBottom: 2,
-  },
-  diagnosticsValue: {
-    color: Colors.text,
-    fontSize: 12,
-    lineHeight: 17,
-    fontWeight: '700' as const,
-  },
-  diagnosticsEmpty: {
-    color: Colors.textSecondary,
-    fontSize: 13,
-    lineHeight: 18,
-    fontWeight: '700' as const,
-  },
   offeringStatusCard: {
     flexDirection: 'row' as const,
     alignItems: 'flex-start' as const,
@@ -1022,9 +1772,21 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     lineHeight: 19,
   },
-  plansRow: {
-    flexDirection: 'row' as const,
-    gap: 12,
+  retryOptionsBtn: {
+    borderRadius: 999,
+    backgroundColor: Colors.brandTealSoft,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderWidth: 1,
+    borderColor: Colors.brandTeal,
+  },
+  retryOptionsText: {
+    fontSize: 12,
+    fontWeight: '800' as const,
+    color: Colors.primary,
+  },
+  plansList: {
+    gap: 10,
   },
   emptyPlansCard: {
     backgroundColor: Colors.card,
@@ -1044,50 +1806,151 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     lineHeight: 19,
   },
+  emptyPlansRetryBtn: {
+    alignSelf: 'flex-start' as const,
+    marginTop: 12,
+    borderRadius: 999,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  emptyPlansRetryText: {
+    fontSize: 13,
+    fontWeight: '800' as const,
+    color: Colors.white,
+  },
   planCard: {
-    flex: 1,
+    width: '100%' as const,
     backgroundColor: Colors.card,
-    borderRadius: 18,
-    padding: 18,
-    alignItems: 'center' as const,
+    borderRadius: 16,
+    padding: 14,
     borderWidth: 2,
     borderColor: Colors.borderLight,
-    position: 'relative' as const,
   },
   planCardSelected: {
     borderColor: Colors.brandTeal,
     backgroundColor: Colors.brandTealSoft,
   },
+  planContent: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: 12,
+  },
+  planTextColumn: {
+    flex: 1,
+    minWidth: 0,
+  },
+  planHeaderRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'space-between' as const,
+    gap: 8,
+    marginBottom: 8,
+  },
+  planBadgeRow: {
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
+    justifyContent: 'flex-end' as const,
+    gap: 6,
+    flexShrink: 0,
+    marginLeft: 8,
+  },
   popularBadge: {
-    position: 'absolute' as const,
-    top: -10,
-    backgroundColor: Colors.brandTealSoft,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 10,
+    backgroundColor: Colors.primaryLight,
+    minWidth: 88,
+    paddingHorizontal: 11,
+    paddingVertical: 5,
+    borderRadius: 8,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    flexShrink: 0,
   },
   popularBadgeText: {
-    fontSize: 11,
-    fontWeight: '700' as const,
+    fontSize: 9,
+    fontWeight: '800' as const,
     color: Colors.primary,
+    textTransform: 'uppercase' as const,
+    textAlign: 'center' as const,
+  },
+  scheduledBadge: {
+    backgroundColor: Colors.brandTealSoft,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Colors.brandTeal,
+  },
+  scheduledBadgeText: {
+    fontSize: 10,
+    fontWeight: '800' as const,
+    color: Colors.brandTeal,
+    textTransform: 'uppercase' as const,
+  },
+  currentPlanBadge: {
+    backgroundColor: Colors.primaryLight,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  currentPlanBadgeText: {
+    fontSize: 9,
+    fontWeight: '800' as const,
+    color: Colors.brandNavy,
+    textTransform: 'uppercase' as const,
   },
   planName: {
-    fontSize: 15,
-    fontWeight: '600' as const,
+    fontSize: 16,
+    fontWeight: '800' as const,
     color: Colors.textSecondary,
-    marginBottom: 8,
-    marginTop: 4,
+    flexShrink: 1,
   },
   planNameSelected: {
     color: Colors.brandNavy,
   },
-  planPrice: {
-    fontSize: 22,
+  planCurrentText: {
+    fontSize: 11,
     fontWeight: '800' as const,
-    color: Colors.text,
+    color: Colors.textMuted,
     marginBottom: 4,
   },
+  planCurrentTextSelected: {
+    color: Colors.brandNavy,
+  },
+  planPrice: {
+    fontSize: 23,
+    fontWeight: '800' as const,
+    color: Colors.text,
+    flexShrink: 1,
+  },
   planPriceSelected: {
+    color: Colors.brandNavy,
+  },
+  planPriceRow: {
+    flexDirection: 'row' as const,
+    alignItems: 'baseline' as const,
+    gap: 8,
+    flexWrap: 'nowrap' as const,
+  },
+  planCadenceText: {
+    fontSize: 13,
+    fontWeight: '700' as const,
+    color: Colors.textSecondary,
+    flexShrink: 0,
+  },
+  planCadenceTextSelected: {
+    color: Colors.brandNavy,
+  },
+  planTrialText: {
+    fontSize: 11,
+    lineHeight: 15,
+    fontWeight: '700' as const,
+    color: Colors.primary,
+    textAlign: 'left' as const,
+    marginTop: 5,
+  },
+  planTrialTextSelected: {
     color: Colors.brandNavy,
   },
   planSavings: {
@@ -1113,7 +1976,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
-    marginTop: 4,
+    marginLeft: 2,
   },
   planRadioSelected: {
     borderColor: Colors.brandTeal,
@@ -1126,6 +1989,59 @@ const styles = StyleSheet.create({
   },
   ctaSection: {
     marginBottom: 16,
+  },
+  planChangeTimingCard: {
+    flexDirection: 'row' as const,
+    alignItems: 'flex-start' as const,
+    gap: 10,
+    backgroundColor: Colors.primaryLight,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+  },
+  planChangeTimingText: {
+    flex: 1,
+    color: Colors.text,
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '700' as const,
+  },
+  trialReminderCard: {
+    flexDirection: 'row' as const,
+    alignItems: 'flex-start' as const,
+    gap: 10,
+    backgroundColor: Colors.card,
+    borderWidth: 1,
+    borderColor: Colors.borderLight,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+  },
+  trialReminderTextWrap: {
+    flex: 1,
+    gap: 4,
+  },
+  trialReminderLine: {
+    color: Colors.text,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '800' as const,
+  },
+  trialReminderNote: {
+    color: Colors.textSecondary,
+    fontSize: 12,
+    lineHeight: 17,
+    marginTop: 3,
+  },
+  trialReminderReassurance: {
+    color: Colors.textSecondary,
+    fontSize: 12,
+    lineHeight: 17,
+    textAlign: 'center' as const,
+    marginTop: 10,
+    paddingHorizontal: 12,
   },
   ctaButton: {
     flexDirection: 'row' as const,
@@ -1157,6 +2073,21 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingHorizontal: 12,
   },
+  syncPurchaseButton: {
+    alignSelf: 'center' as const,
+    marginTop: 10,
+    borderRadius: 999,
+    backgroundColor: Colors.brandTealSoft,
+    borderWidth: 1,
+    borderColor: Colors.brandTeal,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+  },
+  syncPurchaseButtonText: {
+    color: Colors.primary,
+    fontSize: 13,
+    fontWeight: '900' as const,
+  },
   inlineNoticeText: {
     fontSize: 12,
     color: Colors.success,
@@ -1183,11 +2114,13 @@ const styles = StyleSheet.create({
     color: Colors.brandTeal,
   },
   trustSection: {
-    flexDirection: 'row' as const,
+    flexDirection: 'column' as const,
     alignItems: 'center' as const,
-    justifyContent: 'space-between' as const,
+    justifyContent: 'center' as const,
+    marginTop: -4,
     marginBottom: 20,
     paddingHorizontal: 4,
+    gap: 8,
   },
   trustRow: {
     flexDirection: 'row' as const,
@@ -1199,14 +2132,13 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   restoreBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 10,
-    backgroundColor: Colors.brandTealSoft,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
   },
   restoreText: {
-    fontSize: 13,
-    color: Colors.brandTeal,
+    fontSize: 12,
+    color: Colors.textMuted,
     fontWeight: '600' as const,
   },
   disclaimerSection: {

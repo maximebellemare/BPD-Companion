@@ -1,0 +1,12 @@
+name: BPD Companion internal localization TestFlight
+on:
+  workflow_dispatch: {}
+jobs:
+  upload_internal_testflight:
+    name: Upload version 1.1.20 build 1.0.74 to TestFlight
+    type: testflight
+    params:
+      build_id: f1ca2d53-2b0f-4e41-b579-b75a7e78e0e8
+      profile: localization-testflight
+      submit_beta_review: false
+      changelog: "Internal multilingual QA only. Test language selection, navigation, text rendering, RTL, lessons, tools and sandbox purchases. Not approved for public release."

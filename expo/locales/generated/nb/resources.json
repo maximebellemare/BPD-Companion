@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Privat konto",
+      "heroText": "Forstå følelsesmønstre, ta en pause før impulsive reaksjoner og øv på reguleringsferdigheter.",
+      "featurePatternsTitle": "Forstå mønstrene dine",
+      "featurePatternsBody": "Følg med på følelser, triggere, frykt, impulser og utfall.",
+      "featurePauseTitle": "Ta en pause før du reagerer.",
+      "featurePauseBody": "Bruk Companion, «Ikke send det» og beroligende verktøy i vanskelige øyeblikk.",
+      "createAccount": "Opprett konto",
+      "haveAccount": "Jeg har allerede en konto"
+    },
+    "signIn": {
+      "title": "Velkommen tilbake",
+      "subtitle": "Fortsett med Companion, verktøyene dine og det lagrede følelseskartet.",
+      "missing": "Vennligst skriv inn e-postadressen og passordet ditt.",
+      "invalidEmail": "Vennligst skriv inn en gyldig e-postadresse.",
+      "failed": "Innloggingen mislyktes",
+      "forgot": "Glemt passord?",
+      "submit": "Logg inn",
+      "switchPrefix": "Ny her?",
+      "switchAction": "Opprett en konto"
+    },
+    "signUp": {
+      "title": "Opprett kontoen din",
+      "subtitle": "Start et privat rom for å forstå mønstrene dine, regulere følelser, forbedre relasjoner og bygge ferdigheter som hjelper deg å ta en pause før du reagerer.",
+      "displayName": "Navnet ditt",
+      "displayNamePlaceholder": "Hva skal vi kalle deg?",
+      "passwordPlaceholder": "Minst 6 tegn",
+      "termsPrefix": "Ved å opprette en konto godtar du våre",
+      "termsMiddle": "og",
+      "submit": "Opprett konto",
+      "switchPrefix": "Har du allerede en konto?",
+      "switchAction": "Logg inn",
+      "validationName": "Vennligst skriv inn navnet ditt.",
+      "validationEmail": "Vennligst skriv inn en gyldig e-postadresse.",
+      "validationPassword": "Passordet må være minst 6 tegn langt.",
+      "errors": {
+        "duplicate": "Det finnes allerede en konto for denne e-postadressen. Prøv å logge inn i stedet.",
+        "rateLimit": "For mange forsøk på registrering. Vent et øyeblikk og prøv igjen.",
+        "invalidEmail": "Vennligst skriv inn en gyldig e-postadresse.",
+        "weakPassword": "Velg et sterkere passord med minst 6 tegn.",
+        "network": "Tilkoblingsproblem. Prøv igjen.",
+        "missingConfig": "Opprettelse av konto er midlertidig utilgjengelig. Prøv igjen om litt.",
+        "unknown": "Registreringen ble ikke fullført. Prøv igjen."
+      }
+    },
+    "forgot": {
+      "title": "Tilbakestill passord",
+      "subtitle": "Skriv inn e-postadressen til kontoen din, så sender vi en sikker lenke for tilbakestilling.",
+      "invalidEmail": "Skriv inn e-postadressen til kontoen din.",
+      "success": "Instruksjoner for tilbakestilling av passord ble sendt til {{email}}.",
+      "alertTitle": "Sjekk e-posten din",
+      "failed": "Vi klarte ikke å sende instruksjoner for tilbakestilling.",
+      "submit": "Send tilbakestillingslenke",
+      "backToSignIn": "Tilbake til innlogging"
+    }
+  },
+  "common": {
+    "language": "Språk",
+    "english": "Engelsk",
+    "spanish": "Spansk",
+    "back": "Tilbake",
+    "continue": "Fortsett",
+    "save": "Lagre",
+    "saving": "Lagrer",
+    "cancel": "Avbryt",
+    "tryAgain": "Prøv igjen",
+    "loading": "Laster...",
+    "email": "E-post",
+    "password": "Passord",
+    "name": "Navn",
+    "privacyPolicy": "Personvernerklæring",
+    "termsOfService": "Vilkår for bruk",
+    "notTherapy": "BPD Companion er pedagogisk støtte, ikke medisinsk råd, krisestøtte eller en erstatning for terapi."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Et rolig sted for å forstå hva som skjedde, hva du føler, og hva som ofte skjer videre.",
+    "cardTitle": "Hva skjer akkurat nå?",
+    "placeholderWithMic": "Skriv noen ord eller bruk mikrofonen. Du kan redigere før du sender.",
+    "placeholder": "Skriv noen ord. Du kan redigere før du sender.",
+    "talkItThrough": "Snakk det gjennom",
+    "gps": "Emosjonell GPS",
+    "learning": "Det jeg lærer om deg",
+    "emptyMemory": "Jeg lærer mønstrene dine etter hvert som du sjekker inn og reflekterer.",
+    "pauseKicker": "Pause før sending",
+    "pauseBody": "Lim inn meldingen først. Companion hjelper deg med å sjekke tone, mønstre og en roligere versjon.",
+    "recent": "Nylige samtaler",
+    "conversation": "Samtale",
+    "continueConversation": "Fortsett der du slapp",
+    "quickPrompts": "Hurtigforslag",
+    "startVoice": "Start taleinput",
+    "stopVoice": "Stopp taleinput",
+    "promptOverwhelmed": "Jeg føler meg overveldet",
+    "promptRejected": "Jeg føler meg avvist",
+    "promptReact": "Jeg vil sende en melding eller reagere impulsivt",
+    "promptCalm": "Hjelp meg å roe meg ned",
+    "promptMessages": {
+      "overwhelmed": "Jeg føler meg overveldet. Hjelp meg å forstå hva som utløste dette, og hva kroppen min trenger.",
+      "rejected": "Jeg føler meg avvist. Hjelp meg å skille det som skjedde fra det hodet mitt sier at det betyr.",
+      "react": "Jeg vil sende en melding eller reagere impulsivt. Hjelp meg å sette ord på hva som skjedde, hva jeg føler, og hva jeg vanligvis gjør videre.",
+      "calm": "Hjelp meg å roe meg ned først, og så hjelp meg å sette ord på hva som skjedde like før dette ble intenst."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Vanlig trigger: {{value}}",
+      "recentEmotion": "Nylig følelse: {{value}}",
+      "recurringLoop": "Gjentakende mønster: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Jeg husker at {{emotion}} dukket opp nylig. Kjennes i dag knyttet til det, eller er dette en annen følelse?"
+    },
+    "greetingFallback": "Hei. Hva er viktigst å snakke gjennom?",
+    "greetingWithName": "Hei {{name}}. {{question}}",
+    "aiLanguageInstruction": "Språkpreferanse: svar som standard på nøytral latinamerikansk spansk. Behold brukerens tekst uendret. Ikke oversett tidligere samtalehistorikk automatisk. Fortsett på spansk selv om intern appkontekst er engelsk, med mindre brukeren uttrykkelig ber om et annet språk. Behold all krise- og sikkerhetsatferd uendret.",
+    "chat": {
+      "thinking": "Companion tenker...",
+      "saveInsight": "⭐ Lagre innsikt",
+      "savedInsight": "Innsikt lagret i Innsikt.",
+      "saveInsightHint": "Lagre denne samtaleinnsikten så den vises i Innsikt senere.",
+      "feedback": "Var dette nyttig?",
+      "emptyTitle": "Start med det som føles mest akutt",
+      "emptySubtitle": "Jeg kan bruke de siste innsjekkene, triggerne og målene dine til å hjelpe deg å roe ned, reflektere eller ta en pause før du reagerer.",
+      "orStartWith": "eller start med",
+      "newConversation": "Ny samtale",
+      "deleteConversation": "Slett samtale",
+      "chooseSupportStyle": "Velg støttestil",
+      "autoDetect": "Automatisk registrering",
+      "memoryActive": "Minne aktivt",
+      "safetyTitle": "Umiddelbar støtte kan hjelpe",
+      "safetyText": "Hvis du kan komme til å skade deg selv eller noen andre, kontakt lokale nødetater eller en krisetelefon nå.",
+      "inputPlaceholder": "Del det du tenker på...",
+      "privateHelper": "Alt her er privat og støttende.",
+      "voiceStart": "Start taleinput",
+      "voiceStop": "Stopp taleinput",
+      "quickActions": {
+        "Ground me": "Jord deg",
+        "Show coping tools": "Vis mestringsverktøy",
+        "Journal this": "Skriv dagbok om dette",
+        "Help me rewrite a message": "Hjelp meg å skrive om en melding",
+        "Don't Send It": "Ikke send det",
+        "Slow this down": "Senk tempoet",
+        "Safety mode": "Sikkerhetsmodus",
+        "Reflection": "Refleksjon",
+        "What pattern do you see?": "Hvilket mønster ser du?",
+        "Help me respond securely": "Hjelp meg å svare på en trygg måte"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Jeg trenger å roe ned dette. Kan vi ta det ett lite steg om gangen?",
+        "Reflection": "Jeg vil reflektere over det jeg føler akkurat nå. Kan du hjelpe meg å utforske dette?",
+        "What pattern do you see?": "Basert på det du vet om meg, hvilke mønstre legger du merke til her?",
+        "Help me respond securely": "Hjelp meg å formulere et svar som kommer fra trygghet, ikke reaktivitet."
+      },
+      "contextLabels": {
+        "topic": "Tema: {{value}}",
+        "sharing": "Det jeg delte: {{value}}",
+        "noted": "Følgesvennen noterte: {{value}}",
+        "prefill": "Fra følgesvennsamtalen:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Hva skjedde?",
+        "factsPrompt": "Hjelp meg å starte med fakta om det som skjedde.",
+        "emotionLabel": "Gi navn til følelsen",
+        "emotionPrompt": "Hjelp meg å sette ord på den sterkeste følelsen akkurat nå.",
+        "urgeLabel": "Hva har jeg lyst til å gjøre?",
+        "urgePrompt": "Hjelp meg å sette ord på det jeg kjenner meg dratt mot å gjøre nå.",
+        "bodyFirstLabel": "Ro ned kroppen først",
+        "bodyFirstPrompt": "Hjelp meg å roe kroppen før jeg bestemmer meg for hva jeg skal si eller gjøre.",
+        "beforeAngerLabel": "Hva skjedde først?",
+        "beforeAngerPrompt": "Hjelp meg å finne ut hva som skjedde rett før sinnet.",
+        "waitLabel": "Hva la jeg merke til?",
+        "waitPrompt": "Hjelp meg å sette ord på det konkrete jeg la merke til før følelsen ble sterkere.",
+        "emptyTypeLabel": "Hva slags tomhet?",
+        "emptyTypePrompt": "Hjelp meg å se om dette føles som nummenhet, ensomhet, frakobling, kjedsomhet eller håpløshet.",
+        "whenStartedLabel": "Når startet det?",
+        "whenStartedPrompt": "Hjelp meg å finne ut når denne følelsen startet.",
+        "rewriteLabel": "Hjelp meg å skrive det om",
+        "rewritePrompt": "Hjelp meg å skrive om det jeg vil si på en roligere og tydeligere måte.",
+        "patternLabel": "Hva pleier å skje?",
+        "patternPrompt": "Hjelp meg å sette ord på det som vanligvis skjer når dette starter."
+      },
+      "starterChips": [
+        [
+          "Jeg føler meg forlatt",
+          "Jeg føler meg forlatt. Hjelp meg å roe ned og forstå hva dette berører i meg."
+        ],
+        [
+          "Jeg vil sende dem en melding igjen",
+          "Jeg vil sende dem en melding igjen. Hjelp meg å sette ord på hva som skjedde, hva jeg føler, og hva jeg vanligvis gjør videre."
+        ],
+        [
+          "Jeg føler meg tom",
+          "Jeg føler meg tom og frakoblet. Vær med meg og hjelp meg å sette ord på hva som kan skje."
+        ],
+        [
+          "Jeg kan komme til å si noe jeg angrer på",
+          "Jeg er sint og kan komme til å si noe jeg angrer på. Hjelp meg å finne ut hva som skjedde rett før jeg ble sint."
+        ],
+        [
+          "Hjelp meg å forstå denne utløseren.",
+          "Hjelp meg å spore denne triggeren: hva som skjedde, hva det betydde for meg, hvilken frykt som dukket opp, og hvilken trang som kom etterpå."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14. mars 2026",
+      "title": "Personvernerklæring",
+      "heroTitle": "Personvernet ditt er viktig",
+      "heroDescription": "{{brand}} er utviklet med emosjonell trygghet og personvern i sentrum. Vi samler bare inn det som er nødvendig for å gi deg en meningsfull opplevelse.",
+      "lastUpdatedLabel": "Sist oppdatert: {{date}}",
+      "sections": [
+        {
+          "title": "Hva vi samler inn",
+          "body": [
+            "Vi samler inn informasjon du selv deler, inkludert:",
+            "Vi samler ikke inn ditt egentlige navn, telefonkontakter, posisjon eller data fra utenfor denne appen, med mindre du selv oppgir det."
+          ],
+          "bullets": [
+            "Journalnotater og innsjekkingsdata",
+            "Informasjon om følelsesmessig tilstand og humør",
+            "Utkast til meldinger og kommunikasjonsmønstre",
+            "Profilinnstillinger og preferanser",
+            "Anonyme bruksanalyser"
+          ]
+        },
+        {
+          "title": "Hvordan vi beskytter dataene dine",
+          "body": [
+            "Alle personopplysninger lagres som standard lokalt på enheten din. Hvis skysynkronisering er aktivert, krypteres data under overføring og når de lagres."
+          ],
+          "bullets": [
+            "Ende-til-ende-kryptering for synkroniserte data",
+            "Ingen tredjepartsannonsering eller salg av data",
+            "Valgfri biometrisk lås for tilgang til appen",
+            "Anonym publisering i fellesskapet som standard"
+          ]
+        },
+        {
+          "title": "KI-behandling",
+          "body": [
+            "Når du bruker KI-drevne funksjoner (følgesvennchat, meldingsanalyse, innsikt), behandles innholdet du skriver inn av KI-systemene våre for å generere svar."
+          ],
+          "bullets": [
+            "KI-samtaler brukes ikke til å trene modeller",
+            "Behandlingen skjer sikkert med krypterte forbindelser",
+            "Du kan slette historikken for KI-samtaler når som helst",
+            "KI-minne kan slettes fra profilinnstillingene dine"
+          ]
+        },
+        {
+          "title": "Sletting av data",
+          "body": [
+            "Du har rett til å slette dataene dine når som helst. Du kan:",
+            "Full sletting av data kan be om via appens innstillinger eller ved å kontakte brukerstøtte. Sletting behandles innen 30 dager."
+          ],
+          "bullets": [
+            "Slette enkeltoppføringer (journaler, meldinger osv.)",
+            "Tømme minnet til KI-følgesvennen",
+            "Be om full sletting av konto og data",
+            "Eksportere dataene dine før sletting"
+          ]
+        },
+        {
+          "title": "Kontakt oss",
+          "body": [
+            "Hvis du har spørsmål om denne personvernerklæringen eller dataene dine, ta gjerne kontakt:",
+            "Vi tar sikte på å svare på alle spørsmål om personvern innen 48 timer."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-post",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Ved å bruke {{brand}} samtykker du til innsamling og bruk av informasjon i samsvar med denne erklæringen. Vi kan oppdatere denne erklæringen fra tid til annen og vil varsle deg om vesentlige endringer."
+    },
+    "terms": {
+      "lastUpdated": "14. mars 2026",
+      "title": "Bruksvilkår",
+      "heroDescription": "Les disse vilkårene nøye. Ved å bruke {{brand}} godtar du å være bundet av disse vilkårene.",
+      "effectiveLabel": "Gjelder fra: {{date}}",
+      "sections": [
+        {
+          "title": "Aksept av vilkårene",
+          "body": [
+            "Ved å laste ned, installere eller bruke {{brand}} (\"appen\"), godtar du disse bruksvilkårene. Hvis du ikke godtar vilkårene, må du ikke bruke appen.",
+            "Du må være minst 16 år for å bruke denne appen. Hvis du er under 18 år, bør en forelder eller foresatt gå gjennom disse vilkårene sammen med deg."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Appens natur",
+          "warning": "{{brand}} er et verktøy for egenhjelp. Det er ikke en erstatning for profesjonell behandling innen psykisk helse, terapi eller medisinsk rådgivning.",
+          "body": [
+            "Appen gir verktøy for emosjonell bevissthet, journaling, støtte til kommunikasjon og selvrefleksjon. Innhold generert av KI-funksjoner er kun til informasjon og refleksjon.",
+            "Hvis du er i krise eller opplever en psykisk helsekrise, kontakt lokale nødetater eller en krisetelefon i landet ditt umiddelbart."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Brukerkontoer og data",
+          "body": [
+            "Du er ansvarlig for å holde kontoen din konfidensiell. All data du legger inn i appen (journalnotater, meldinger, innsjekkinger) er dine personopplysninger."
+          ],
+          "bullets": [
+            "Du beholder eierskapet til innholdet ditt",
+            "Vi lagrer data som beskrevet i personvernerklæringen vår",
+            "Du kan be om sletting av data når som helst",
+            "Vi deler ikke personopplysningene dine med tredjeparter for annonsering"
+          ]
+        },
+        {
+          "title": "Abonnementer og betaling",
+          "label": "Kjøp i appen",
+          "body": [
+            "BPD Companion krever et aktivt medlemskap. Abonnementer faktureres via App Store- eller Google Play-kontoen din."
+          ],
+          "bullets": [
+            "Abonnementer fornyes automatisk med mindre de sies opp senest 24 timer før slutten av den gjeldende perioden.",
+            "Du kan administrere abonnementer i enhetsinnstillingene dine",
+            "Refusjoner håndteres av Apple/Google i henhold til deres retningslinjer",
+            "Gratis funksjoner, inkludert krisestøtte, forblir alltid tilgjengelige"
+          ]
+        },
+        {
+          "title": "Akseptabel bruk",
+          "body": [
+            "Du samtykker i å ikke:"
+          ],
+          "bullets": [
+            "Bruke appen til å skade, true eller trakassere andre",
+            "Publisere skadelig, krenkende eller ulovlig innhold i fellesskapsfunksjoner",
+            "Forsøke å reversere utviklingen av eller utnytte appen",
+            "Bruke KI-funksjoner til å generere skadelig innhold",
+            "Dele kontoinformasjonen din med andre"
+          ]
+        },
+        {
+          "title": "Retningslinjer for fellesskapet",
+          "body": [
+            "Fellesskapsfunksjonene er laget for støtte fra jevnaldrende. All interaksjon i fellesskapet må være respektfull, støttende og konstruktiv.",
+            "Vi forbeholder oss retten til å fjerne innhold eller suspendere kontoer som bryter disse retningslinjene."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Ansvarsbegrensning",
+          "label": "Juridisk ansvarsfraskrivelse",
+          "body": [
+            "Appen leveres \"som den er\" uten noen form for garantier. Vi er ikke ansvarlige for beslutninger som tas basert på innhold i appen, KI-genererte forslag eller interaksjoner i fellesskapet.",
+            "I den grad loven tillater det, er vi ikke ansvarlige for indirekte, tilfeldige eller følgeskader som oppstår som følge av bruken av appen."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Endringer i vilkårene",
+          "body": [
+            "Vi kan oppdatere disse vilkårene fra tid til annen. Fortsatt bruk av appen etter endringer betyr at du godtar de oppdaterte vilkårene. Vi varsler deg om vesentlige endringer i appen."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "For spørsmål om disse vilkårene:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-post",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Ved å bruke {{brand}} bekrefter du at du har lest, forstått og godtar disse tjenestevilkårene."
+    }
+  },
+  "navigation": {
+    "today": "I dag",
+    "companion": "Følge",
+    "insights": "Innsikt",
+    "tools": "Verktøy",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Et øyeblikk med støtte er her for deg.",
+    "daily_checkin": [
+      {
+        "title": "Et øyeblikk for deg",
+        "body": "Ta deg et øyeblikk til å sjekke inn med deg selv."
+      },
+      {
+        "title": "Hvordan har du det i dag?",
+        "body": "En rask innsjekking kan gi klarhet i dagen din."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Din ukentlige refleksjon er klar",
+        "body": "Se tilbake på denne uken med medfølelse og nysgjerrighet."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "En mild pause",
+        "body": "Du kan ha nytte av å roe ned før du svarer."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Hvordan har du det nå?",
+        "body": "Ting kjentes intense tidligere. Et roligere rom er her når du trenger det."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Lagrer personlig tilpasning",
+      "preparing": "Forbereder medlemskapsalternativene dine",
+      "secure": "Svarene dine lagres sikkert.",
+      "errorTitle": "Kunne ikke fullføre oppsettet",
+      "errorBody": "Sjekk tilkoblingen din og prøv igjen."
+    },
+    "welcome": {
+      "headline": "BPD Companion er laget for personer som lever med borderline personlighetsforstyrrelse.",
+      "subtext": "Vi tilpasser opplevelsen din på under 2 minutter."
+    },
+    "steps": {
+      "personalize": "Tilpass",
+      "hardMoments": "Tøffe øyeblikk",
+      "goals": "Målene dine",
+      "focus": "Personlig fokus",
+      "howHelps": "Hvordan appen hjelper",
+      "membership": "Medlemskap"
+    },
+    "questions": {
+      "reasonsTitle": "Hva brakte deg hit i dag?",
+      "reasonsSubtitle": "Velg det som passer. Du kan endre retning senere.",
+      "reasonsOther": "Fortell oss hva som brakte deg hit",
+      "situationsTitle": "Hvilke situasjoner er vanskeligst for deg?",
+      "situationsSubtitle": "Dette hjelper BPD Companion å forstå hvor støtten bør vises først.",
+      "situationsOther": "Legg til en annen situasjon",
+      "successTitle": "Hvordan ville suksess se ut om 3 måneder?",
+      "successSubtitle": "Velg endringene som ville føles meningsfulle.",
+      "successOther": "Legg til ditt eget mål",
+      "selectAtLeastOne": "Velg minst én."
+    },
+    "options": {
+      "emotional_overwhelm": "Emosjonell overveldelse",
+      "fear_of_abandonment": "Redsel for å bli forlatt",
+      "relationship_problems": "Problemer i relasjoner",
+      "mood_swings": "Humørsvingninger",
+      "anger": "Sinne",
+      "impulsive_behaviours": "Impulsiv atferd",
+      "anxiety": "Angst",
+      "depression": "Depresjon",
+      "self_esteem": "Selvfølelse",
+      "recently_diagnosed": "Jeg fikk nylig diagnosen",
+      "understand_myself": "Jeg vil forstå meg selv bedre",
+      "arguments": "Konflikter",
+      "feeling_ignored": "Følelsen av å bli ignorert",
+      "rejection": "Avvisning",
+      "breakups": "Brudd",
+      "loneliness": "Ensomhet",
+      "family": "Familie",
+      "dating": "Dating",
+      "work": "Jobb",
+      "stress": "Stress",
+      "better_emotional_control": "Bedre emosjonell kontroll",
+      "healthier_relationships": "Sunnere relasjoner",
+      "less_anxiety": "Mindre angst",
+      "fewer_emotional_crises": "Færre emosjonelle kriser",
+      "better_communication": "Bedre kommunikasjon",
+      "feeling_calmer": "Å føle meg roligere",
+      "understanding_triggers": "Å forstå triggerne mine",
+      "building_healthy_habits": "Å bygge sunne vaner",
+      "other": "Annet"
+    },
+    "focus": {
+      "intro": "Basert på svarene dine er ditt personlige fokus:",
+      "relationship": "Stabilitet i relasjoner",
+      "regulation": "Emosjonsregulering",
+      "pause": "Ta en pause før du reagerer",
+      "triggers": "Forstå triggere",
+      "steadiness": "Daglig stabilitet",
+      "supportWith": "Støtte med {{answer}}",
+      "helps": "BPD Companion kan hjelpe med dette.",
+      "primary": "Hovedfokus",
+      "secondary": "Sekundært fokus",
+      "third": "Tredje fokus"
+    },
+    "helps": {
+      "headline": "BPD Companion kan hjelpe deg med {{items}}.",
+      "companion": "AI Companion hjelper deg å bearbeide vanskelige øyeblikk før de blir til kriser.",
+      "checkins": "Daglige innsjekkinger hjelper med å identifisere emosjonelle mønstre.",
+      "tools": "Veiledede verktøy hjelper deg å ta en pause før du reagerer.",
+      "insights": "Innsikt hjelper deg å forstå triggere og fremgang.",
+      "community": "Fellesskap hjelper brukere å føle seg mindre alene.",
+      "checkinsTitle": "Daglige innsjekkinger",
+      "toolsTitle": "Pauseverktøy",
+      "insightsTitle": "Personlig innsikt"
+    },
+    "membership": {
+      "headline": "Start en gratis prøveperiode.",
+      "subheadline": "Alt er tilgjengelig fra første dag.",
+      "transformTitle": "Tenk deg å føle deg:",
+      "includesTitle": "Medlemskapet ditt inkluderer:",
+      "trialNote": "Avslutt når som helst før prøveperioden utløper. Du blir ikke belastet før prøveperioden er over.",
+      "primary": "Start gratis prøveperiode",
+      "marketingTitle": "Få mer ut av BPD Companion-prøveperioden din",
+      "marketingDescription": "Få praktiske verktøy for BPD, oppdateringer om nye funksjoner og tilbud kun for medlemmer på e-post.",
+      "marketingSaveError": "Kunne ikke lagre e-postpreferansen din. Du kan oppdatere den senere i Profil.",
+      "referralLabel": "Henvisningskode",
+      "referralDescription": "Har du en kode fra en BPD Companion-skaper? Skriv den inn her.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Denne skaperkoden er ikke aktiv. Sjekk koden og prøv igjen.",
+      "referralSelf": "Skaperkoder kan ikke brukes på skaperens egen konto.",
+      "referralSaveError": "Kunne ikke bruke den skaperkoden. Du kan fortsette uten den.",
+      "transformations": [
+        "Roligere under konflikter i stedet for å reagere med én gang",
+        "Kunne forstå hvorfor humøret ditt endret seg i dag",
+        "Mer bevisst på triggere før de eskalerer",
+        "Mer trygg på å sende vanskelige meldinger",
+        "Mindre alene og mindre dømt av andre",
+        "Støttet hver dag, ikke bare i kriser"
+      ],
+      "benefits": [
+        "Ubegrenset AI Companion",
+        "Ubegrensede innsjekkinger",
+        "Kognitiv atferdsterapi-registrering av tanker",
+        "DBT-verktøy",
+        "Ro meg ned og pauser før du sender",
+        "Forstå triggere",
+        "Emosjonelt kart",
+        "Relasjonsstøtte",
+        "Refleksjonsverktøy",
+        "Fellesskap",
+        "Fremdriftssporing",
+        "Fremtidige oppdateringer inkludert"
+      ],
+      "marketingConsentLabel": "Send meg nyttige e-poster og spesialtilbud",
+      "marketingFooter": "Valgfritt. Avmeld når som helst."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Ikke logget inn",
+    "you": "Du",
+    "sections": {
+      "subscription": "ABONNEMENT",
+      "account": "KONTO",
+      "communityProfile": "FELLESSKAPSPROFIL",
+      "notifications": "VARSLER",
+      "appearance": "UTSEENDE",
+      "privacySafety": "PERSONVERN OG SIKKERHET",
+      "legalHelp": "JUSS OG HJELP",
+      "accountControl": "KONTROLL AV KONTO"
+    },
+    "header": {
+      "eyebrow": "Konto",
+      "title": "Profil og innstillinger",
+      "signedInAs": "Logget inn som"
+    },
+    "membership": {
+      "expoLocalDescription": "Se månedlige og årlige medlemsplaner.",
+      "startTitle": "Start medlemskapet ditt",
+      "membershipTitle": "Medlemskap",
+      "manageTitle": "Administrer medlemskap",
+      "trialDescription": "3-dagers prøveperioden din er aktiv. Administrer medlemskapet ditt når som helst.",
+      "activeDescription": "Se planer, fornyelsesdetaljer og medlemsadgang.",
+      "plansDescription": "Se månedlige og årlige medlemsplaner.",
+      "restoreTitle": "Gjenopprett kjøp",
+      "restoringTitle": "Gjenoppretter kjøp...",
+      "restoreDescription": "Gjenopprett et aktivt abonnement fra App Store eller Google Play.",
+      "restoreActive": "Abonnementet er gjenopprettet. Medlemskapet er aktivt.",
+      "restoreInactive": "Fant ikke noe aktivt medlemskap.",
+      "restoreLoadingTitle": "Gjenopprett kjøp",
+      "restoreLoadingMessage": "Medlemskapsalternativene lastes inn. Prøv igjen om et øyeblikk."
+    },
+    "account": {
+      "email": "E-post",
+      "changePassword": "Endre passord",
+      "changePasswordDescription": "Send en sikker e-post for tilbakestilling av passord.",
+      "emailRequiredTitle": "E-post kreves",
+      "emailRequiredMessage": "Logg inn med en e-postadresse for å tilbakestille passordet ditt.",
+      "resetSent": "E-post for tilbakestilling av passord sendt til {{email}}.",
+      "resetFailedTitle": "Tilbakestilling mislyktes",
+      "resetFailedMessage": "Vi kunne ikke sende e-post for tilbakestilling av passord.",
+      "sendResetTitle": "Send e-post for tilbakestilling av passord?",
+      "sendResetMessage": "Vi sender instruksjoner for tilbakestilling til {{email}}.",
+      "send": "Send"
+    },
+    "community": {
+      "setup": "Sett opp fellesskapsprofil",
+      "description": "I fellesskapet vises brukernavnet eller visningsnavnet ditt, aldri e-posten din.",
+      "username": "Brukernavn",
+      "usernamePlaceholder": "brukernavn",
+      "usernameHelp": "3–20 tegn. Bare bokstaver, tall og understrek.",
+      "displayName": "Visningsnavn valgfritt",
+      "displayNamePlaceholder": "Hva folk kan kalle deg",
+      "avatarColor": "Farge på avatar",
+      "saving": "Lagrer...",
+      "saved": "Lagret",
+      "save": "Lagre fellesskapsprofil",
+      "create": "Opprett fellesskapsprofil",
+      "saveError": "Kunne ikke lagre fellesskapsprofilen.",
+      "errors": {
+        "tooShort": "Brukernavnet må være minst 3 tegn.",
+        "tooLong": "Brukernavnet kan ikke være mer enn 20 tegn.",
+        "invalidCharacters": "Bruk bare bokstaver, tall og understrek. Ingen mellomrom.",
+        "taken": "Det brukernavnet er allerede tatt. Prøv et annet."
+      }
+    },
+    "notifications": {
+      "settings": "Innstillinger for varsler",
+      "summary": "{{frequency}} frekvens · {{quietHours}}",
+      "quietOn": "Rolige perioder på",
+      "quietOff": "Rolige perioder av",
+      "frequencies": {
+        "minimal": "Minimalt",
+        "balanced": "Balansert",
+        "supportive": "Støttende"
+      },
+      "dailyReminder": "Daglig påminnelse om innsjekk",
+      "dailyReminderDescription": "En mild påminnelse om å holde vanen i gang."
+    },
+    "appearance": {
+      "language": "Språk",
+      "theme": "Tema",
+      "themeDescription": "Velg et lyst eller mørkt grensesnitt.",
+      "light": "Lyst",
+      "dark": "Mørkt",
+      "replayTutorial": "Spill av appveiledningen på nytt",
+      "replayTutorialDescription": "Gå gjennom I dag, Følgesvenn, Verktøy, Innsikt, Fellesskap og Profil-innstillinger.",
+      "tutorialReady": "Appveiledningen er klar til å spilles av på nytt.",
+      "tutorialFailedTitle": "Kunne ikke spille av veiledningen på nytt"
+    },
+    "privacy": {
+      "shareContext": "Del kontekst med AI-følgesvennen",
+      "shareContextDescription": "La KI-en referere til de lagrede mønstrene dine.",
+      "medicalDisclaimer": "Medisinsk ansvarsfraskrivelse / kriseressurser",
+      "medicalDisclaimerDescription": "Les sikkerhetsveiledning og finn alternativer for akutt støtte.",
+      "crisisSettings": "Innstillinger for krisestøtte",
+      "crisisSettingsDescription": "Nødkontakter og preferanser for krisestøtte."
+    },
+    "legal": {
+      "privacyPolicy": "Personvernerklæring",
+      "privacyPolicyDescription": "Hvordan informasjonen din beskyttes og brukes.",
+      "terms": "Vilkår for bruk",
+      "termsDescription": "Vilkår for abonnement, konto og bruk av appen.",
+      "support": "Kontakt brukerstøtte",
+      "supportDescription": "Få hjelp, rapporter et problem eller send tilbakemelding.",
+      "rate": "Vurder BPD Companion",
+      "rateDescription": "Del en ærlig vurdering hvis appen har vært nyttig."
+    },
+    "accountControl": {
+      "delete": "Slett konto",
+      "deleteDescription": "Be om sletting av konto og personopplysninger.",
+      "logout": "Logg ut",
+      "logoutDescription": "Logg ut av denne enheten.",
+      "logoutFailedTitle": "Utlogging mislyktes",
+      "logoutConfirmWeb": "Logg ut av BPD Companion?",
+      "logoutTitle": "Logg ut?",
+      "logoutMessage": "Du kan logge inn igjen når som helst.",
+      "tryAgain": "Prøv igjen."
+    },
+    "notificationPreferences": {
+      "title": "Varselinnstillinger",
+      "subtitle": "Velg hvilke påminnelser som føles riktig for deg. De er laget for å støtte, aldri presse.",
+      "sections": {
+        "frequency": "FREKVENS FOR PÅMINNELSER",
+        "daily": "DAGLIGE PÅMINNELSER",
+        "weekly": "UKENTLIGE PÅMINNELSER",
+        "contextual": "KONTEKSTUELL STØTTE",
+        "membership": "MEDLEMSKAP",
+        "smart": "SMARTE ATFERDSVARSLER",
+        "quiet": "ROLIGE PERIODER"
+      },
+      "frequencyHints": {
+        "minimal": "Bare viktige påminnelser som daglig innsjekk og ukentlig refleksjon.",
+        "balanced": "Kjernepåminnelser pluss mild kontekstuell støtte.",
+        "supportive": "Alle tilgjengelige påminnelser, inkludert dytt for streak og gjenengasjement."
+      },
+      "labels": {
+        "reminderTime": "Tid for påminnelse",
+        "morningTime": "Morgentid",
+        "eveningTime": "Kveldstid",
+        "preferredDay": "Foretrukket dag",
+        "preferredTime": "Foretrukket tid",
+        "start": "Start",
+        "end": "Slutt",
+        "to": "til"
+      },
+      "weekdaysShort": [
+        "Søn",
+        "Man",
+        "Tir",
+        "Ons",
+        "Tor",
+        "Fre",
+        "Lør"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Daglig innsjekk",
+          "En vennlig påminnelse om å sjekke inn med deg selv"
+        ],
+        "morningRitual": [
+          "Morgenritual",
+          "Start dagen med emosjonell bevissthet"
+        ],
+        "streakSupport": [
+          "Støtte for streak",
+          "Oppmuntring til å holde fast ved innsjekk-rutinen din"
+        ],
+        "weeklyReflection": [
+          "Ukentlig refleksjon",
+          "Når oppsummeringen av den ukentlige refleksjonen din er klar"
+        ],
+        "therapistReport": [
+          "Terapeutrapport",
+          "Når en ny terapirapport er generert"
+        ],
+        "weekendReminders": [
+          "Helgepåminnelser",
+          "Få påminnelser også i helgene"
+        ],
+        "relationshipSupport": [
+          "Støtte for relasjoner",
+          "Vennlige pauseremindere under relasjonstriggere"
+        ],
+        "regulationFollowUps": [
+          "Oppfølgingssjekk for regulering",
+          "Sjekk inn etter episoder med høy belastning"
+        ],
+        "calmFollowups": [
+          "Rolige oppfølgingssjekker",
+          "En vennlig innsjekk etter at intense øyeblikk har roet seg"
+        ],
+        "gentleNudges": [
+          "Vennlige dytt",
+          "Støttende påminnelser ved slutten av dagen"
+        ],
+        "reengagement": [
+          "Reaktivering",
+          "Et støttende dytt hvis du ikke har vært inne på en stund"
+        ],
+        "membershipInsights": [
+          "Medlemskapsinnsikt",
+          "Varsler om dypere emosjonelle mønstre"
+        ],
+        "featureReminders": [
+          "Påminnelser om funksjoner",
+          "Av og til påminnelser om avanserte funksjoner du har utforsket"
+        ],
+        "membershipReminders": [
+          "Medlemskapspåminnelser",
+          "Respektfulle påminnelser om medlemsfordeler"
+        ],
+        "behaviorCheckIns": [
+          "Vennlige innsjekker",
+          "Et støttende dytt hvis du ikke har vært inne på en stund"
+        ],
+        "distressSupport": [
+          "Støtte ved sterk belastning",
+          "Støttende dytt når emosjonelle mønstre er intense"
+        ],
+        "reflectionPrompts": [
+          "Refleksjonsoppfordringer",
+          "Journaloppfordringer etter intense meldingsøkter"
+        ],
+        "progressCelebrations": [
+          "Feiring av fremgang",
+          "Feir streaks, innsikt og emosjonell vekst"
+        ],
+        "quietHours": [
+          "Aktiver stille timer",
+          "Ingen varsler i dette tidsrommet"
+        ]
+      },
+      "membershipNote": "Medlemskapspåminnelser sendes aldri under perioder med sterk belastning eller kriser.",
+      "smartNote": "Disse varslene tilpasser seg atferden din og emosjonelle mønstre. De tar alltid hensyn til den emosjonelle tilstanden din.",
+      "safetyNote": "Vi sender aldri påminnelser med skyldfølelse, pressende formuleringer eller medlemskapsoppfordringer under sterk belastning. Din emosjonelle trygghet kommer først."
+    },
+    "crisisSettings": {
+      "title": "Krisestøtte",
+      "save": "Lagre",
+      "intro": "Disse innstillingene hjelper appen med å støtte deg i perioder med sterk belastning. Alt forblir privat på enheten din.",
+      "emergencyContact": "Nødkontakt",
+      "phoneOrName": "Telefonnummer eller navn",
+      "phonePlaceholder": "f.eks. 555-123-4567 eller mamma",
+      "crisisLine": "Krisetelefon",
+      "preferredLine": "Foretrukket nummer for krisetelefon",
+      "linePlaceholder": "f.eks. lokal krisetelefon",
+      "lineHelper": "Sikkerhetsmodus kan også vise regionale ressurser automatisk når de er tilgjengelige.",
+      "threshold": "Terskel for sikkerhetsmodus",
+      "thresholdDescription": "Når belastningsnivået ditt når dette nivået, vil appen foreslå å aktivere Sikkerhetsmodus.",
+      "reminder": "Påminnelse om sikkerhetsmodus",
+      "reminderDescription": "Vis en vennlig påminnelse når belastningen er høy",
+      "note": "Å sette opp et sikkerhetsnett er en handling av selvkjærlighet. Du fortjener støtte i de vanskeligste øyeblikkene dine."
+    },
+    "dataDeletion": {
+      "title": "Slett dataene mine",
+      "warningTitle": "Datasletting er permanent",
+      "warningDescription": "Valgte data vil bli fjernet permanent fra denne enheten. Dette kan ikke angres.",
+      "selectData": "Velg data som skal slettes",
+      "selectAll": "Velg alt",
+      "deselectAll": "Fjern valg",
+      "deleted": "Slettet",
+      "deleteButton": "Slett {{count}} kategori",
+      "deleteButton_plural": "Slett {{count}} kategorier",
+      "confirmAllTitle": "Slette alle data?",
+      "confirmSomeTitle": "Slette valgte data?",
+      "confirmAllMessage": "Dette vil slette alle dataene dine permanent fra denne enheten. Denne handlingen kan ikke angres.",
+      "confirmSomeMessage": "Dette vil slette {{count}} datakategori permanent. Denne handlingen kan ikke angres.",
+      "confirmSomeMessage_plural": "Dette vil slette {{count}} datakategorier permanent. Denne handlingen kan ikke angres.",
+      "deletePermanently": "Slett permanent",
+      "errorTitle": "Feil",
+      "errorMessage": "Noe gikk galt under slettingen av dataene dine. Prøv igjen.",
+      "needHelp": "Trenger du hjelp?",
+      "helpText": "Hvis du vil slette hele kontoen din, inkludert eventuelle data på serveren, kan du kontakte oss på:",
+      "email": "E-post",
+      "processing": "Forespørsler om sletting av konto behandles innen 30 dager. Du vil få en bekreftelses-e-post når det er fullført.",
+      "categories": {
+        "journal": [
+          "Journalnotater",
+          "Alle journalnotater, veiledede journaler og refleksjoner"
+        ],
+        "messages": [
+          "Meldingsutkast og historikk",
+          "Alle meldingsutkast, omskrivinger, utfall og kommunikasjonsmønstre"
+        ],
+        "companion": [
+          "Data for AI-følgesvennen",
+          "Samtalelogger, minne for følgesvennen og lærte preferanser"
+        ],
+        "emotions": [
+          "Emosjonelle data",
+          "Innsjekker, emosjonelle profiler, humørhistorikk og innsikt"
+        ],
+        "profile": [
+          "Profil og preferanser",
+          "Profilinnstillingene dine, onboardingdata og alle appinnstillinger"
+        ]
+      }
+    },
+    "support": {
+      "title": "Støtte og tilbakemelding",
+      "quickLinks": "HURTIGLENKER",
+      "emailSupport": "E-poststøtte",
+      "privacyDescription": "Slik beskytter vi dataene dine",
+      "termsDescription": "Vilkår og betingelser for bruk",
+      "deleteDescription": "Fjern personopplysningene dine",
+      "sendFeedback": "SEND TILBAKEMELDING",
+      "feedbackType": "Hva slags tilbakemelding?",
+      "experience": "Hvordan vil du vurdere opplevelsen din?",
+      "message": "Meldingen din",
+      "messagePlaceholder": "Fortell oss hva du tenker...",
+      "submit": "Send tilbakemelding",
+      "missingTitle": "Manglende informasjon",
+      "missingMessage": "Velg en type tilbakemelding og skriv meldingen din.",
+      "errorTitle": "Feil",
+      "errorMessage": "Kunne ikke lagre tilbakemeldingen din. Prøv igjen.",
+      "thanks": "Takk",
+      "thanksDescription": "Tilbakemeldingen din hjelper oss med å gjøre {{brand}} bedre for alle. Vi leser hver eneste melding.",
+      "sendMore": "Send mer tilbakemelding",
+      "done": "Ferdig",
+      "faqTitle": "OFTE STILTE SPØRSMÅL",
+      "types": {
+        "bug": "Feilrapport",
+        "feature": "Funksjonidé",
+        "general": "Generell tilbakemelding",
+        "appreciation": "Anerkjennelse"
+      },
+      "faq": [
+        [
+          "Er dataene mine private?",
+          "Ja. Som standard lagres alle data lokalt på enheten din. Se vår personvernerklæring for detaljer."
+        ],
+        [
+          "Hvordan avslutter jeg abonnementet mitt?",
+          "Du kan administrere abonnementer via enhetsinnstillingene dine (App Store eller Google Play)."
+        ],
+        [
+          "Kan jeg slette dataene mine?",
+          "Ja. Gå til Profil > Slett dataene mine for å fjerne bestemte kategorier eller alle data."
+        ],
+        [
+          "Er AI-en en ekte terapeut?",
+          "Nei. AI-følgesvennen er et selvhjelpsverktøy, ikke en erstatning for profesjonell psykisk helsehjelp."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Ansvarsfraskrivelse for psykisk helse",
+      "heroTitle": "Viktig informasjon",
+      "heroDescription": "Les dette nøye før du bruker {{brand}}",
+      "primaryWarning": "{{brand}} er en selvhjelpsapp for støtte. Den er ikke en erstatning for profesjonell psykisk helsehjelp, terapi, diagnose eller medisinering.",
+      "whatItIs": "Hva denne appen er",
+      "whatItIsNot": "Hva denne appen ikke er",
+      "aiTitle": "AI-generert innhold",
+      "aiIntro": "AI-følgesvennen, meldingsanalysen og innsiktsfunksjonene bruker kunstig intelligens til å generere svar. Disse svarene er:",
+      "aiFooter": "Rådfør deg alltid med kvalifiserte fagpersoner innen psykisk helse ved kliniske beslutninger.",
+      "crisisTitle": "Kriseressurser",
+      "crisisDescription": "Hvis du eller noen du kjenner er i umiddelbar fare eller opplever en psykisk krise, ta kontakt med én av disse ressursene:",
+      "immediateDanger": "Hvis du er i umiddelbar fare, ring ditt lokale nødnummer nå.",
+      "footer": "Vi bryr oss dypt om velværet ditt. Hvis du strever, ta kontakt med en fagperson innen psykisk helse. Du fortjener reell, kvalifisert støtte.",
+      "isItems": [
+        "Et verktøy for emosjonell bevissthet og selvrefleksjon",
+        "En følgesvenn for å øve på kommunikasjonsferdigheter",
+        "Et sted for dagbokskriving og humørsporing",
+        "Et supplement til profesjonell behandling",
+        "Et sted for å øve på DBT-inspirerte mestringsferdigheter"
+      ],
+      "notItems": [
+        "Ikke en terapeut eller fagperson innen psykisk helse",
+        "Ikke et diagnoseverktøy",
+        "Ikke en erstatning for medikamenthåndtering",
+        "Ikke en nødetat eller krisetjeneste",
+        "Ikke kvalifisert til å gi kliniske råd"
+      ],
+      "aiItems": [
+        "Ikke kliniske råd",
+        "Ikke alltid nøyaktig eller passende for situasjonen din",
+        "Generert basert på mønstre, ikke profesjonell vurdering",
+        "Ment som støtte for refleksjon, ikke som erstatning for ekspertveiledning"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion er ikke krisestøtte. Hvis du kan komme til å skade deg selv eller andre, kontakt lokale nødetater eller en krisetelefon nå.",
+    "notTherapy": "Denne appen støtter refleksjon og ferdighetstrening. Den erstatter ikke terapi, medisinsk behandling eller nødstøtte.",
+    "banner": {
+      "compactCrisis": "Du betyr noe. Støtte er tilgjengelig døgnet rundt.",
+      "compactElevated": "Du går gjennom noe tungt. Verktøyene er her for deg.",
+      "crisisHeader": "Du er ikke alene akkurat nå",
+      "supportHeader": "Støtte er her for deg",
+      "dismiss": "Greit",
+      "immediateDanger": "Hvis du er i umiddelbar fare, ring ditt lokale nødnummer nå.",
+      "calmTool": "Ro meg ned",
+      "crisisMode": "Krisemodus",
+      "trustedContactPrompt": "Er det noen du stoler på som du kan ta kontakt med akkurat nå?"
+    },
+    "mode": {
+      "title": "Du er i en vanskelig stund",
+      "subtitle": "Dette går over. La oss holde deg trygg akkurat nå.",
+      "breathe": "Pust med meg",
+      "breathingInstruction": "Inn... 2... 3... 4... Hold... Ut... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Ta kontakt nå",
+      "grounding": "Prøv en jordingsøvelse",
+      "guided": "Veiledet reguleringsmodus",
+      "reminder": "Du har overlevd hvert vanskelige øyeblikk før dette.\nDu kommer til å overleve dette også."
+    },
+    "crisisMode": {
+      "title": "Krisemodus",
+      "subtitle": "Ett steg om gangen. Du er trygg her.",
+      "breathHint": "Inn i 4... Hold i 4... Ut i 6...",
+      "continueGrounding": "Fortsett til jording",
+      "groundingTitle": "5-4-3-2-1-jording",
+      "groundingSubtitle": "Kom i kontakt med nåtiden gjennom sansene dine",
+      "done": "Ferdig",
+      "progress": "{{done}} av {{total}} fullført",
+      "previous": "Forrige",
+      "next": "Neste",
+      "calmTitle": "Rolig støtte",
+      "calmSubtitle": "Kort, enkel veiledning - ett steg om gangen",
+      "anotherThought": "En annen mild tanke",
+      "openCompanion": "Åpne AI-følgesvennen",
+      "delayTitle": "Pause før sending",
+      "delaySubtitle": "Gi deg selv litt rom. Du kan alltid sende det senere.",
+      "setPause": "Sett {{minutes}} minutters pause",
+      "pauseSet": "Meldingspausen er satt til {{minutes}} minutter",
+      "pauseHint": "Bruk denne tiden til å puste, jorde deg eller bare være stille.",
+      "crisisLines": "Kriselinjer",
+      "contactReminder": "Hvis du er i umiddelbar fare, ring ditt lokale nødnummer nå.\n\nDu har overlevd hvert vanskelige øyeblikk før dette.\nDu kommer til å overleve dette også.",
+      "phases": {
+        "breathing": "Pust",
+        "grounding": "Jord deg",
+        "ai_calm": "Støtte",
+        "message_delay": "Pause",
+        "contact_safe": "Ta kontakt"
+      },
+      "breathLabels": {
+        "inhale": "Pust inn...",
+        "hold": "Hold...",
+        "exhale": "Pust ut..."
+      },
+      "senses": {
+        "sight": "Syn",
+        "touch": "Berøring",
+        "sound": "Lyd",
+        "smell": "Lukt",
+        "taste": "Smak"
+      },
+      "groundingPrompts": {
+        "g1": "Nevn 5 ting du kan se akkurat nå",
+        "g2": "Nevn 4 ting du kan ta på eller kjenne",
+        "g3": "Nevn 3 ting du kan høre",
+        "g4": "Nevn 2 ting du kan lukte",
+        "g5": "Nevn 1 ting du kan smake"
+      },
+      "calmResponses": [
+        "Du er trygg akkurat nå. La oss ta dette ett øyeblikk om gangen.",
+        "Denne følelsen er intens, men den vil gå over. Du har kommet deg gjennom det før.",
+        "Akkurat nå trenger ingenting å avgjøres. Bare pust.",
+        "Du trenger ikke svare på noe akkurat nå. Dette øyeblikket er bare for deg.",
+        "Følelsene dine er gyldige. La oss roe ned sammen.",
+        "Ett pust av gangen. Det er alt du trenger å gjøre akkurat nå.",
+        "Det er greit å føle seg overveldet. Du gjør allerede noe modig ved å være her.",
+        "Ingenting akutt trenger oppmerksomheten din akkurat nå. Bare vær her."
+      ]
+    },
+    "regulation": {
+      "title": "Kriseregulering",
+      "subtitle": "Ett steg om gangen. Du er trygg her.",
+      "entryMessages": [
+        "Det virker som om ting kan føles intense akkurat nå. La oss gjøre dette enkelt.",
+        "Du trenger ikke løse alt akkurat nå. Ta ett lite steg først.",
+        "La oss roe dette ned sammen. Du er trygg her."
+      ],
+      "startCalming": "Begynn å roe deg ned nå",
+      "orChoose": "eller velg det du trenger",
+      "choosePace": "Velg tempoet ditt",
+      "durationQuestion": "Hvor lenge vil du puste i?",
+      "beginBreathing": "Begynn å puste",
+      "breathHint": "Inn i 4... Hold i 4... Ut i 6...",
+      "continueGrounding": "Fortsett til jording",
+      "feelCalmer": "Jeg føler meg roligere nå",
+      "groundTitle": "Jord deg",
+      "groundSubtitle": "Kom i kontakt med nåtiden, én sans om gangen",
+      "done": "Ferdig",
+      "progress": "{{done}} av {{total}} fullført",
+      "previous": "Forrige",
+      "next": "Neste",
+      "nextStep": "Neste steg",
+      "urgeTitle": "Legg merke til trangen",
+      "urgeSubtitle": "Hva er den sterkeste trangen akkurat nå?",
+      "intensity": "Hvor intenst er dette?",
+      "breatheFirst": "Pust først",
+      "groundMe": "Jord meg",
+      "delayAction": "Utsett handling",
+      "calmerNext": "Se roligere neste steg",
+      "helpNotTextTitle": "Hjelp meg å ikke sende tekst ennå",
+      "helpNotTextSubtitle": "Du kan lagre et utkast uten å sende. Kom tilbake når du er roligere.",
+      "draftLabel": "Skriv det her i stedet (valgfritt)",
+      "draftPlaceholder": "Hva vil du si? Få det ut her på en trygg måte...",
+      "saveDraft": "Lagre utkast trygt",
+      "draftSaved": "Utkast lagret. Du kan komme tilbake til det senere.",
+      "pauseTitle": "Sett en pause før du sender",
+      "pauseSubtitle": "Kom tilbake etter timeren - trangen avtar ofte.",
+      "breatheWaiting": "Pust mens du venter",
+      "otherOptions": "Se andre alternativer",
+      "calmNextTitle": "Du har roet deg ned. Det krever ekte styrke.",
+      "calmNextSubtitle": "Velg et roligere neste steg, eller lukk dette når du er klar.",
+      "feelBetter": "Jeg føler meg bedre nå",
+      "entryChoices": {
+        "ec1": "Pust med meg",
+        "ec2": "Jord meg",
+        "ec3": "Hjelp meg å ikke sende tekst ennå",
+        "ec4": "Jeg har en sterk trang"
+      },
+      "urges": {
+        "ru1": "Send tekst til dem",
+        "ru2": "Ring dem",
+        "ru3": "Forklar alt",
+        "ru4": "Forsvinn",
+        "ru5": "Ras ut",
+        "ru6": "Be om bekreftelse",
+        "ru7": "Trekk meg unna",
+        "ru8": "Unnskyld meg for mye"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Nevn 5 ting du kan se akkurat nå",
+          "SE"
+        ],
+        "gs2": [
+          "Nevn 4 ting du kan kjenne fysisk",
+          "FØL"
+        ],
+        "gs3": [
+          "Nevn 3 ting du kan høre",
+          "HØR"
+        ],
+        "gs4": [
+          "Orienter deg i rommet - se sakte til venstre, så til høyre",
+          "ORIENTER"
+        ],
+        "gs5": [
+          "Kjenn føttene dine mot gulvet. Press lett ned.",
+          "FORANKRE"
+        ]
+      },
+      "compassion": [
+        "Denne trangen gir mening. Den kommer fra et reelt behov inni deg.",
+        "Du kan kjenne denne trangen uten å følge den. Den vil gå over.",
+        "Trangen kan gå over uten at du følger den.",
+        "Trangen kommer i topper og avtar. Du trenger bare å vente, ikke handle.",
+        "Dette er nervesystemet ditt som snakker. Du kan høre det uten å følge det."
+      ],
+      "intensityLabels": {
+        "mild": "mild",
+        "moderate": "moderat",
+        "strong": "sterk",
+        "very strong": "svært sterk",
+        "overwhelming": "overveldende"
+      },
+      "delayEncouragement": {
+        "2": "To minutter kan endre alt. Bare pust.",
+        "5": "Fem minutter med pusterom er en gave til deg selv.",
+        "10": "Ti minutter er nok til at de fleste tranger blir mildere."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Skriv i dagbok",
+          "Sett ord på tankene dine på en trygg måte"
+        ],
+        "cna2": [
+          "Snakk med AI Companion",
+          "Bearbeid med rolig støtte"
+        ],
+        "cna3": [
+          "Simuler svar",
+          "Prøv ulike kommunikasjonsvalg"
+        ],
+        "cna4": [
+          "Bruk sikker omskriving",
+          "Formuler en roligere melding"
+        ],
+        "cna5": [
+          "Ta en ny runde med jordingsøvelser",
+          "Fortsett å bygge ro"
+        ],
+        "cna6": [
+          "Kom tilbake om 10 minutter",
+          "Gi deg selv litt rom"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Alt er låst opp fra dag én: Companion, innsjekkinger, verktøy, Fellesskap, innsikt og fremdriftssporing.",
+    "whatHelpsWith": "Hva medlemskapet hjelper med",
+    "fullAccessIncludes": "Full tilgang inkluderer",
+    "alsoIncluded": "Også inkludert",
+    "tryAgain": "Prøv igjen",
+    "restore": "Gjenopprett kjøp",
+    "restoring": "Gjenoppretter...",
+    "processing": "Behandler...",
+    "manageTitle": "Administrer abonnement",
+    "manageFallback": "Åpne abonnementinnstillingene i App Store eller Google Play for å administrere medlemskapet ditt.",
+    "loadingTitle": "Laster medlemskapsalternativer",
+    "unavailableTitle": "Medlemskapsalternativer er ikke tilgjengelige",
+    "loadingBody": "Medlemskapsalternativer lastes inn. Prøv igjen om et øyeblikk. Du kan fortsatt gjenopprette et eksisterende abonnement.",
+    "unavailableBody": "Prøv igjen. Du kan fortsatt gjenopprette et eksisterende abonnement.",
+    "loadingAlertTitle": "Medlemskapsalternativer lastes inn",
+    "loadingAlertBody": "Prøv igjen om et øyeblikk.",
+    "closeRequiresTrial": "Start gratis prøveperiode for å gå inn i BPD Companion.",
+    "restoreActive": "Abonnement gjenopprettet. Medlemskapstilgangen er aktiv.",
+    "restoreNone": "Ingen aktivt medlemskap ble funnet for denne butikkontoen.",
+    "restoreFailed": "Gjenoppretting kunne ikke fullføres. Prøv igjen.",
+    "currentPlan": "Nåværende plan",
+    "bestValue": "Beste verdi",
+    "scheduled": "Planlagt",
+    "trialEligible": "{{trialLength}} prøveperiode for nye kvalifiserte abonnenter · Avslutt når som helst",
+    "cancelAnytime": "Avslutt når som helst",
+    "trialClarifier": "Avslutt når som helst før {{trialLength}}-prøveperioden utløper. Du blir ikke belastet før prøveperioden er over.",
+    "settingsClarifier": "Avslutt når som helst i abonnementinnstillingene i App Store eller Google Play.",
+    "disclaimer": "Betaling belastes Apple-ID-en eller Google Play-kontoen din ved bekreftelse av kjøpet. Abonnementet fornyes automatisk med mindre det avsluttes før slutten av inneværende periode. Du kan administrere og si opp abonnementet i kontoinnstillingene i butikken din. Dette er en ledsagerapp, ikke en erstatning for terapi eller medisinsk råd.",
+    "plans": {
+      "monthly": "Månedlig",
+      "yearly": "Årlig"
+    },
+    "valueItems": {
+      "patternsTitle": "Forstå emosjonelle mønstre",
+      "patternsDescription": "Koble sammen triggere, følelser, frykt, tranger, handlinger og utfall.",
+      "pauseTitle": "Pause impulsive reaksjoner",
+      "pauseDescription": "Bruk Companion og Ikke send det før meldinger, konflikter eller anger.",
+      "skillsTitle": "Bygg reguleringsferdigheter",
+      "skillsDescription": "Øv på beroligende verktøy, DBT-ferdigheter og korte leksjoner fra virkeligheten."
+    },
+    "features": {
+      "companionTitle": "Ubegrenset AI Companion",
+      "companionDescription": "Snakk om vanskelige øyeblikk med personlig kontekst og hukommelse.",
+      "checkinsTitle": "Daglige innsjekkinger og emosjonell sporing",
+      "checkinsDescription": "Følg intensitet, følelser, triggere, tranger, relasjoner og notater.",
+      "insightsTitle": "Personlig tilpasset innsikt og emosjonskart",
+      "insightsDescription": "Se lagret innsikt, gjentatte mønstre, triggere og fremgang over tid.",
+      "cbtDbtTitle": "CBT Thought Record og DBT-verktøy",
+      "cbtDbtDescription": "Øv på omformulering av tanker, krisetoleranse, STOP og mestringsferdigheter.",
+      "calmTitle": "Ro meg ned",
+      "calmDescription": "Bruk veiledede reguleringsverktøy når følelsene kjennes intense.",
+      "pauseTitle": "Pause før du sender",
+      "pauseDescription": "Se gjennom reaktive meldinger før du sender tekst, e-post eller svarer.",
+      "relationshipsTitle": "Støtte i relasjoner og forståelse av triggere",
+      "relationshipsDescription": "Forstå konflikt, frykt for å bli forlatt, avvisning, skam og reparasjon.",
+      "communityTitle": "Verktøy for fellesskap og refleksjon",
+      "communityDescription": "Føl deg mindre alene, samtidig som grensene for krise- og medisinsk støtte er tydelige."
+    },
+    "includes": [
+      "Ingen daglige grenser",
+      "Ubegrenset AI-venn",
+      "Ubegrensede innsjekkinger og følelsessporing",
+      "Ubegrensede verktøy for refleksjon, KAT, DBT, ro og kommunikasjon",
+      "Personlige innsikter, lagrede mønstre og emosjonskart",
+      "Språk for fellesskap og krisesikker støtte"
+    ],
+    "status": {
+      "yourMembership": "Medlemskapet ditt",
+      "startTrialHero": "Start {{trialLength}}-dagers prøveperiode.",
+      "startMembershipHero": "Start medlemskapet ditt.",
+      "managePlan": "Administrer planen din",
+      "choosePlan": "Velg planen din",
+      "checkingTitle": "Sjekker medlemskapsstatus",
+      "checkingBody": "Laster inn ditt nåværende medlemskap før vi viser planendringer.",
+      "membershipActive": "Medlemskapet er aktivt",
+      "membershipExpired": "Medlemskapet er utløpt",
+      "billingIssue": "Betalingsproblem",
+      "renewalDate": "fornyelsesdatoen din",
+      "startTrialTitle": "Start {{trialLength}}-dagers prøveperiode",
+      "startMembershipTitle": "Start medlemskapet ditt",
+      "fullAccess": "Du har full tilgang til alle funksjoner, inkludert Venn, innsjekkinger, verktøy, innsikt og Fellesskap.",
+      "expired": "Det forrige medlemskapet ditt utløp {{date}}. Start medlemskapet på nytt for full tilgang fra dag én.",
+      "trial": "Nåværende plan: {{plan}}. Prøveperioden konverteres {{date}}. Alt er tilgjengelig under butikkprøveperioden.",
+      "trialDays": "Nåværende plan: {{plan}}. Prøveperioden slutter om {{count}} dager. Alt er tilgjengelig under butikkprøveperioden.",
+      "trialOneDay": "Nåværende plan: {{plan}}. Prøveperioden slutter om 1 dag. Alt er tilgjengelig under butikkprøveperioden.",
+      "renews": "Nåværende plan: {{plan}}. Fornyes {{date}}. Du har full tilgang til alle funksjoner, inkludert Venn, innsjekkinger, verktøy, innsikt og Fellesskap.",
+      "activeNoDate": "Nåværende plan: {{plan}}. Du har full tilgang til alle funksjoner, inkludert Venn, innsjekkinger, verktøy, innsikt og Fellesskap.",
+      "cancelled": "Nåværende plan: {{plan}}. Tilgangen avsluttes {{date}}. Du kan når som helst administrere betaling eller velge en annen plan.",
+      "cancelledNoDate": "Nåværende plan: {{plan}}. Tilgangen er aktiv helt til den gjeldende betalte perioden er over.",
+      "billing": "Nåværende plan: {{plan}}. Vi oppdaget et betalingsproblem{{dateText}}. Administrer butikkabonnementet ditt for å beholde tilgangen aktiv.",
+      "pending": "Nåværende plan: {{source}}. Gjeldende plan forblir aktiv til {{date}}. Planlagt neste plan: {{target}}. Medlemskapet ditt for {{target}} starter etter at den nåværende {{source}}-perioden slutter {{date}}.",
+      "startTrialBody": "Start {{trialLength}}-prøveperioden for full tilgang fra dag én. Avbryt når som helst før prøveperioden slutter.",
+      "startMembershipBody": "Start medlemskapet for full tilgang fra dag én. Avbryt når som helst.",
+      "membershipActiveTitle": "{{plan}}-medlemskap aktivt",
+      "trialActiveTitle": "{{plan}}-prøveperiode aktiv",
+      "membershipCancelledTitle": "{{plan}}-medlemskap kansellert"
+    },
+    "actions": {
+      "continue": "Fortsett til BPD Companion",
+      "manage": "Administrer eksisterende abonnement",
+      "scheduled": "{{plan}}-bytte planlagt",
+      "switch": "Bytt til {{plan}}",
+      "purchaseTrial": "Start {{trialLength}}-prøveperiode",
+      "purchaseMembership": "Start medlemskapet ditt",
+      "loading": "Laster medlemskapsalternativer..."
+    },
+    "planChange": {
+      "androidDated": "Du beholder {{source}}-medlemskapet ditt til {{date}}. {{target}}-medlemskapet ditt starter etter det.",
+      "androidGeneric": "Du beholder {{source}}-medlemskapet ditt til den nåværende faktureringsperioden er over. {{target}}-medlemskapet ditt starter etter det.",
+      "iosMonthlyToYearly": "Årsmedlemskapet ditt kan starte med én gang. Apple viser nøyaktig beløp og eventuell justering før du bekrefter.",
+      "iosYearlyToMonthly": "Månedsmedlemskapet ditt forventes å starte etter at den nåværende årsperioden din er over. Apple bekrefter virkningsdatoen før du bekrefter.",
+      "iosGeneric": "Apple viser når den nye planen starter og eventuell betalingsjustering før du bekrefter."
+    },
+    "personalization": {
+      "relationship": "Relasjonsstress virker å være aktivt i det siste. Medlemskapet holder Venn, Ikke send det og relasjonsstøtte tilgjengelig.",
+      "intense": "Det virker som en intens uke. Medlemskapet holder beroligende verktøy og støtte fra Venn tilgjengelig når du trenger dem.",
+      "practice": "Medlemskapet hjelper deg å fortsette å øve: forstå mønsteret, pause reaksjonen, velge neste steg."
+    },
+    "anchors": {
+      "weekly_reflection": "Fortsett med dypere ukentlige refleksjonsinnsikter",
+      "therapist_report": "Behold en full historikk over terapirapportene dine",
+      "unlimited_ai": "Fortsett med ubegrenset støtte fra AI-venn",
+      "relationship_analysis": "Fortsett med støtte for relasjonsmønstre",
+      "emotional_profile": "Oppdag dypere innsikt i følelsesmønstre",
+      "secure_rewrite": "Fortsett med rolige, selvrespektfulle omskrivinger",
+      "message_simulation": "Se sannsynlige utfall før du sender",
+      "message_health_scoring": "Få detaljert analyse av meldingshelsen",
+      "communication_insights": "Oppdag kommunikasjonsmønstrene dine",
+      "unlimited_rewrites": "Fortsett med ubegrensede meldingsomskrivinger",
+      "fallback": "Fortsett med dypere støtteverktøy"
+    },
+    "trialReminder": {
+      "today": "I dag — Start {{trialLength}}-dagers prøveperiode",
+      "reminder": "Før den slutter — Vi minner deg på det",
+      "day3": "Etter prøveperioden — Fortsett med den valgte planen med mindre du avbryter",
+      "reassurance": "Vi minner deg om det før prøveperioden din slutter.",
+      "permissionNote": "Hvis du tillater varsler etter betaling, sender BPD Companion én påminnelse omtrent 24 timer før prøveperioden din slutter."
+    }
+  },
+  "today": {
+    "checkInToday": "Sjekk inn i dag",
+    "complete": "Dagens innsjekking er fullført",
+    "viewInsights": "Se dagens innsikter",
+    "intensityQuestion": "Hvor intenst føles dette akkurat nå?",
+    "intensityLow": "1 = veldig håndterbart",
+    "intensityHigh": "10 = overveldende",
+    "custom": {
+      "trigger": "Skriv hva som utløste dette",
+      "emotion": "Skriv hva du føler",
+      "sensation": "Skriv hvor du kjenner det",
+      "urge": "Skriv trangen",
+      "notes": "Alt du trenger å si..."
+    },
+    "actions": {
+      "back": "Tilbake",
+      "done": "Ferdig",
+      "save": "Lagre",
+      "next": "Neste",
+      "lastHint": "Trykk på et verktøy for å prøve det, eller trykk Ferdig for å lukke",
+      "notesHint": "Dette blir lagret i journalen din",
+      "skipHint": "Du kan hoppe over — velg det som føles riktig",
+      "talkThrough": "Snakk dette gjennom",
+      "companionHigh": "Få roligere støtte med AI-venn",
+      "companionProcess": "Bearbeid det du føler med AI Companion"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Engstelig",
+        "e2": "Sint",
+        "e3": "Trist",
+        "e4": "Tom",
+        "e5": "Skamfull",
+        "e6": "Ensomm",
+        "e7": "Avvist",
+        "e8": "Forlatt",
+        "e9": "Sjalusisk",
+        "e10": "Nummen",
+        "e11": "Overveldet",
+        "e12": "Rolig",
+        "e13": "Noe annet"
+      },
+      "triggers": {
+        "t1": "Forsinket svar",
+        "t2": "Toneendring",
+        "t3": "Følelsen av å bli ignorert",
+        "t4": "Kritikk",
+        "t5": "Konflikt",
+        "t6": "Skam",
+        "t7": "Ensomhet",
+        "t8": "Søvn",
+        "t9": "Arbeid/skole",
+        "t10": "Familie",
+        "t11": "Penger",
+        "t12": "Noe annet"
+      },
+      "body": {
+        "b1": "Bryst",
+        "b2": "Mage",
+        "b3": "Hals",
+        "b4": "Hode",
+        "b5": "Kjeve",
+        "b6": "Skuldre",
+        "b7": "Hender",
+        "b8": "Hele kroppen / overalt",
+        "b9": "Jeg vet ikke",
+        "b10": "Et annet sted"
+      },
+      "urges": {
+        "u1": "Send en ny melding",
+        "u2": "Ringe gjentatte ganger",
+        "u3": "Krangle",
+        "u4": "Trekk deg tilbake",
+        "u5": "Beklage seg for mye",
+        "u6": "Sjekke sosiale medier",
+        "u7": "Be om bekreftelse",
+        "u8": "Bruke penger",
+        "u9": "Drikke/bruke rusmidler",
+        "u10": "Avslutte forholdet",
+        "u11": "Si noe sårende",
+        "u12": "Jeg vet ikke",
+        "u13": "Noe annet"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Forelder",
+        "friend": "Venn",
+        "ex": "Eks",
+        "coworker": "Kollega",
+        "other": "Annet"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Hva utløste dette?",
+      "triggersSubtitle": "Velg alt som passer. Ingen vurdering her.",
+      "relationshipsTitle": "Hvem gjaldt dette?",
+      "relationshipsSubtitle": "Valgfritt. Dette hjelper oss å holde relasjonsinnsikten spesifikk.",
+      "emotionsTitle": "Hva føler du?",
+      "emotionsSubtitle": "Gi følelsen navn for å roe den ned. Velg det som passer.",
+      "bodyTitle": "Hvor kjenner du det i kroppen?",
+      "bodySubtitle": "Kroppen din bærer visdom. Legg merke til hvor.",
+      "urgesTitle": "Hvilke impulser merker du?",
+      "urgesSubtitle": "Det er greit å ha impulser. Å sette ord på dem gir deg mer kontroll.",
+      "intensityTitle": "Hvor intenst føles dette akkurat nå?",
+      "intensitySubtitle": "1 = veldig håndterbart · 10 = overveldende",
+      "notesTitle": "Er det noe mer?",
+      "notesSubtitle": "Valgfritt. Skriv ned det du trenger å få ut.",
+      "suggestionsTitle": "Her for deg",
+      "suggestionsSubtitle": "Ut fra det du delte, kan dette hjelpe akkurat nå."
+    },
+    "intensityLabels": {
+      "manageable": "Håndterbart",
+      "difficult": "Vanskelig",
+      "veryIntense": "Svært intenst",
+      "overwhelming": "Overveldende"
+    },
+    "home": {
+      "today": "I dag",
+      "subtitle": "Én ærlig indikasjon er nok til å begynne.",
+      "quickCheckIn": "Rask sjekk-inn",
+      "checkInTitle": "Hvordan har du det akkurat nå?",
+      "completedTitle": "Dagens innsjekk er fullført ✓",
+      "notesHeader": "Rask sjekk-inn for i dag",
+      "whatFeelsClosest": "Hva kjennes nærmest?",
+      "whatInfluenced": "Hva påvirket dette?",
+      "optionalChoose": "Valgfritt. Velg det som passer.",
+      "customInfluence": "Skriv hva som påvirket dette",
+      "anyoneInvolved": "Var noen involvert?",
+      "contextHint": "Valgfritt. Dette kan bare være deg, en annen person eller en situasjon.",
+      "customContext": "Skriv hvem eller hva konteksten var",
+      "recommendedNextStep": "Anbefalt neste steg",
+      "medicationDue": "Medisinen skal tas nå",
+      "appointmentToday": "Time i dag",
+      "upcomingAppointment": "Kommende avtale",
+      "quietWin": "En stille seier",
+      "greetings": {
+        "stillUp": "Fortsatt våken?",
+        "morning": "God morgen",
+        "afternoon": "God ettermiddag",
+        "evening": "God kveld",
+        "windingDown": "På vei til å roe ned?"
+      },
+      "saved": {
+        "created": "Dagens innsjekk er lagret.",
+        "updated": "Dagens innsjekk er oppdatert."
+      },
+      "actions": {
+        "calmMeDown": "Ro meg ned",
+        "companion": "Følge",
+        "dontSendIt": "Ikke send det",
+        "taken": "Tatt",
+        "talkToCompanion": "Snakk med følgesvennen",
+        "viewInsights": "Se innsikt",
+        "editCheckIn": "Rediger innsjekk",
+        "saveCheckIn": "Lagre innsjekk",
+        "saveFirst": "Lagre innsjekken først",
+        "gotIt": "Greit",
+        "continue": "Fortsett"
+      },
+      "spiral": {
+        "kicker": "Spiralregistrering",
+        "title": "Vi har sett lignende mønstre før.",
+        "body": "Dette ligner et mønster som tidligere førte til ubehag. Det er ikke sikkert, men å roe ned nå kan hjelpe.",
+        "evidence": "Signaler: {{signals}}. Sikkerhet: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Følelse",
+        "strength": "Styrke",
+        "intensity": "Intensitet",
+        "influence": "Innflytelse",
+        "context": "Kontekst",
+        "time": "Tid"
+      },
+      "empty": {
+        "notAdded": "Ikke lagt til",
+        "noInfluence": "Ingen innflytelse registrert",
+        "noContext": "Ingen kontekst registrert"
+      },
+      "intensityLabels": {
+        "slight": "Liten",
+        "noticeable": "Merkbar",
+        "strong": "Sterk",
+        "veryStrong": "Veldig sterk",
+        "mild": "Mild",
+        "moderate": "Moderat",
+        "intense": "Intenst",
+        "veryIntense": "Svært intenst"
+      },
+      "emotions": {
+        "calm": "Rolig",
+        "hopeful": "Håpefull",
+        "proud": "Stolt",
+        "grateful": "Takknemlig",
+        "happy": "Glad",
+        "connected": "Forbundet",
+        "motivated": "Motivert",
+        "okay": "Greit",
+        "anxious": "Engstelig",
+        "angry": "Sint",
+        "sad": "Trist",
+        "empty": "Tom",
+        "ashamed": "Skamfull",
+        "rejected": "Avvist",
+        "abandoned": "Forlatt",
+        "overwhelmed": "Overveldet",
+        "numb": "Nummen",
+        "lonely": "Ensomm",
+        "triggered": "Utløst",
+        "other": "Annet/egendefinert"
+      },
+      "triggers": {
+        "abandonment_fear": "Frykt for å bli forlatt",
+        "relationship_conflict": "Forholdskonflikt",
+        "delayed_reply": "Forsinket svar",
+        "feeling_ignored": "Følelse av å bli ignorert",
+        "criticism": "Kritikk",
+        "loneliness": "Ensomhet",
+        "shame": "Skam",
+        "work": "Arbeid/skole",
+        "family": "Familie",
+        "money": "Penger",
+        "sleep": "Søvn",
+        "good_sleep": "God søvn",
+        "exercise": "Trening",
+        "supportive_conversation": "Støttende samtale",
+        "felt_connected": "Følte meg nær noen",
+        "completed_something": "Fullførte noe",
+        "time_outside": "Tid ute",
+        "therapy_session": "Terapi/time",
+        "medication_routine": "Medisinrutine",
+        "self_care": "Egenomsorg",
+        "work_progress": "Fremgang på jobb",
+        "proud_moment": "Noe jeg er stolt av",
+        "other": "Annet/egendefinert"
+      },
+      "contexts": {
+        "none": "Ingen / bare meg",
+        "partner": "Partner",
+        "friend": "Venn",
+        "family": "Familie",
+        "work_school": "Arbeid/skole",
+        "community": "Fellesskap",
+        "other": "Annet/egendefinert"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Forelder",
+        "friend": "Venn",
+        "ex": "Eks",
+        "coworker": "Kollega",
+        "other": "Annet"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Start med å roe ned kroppen",
+          "body": "Når følelsene kjennes sterke, foreslår BPD Companion et jordingsverktøy før du reflekterer.",
+          "cta": "Start Ro meg ned"
+        },
+        "pause": {
+          "title": "Ta en pause før du reagerer",
+          "body": "Sjekk meldingen eller svaret før du sender det.",
+          "cta": "Åpne Ikke send"
+        },
+        "reflect": {
+          "title": "Sett navn på det som ligger under",
+          "body": "Noen få ord kan hjelpe deg å gjøre en vag følelse om til noe du kan ta vare på.",
+          "cta": "Legg til en refleksjon"
+        },
+        "positive": {
+          "title": "Legg merke til hva som hjalp",
+          "savedBody": "Sjekken din er lagret. Positive og stabile øyeblikk hjelper til med å vise hva som støtter deg.",
+          "unsavedBody": "Lagre det som påvirket dette, så fremtidige innsikter kan se hva som hjelper."
+        },
+        "default": {
+          "savedTitle": "Innsikten din bygges opp",
+          "unsavedTitle": "Hold det enkelt",
+          "savedBody": "Sjekken din er lagret. Små innlegg er det som avslører mønstre over tid.",
+          "unsavedBody": "Lagre denne sjekken. Små, ærlige innlegg er det som gjør appen mer nyttig over tid."
+        }
+      },
+      "smallInsight": {
+        "title": "Liten innsikt",
+        "moreCheckins": "Fullfør flere sjekker for å låse opp ditt første emosjonelle mønster.",
+        "average": "De siste sjekkene dine har et gjennomsnitt på {{average}}/10 i intensitet. Fortsett å sjekke inn for å gjøre dette mønsteret tydeligere."
+      },
+      "tutorial": {
+        "title": "Slik hjelper BPD Companion",
+        "steps": [
+          "I dag: lagre én rask følelsessjekk",
+          "Companion: snakk gjennom det som skjedde",
+          "Verktøy: ro deg ned, ta en pause eller reflekter før du reagerer",
+          "Innsikt: se at mønstre blir tydeligere",
+          "Fellesskap: koble deg til støtte fra andre med egenerfaring",
+          "Profil: administrer medlemskap og innstillinger"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Hva trenger du akkurat nå?",
+    "homeSubtitle": "Velg situasjonen du er i. BPD Companion tar deg til én nyttig handling.",
+    "suggested": "Foreslått",
+    "moreSupport": "Mer støtte",
+    "secondary": {
+      "medications": {
+        "title": "Medisiner",
+        "description": "Følg med på medisinplaner, doser, notater og dagens doser som er tatt."
+      },
+      "appointments": {
+        "title": "Avtaler",
+        "description": "Hold oversikt over terapi-, psykiatri-, lege- og gruppetimer."
+      },
+      "community": {
+        "title": "Fellesskap",
+        "description": "Les og del med andre som forstår. Støtte fra jevnaldrende, ikke krisestøtte eller medisinske råd."
+      },
+      "skillLibrary": "Verktøybibliotek",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Academy",
+          "description": "Korte leksjoner på 2–5 minutter for virkelige øyeblikk"
+        },
+        "relationshipSimulator": {
+          "title": "Relasjonssimulator",
+          "description": "Øv på vanskelige samtaler på en trygg måte"
+        },
+        "rewriteMessage": {
+          "title": "Omskriv meldingen",
+          "description": "Øv på rolig, tydelig kommunikasjon"
+        },
+        "spotDistortion": {
+          "title": "Oppdag forvrengningen",
+          "description": "Identifiser tankelesing, katastrofetenkning og mer"
+        },
+        "emotionalDetective": {
+          "title": "Emosjonell detektiv",
+          "description": "Øv på å finne kjeden fra trigger → utfall"
+        },
+        "dbt": {
+          "title": "DBT-ferdighetsakademi",
+          "description": "Praktiske øvescenarier fra virkeligheten"
+        },
+        "grounding": {
+          "title": "Ro meg ned",
+          "description": "2-minutters lindringsflyt"
+        },
+        "cbtThoughtRecord": {
+          "title": "Kognitiv atferdsterapi- tankeskjema",
+          "description": "Utfordre en smertefull automatisk tanke"
+        }
+      }
+    },
+    "calmTitle": "Ro deg ned nå",
+    "calmDescription": "Ved sterke følelser, panikk eller overveldelse. Start Ro meg ned.",
+    "calmAction": "Ro meg ned",
+    "pauseTitle": "Ta en pause før du reagerer",
+    "pauseDescription": "For meldinger, krangling eller impulsive impulser. Lag et lite mellomrom før du handler.",
+    "pauseAction": "Ta pause først",
+    "triggerTitle": "Forstå en trigger",
+    "triggerDescription": "Kartlegg hva som skjedde i trigger, følelse, frykt og impuls.",
+    "triggerAction": "Avdekk kjeden",
+    "reflectTitle": "Reflekter og lær",
+    "reflectDescription": "Etter at noe skjedde, finn lærdommen og hva du kan prøve neste gang.",
+    "reflectAction": "Finn lærdommen",
+    "structured": {
+      "progress": "{{current}} av {{total}}",
+      "purposeLabel": "Dette verktøyet svarer på",
+      "completionThoughtTitle": "Tankeskjema lagret.",
+      "completionReflectionTitle": "Refleksjon lagret.",
+      "completionBody": "Det er lagt til i det emosjonelle kartet ditt, så Companion og Innsikt kan bruke det senere.",
+      "savedSummary": "Lagret sammendrag",
+      "viewRecords": "Vis i Innsikt / Oversikter",
+      "talkToCompanion": "Snakk med Companion om dette",
+      "backToTools": "Tilbake til Verktøy",
+      "startAgain": "Reflekter over noe annet",
+      "pastRecords": "Tidligere registreringer",
+      "thoughtRecord": "Tankeskjema",
+      "intensity": "intensitet",
+      "askCompanion": "Be Companion om hjelp med dette trinnet",
+      "saved": "Lagret",
+      "saveReflection": "Lagre refleksjon",
+      "next": "Neste",
+      "notRecorded": "Ikke registrert",
+      "notSure": "Ikke sikker ennå."
+    },
+    "reflect": {
+      "eyebrow": "Reflekter og lær",
+      "title": "Trekk ut lærdommen",
+      "subtitle": "Dette er for etter at noe har skjedd. Legg merke til hva som hjalp, hva som gjorde det vanskeligere, og hva du vil prøve neste gang.",
+      "purpose": "Hva kan jeg lære av dette?",
+      "steps": {
+        "event": {
+          "label": "Hendelse",
+          "question": "Hva skjedde?",
+          "placeholder": "Beskriv situasjonen kort..."
+        },
+        "lesson": {
+          "label": "Lærdom",
+          "question": "Hva lærte du?",
+          "placeholder": "Eksempel: Jeg trenger å ta en pause før jeg ber om bekreftelse..."
+        },
+        "different": {
+          "label": "Neste gang",
+          "question": "Hva ville du gjort annerledes neste gang?",
+          "placeholder": "Eksempel: Vent 20 minutter, bruk Ikke send det, spør direkte..."
+        },
+        "helped": {
+          "label": "Hjalp",
+          "question": "Hva hjalp?",
+          "placeholder": "Eksempel: Puste, gå bort, snakke med Companion..."
+        },
+        "worse": {
+          "label": "Vanskeligere",
+          "question": "Hva gjorde det verre?",
+          "placeholder": "Eksempel: Sjekke telefonen min gjentatte ganger, sende meldinger raskt..."
+        },
+        "emotion": {
+          "label": "Følelse",
+          "question": "Hvilken følelse var viktigst i denne refleksjonen?",
+          "placeholder": "Eksempel: Angst, skam, sinne, sorg..."
+        },
+        "intensity": {
+          "label": "Intensitet",
+          "question": "Hvor intens var det på det sterkeste?",
+          "placeholder": "Velg 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Hva skjedde: {{value}}",
+        "learned": "Det jeg lærte: {{value}}",
+        "different": "Neste gang vil jeg prøve: {{value}}",
+        "helped": "Hva hjalp: {{value}}",
+        "worse": "Hva gjorde ting verre: {{value}}"
+      },
+      "companionPrompt": "Hjelp meg å gjøre denne refleksjonen om til én praktisk lærdom.\nHva skjedde: {{whatHappened}}\nDet jeg lærte: {{learned}}\nDet jeg ville gjort annerledes: {{different}}\nHva hjalp: {{helped}}\nHva gjorde det verre: {{worse}}\nVennligst hold det kort og hjelp meg å velge ett neste eksperiment."
+    },
+    "trigger": {
+      "eyebrow": "Forstå utløseren",
+      "title": "Avdekk den følelsesmessige kjeden",
+      "subtitle": "Senk tempoet i øyeblikket: utløser → mening → frykt → impuls. Dette er for å forstå hva som skjedde følelsesmessig.",
+      "purpose": "Hva i dette øyeblikket traff noe i meg?",
+      "steps": {
+        "whatHappened": {
+          "label": "Utløser",
+          "question": "Hva skjedde?",
+          "placeholder": "Eksempel: De svarte med ett ord etter at jeg hadde ventet hele dagen..."
+        },
+        "meaning": {
+          "label": "Mening",
+          "question": "Hva betydde det for deg i det øyeblikket?",
+          "placeholder": "Eksempel: Det føltes som om jeg hadde gjort noe galt, eller at de trakk seg unna..."
+        },
+        "fear": {
+          "label": "Frykt",
+          "question": "Hva var du redd for?",
+          "placeholder": "Eksempel: At de skulle forlate meg, avvise meg eller slutte å bry seg..."
+        },
+        "emotion": {
+          "label": "Følelse",
+          "question": "Hvilken følelse dukket opp?",
+          "placeholder": "Eksempel: Angst, sinne, skam, sorg, tomhet..."
+        },
+        "intensity": {
+          "label": "Intensitet",
+          "question": "Hvor intens føltes det?",
+          "placeholder": "Velg 1-10"
+        },
+        "urge": {
+          "label": "Impuls",
+          "question": "Hvilken impuls dukket opp?",
+          "placeholder": "Eksempel: Sende en melding til, trekke meg tilbake, krangle, be om unnskyldning, sjekke sosiale medier..."
+        },
+        "action": {
+          "label": "Handling",
+          "question": "Hva gjorde du?",
+          "placeholder": "Eksempel: Jeg sendte en melding til, ble stille, distraherte meg selv..."
+        },
+        "outcome": {
+          "label": "Resultat",
+          "question": "Hva skjedde så?",
+          "placeholder": "Eksempel: Jeg følte lettelse i et minutt, så mer angst..."
+        }
+      },
+      "summary": {
+        "trigger": "Utløser: {{value}}",
+        "meaning": "Mening: {{value}}",
+        "fear": "Frykt: {{value}}",
+        "emotion": "Følelse: {{value}}",
+        "urge": "Impuls: {{value}}",
+        "action": "Handling: {{value}}",
+        "outcome": "Resultat: {{value}}",
+        "possiblePattern": "Mulig mønster: {{value}}",
+        "patternWithFear": "{{trigger}} berørte {{fear}}.",
+        "patternFallback": "Fortsett å følge dette for å se mønsteret tydeligere.",
+        "suggestedNextStep": "Foreslått neste steg: velg én beroligende eller utsettende handling før du reagerer videre."
+      },
+      "companionPrompt": "Hjelp meg å forstå denne utløseren ved hjelp av den følelsesmessige tidslinjen.\nHva skjedde: {{whatHappened}}\nHva det betydde for meg: {{meaning}}\nFrykt: {{fear}}\nFølelse: {{emotion}}\nImpuls: {{urge}}\nHandling: {{action}}\nResultat: {{outcome}}\nOppsummer gjerne mulig frykt, mulig mønster og ett neste steg."
+    },
+    "calm": {
+      "headerTitle": "Ro meg ned",
+      "headerSubtitle": "Velg en kort reset",
+      "kicker": "Nullstilling på 1, 2 eller 5 minutter",
+      "title": "Ro meg ned",
+      "body": "Vi vil senke pusten din, forankre sansene dine og sette ord på hva som kan drive hastverket.",
+      "supportItems": [
+        "Veiledet pust",
+        "Veiledet jording",
+        "Ro meg ned-forløp"
+      ],
+      "chooseLength": "Velg varighet",
+      "durationDescriptions": {
+        "60": "Rask nullstilling",
+        "120": "Anbefalt",
+        "300": "Dypere ro"
+      },
+      "durationAccessibility": "Velg {{label}} Ro meg ned-økt, {{description}}",
+      "intensityBefore": "Hvor intens er det nå?",
+      "intensityAfter": "Hvor er intensiteten din nå?",
+      "start": "Start Ro meg ned",
+      "steps": {
+        "breathe": "Steg 1 av 4 · pust",
+        "anchor": "Steg 2 av 4 · forankre",
+        "pattern": "Steg 3 av 4 · tilpass",
+        "after": "Steg 4 av 4 · etterpå"
+      },
+      "breath": {
+        "inhale": "Pust inn",
+        "hold": "Hold pusten",
+        "exhale": "Pust ut"
+      },
+      "cycle": "Syklus {{current}} av {{total}}. {{cue}}",
+      "exhaleCue": "La utpusten være langsom og fullstendig.",
+      "followCue": "Følg signalet og hold det mildt.",
+      "skipBreathing": "Hopp over pusting",
+      "anchorTitle": "Kom tilbake til akkurat nå",
+      "anchors": [
+        "Press føttene ned i gulvet og legg merke til hva som holder deg oppe.",
+        "Se etter én rett linje, én myk farge og ett objekt som ikke beveger seg.",
+        "Legg én hånd et sted som er stødig. La kroppen vite at dette er dette øyeblikket, ikke hvert øyeblikk."
+      ],
+      "didThis": "Jeg gjorde dette",
+      "patternTitle": "Gi bølgen et navn uten å adlyde den",
+      "support": {
+        "relationship": "Stress i relasjoner kan få hastverk til å føles som fare. Akkurat nå er den eneste oppgaven din å roe kroppen ned.",
+        "abandonment": "Frykt for å bli forlatt kan føles umiddelbar og overbevisende. Du trenger ikke å løse forholdet akkurat i dette minuttet.",
+        "shame": "Skam kan få hele deg til å føles som problemet. Akkurat nå skiller vi følelsen fra hvem du er.",
+        "conflict": "Konflikt kan få nervesystemet ditt til å stå spent og vente på støtet. La kroppen roe seg ned før du bestemmer hva du skal gjøre.",
+        "default": "Dette er en bølge. Den kan være intens uten å være varig. Vi kommer oss gjennom de neste to minuttene sammen."
+      },
+      "basedOnEntries": "Basert på det du har skrevet inn",
+      "patternBoth": "{{emotion}} dukker ofte opp rundt {{trigger}}.",
+      "patternTrigger": "{{trigger}} har dukket opp i de siste innsjekkene dine.",
+      "patternEmotion": "{{emotion}} har dukket opp i de siste innsjekkene dine.",
+      "patternFallback": "Jeg vil tilpasse dette mer etter hvert som du sjekker inn og reflekterer.",
+      "statement": "«Jeg kan kjenne dette sterkt og likevel vente før jeg handler.»",
+      "checkIntensity": "Sjekk intensiteten min",
+      "afterBody": "Du trenger ikke å være helt rolig. En endring på ett nivå teller også.",
+      "finish": "Ferdig",
+      "completeShift_one": "Du gikk ned {{count}} poeng.",
+      "completeShift_other": "Du kom {{count}} poeng ned.",
+      "completeNoShift": "Du ble værende i øyeblikket.",
+      "completeBody": "Det er øvelsen: ro ned kroppen, navngi bølgen, velg neste steg fra et roligere sted.",
+      "talkTitle": "Snakk om det",
+      "talkBody": "La Companion hjelpe deg med å finne ut hva du skal gjøre videre.",
+      "pauseTitle": "Ikke send det ennå",
+      "pauseBody": "Sjekk en melding før du reagerer.",
+      "okay": "Jeg har det greit foreløpig",
+      "intensityLabels": {
+        "calmer": "Litt roligere",
+        "activated": "Fortsatt aktiv",
+        "intense": "Veldig intenst",
+        "overwhelming": "Overveldende"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Ikke send det",
+      "title": "Ta en pause før du sender",
+      "subtitle": "Lim inn meldingen. Vi hjelper deg med å avklare hvilket utfall du ønsker og å svare fra et roligere sted.",
+      "inputTitle": "Lim inn meldingen her",
+      "placeholder": "Lim inn meldingen her...",
+      "recipientQuestion": "Hvem er dette til?",
+      "outcomeQuestion": "Hvilket utfall ønsker du egentlig?",
+      "outcomeHint": "Velg utfallet først, så kan omskrivingen bli mer følelsesmessig regulert og effektiv.",
+      "instructionQuestion": "Juster omskrivingen (valgfritt)",
+      "analyze": "Analyser før du sender",
+      "noBlock": "Dette vil aldri hindre deg i å sende. Det gir deg en pause, en mønstersjekk og et roligere alternativ.",
+      "reactiveTitle": "Dette kan være reaktivt",
+      "groundedTitle": "Dette ser stort sett balansert ut",
+      "scoreBody": "Sannsynlig følelsestilstand: {{state}} · Risiko for impulsivitet: {{risk}}",
+      "sections": {
+        "hearing": "Det jeg legger merke til",
+        "intensity": "Følelsesintensitet",
+        "risk": "Hvorfor dette risikonivået",
+        "consequences": "Mulige konsekvenser",
+        "pattern": "Mønstersjekk",
+        "noticing": "Det jeg legger merke til",
+        "rewrites": "Roligere versjoner",
+        "waiting": "Forslag til venting"
+      },
+      "estimatedIntensity": "Estimert til {{intensity}}/10. Sannsynlig følelsestilstand: {{state}}.",
+      "copied": "Kopiert",
+      "copy": "Kopier versjonen",
+      "saved": "Lagret",
+      "saveDraft": "Lagre pauset utkast",
+      "saveExplanation": "Lagre pauset utkast lagrer originalen og den valgte omskrivingen som ikke sendt, slik at du kan se gjennom den senere i meldingshistorikken.",
+      "discuss": "Drøft med Companion",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Forelder",
+        "friend": "Venn",
+        "ex": "Eks",
+        "coworker": "Kollega",
+        "other": "Annet"
+      },
+      "outcomes": {
+        "express_hurt": "Uttrykke sårhet",
+        "set_boundary": "Sett en grense",
+        "start_conversation": "Starte en samtale",
+        "get_response": "Få et svar",
+        "end_relationship": "Avslutte forholdet",
+        "vent_only": "Bare få det ut"
+      },
+      "instructions": {
+        "more_direct": "Mer direkte",
+        "less_direct": "Mindre direkte",
+        "more_compassionate": "Mer medfølende",
+        "more_assertive": "Mer bestemt",
+        "shorter": "Kortere",
+        "longer": "Lengre"
+      },
+      "risk": {
+        "low": "Lav",
+        "medium": "Middels",
+        "high": "Høy",
+        "very_high": "Svært høy"
+      },
+      "signals": {
+        "threatening language": "truende språkbruk",
+        "personal attack": "personlige angrep",
+        "hostility": "fiendtlighet",
+        "repeated accusations": "gjentatte anklager",
+        "urgency or pressure": "hastverk eller press",
+        "contempt or cutoff language": "forakt eller avbrytelsesspråk",
+        "high activation in tone": "høy aktivering i tonen",
+        "emotional venting": "følelsesmessig utblåsning"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 time",
+        "Tomorrow": "I morgen"
+      },
+      "companionPrompt": "Jeg brukte Ikke send det og vil snakke gjennom dette før jeg svarer.\n\nOriginal melding: {{message}}\n\nFølelsesintensitet: {{intensity}}/10\nSannsynlig følelsestilstand: {{state}}\nRisiko for impulsivitet: {{risk}}\nHvorfor: {{reason}}\nHvem dette er til: {{recipient}}\nØnsket utfall: {{outcome}}\nMønstersjekk: {{patterns}}\n\nAlternativer for omskriving: {{rewrites}}\nForslag til venting: {{waiting}}\n\nHjelp meg å forstå hva jeg egentlig trenger, og om jeg bør vente før jeg sender noe som helst."
+    }
+  }
+}

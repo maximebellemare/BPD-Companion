@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
@@ -16,17 +18,19 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, MessageCircle, Send, Trash2 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { SUPPORT_REACTION_LABELS } from '@/constants/community';
 import { useCircleThread } from '@/hooks/useSupportCircles';
 import { CircleReply, SupportReaction } from '@/types/community';
 
 function timeAgo(timestamp: number): string {
   const minutes = Math.floor((Date.now() - timestamp) / 60000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1) return localizedText('just now', 'ahora');
+  if (minutes < 60) return localizedTemplate(["","m ago"], [minutes], `hace ${minutes} min`);
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.floor(hours / 24)}d ago`;
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `hace ${hours} h`);
+  return localizedTemplate(["","d ago"], [Math.floor(hours / 24)], `hace ${Math.floor(hours / 24)} d`);
 }
 
 function ReactionBar({
@@ -93,6 +97,7 @@ function ReplyCard({
 }
 
 export default function CircleThreadScreen() {
+  useLanguage();
   const router = useRouter();
   const { circleId = '', postId = '' } = useLocalSearchParams<{ circleId?: string; postId?: string }>();
   const { post, replies, isLoading, isError, addReply, isAddingReply, deleteReply, toggleReaction } = useCircleThread(circleId, postId);
@@ -131,13 +136,13 @@ export default function CircleThreadScreen() {
             <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
               <ArrowLeft size={20} color={Colors.text} />
             </TouchableOpacity>
-            <Text style={styles.navTitle}>Circle discussion</Text>
+            <Text style={styles.navTitle}><StaticCopy english={"Circle discussion"} lookup={"Circle discussion"} /></Text>
             <View style={styles.backButton} />
           </View>
         </SafeAreaView>
         <View style={styles.centerState}>
           <ActivityIndicator color={Colors.primary} />
-          <Text style={styles.stateText}>Loading discussion...</Text>
+          <Text style={styles.stateText}>{localizedText('Loading discussion...', 'Cargando conversación...')}</Text>
         </View>
       </View>
     );
@@ -151,16 +156,16 @@ export default function CircleThreadScreen() {
             <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
               <ArrowLeft size={20} color={Colors.text} />
             </TouchableOpacity>
-            <Text style={styles.navTitle}>Circle discussion</Text>
+            <Text style={styles.navTitle}><StaticCopy english={"Circle discussion"} lookup={"Circle discussion"} /></Text>
             <View style={styles.backButton} />
           </View>
         </SafeAreaView>
         <View style={styles.centerState}>
           <MessageCircle size={28} color={Colors.textMuted} />
-          <Text style={styles.stateTitle}>Discussion unavailable</Text>
-          <Text style={styles.stateText}>This circle discussion could not be loaded.</Text>
+          <Text style={styles.stateTitle}><StaticCopy english={"Discussion unavailable"} lookup={"Discussion unavailable"} /></Text>
+          <Text style={styles.stateText}><StaticCopy english={"This circle discussion could not be loaded."} lookup={"This circle discussion could not be loaded."} /></Text>
           <TouchableOpacity style={styles.primaryButton} onPress={() => router.back()}>
-            <Text style={styles.primaryButtonText}>Back to circle</Text>
+            <Text style={styles.primaryButtonText}><StaticCopy english={"Back to circle"} lookup={"Back to circle"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -174,7 +179,7 @@ export default function CircleThreadScreen() {
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()} testID="circle-thread-back">
             <ArrowLeft size={20} color={Colors.text} />
           </TouchableOpacity>
-          <Text style={styles.navTitle} numberOfLines={1}>Circle discussion</Text>
+          <Text style={styles.navTitle} numberOfLines={1}><StaticCopy english={"Circle discussion"} lookup={"Circle discussion"} /></Text>
           <View style={styles.backButton} />
         </View>
       </SafeAreaView>
@@ -197,7 +202,7 @@ export default function CircleThreadScreen() {
 
           {replies.length === 0 ? (
             <View style={styles.emptyReplies}>
-              <Text style={styles.stateText}>Be the first to reply with support.</Text>
+              <Text style={styles.stateText}><StaticCopy english={"Be the first to reply with support."} lookup={"Be the first to reply with support."} /></Text>
             </View>
           ) : replies.map((reply) => (
             <ReplyCard
@@ -213,7 +218,7 @@ export default function CircleThreadScreen() {
           <View style={styles.composer}>
             <TextInput
               style={styles.input}
-              placeholder="Write a supportive reply..."
+              placeholder={localizedText('Write a supportive reply...', 'Escribe una respuesta de apoyo...')}
               placeholderTextColor={Colors.textMuted}
               value={replyText}
               onChangeText={setReplyText}

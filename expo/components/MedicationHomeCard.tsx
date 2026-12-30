@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -60,7 +61,7 @@ const MedicationHomeCard = React.memo(() => {
           <Pill size={18} color={Colors.primary} />
         </View>
         <View style={styles.cardHeaderText}>
-          <Text style={styles.cardTitle}>Medications</Text>
+          <Text style={styles.cardTitle}><StaticCopy english={"Medications"} lookup={"Medications"} /></Text>
           <Text style={styles.cardSubtitle}>
             {takenToday > 0
               ? `${takenToday} taken today`
@@ -96,12 +97,12 @@ const MedicationHomeCard = React.memo(() => {
                 ) : (
                   <CheckCircle size={14} color={Colors.white} />
                 )}
-                <Text style={styles.quickLogText}>Take</Text>
+                <Text style={styles.quickLogText}><StaticCopy english={"Take"} lookup={"Take"} /></Text>
               </TouchableOpacity>
             </View>
           ))}
           {unloggedDue.length > 3 && (
-            <Text style={styles.moreText}>+{unloggedDue.length - 3} more</Text>
+            <Text style={styles.moreText}>+{unloggedDue.length - 3}<StaticCopy english={" more"} lookup={"more"} /></Text>
           )}
         </View>
       )}
@@ -109,7 +110,7 @@ const MedicationHomeCard = React.memo(() => {
       {unloggedDue.length === 0 && takenToday > 0 && (
         <View style={styles.allDoneRow}>
           <CheckCircle size={16} color={Colors.success} />
-          <Text style={styles.allDoneText}>All caught up for now</Text>
+          <Text style={styles.allDoneText}><StaticCopy english={"All caught up for now"} lookup={"All caught up for now"} /></Text>
         </View>
       )}
     </TouchableOpacity>

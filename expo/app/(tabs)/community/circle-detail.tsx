@@ -1,3 +1,5 @@
+import { localizedTemplate } from '@/lib/i18n/staticText';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useRef, useEffect, useState, useMemo } from 'react';
 import {
   View,
@@ -30,6 +32,8 @@ import {
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useSupportCircles } from '@/hooks/useCommunityFeed';
 import { useCirclePosts } from '@/hooks/useSupportCircles';
 import { CIRCLE_POST_TYPES, SUPPORT_REACTION_LABELS } from '@/constants/community';
@@ -39,13 +43,13 @@ function timeAgo(timestamp: number): string {
   const now = Date.now();
   const diff = now - timestamp;
   const minutes = Math.floor(diff / 60000);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 1) return localizedText('just now', 'ahora');
+  if (minutes < 60) return localizedTemplate(["","m ago"], [minutes], `hace ${minutes} min`);
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return localizedTemplate(["","h ago"], [hours], `hace ${hours} h`);
   const days = Math.floor(hours / 24);
-  if (days < 7) return `${days}d ago`;
-  return `${Math.floor(days / 7)}w ago`;
+  if (days < 7) return localizedTemplate(["","d ago"], [days], `hace ${days} d`);
+  return localizedTemplate(["","w ago"], [Math.floor(days / 7)], `hace ${Math.floor(days / 7)} sem`);
 }
 
 const CirclePostCard = React.memo(function CirclePostCard({ post, onPress }: { post: CirclePost; onPress: () => void }) {
@@ -130,6 +134,7 @@ const CirclePostCard = React.memo(function CirclePostCard({ post, onPress }: { p
 });
 
 export default function CircleDetailScreen() {
+  useLanguage();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { circles, isLoading, joinCircle, leaveCircle, isJoining, isLeaving } = useSupportCircles();
@@ -178,7 +183,7 @@ export default function CircleDetailScreen() {
             <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
               <ArrowLeft size={20} color={Colors.text} />
             </TouchableOpacity>
-            <Text style={styles.navTitle}>Circle</Text>
+            <Text style={styles.navTitle}>{localizedText('Circle', 'Círculo')}</Text>
             <View style={styles.backBtn} />
           </View>
         </SafeAreaView>
@@ -222,12 +227,12 @@ export default function CircleDetailScreen() {
           <View style={styles.heroStats}>
             <View style={styles.heroStat}>
               <Users size={14} color={Colors.textMuted} />
-              <Text style={styles.heroStatText}>{circle.memberCount} members</Text>
+              <Text style={styles.heroStatText}>{circle.memberCount}<StaticCopy english={" members"} lookup={"members"} /></Text>
             </View>
             <View style={styles.heroStatDot} />
             <View style={styles.heroStat}>
               <Clock size={14} color={Colors.textMuted} />
-              <Text style={styles.heroStatText}>Active {timeAgo(circle.recentActivity)}</Text>
+              <Text style={styles.heroStatText}><StaticCopy english={"Active "} lookup={"Active"} />{timeAgo(circle.recentActivity)}</Text>
             </View>
           </View>
 
@@ -255,12 +260,12 @@ export default function CircleDetailScreen() {
             ) : circle.isJoined ? (
               <View style={styles.joinBtnContent}>
                 <LogOut size={16} color={Colors.textSecondary} />
-                <Text style={styles.leaveBtnText}>Leave circle</Text>
+                <Text style={styles.leaveBtnText}><StaticCopy english={"Leave circle"} lookup={"Leave circle"} /></Text>
               </View>
             ) : (
               <View style={styles.joinBtnContent}>
                 <Check size={16} color={Colors.white} />
-                <Text style={styles.joinBtnText}>Join circle</Text>
+                <Text style={styles.joinBtnText}><StaticCopy english={"Join circle"} lookup={"Join circle"} /></Text>
               </View>
             )}
           </TouchableOpacity>
@@ -270,7 +275,7 @@ export default function CircleDetailScreen() {
           <>
             <View style={styles.sectionHeader}>
               <Sparkles size={16} color={circle.color} />
-              <Text style={styles.sectionTitle}>Circle discussions</Text>
+              <Text style={styles.sectionTitle}>{localizedText('Circle discussions', 'Conversaciones del círculo')}</Text>
             </View>
 
             {postsLoading ? (
@@ -284,53 +289,51 @@ export default function CircleDetailScreen() {
             ) : (
               <View style={styles.emptyDiscussions}>
                 <Text style={styles.emptyEmoji}>💬</Text>
-                <Text style={styles.emptyTitle}>Start the conversation</Text>
-                <Text style={styles.emptyText}>
-                  Share an update, ask a question, or celebrate progress with your circle.
-                </Text>
+                <Text style={styles.emptyTitle}>{localizedText('Start the conversation', 'Inicia la conversación')}</Text>
+                <Text style={styles.emptyText}><StaticCopy english={"Share an update, ask a question, or celebrate progress with your circle."} lookup={"Share an update, ask a question, or celebrate progress with your circle."} /></Text>
                 <TouchableOpacity
                   style={[styles.startConvoBtn, { backgroundColor: circle.color }]}
                   onPress={() => setShowComposer(true)}
                 >
                   <Plus size={16} color={Colors.white} />
-                  <Text style={styles.startConvoBtnText}>New post</Text>
+                  <Text style={styles.startConvoBtnText}><StaticCopy english={"New post"} lookup={"New post"} /></Text>
                 </TouchableOpacity>
               </View>
             )}
 
             <View style={styles.aboutSection}>
-              <Text style={styles.aboutTitle}>About this circle</Text>
+              <Text style={styles.aboutTitle}>{localizedText('About this circle', 'Sobre este círculo')}</Text>
               <View style={styles.aboutCard}>
-                <Text style={styles.aboutItem}>🤝 A safe space for peer support</Text>
-                <Text style={styles.aboutItem}>🔒 Respectful and confidential</Text>
-                <Text style={styles.aboutItem}>💛 Focused discussions on shared experiences</Text>
-                <Text style={styles.aboutItem}>🫂 Smaller group, deeper connection</Text>
+                <Text style={styles.aboutItem}><StaticCopy english={"🤝 A safe space for peer support"} lookup={"🤝 A safe space for peer support"} /></Text>
+                <Text style={styles.aboutItem}><StaticCopy english={"🔒 Respectful and confidential"} lookup={"🔒 Respectful and confidential"} /></Text>
+                <Text style={styles.aboutItem}><StaticCopy english={"💛 Focused discussions on shared experiences"} lookup={"💛 Focused discussions on shared experiences"} /></Text>
+                <Text style={styles.aboutItem}><StaticCopy english={"🫂 Smaller group, deeper connection"} lookup={"🫂 Smaller group, deeper connection"} /></Text>
               </View>
             </View>
           </>
         ) : (
           <View style={styles.notJoinedSection}>
             <View style={styles.benefitsCard}>
-              <Text style={styles.benefitsTitle}>Why join this circle?</Text>
+              <Text style={styles.benefitsTitle}>{localizedText('Why join this circle?', '¿Por qué unirte a este círculo?')}</Text>
               <View style={styles.benefitRow}>
                 <Text style={styles.benefitEmoji}>🫂</Text>
                 <View style={styles.benefitTextWrap}>
-                  <Text style={styles.benefitLabel}>Smaller, safer space</Text>
-                  <Text style={styles.benefitDesc}>Connect with others who share similar experiences in a focused group.</Text>
+                  <Text style={styles.benefitLabel}><StaticCopy english={"Smaller, safer space"} lookup={"Smaller, safer space"} /></Text>
+                  <Text style={styles.benefitDesc}><StaticCopy english={"Connect with others who share similar experiences in a focused group."} lookup={"Connect with others who share similar experiences in a focused group."} /></Text>
                 </View>
               </View>
               <View style={styles.benefitRow}>
                 <Text style={styles.benefitEmoji}>💬</Text>
                 <View style={styles.benefitTextWrap}>
-                  <Text style={styles.benefitLabel}>Focused discussions</Text>
-                  <Text style={styles.benefitDesc}>Conversations stay on topic and feel more relevant to your experience.</Text>
+                  <Text style={styles.benefitLabel}><StaticCopy english={"Focused discussions"} lookup={"Focused discussions"} /></Text>
+                  <Text style={styles.benefitDesc}><StaticCopy english={"Conversations stay on topic and feel more relevant to your experience."} lookup={"Conversations stay on topic and feel more relevant to your experience."} /></Text>
                 </View>
               </View>
               <View style={styles.benefitRow}>
                 <Text style={styles.benefitEmoji}>🌱</Text>
                 <View style={styles.benefitTextWrap}>
-                  <Text style={styles.benefitLabel}>Grow together</Text>
-                  <Text style={styles.benefitDesc}>Learn from others who are working through similar challenges.</Text>
+                  <Text style={styles.benefitLabel}><StaticCopy english={"Grow together"} lookup={"Grow together"} /></Text>
+                  <Text style={styles.benefitDesc}><StaticCopy english={"Learn from others who are working through similar challenges."} lookup={"Learn from others who are working through similar challenges."} /></Text>
                 </View>
               </View>
             </View>
@@ -355,7 +358,7 @@ export default function CircleDetailScreen() {
               <TouchableOpacity onPress={() => setShowComposer(false)} testID="close-composer">
                 <X size={22} color={Colors.text} />
               </TouchableOpacity>
-              <Text style={styles.composerTitle}>New post</Text>
+              <Text style={styles.composerTitle}>{localizedText('New post', 'Nueva publicación')}</Text>
               <TouchableOpacity
                 style={[
                   styles.sendBtn,
@@ -374,7 +377,7 @@ export default function CircleDetailScreen() {
             </View>
 
             <ScrollView style={styles.composerBody} keyboardShouldPersistTaps="handled">
-              <Text style={styles.composerLabel}>Post type</Text>
+              <Text style={styles.composerLabel}>{localizedText('Post type', 'Tipo de publicación')}</Text>
               <View style={styles.typeRow}>
                 {CIRCLE_POST_TYPES.map((type) => (
                   <TouchableOpacity
@@ -393,10 +396,10 @@ export default function CircleDetailScreen() {
                 ))}
               </View>
 
-              <Text style={styles.composerLabel}>Title</Text>
+              <Text style={styles.composerLabel}>{localizedText('Title', 'Título')}</Text>
               <TextInput
                 style={styles.titleInput}
-                placeholder="What's on your mind?"
+                placeholder={localizedText("What's on your mind?", '¿Qué tienes en mente?')}
                 placeholderTextColor={Colors.textMuted}
                 value={newTitle}
                 onChangeText={setNewTitle}
@@ -404,10 +407,10 @@ export default function CircleDetailScreen() {
                 testID="post-title-input"
               />
 
-              <Text style={styles.composerLabel}>Details</Text>
+              <Text style={styles.composerLabel}>{localizedText('Details', 'Detalles')}</Text>
               <TextInput
                 style={styles.bodyInput}
-                placeholder="Share your thoughts..."
+                placeholder={localizedText('Share your thoughts...', 'Comparte lo que piensas...')}
                 placeholderTextColor={Colors.textMuted}
                 value={newBody}
                 onChangeText={setNewBody}

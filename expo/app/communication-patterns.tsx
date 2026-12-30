@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo } from 'react';
 import {
   View,
@@ -41,11 +42,13 @@ import {
   CommunicationTendency,
   GrowthSignal,
 } from '@/types/messageOutcome';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const TREND_CONFIG = {
-  improving: { icon: TrendingUp, color: Colors.success, label: 'Improving' },
-  stable: { icon: Minus, color: Colors.textMuted, label: 'Stable' },
-  worsening: { icon: TrendingDown, color: Colors.danger, label: 'Needs attention' },
+  improving: { icon: TrendingUp, color: Colors.success, get label() { return localizedText('Improving', 'Mejorando'); } },
+  stable: { icon: Minus, color: Colors.textMuted, get label() { return localizedText('Stable', 'Estable'); } },
+  worsening: { icon: TrendingDown, color: Colors.danger, get label() { return localizedText('Needs attention', 'Necesita atencion'); } },
 };
 
 const TENDENCY_TREND_CONFIG = {
@@ -63,6 +66,7 @@ const INSIGHT_CATEGORY_COLORS: Record<string, string> = {
 };
 
 export default function CommunicationPatternsScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { messageDrafts } = useApp();
@@ -141,8 +145,8 @@ export default function CommunicationPatternsScreen() {
           <ArrowLeft size={20} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerTextWrap}>
-          <Text style={styles.headerTitle}>Your Communication Patterns</Text>
-          <Text style={styles.headerSub}>What the data shows about how you communicate</Text>
+          <Text style={styles.headerTitle}>{localizedText('Your Communication Patterns', 'Tus patrones de comunicacion')}</Text>
+          <Text style={styles.headerSub}>{localizedText('What the data shows about how you communicate', 'Lo que los datos muestran sobre como te comunicas')}</Text>
         </View>
       </View>
 
@@ -150,19 +154,19 @@ export default function CommunicationPatternsScreen() {
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
             <Text style={styles.statValue}>{stats.total}</Text>
-            <Text style={styles.statLabel}>Sessions</Text>
+            <Text style={styles.statLabel}>{localizedText('Sessions', 'Sesiones')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: Colors.success }]}>{stats.helped}</Text>
-            <Text style={styles.statLabel}>Helped</Text>
+            <Text style={styles.statLabel}>{localizedText('Helped', 'Ayudo')}</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: Colors.accent }]}>{stats.paused}</Text>
-            <Text style={styles.statLabel}>Paused</Text>
+            <Text style={styles.statLabel}><StaticCopy english={"Paused"} lookup={"Paused"} /></Text>
           </View>
           <View style={styles.statCard}>
             <Text style={[styles.statValue, { color: Colors.danger }]}>{stats.regretted}</Text>
-            <Text style={styles.statLabel}>Regretted</Text>
+            <Text style={styles.statLabel}><StaticCopy english={"Regretted"} lookup={"Regretted"} /></Text>
           </View>
         </View>
 
@@ -170,7 +174,7 @@ export default function CommunicationPatternsScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Sparkles size={16} color={Colors.brandSage} />
-              <Text style={styles.sectionTitle}>Growth signals</Text>
+              <Text style={styles.sectionTitle}>{localizedText('Growth signals', 'Senales de crecimiento')}</Text>
             </View>
             {growthSignals.map((signal) => (
               <View key={signal.id} style={styles.growthCard}>
@@ -180,7 +184,7 @@ export default function CommunicationPatternsScreen() {
                   <Text style={styles.growthDesc}>{signal.description}</Text>
                 </View>
                 <View style={styles.growthBadge}>
-                  <Text style={styles.growthBadgeText}>{signal.occurrences}x</Text>
+                  <Text style={styles.growthBadgeText}>{signal.occurrences}<StaticCopy english={"x"} lookup={"x"} /></Text>
                 </View>
               </View>
             ))}
@@ -191,7 +195,7 @@ export default function CommunicationPatternsScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Lightbulb size={16} color={Colors.accent} />
-              <Text style={styles.sectionTitle}>Personal insights</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Personal insights"} lookup={"Personal insights"} /></Text>
             </View>
             {allInsights.map((insight) => (
               <View
@@ -211,7 +215,7 @@ export default function CommunicationPatternsScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <Zap size={16} color={Colors.brandLilac} />
-              <Text style={styles.sectionTitle}>Communication tendencies</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Communication tendencies"} lookup={"Communication tendencies"} /></Text>
             </View>
             {tendencies.map((tendency) => {
               const trendCfg = TENDENCY_TREND_CONFIG[tendency.trend];
@@ -249,7 +253,7 @@ export default function CommunicationPatternsScreen() {
           <View style={styles.section}>
             <View style={styles.sectionHeader}>
               <BarChart3 size={16} color={Colors.primary} />
-              <Text style={styles.sectionTitle}>Detected patterns</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Detected patterns"} lookup={"Detected patterns"} /></Text>
             </View>
             {patterns.map((pattern) => {
               const trendConfig = TREND_CONFIG[pattern.trend];
@@ -265,7 +269,7 @@ export default function CommunicationPatternsScreen() {
                   </View>
                   <Text style={styles.patternDesc}>{pattern.description}</Text>
                   {pattern.frequency > 0 && (
-                    <Text style={styles.patternFreq}>Observed {pattern.frequency} times</Text>
+                    <Text style={styles.patternFreq}><StaticCopy english={"Observed "} lookup={"Observed"} />{pattern.frequency}<StaticCopy english={" times"} lookup={"times"} /></Text>
                   )}
                 </View>
               );
@@ -286,8 +290,8 @@ export default function CommunicationPatternsScreen() {
             <BookOpen size={18} color={Colors.brandSage} />
           </View>
           <View style={styles.playbookTextWrap}>
-            <Text style={styles.playbookTitle}>Your Communication Playbook</Text>
-            <Text style={styles.playbookSub}>Personalized strategies based on what works for you</Text>
+            <Text style={styles.playbookTitle}>{localizedText('Your Communication Playbook', 'Tu guia de comunicacion')}</Text>
+            <Text style={styles.playbookSub}><StaticCopy english={"Personalized strategies based on what works for you"} lookup={"Personalized strategies based on what works for you"} /></Text>
           </View>
           <ChevronRight size={16} color={Colors.textMuted} />
         </TouchableOpacity>
@@ -297,18 +301,14 @@ export default function CommunicationPatternsScreen() {
             <View style={styles.emptyIconWrap}>
               <BarChart3 size={28} color={Colors.textMuted} />
             </View>
-            <Text style={styles.emptyTitle}>Building your patterns</Text>
-            <Text style={styles.emptyDesc}>
-              Use the message tool a few more times to unlock personalized communication insights and pattern detection.
-            </Text>
+            <Text style={styles.emptyTitle}><StaticCopy english={"Building your patterns"} lookup={"Building your patterns"} /></Text>
+            <Text style={styles.emptyDesc}><StaticCopy english={"Use the message tool a few more times to unlock personalized communication insights and pattern detection."} lookup={"Use the message tool a few more times to unlock personalized communication insights and pattern detection."} /></Text>
           </View>
         )}
 
         <View style={styles.privacyCard}>
-          <Text style={styles.privacyTitle}>{'\ud83d\udd12'} Your data stays private</Text>
-          <Text style={styles.privacyText}>
-            All patterns are analyzed locally on your device. Nothing is shared or uploaded.
-          </Text>
+          <Text style={styles.privacyTitle}>{'\ud83d\udd12'}<StaticCopy english={" Your data stays private"} lookup={"Your data stays private"} /></Text>
+          <Text style={styles.privacyText}><StaticCopy english={"All patterns are analyzed locally on your device. Nothing is shared or uploaded."} lookup={"All patterns are analyzed locally on your device. Nothing is shared or uploaded."} /></Text>
         </View>
       </ScrollView>
     </View>

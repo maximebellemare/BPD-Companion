@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -62,7 +63,7 @@ const CoachingNudgeBanner = React.memo(function CoachingNudgeBanner({ nudge, onD
         <View style={styles.compactContent}>
           <View style={styles.compactHeader}>
             <Compass size={13} color={meta.color} />
-            <Text style={[styles.compactLabel, { color: meta.color }]}>Coach</Text>
+            <Text style={[styles.compactLabel, { color: meta.color }]}><StaticCopy english={"Coach"} lookup={"Coach"} /></Text>
           </View>
           <Text style={styles.compactMessage} numberOfLines={2}>{nudge.message}</Text>
         </View>
@@ -86,7 +87,7 @@ const CoachingNudgeBanner = React.memo(function CoachingNudgeBanner({ nudge, onD
           <Compass size={16} color={meta.color} />
         </View>
         <View style={styles.topText}>
-          <Text style={styles.label}>Coaching Nudge</Text>
+          <Text style={styles.label}><StaticCopy english={"Coaching Nudge"} lookup={"Coaching Nudge"} /></Text>
           <Text style={styles.title}>{nudge.title}</Text>
         </View>
         {onDismiss && (

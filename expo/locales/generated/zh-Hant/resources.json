@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "私人帳戶",
+      "heroText": "了解情緒模式、暫停衝動反應，並練習調節技巧。",
+      "featurePatternsTitle": "了解你的模式",
+      "featurePatternsBody": "追蹤情緒、觸發點、恐懼、衝動與結果",
+      "featurePauseTitle": "反應前先暫停",
+      "featurePauseBody": "在困難時刻使用 Companion、Don't Send It 和安定工具",
+      "createAccount": "建立帳號",
+      "haveAccount": "我已經有帳號了"
+    },
+    "signIn": {
+      "title": "歡迎回來",
+      "subtitle": "繼續使用你的 Companion、工具，以及已儲存的情緒地圖。",
+      "missing": "請輸入電子郵件和密碼。",
+      "invalidEmail": "請輸入有效的電子郵件。",
+      "failed": "登入失敗",
+      "forgot": "忘記密碼？",
+      "submit": "登入",
+      "switchPrefix": "新加入嗎？",
+      "switchAction": "建立帳號"
+    },
+    "signUp": {
+      "title": "建立你的帳號",
+      "subtitle": "開始一個私密空間，了解你的模式、調節情緒、改善關係，並培養能幫助你在反應前先暫停的技巧。",
+      "displayName": "你的姓名",
+      "displayNamePlaceholder": "我們該怎麼稱呼你？",
+      "passwordPlaceholder": "至少 6 個字元",
+      "termsPrefix": "建立帳號即表示你同意我們的",
+      "termsMiddle": "和",
+      "submit": "建立帳號",
+      "switchPrefix": "已經有帳號了嗎？",
+      "switchAction": "登入",
+      "validationName": "請輸入你的姓名。",
+      "validationEmail": "請輸入有效的電子郵件。",
+      "validationPassword": "密碼至少要有 6 個字元。",
+      "errors": {
+        "duplicate": "此電子郵件已經有帳號。請改為登入。",
+        "rateLimit": "註冊次數過多。請稍候再試。",
+        "invalidEmail": "請輸入有效的電子郵件地址。",
+        "weakPassword": "請選擇更強的密碼，至少 6 個字元。",
+        "network": "連線有問題。請再試一次。",
+        "missingConfig": "帳號建立暫時無法使用。請稍後再試。",
+        "unknown": "註冊未完成。請再試一次。"
+      }
+    },
+    "forgot": {
+      "title": "重設密碼",
+      "subtitle": "請輸入您的帳號電子郵件，我們會寄送安全的重設連結。",
+      "invalidEmail": "請輸入您帳號的電子郵件地址。",
+      "success": "密碼重設說明已寄送至 {{email}}。",
+      "alertTitle": "請查看您的電子郵件",
+      "failed": "無法寄送重設說明。",
+      "submit": "寄送重設連結",
+      "backToSignIn": "返回登入"
+    }
+  },
+  "common": {
+    "language": "語言",
+    "english": "英文",
+    "spanish": "西班牙文",
+    "back": "返回",
+    "continue": "繼續",
+    "save": "儲存",
+    "saving": "儲存中",
+    "cancel": "取消",
+    "tryAgain": "再試一次",
+    "loading": "載入中...",
+    "email": "電子郵件",
+    "password": "密碼",
+    "name": "姓名",
+    "privacyPolicy": "隱私權政策",
+    "termsOfService": "服務條款",
+    "notTherapy": "BPD Companion 是教育性支持，不是醫療建議、危機支援，也不能取代治療。"
+  },
+  "companion": {
+    "title": "同伴",
+    "subtitle": "一個平靜的地方，幫助你理解發生了什麼、你的感受是什麼，以及接下來通常會發生什麼。",
+    "cardTitle": "現在發生了什麼事？",
+    "placeholderWithMic": "寫幾個字，或使用麥克風。送出前你可以編輯。",
+    "placeholder": "寫幾個字。送出前你可以編輯。",
+    "talkItThrough": "一起聊聊",
+    "gps": "情緒 GPS",
+    "learning": "我正在了解你的模式",
+    "emptyMemory": "你持續回報並反思時，我會慢慢了解你的模式。",
+    "pauseKicker": "發送前先暫停",
+    "pauseBody": "先貼上訊息。Companion 會幫你檢查語氣、模式，並提供更平靜的版本。",
+    "recent": "最近的對話",
+    "conversation": "對話",
+    "continueConversation": "接著上次繼續",
+    "quickPrompts": "快速提示",
+    "startVoice": "開始語音輸入",
+    "stopVoice": "停止語音輸入",
+    "promptOverwhelmed": "我覺得不堪負荷",
+    "promptRejected": "我覺得被拒絕了",
+    "promptReact": "我想傳訊息／回應",
+    "promptCalm": "幫我先冷靜下來",
+    "promptMessages": {
+      "overwhelmed": "我覺得不堪負荷。幫我理解是什麼觸發了這種感受，以及我的身體在需要什麼。",
+      "rejected": "我覺得被拒絕了。幫我分清楚發生了什麼，以及我的想法是怎麼解讀這件事的。",
+      "react": "我想衝動地傳訊息或回應。幫我說出發生了什麼、我的感受，以及我接下來通常會怎麼做。",
+      "calm": "先幫我冷靜下來，再幫我說出這件事在變得強烈之前，剛剛發生了什麼。"
+    },
+    "memoryLabels": {
+      "commonTrigger": "常見觸發：{{value}}",
+      "recentEmotion": "最近的情緒：{{value}}",
+      "recurringLoop": "重複循環：{{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "我記得最近出現過{{emotion}}。今天的感受和那個有關嗎，還是不同的感受？"
+    },
+    "greetingFallback": "嗨。現在最想談的是什麼？",
+    "greetingWithName": "嗨，{{name}}。{{question}}",
+    "aiLanguageInstruction": "語言偏好：預設以中性拉丁美洲西班牙語回覆。保留使用者的原文不變。不要自動翻譯先前的對話記錄。即使內部 app 內容是英文，也請持續使用西班牙語，除非使用者明確要求其他語言。保持所有危機與安全行為不變。",
+    "chat": {
+      "thinking": "Companion 正在思考中⋯⋯",
+      "saveInsight": "⭐ 儲存洞察",
+      "savedInsight": "洞察已儲存到 Insights",
+      "saveInsightHint": "將這段對話的洞察儲存起來，之後就會顯示在 Insights 中。",
+      "feedback": "這有幫助嗎？",
+      "emptyTitle": "先從最急的事開始",
+      "emptySubtitle": "我可以運用你最近的自我檢視、觸發點和目標，幫你放慢下來、反思，或在回應前先暫停。",
+      "orStartWith": "或先從",
+      "newConversation": "新對話",
+      "deleteConversation": "刪除對話",
+      "chooseSupportStyle": "選擇支持方式",
+      "autoDetect": "自動偵測",
+      "memoryActive": "記憶已啟用",
+      "safetyTitle": "即時支援可能有幫助",
+      "safetyText": "如果你可能會傷害自己或他人，請立即聯絡當地緊急服務或危機專線。",
+      "inputPlaceholder": "分享你心裡的想法…",
+      "privateHelper": "這裡的一切都保密且支持你",
+      "voiceStart": "開始語音輸入",
+      "voiceStop": "停止語音輸入",
+      "quickActions": {
+        "Ground me": "幫我穩定下來",
+        "Show coping tools": "顯示因應工具",
+        "Journal this": "記下這件事",
+        "Help me rewrite a message": "幫我改寫訊息",
+        "Don't Send It": "先別傳送",
+        "Slow this down": "讓這件事慢下來",
+        "Safety mode": "安全模式",
+        "Reflection": "反思",
+        "What pattern do you see?": "你看見了什麼模式？",
+        "Help me respond securely": "幫我安全地回應這件事"
+      },
+      "quickActionMessages": {
+        "Slow this down": "我想把這件事慢下來。我們可以一次只走一小步嗎？",
+        "Reflection": "我想整理一下我現在的感受。你可以幫我一起探索嗎？",
+        "What pattern do you see?": "根據你對我的了解，你在這裡注意到哪些模式？",
+        "Help me respond securely": "幫我想出一個從安全感出發、不是從情緒反應出發的回應。"
+      },
+      "contextLabels": {
+        "topic": "主題：{{value}}",
+        "sharing": "我剛才分享的是：{{value}}",
+        "noted": "Companion 記錄：{{value}}",
+        "prefill": "來自 Companion 對話：\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "發生了什麼事？",
+        "factsPrompt": "幫我先從發生的事實開始。",
+        "emotionLabel": "指出這個情緒",
+        "emotionPrompt": "幫我說出現在最強烈的情緒。",
+        "urgeLabel": "我想做什麼？",
+        "urgePrompt": "幫我說出我接下來傾向想做什麼。",
+        "bodyFirstLabel": "先安撫我的身體",
+        "bodyFirstPrompt": "幫我在決定要說什麼或做什麼之前，先讓身體平靜下來。",
+        "beforeAngerLabel": "先發生了什麼？",
+        "beforeAngerPrompt": "幫我找出在憤怒之前剛發生了什麼。",
+        "waitLabel": "我注意到了什麼？",
+        "waitPrompt": "幫我說出在感受變強之前，我注意到的具體事情。",
+        "emptyTypeLabel": "是什麼樣的空？",
+        "emptyTypePrompt": "幫我分辨這比較像麻木、孤單、疏離、無聊，還是絕望。",
+        "whenStartedLabel": "它是什麼時候開始的？",
+        "whenStartedPrompt": "幫我找出這個感受是什麼時候開始的。",
+        "rewriteLabel": "幫我改寫",
+        "rewritePrompt": "幫我把我想說的話改寫得更平靜、更清楚。",
+        "patternLabel": "通常會發生什麼？",
+        "patternPrompt": "幫我說出這開始時通常會發生什麼。"
+      },
+      "starterChips": [
+        [
+          "我覺得被拋下了",
+          "我覺得被拋下了。幫我慢下來，理解這件事碰觸到了我什麼。"
+        ],
+        [
+          "我想再傳訊息給他們",
+          "我想再傳訊息給他們。幫我說出發生了什麼、我的感受是什麼，以及我通常接下來會怎麼做。"
+        ],
+        [
+          "我覺得空虛",
+          "我覺得空虛又疏離。陪我待著，幫我說出可能正在發生什麼。"
+        ],
+        [
+          "我可能會說出讓我後悔的話",
+          "我很生氣，而且可能會說出讓我後悔的話。幫我找出在憤怒之前剛發生了什麼。"
+        ],
+        [
+          "幫我理解這個觸發點",
+          "幫我梳理這個觸發點：發生了什麼、對我來說代表什麼、出現了什麼恐懼，以及接著出現了什麼衝動。"
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "2026年3月14日",
+      "title": "隱私權政策",
+      "heroTitle": "你的隱私很重要",
+      "heroDescription": "{{brand}} 的設計以你的情緒安全與資料隱私為核心。我們只蒐集提供有意義體驗所必需的資料。",
+      "lastUpdatedLabel": "最後更新：{{date}}",
+      "sections": [
+        {
+          "title": "我們蒐集什麼",
+          "body": [
+            "我們會蒐集你自願提供的資訊，包括：",
+            "除非你明確提供，否則我們不會蒐集你的真實姓名、聯絡人、位置，或本 App 以外的任何資料。"
+          ],
+          "bullets": [
+            "日記內容與簽到資料",
+            "情緒狀態與心情資訊",
+            "訊息草稿與溝通模式",
+            "個人檔案偏好與設定",
+            "匿名使用分析資料"
+          ]
+        },
+        {
+          "title": "我們如何保護你的資料",
+          "body": [
+            "所有個人資料預設都儲存在你的裝置本機。如果啟用雲端同步，資料在傳輸與儲存時都會加密。"
+          ],
+          "bullets": [
+            "同步資料的端對端加密",
+            "不投放第三方廣告，也不販售資料",
+            "可選的生物辨識鎖定，用於 App 存取",
+            "社群貼文預設匿名"
+          ]
+        },
+        {
+          "title": "AI 處理",
+          "body": [
+            "當你使用 AI 驅動功能（Companion 聊天、訊息分析、洞察）時，你輸入的內容會由我們的 AI 系統處理以產生回應。"
+          ],
+          "bullets": [
+            "AI 對話不會用來訓練模型",
+            "處理過程以加密連線安全進行",
+            "你可以隨時刪除 AI 對話紀錄",
+            "可在個人檔案設定中清除 AI 記憶"
+          ]
+        },
+        {
+          "title": "資料刪除",
+          "body": [
+            "你有權隨時刪除你的資料。你可以：",
+            "完整資料刪除可透過 App 的設定提出，或聯絡支援。刪除會在 30 天內處理。"
+          ],
+          "bullets": [
+            "刪除個別項目（日記、訊息等）",
+            "清除 AI Companion 記憶",
+            "申請刪除完整帳號與所有資料",
+            "刪除前匯出你的資料"
+          ]
+        },
+        {
+          "title": "聯絡我們",
+          "body": [
+            "如果你對這份隱私權政策或你的資料有疑問，請聯絡：",
+            "我們希望在 48 小時內回覆所有隱私權詢問。"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "電子郵件",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "使用 {{brand}} 即表示你同意依照本政策蒐集與使用資訊。我們可能會不定期更新本政策，並會通知你重大變更。"
+    },
+    "terms": {
+      "lastUpdated": "2026年3月14日",
+      "title": "服務條款",
+      "heroDescription": "請仔細閱讀這些條款。使用 {{brand}} 即表示你同意受這些條款約束。",
+      "effectiveLabel": "生效日期：{{date}}",
+      "sections": [
+        {
+          "title": "條款接受",
+          "body": [
+            "下載、安裝或使用 {{brand}}（「本 App」）即表示你同意這些服務條款。如果你不同意這些條款，請勿使用本 App。",
+            "你必須年滿 16 歲才能使用本 App。如果你未滿 18 歲，應請父母或監護人與你一起閱讀這些條款。"
+          ],
+          "bullets": []
+        },
+        {
+          "title": "App 性質",
+          "warning": "{{brand}} 是一個自助陪伴工具。它不能取代專業心理健康治療、心理治療或醫療建議。",
+          "body": [
+            "本 App 提供情緒覺察、書寫日記、溝通支援與自我反思的工具。AI 功能生成的內容僅供資訊與反思用途。",
+            "如果你正處於危機中，或正在經歷心理健康緊急狀況，請立即聯絡當地緊急服務或你所在國家的危機支援專線。"
+          ],
+          "bullets": []
+        },
+        {
+          "title": "使用者帳號與資料",
+          "body": [
+            "你有責任維護帳號的機密性。你輸入到本 App 的所有資料（日記內容、訊息、簽到）都屬於你的個人資料。"
+          ],
+          "bullets": [
+            "你保有內容的所有權",
+            "我們會依照隱私權政策所述儲存資料",
+            "你可隨時要求刪除資料",
+            "我們不會為了廣告目的與第三方分享你的個人資料"
+          ]
+        },
+        {
+          "title": "訂閱與付款",
+          "label": "App 內購買",
+          "body": [
+            "BPD Companion 需要有效的會員資格。訂閱費用會透過你的 App Store 或 Google Play 帳號收取。"
+          ],
+          "bullets": [
+            "除非在目前期間結束前至少 24 小時取消，否則訂閱會自動續訂",
+            "你可以在裝置設定中管理訂閱",
+            "退款由 Apple/Google 依其政策處理",
+            "包含危機支援在內的免費功能會一直可供使用"
+          ]
+        },
+        {
+          "title": "可接受的使用方式",
+          "body": [
+            "你同意不："
+          ],
+          "bullets": [
+            "使用本 App 傷害、威脅或騷擾他人",
+            "在社群功能中發布有害、辱罵或非法內容",
+            "試圖逆向工程或利用本 App",
+            "使用 AI 功能生成有害內容",
+            "與他人分享你的帳號憑證"
+          ]
+        },
+        {
+          "title": "社群守則",
+          "body": [
+            "社群功能是為了同儕支持而設計。所有社群互動都必須保持尊重、支持與建設性。",
+            "若內容違反這些守則，我們保留移除內容或停用帳號的權利。"
+          ],
+          "bullets": []
+        },
+        {
+          "title": "責任限制",
+          "label": "法律免責聲明",
+          "body": [
+            "本 App 依「現況」提供，不附帶任何形式的保證。對於根據 App 內容、AI 生成建議或社群互動所做的任何決定，我們概不負責。",
+            "在法律允許的最大範圍內，對於你使用本 App 所產生的任何間接、附帶或衍生性損害，我們概不負責。"
+          ],
+          "bullets": []
+        },
+        {
+          "title": "條款變更",
+          "body": [
+            "我們可能會不定期更新這些條款。變更後若繼續使用本 App，即表示你接受更新後的條款。我們會透過 App 通知你重大變更。"
+          ],
+          "bullets": []
+        },
+        {
+          "title": "聯絡",
+          "body": [
+            "如對這些條款有任何問題："
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "電子郵件",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "使用 {{brand}} 即表示您已閱讀、理解並同意本服務條款。"
+    }
+  },
+  "navigation": {
+    "today": "今天",
+    "companion": "同伴",
+    "insights": "洞察",
+    "tools": "工具",
+    "profile": "個人檔案"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "此刻有一份支持陪伴您。",
+    "daily_checkin": [
+      {
+        "title": "給自己一個片刻",
+        "body": "花一點時間關照一下自己。"
+      },
+      {
+        "title": "你今天怎麼樣？",
+        "body": "快速檢視自己，能為您的一天帶來更清晰的感受。"
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "您的每週反思已就緒",
+        "body": "以慈悲與好奇回顧這一週。"
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "溫和地暫停一下",
+        "body": "在回應之前放慢腳步，您可能會受益。"
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "您現在感覺如何？",
+        "body": "剛才感受很強烈。需要時，這裡有一個更平靜的空間。"
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "正在儲存您的個人化設定",
+      "preparing": "正在準備您的會員方案",
+      "secure": "您的回答正在安全地儲存。",
+      "errorTitle": "無法完成設定",
+      "errorBody": "請檢查您的連線後再試一次。"
+    },
+    "welcome": {
+      "headline": "BPD Companion 是為患有邊緣型人格障礙的人所打造。",
+      "subtext": "我們會在不到 2 分鐘內為您個人化體驗。"
+    },
+    "steps": {
+      "personalize": "個人化",
+      "hardMoments": "困難時刻",
+      "goals": "您的目標",
+      "focus": "個人化重點",
+      "howHelps": "此應用程式如何幫助您",
+      "membership": "會員資格"
+    },
+    "questions": {
+      "reasonsTitle": "今天是什麼讓您來到這裡？",
+      "reasonsSubtitle": "請選擇任何符合您的項目。之後仍可更改方向。",
+      "reasonsOther": "告訴我們是什麼讓您來到這裡",
+      "situationsTitle": "哪些情境對您來說最困難？",
+      "situationsSubtitle": "這有助於 BPD Companion 了解支援應該先出現在何處。",
+      "situationsOther": "再加入一個情境",
+      "successTitle": "3 個月後，成功會是什麼樣子？",
+      "successSubtitle": "請挑選會讓您感到有意義的改變。",
+      "successOther": "加入您自己的目標",
+      "selectAtLeastOne": "請至少選擇一項。"
+    },
+    "options": {
+      "emotional_overwhelm": "情緒淹沒",
+      "fear_of_abandonment": "害怕被拋棄",
+      "relationship_problems": "人際關係問題",
+      "mood_swings": "情緒起伏",
+      "anger": "憤怒",
+      "impulsive_behaviours": "衝動行為",
+      "anxiety": "焦慮",
+      "depression": "憂鬱",
+      "self_esteem": "自尊",
+      "recently_diagnosed": "我最近剛被診斷",
+      "understand_myself": "我想更了解自己",
+      "arguments": "爭吵",
+      "feeling_ignored": "感到被忽視",
+      "rejection": "被拒絕",
+      "breakups": "分手",
+      "loneliness": "孤單",
+      "family": "家庭",
+      "dating": "交往",
+      "work": "工作",
+      "stress": "壓力",
+      "better_emotional_control": "更佳的情緒控制",
+      "healthier_relationships": "更健康的人際關係",
+      "less_anxiety": "更少焦慮",
+      "fewer_emotional_crises": "更少情緒危機",
+      "better_communication": "更好的溝通",
+      "feeling_calmer": "感覺更平靜",
+      "understanding_triggers": "了解我的觸發因素",
+      "building_healthy_habits": "建立健康習慣",
+      "other": "其他"
+    },
+    "focus": {
+      "intro": "根據您的回答，您的個人化重點是：",
+      "relationship": "人際關係穩定",
+      "regulation": "情緒調節",
+      "pause": "在反應前先暫停",
+      "triggers": "了解觸發因素",
+      "steadiness": "日常穩定",
+      "supportWith": "針對 {{answer}} 的支援",
+      "helps": "BPD Companion 可以幫助您處理這個部分。",
+      "primary": "主要重點",
+      "secondary": "次要重點",
+      "third": "第三重點"
+    },
+    "helps": {
+      "headline": "BPD Companion 可以在 {{items}} 上幫助您。",
+      "companion": "AI 陪伴可在困難時刻惡化成危機之前協助處理。",
+      "checkins": "每日簽到有助於辨識情緒模式。",
+      "tools": "引導式工具幫助您在反應前先暫停。",
+      "insights": "洞察可幫助您了解觸發因素與進展。",
+      "community": "社群幫助使用者感覺不再孤單。",
+      "checkinsTitle": "每日簽到",
+      "toolsTitle": "暫停工具",
+      "insightsTitle": "個人化洞察"
+    },
+    "membership": {
+      "headline": "開始您的免費試用。",
+      "subheadline": "從第一天起就全部解鎖。",
+      "transformTitle": "想像一下，您會感受到：",
+      "includesTitle": "您的會員資格包含：",
+      "trialNote": "試用期結束前可隨時取消。試用期結束前不會收費。",
+      "primary": "開始免費試用",
+      "marketingTitle": "讓您的 BPD Companion 試用更有價值",
+      "marketingDescription": "透過電子郵件取得實用的 BPD 工具、新功能更新與會員限定優惠。",
+      "marketingSaveError": "無法儲存您的電子郵件偏好。您之後可以在個人檔案中更新。",
+      "referralLabel": "推薦代碼",
+      "referralDescription": "有來自 BPD Companion 創作者的代碼嗎？請在這裡輸入。",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "該創作者代碼未啟用。請檢查代碼後再試一次。",
+      "referralSelf": "創作者代碼無法套用到創作者自己的帳號。",
+      "referralSaveError": "無法套用該創作者代碼。您可以不使用它繼續。",
+      "transformations": [
+        "在爭吵中更平靜，而不是立刻反應",
+        "能理解自己今天為什麼情緒改變",
+        "能在情緒失控前察覺觸發因素",
+        "在傳送困難訊息前更有信心",
+        "更少感到孤單，也更少感到被評斷",
+        "每天都獲得支持，而不只在危機時刻"
+      ],
+      "benefits": [
+        "無限次 AI 陪伴",
+        "無限次簽到",
+        "CBT 思考紀錄",
+        "DBT 工具",
+        "冷靜下來與傳送前先暫停",
+        "理解觸發因素",
+        "情緒地圖",
+        "關係支持",
+        "反思工具",
+        "社群",
+        "進度追蹤",
+        "包含未來更新"
+      ],
+      "marketingConsentLabel": "請寄給我有幫助的電子郵件和特別優惠",
+      "marketingFooter": "非必填。可隨時取消訂閱。"
+    }
+  },
+  "profile": {
+    "notSignedIn": "尚未登入",
+    "you": "你",
+    "sections": {
+      "subscription": "訂閱",
+      "account": "帳號",
+      "communityProfile": "社群個人檔案",
+      "notifications": "通知",
+      "appearance": "外觀",
+      "privacySafety": "隱私與安全",
+      "legalHelp": "法律與說明",
+      "accountControl": "帳號管理"
+    },
+    "header": {
+      "eyebrow": "帳號",
+      "title": "個人檔案與設定",
+      "signedInAs": "登入身分："
+    },
+    "membership": {
+      "expoLocalDescription": "查看每月與每年的會員方案。",
+      "startTitle": "開始你的會員方案",
+      "membershipTitle": "會員方案",
+      "manageTitle": "管理會員方案",
+      "trialDescription": "你的 3 天試用已啟用。可隨時管理會員資格。",
+      "activeDescription": "查看方案、續訂詳情與會員存取權限。",
+      "plansDescription": "查看每月與每年的會員方案。",
+      "restoreTitle": "恢復購買內容",
+      "restoringTitle": "正在恢復購買內容…",
+      "restoreDescription": "恢復 App Store 或 Google Play 的有效訂閱。",
+      "restoreActive": "訂閱已恢復。會員資格已啟用。",
+      "restoreInactive": "找不到有效的訂閱。",
+      "restoreLoadingTitle": "恢復購買內容",
+      "restoreLoadingMessage": "會員選項正在載入中。請稍後再試。"
+    },
+    "account": {
+      "email": "電子郵件",
+      "changePassword": "變更密碼",
+      "changePasswordDescription": "寄送安全的密碼重設電子郵件。",
+      "emailRequiredTitle": "需要電子郵件",
+      "emailRequiredMessage": "請使用電子郵件地址登入以重設密碼。",
+      "resetSent": "已將密碼重設電子郵件寄送至 {{email}}。",
+      "resetFailedTitle": "重設失敗",
+      "resetFailedMessage": "我們無法寄出密碼重設電子郵件。",
+      "sendResetTitle": "要寄送密碼重設嗎？",
+      "sendResetMessage": "我們會將重設說明寄送至 {{email}}。",
+      "send": "寄送"
+    },
+    "community": {
+      "setup": "設定社群個人檔案",
+      "description": "社群會顯示你的使用者名稱或顯示名稱，不會顯示你的電子郵件。",
+      "username": "使用者名稱",
+      "usernamePlaceholder": "使用者名稱",
+      "usernameHelp": "3 到 20 個字元。僅限字母、數字和底線。",
+      "displayName": "顯示名稱（選填）",
+      "displayNamePlaceholder": "大家可以怎麼稱呼你",
+      "avatarColor": "頭像顏色",
+      "saving": "儲存中…",
+      "saved": "已儲存",
+      "save": "儲存社群個人檔案",
+      "create": "建立社群個人檔案",
+      "saveError": "無法儲存社群個人檔案。",
+      "errors": {
+        "tooShort": "使用者名稱至少要 3 個字元。",
+        "tooLong": "使用者名稱不可超過 20 個字元。",
+        "invalidCharacters": "僅可使用字母、數字和底線。不能有空格。",
+        "taken": "該使用者名稱已被使用。請換一個。"
+      }
+    },
+    "notifications": {
+      "settings": "通知偏好設定",
+      "summary": "{{frequency}} 頻率 · {{quietHours}}",
+      "quietOn": "安靜時段已開啟",
+      "quietOff": "安靜時段已關閉",
+      "frequencies": {
+        "minimal": "最少",
+        "balanced": "平衡",
+        "supportive": "支持型"
+      },
+      "dailyReminder": "每日簽到提醒",
+      "dailyReminderDescription": "溫和提醒，幫助你維持習慣。"
+    },
+    "appearance": {
+      "language": "語言",
+      "theme": "外觀主題",
+      "themeDescription": "選擇淺色或深色介面。",
+      "light": "淺色",
+      "dark": "深色",
+      "replayTutorial": "重新播放 App 教學",
+      "replayTutorialDescription": "回顧「今天」、「陪伴」、「工具」、「洞察」、「社群」與「個人檔案」設定。",
+      "tutorialReady": "App 教學已可重新播放。",
+      "tutorialFailedTitle": "無法重新播放教學"
+    },
+    "privacy": {
+      "shareContext": "與 AI Companion 分享情境",
+      "shareContextDescription": "允許 AI 參考你儲存的模式。",
+      "medicalDisclaimer": "醫療免責聲明／危機資源",
+      "medicalDisclaimerDescription": "閱讀安全指引並尋找緊急支援選項。",
+      "crisisSettings": "危機支援設定",
+      "crisisSettingsDescription": "緊急聯絡人與危機支援偏好設定。"
+    },
+    "legal": {
+      "privacyPolicy": "隱私權政策",
+      "privacyPolicyDescription": "你的資訊如何受到保護與使用。",
+      "terms": "使用條款",
+      "termsDescription": "訂閱、帳號與 App 使用條款。",
+      "support": "聯絡支援",
+      "supportDescription": "取得協助、回報問題或提供意見。",
+      "rate": "為 BPD Companion 評分",
+      "rateDescription": "如果這個 App 對你有幫助，歡迎留下誠實評價。"
+    },
+    "accountControl": {
+      "delete": "刪除帳號",
+      "deleteDescription": "要求刪除帳號與個人資料。",
+      "logout": "登出",
+      "logoutDescription": "從這部裝置登出。",
+      "logoutFailedTitle": "登出失敗",
+      "logoutConfirmWeb": "要登出 BPD Companion 嗎？",
+      "logoutTitle": "要登出嗎？",
+      "logoutMessage": "你可以隨時再登入。",
+      "tryAgain": "請再試一次。"
+    },
+    "notificationPreferences": {
+      "title": "通知偏好設定",
+      "subtitle": "選擇適合你的提醒方式。這些提醒的設計是為了支持你，而不是施加壓力。",
+      "sections": {
+        "frequency": "提醒頻率",
+        "daily": "每日提醒",
+        "weekly": "每週提醒",
+        "contextual": "情境支援",
+        "membership": "會員資格",
+        "smart": "智慧行為通知",
+        "quiet": "安靜時段"
+      },
+      "frequencyHints": {
+        "minimal": "僅限必要提醒，例如每日簽到與每週反思。",
+        "balanced": "核心提醒加上溫和的情境支援。",
+        "supportive": "所有可用提醒，包括連續使用與重新互動提示。"
+      },
+      "labels": {
+        "reminderTime": "提醒時間",
+        "morningTime": "早晨時間",
+        "eveningTime": "晚間時間",
+        "preferredDay": "偏好的日期",
+        "preferredTime": "偏好時間",
+        "start": "開始",
+        "end": "結束",
+        "to": "到"
+      },
+      "weekdaysShort": [
+        "週日",
+        "週一",
+        "週二",
+        "週三",
+        "週四",
+        "週五",
+        "週六"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "每日簽到",
+          "溫柔提醒自己關照一下自己"
+        ],
+        "morningRitual": [
+          "早晨儀式",
+          "以覺察情緒開始新的一天"
+        ],
+        "streakSupport": [
+          "連續簽到支持",
+          "鼓勵你維持簽到節奏"
+        ],
+        "weeklyReflection": [
+          "每週反思",
+          "當你的每週反思摘要準備好時"
+        ],
+        "therapistReport": [
+          "治療師報告",
+          "當產生新的治療師報告時"
+        ],
+        "weekendReminders": [
+          "週末提醒",
+          "週末也接收提醒"
+        ],
+        "relationshipSupport": [
+          "關係支持",
+          "在人際互動觸發時提供溫和暫停提醒"
+        ],
+        "regulationFollowUps": [
+          "調節追蹤提醒",
+          "在高困擾發作後進行追蹤"
+        ],
+        "calmFollowups": [
+          "平靜後追蹤提醒",
+          "在強烈情緒平復後溫和關心一下"
+        ],
+        "gentleNudges": [
+          "溫和提醒",
+          "貼心的每日結束提醒"
+        ],
+        "reengagement": [
+          "重新互動",
+          "如果你有一陣子沒來，提供溫和提醒"
+        ],
+        "membershipInsights": [
+          "會員洞察",
+          "更深入的情緒模式通知"
+        ],
+        "featureReminders": [
+          "功能提醒",
+          "偶爾提醒你探索過的進階功能"
+        ],
+        "membershipReminders": [
+          "會員提醒",
+          "關於會員福利的禮貌提醒"
+        ],
+        "behaviorCheckIns": [
+          "溫柔簽到",
+          "如果你有一陣子沒來，提供溫和提醒"
+        ],
+        "distressSupport": [
+          "困擾支持",
+          "當情緒模式變得強烈時提供支持提醒"
+        ],
+        "reflectionPrompts": [
+          "反思提示",
+          "在強烈訊息對話後提供日記提示"
+        ],
+        "progressCelebrations": [
+          "進步慶祝",
+          "為連續簽到、洞察與情緒成長喝采"
+        ],
+        "quietHours": [
+          "啟用安靜時段",
+          "在此時段內不發送通知"
+        ]
+      },
+      "membershipNote": "會員提醒絕不會在高困擾或危機時刻發送。",
+      "smartNote": "這些通知會依你的行為與情緒模式調整，並始終尊重你當下的情緒狀態。",
+      "safetyNote": "我們絕不在高困擾時使用帶有內疚感、施壓感的提醒或會員推播。你的情緒安全永遠優先。"
+    },
+    "crisisSettings": {
+      "title": "危機支持",
+      "save": "儲存",
+      "intro": "這些設定能幫助 App 在你情緒困擾較高的時刻支持你。所有內容都保留在你的裝置上，且保持私密。",
+      "emergencyContact": "緊急聯絡人",
+      "phoneOrName": "電話號碼或姓名",
+      "phonePlaceholder": "例如：555-123-4567 或媽媽",
+      "crisisLine": "危機專線",
+      "preferredLine": "偏好的危機專線號碼",
+      "linePlaceholder": "例如：當地危機專線",
+      "lineHelper": "若可用，Safety Mode 也能自動顯示地區資源。",
+      "threshold": "安全模式門檻",
+      "thresholdDescription": "當你的困擾強度達到這個程度時，App 會建議啟用 Safety Mode。",
+      "reminder": "安全模式提醒",
+      "reminderDescription": "在困擾程度很高時顯示溫和提醒",
+      "note": "建立安全防護網是自我疼愛的表現。你在最艱難的時刻也值得被支持。"
+    },
+    "dataDeletion": {
+      "title": "刪除我的資料",
+      "warningTitle": "資料刪除是永久性的",
+      "warningDescription": "所選資料將從這部裝置永久移除。此操作無法復原。",
+      "selectData": "選擇要刪除的資料",
+      "selectAll": "全部選取",
+      "deselectAll": "全部取消選取",
+      "deleted": "已刪除",
+      "deleteButton": "刪除 {{count}} 個類別",
+      "deleteButton_plural": "刪除 {{count}} 個類別",
+      "confirmAllTitle": "要刪除所有資料嗎？",
+      "confirmSomeTitle": "要刪除所選資料嗎？",
+      "confirmAllMessage": "這會永久刪除這部裝置上的所有資料。此操作無法復原。",
+      "confirmSomeMessage": "這會永久刪除 {{count}} 個資料類別。此操作無法復原。",
+      "confirmSomeMessage_plural": "這會永久刪除 {{count}} 個資料類別。此操作無法復原。",
+      "deletePermanently": "永久刪除",
+      "errorTitle": "錯誤",
+      "errorMessage": "刪除資料時發生問題。請再試一次。",
+      "needHelp": "需要協助嗎？",
+      "helpText": "如果你想連同任何伺服器端資料一起完整刪除帳號，請聯絡我們：",
+      "email": "電子郵件",
+      "processing": "帳號刪除申請會在 30 天內處理完成。完成後你會收到確認電子郵件。",
+      "categories": {
+        "journal": [
+          "日記條目",
+          "所有日記條目、引導式日記與反思內容"
+        ],
+        "messages": [
+          "訊息草稿與歷史記錄",
+          "所有訊息草稿、改寫內容、結果與溝通模式"
+        ],
+        "companion": [
+          "AI 夥伴資料",
+          "對話紀錄、夥伴記憶與已學習的偏好"
+        ],
+        "emotions": [
+          "情緒資料",
+          "簽到、情緒檔案、情緒歷程與洞察"
+        ],
+        "profile": [
+          "個人檔案與偏好設定",
+          "你的個人檔案設定、入門資料與所有 App 偏好設定"
+        ]
+      }
+    },
+    "support": {
+      "title": "支援與意見回饋",
+      "quickLinks": "快速連結",
+      "emailSupport": "電子郵件支援",
+      "privacyDescription": "我們如何保護你的資料",
+      "termsDescription": "使用條款與條件",
+      "deleteDescription": "移除你的個人資料",
+      "sendFeedback": "傳送意見回饋",
+      "feedbackType": "你想提供哪一類意見回饋？",
+      "experience": "你會如何評價你的使用體驗？",
+      "message": "你的訊息",
+      "messagePlaceholder": "告訴我們你的想法……",
+      "submit": "傳送意見回饋",
+      "missingTitle": "資訊不足",
+      "missingMessage": "請選擇意見回饋類型並輸入你的訊息。",
+      "errorTitle": "錯誤",
+      "errorMessage": "無法儲存你的意見回饋。請再試一次。",
+      "thanks": "謝謝你",
+      "thanksDescription": "你的回饋有助於我們讓 {{brand}} 對每個人都更好。我們會閱讀每一則訊息。",
+      "sendMore": "再傳送更多意見回饋",
+      "done": "完成",
+      "faqTitle": "常見問題",
+      "types": {
+        "bug": "錯誤回報",
+        "feature": "功能想法",
+        "general": "一般回饋",
+        "appreciation": "感謝"
+      },
+      "faq": [
+        [
+          "我的資料是私密的嗎？",
+          "是。預設情況下，所有資料都儲存在您的裝置本機上。詳情請參閱我們的隱私權政策。"
+        ],
+        [
+          "我要如何取消訂閱？",
+          "您可以透過裝置設定（App Store 或 Google Play）管理訂閱。"
+        ],
+        [
+          "我可以刪除我的資料嗎？",
+          "可以。前往「個人檔案」>「刪除我的資料」即可移除特定類別或全部資料。"
+        ],
+        [
+          "這個 AI 是真的治療師嗎？",
+          "不是。AI 夥伴是自助工具，不能取代專業心理健康照護。"
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "心理健康免責聲明",
+      "heroTitle": "重要資訊",
+      "heroDescription": "請在使用 {{brand}} 前仔細閱讀",
+      "primaryWarning": "{{brand}} 是一款自助夥伴 App。它不能取代專業心理健康照護、治療、診斷或藥物。",
+      "whatItIs": "這個 App 是什麼",
+      "whatItIsNot": "這個 App 不是什麼",
+      "aiTitle": "AI 生成內容",
+      "aiIntro": "AI 夥伴、訊息分析與洞察功能使用人工智慧產生回應。這些回應是：",
+      "aiFooter": "臨床決策請務必諮詢合格的心理健康專業人員。",
+      "crisisTitle": "危機資源",
+      "crisisDescription": "如果您或您認識的人正處於立即危險中，或正在經歷心理健康危機，請聯絡以下資源之一：",
+      "immediateDanger": "如果您正處於立即危險中，請立刻撥打您所在地的緊急電話。",
+      "footer": "我們非常在乎您的身心狀態。如果您正感到辛苦，請聯絡心理健康專業人員。您值得獲得真正、合格的支持。",
+      "isItems": [
+        "幫助情緒覺察與自我反思的工具",
+        "練習溝通技巧的夥伴",
+        "書寫日記與情緒追蹤的空間",
+        "專業治療的補充",
+        "練習以 DBT 為基礎的因應技巧的空間"
+      ],
+      "notItems": [
+        "不是治療師或心理健康專業人員",
+        "不是診斷工具",
+        "不能取代藥物管理",
+        "不是緊急或危機服務",
+        "沒有資格提供臨床建議"
+      ],
+      "aiItems": [
+        "不是臨床建議",
+        "不一定符合您的情況",
+        "根據模式生成，而非專業評估",
+        "旨在支持反思，而非取代專家指引"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion 不是危機支援。如果您可能會傷害自己或他人，請立即聯絡當地緊急服務或危機專線。",
+    "notTherapy": "這個 App 支援反思與技巧練習。它不能取代治療、醫療照護或緊急支援。",
+    "banner": {
+      "compactCrisis": "您很重要。支援 24/7 全天候都在。",
+      "compactElevated": "您現在正在經歷很沉重的事。工具在這裡陪著您。",
+      "crisisHeader": "您此刻並不孤單",
+      "supportHeader": "支援在這裡支持您",
+      "dismiss": "好",
+      "immediateDanger": "如果您正處於立即危險中，請立刻撥打您所在地的緊急電話。",
+      "calmTool": "幫我冷靜下來",
+      "crisisMode": "危機模式",
+      "trustedContactPrompt": "現在有沒有您信任的人可以聯絡？"
+    },
+    "mode": {
+      "title": "您正處於艱難時刻",
+      "subtitle": "這一切會過去。現在先讓您保持安全。",
+      "breathe": "跟著我呼吸",
+      "breathingInstruction": "吸氣…… 2…… 3…… 4…… 憋氣…… 呼氣…… 2…… 3…… 4…… 5…… 6",
+      "resourcesTitle": "立即求助",
+      "grounding": "試試接地練習",
+      "guided": "引導式調節模式",
+      "reminder": "您已經撐過了過去每一個艱難時刻。\\n這一次您也會撐過去。"
+    },
+    "crisisMode": {
+      "title": "危機模式",
+      "subtitle": "一步一步來。您在這裡是安全的。",
+      "breathHint": "吸氣 4 拍…… 憋氣 4 拍…… 呼氣 6 拍……",
+      "continueGrounding": "繼續接地練習",
+      "groundingTitle": "5-4-3-2-1 接地練習",
+      "groundingSubtitle": "透過感官重新連結當下",
+      "done": "完成",
+      "progress": "{{done}} / {{total}} 已完成",
+      "previous": "上一個",
+      "next": "下一個",
+      "calmTitle": "平靜支援",
+      "calmSubtitle": "簡短、簡單的引導——一次一步",
+      "anotherThought": "再想一個溫和的想法",
+      "openCompanion": "開啟 AI 夥伴",
+      "delayTitle": "傳送前暫停",
+      "delaySubtitle": "給自己一些空間。您之後再傳也可以。",
+      "setPause": "設定 {{minutes}} 分鐘暫停",
+      "pauseSet": "訊息暫停已設定為 {{minutes}} 分鐘",
+      "pauseHint": "利用這段時間呼吸、接地，或只是靜靜待著。",
+      "crisisLines": "危機專線",
+      "contactReminder": "如果您正處於立即危險中，請立刻撥打您所在地的緊急電話。\\n\\n您已經撐過了過去每一個艱難時刻。\\n這一次您也會撐過去。",
+      "phases": {
+        "breathing": "呼吸",
+        "grounding": "接地",
+        "ai_calm": "支持",
+        "message_delay": "暫停",
+        "contact_safe": "聯絡他人"
+      },
+      "breathLabels": {
+        "inhale": "吸氣……",
+        "hold": "憋氣……",
+        "exhale": "呼氣……"
+      },
+      "senses": {
+        "sight": "視覺",
+        "touch": "觸覺",
+        "sound": "聽覺",
+        "smell": "嗅覺",
+        "taste": "味覺"
+      },
+      "groundingPrompts": {
+        "g1": "說出您現在看得到的 5 樣東西",
+        "g2": "說出您可以觸摸或感受到的 4 樣東西",
+        "g3": "說出您聽得到的 3 種聲音",
+        "g4": "說出您聞得到的 2 種氣味",
+        "g5": "說出您嘗得到的 1 種味道"
+      },
+      "calmResponses": [
+        "您現在是安全的。讓我們一步一步來。",
+        "這種感受很強烈，但它會過去。您以前也撐過來了。",
+        "此刻不需要做任何決定。先深呼吸就好。",
+        "您現在不必回應任何事。這個時刻只屬於您。",
+        "您的感受是合理的。讓我們一起慢下來。",
+        "一次一個呼吸。您現在只要這樣做就好。",
+        "感到不堪負荷是可以的。您願意來到這裡，已經很勇敢了。",
+        "現在沒有任何緊急的事需要您處理。就先待在這裡。"
+      ]
+    },
+    "regulation": {
+      "title": "危機調節",
+      "subtitle": "一步一步來。您在這裡是安全的。",
+      "entryMessages": [
+        "看起來您現在的感受可能很強烈。讓我們把事情簡化一下。",
+        "您現在不需要解決所有問題。先做一個小步驟。",
+        "讓我們一起放慢速度。您在這裡是安全的。"
+      ],
+      "startCalming": "現在開始讓自己平靜下來",
+      "orChoose": "或選擇您需要的",
+      "choosePace": "選擇您的步調",
+      "durationQuestion": "您想要呼吸多久？",
+      "beginBreathing": "開始呼吸",
+      "breathHint": "吸氣 4 拍…… 憋氣 4 拍…… 呼氣 6 拍……",
+      "continueGrounding": "繼續接地練習",
+      "feelCalmer": "我現在感覺比較平靜了",
+      "groundTitle": "讓自己接地",
+      "groundSubtitle": "一次一種感官，重新連結當下",
+      "done": "完成",
+      "progress": "已完成 {{done}}／{{total}}",
+      "previous": "上一頁",
+      "next": "下一步",
+      "nextStep": "下一步",
+      "urgeTitle": "注意這個衝動",
+      "urgeSubtitle": "你現在感覺哪一個衝動最強？",
+      "intensity": "現在這個強度有多高？",
+      "breatheFirst": "先呼吸",
+      "groundMe": "幫我穩定下來",
+      "delayAction": "延後行動",
+      "calmerNext": "看看更平靜的下一步",
+      "helpNotTextTitle": "幫我先不要傳訊息",
+      "helpNotTextSubtitle": "你可以先存成草稿，不要送出。等你比較平靜再回來。",
+      "draftLabel": "改寫在這裡（可選）",
+      "draftPlaceholder": "你想說什麼？先安全地寫在這裡……",
+      "saveDraft": "安全儲存草稿",
+      "draftSaved": "草稿已儲存。你之後可以再回來看。",
+      "pauseTitle": "在送出前先設定暫停",
+      "pauseSubtitle": "計時結束後再回來——這個衝動常常會減弱",
+      "breatheWaiting": "等待時一起呼吸",
+      "otherOptions": "看看其他選項",
+      "calmNextTitle": "你已經慢下來了。這真的很有力量。",
+      "calmNextSubtitle": "選擇一個更平靜的下一步，或在你準備好時關閉這裡。",
+      "feelBetter": "我現在感覺好多了",
+      "entryChoices": {
+        "ec1": "跟我一起呼吸",
+        "ec2": "幫我穩定下來",
+        "ec3": "幫我先不要傳訊息",
+        "ec4": "我有很強的衝動"
+      },
+      "urges": {
+        "ru1": "傳訊息給對方",
+        "ru2": "打電話給對方",
+        "ru3": "把一切都解釋清楚",
+        "ru4": "消失",
+        "ru5": "發脾氣",
+        "ru6": "尋求安撫",
+        "ru7": "自我孤立",
+        "ru8": "過度道歉"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "說出你現在看見的 5 樣東西",
+          "看"
+        ],
+        "gs2": [
+          "說出你身體上實際感覺到的 4 樣東西",
+          "感受"
+        ],
+        "gs3": [
+          "說出你現在聽見的 3 種聲音",
+          "聽"
+        ],
+        "gs4": [
+          "定向到房間——慢慢先看左邊，再看右邊",
+          "定向"
+        ],
+        "gs5": [
+          "感受雙腳踩在地板上。輕輕往下壓。",
+          "錨定"
+        ]
+      },
+      "compassion": [
+        "這個衝動是有道理的。它來自你內在一個真實的需要。",
+        "你可以感受這個衝動，而不必照著它做。它會過去的。",
+        "這個衝動會過去，不需要你照做。",
+        "衝動會先升高再下降。你只需要等待，不必行動。",
+        "這是你的神經系統在說話。你可以聽見它，但不必跟著做。"
+      ],
+      "intensityLabels": {
+        "mild": "輕微",
+        "moderate": "中等",
+        "strong": "強烈",
+        "very strong": "非常強烈",
+        "overwhelming": "難以承受"
+      },
+      "delayEncouragement": {
+        "2": "兩分鐘就可能改變一切。先呼吸。",
+        "5": "給自己五分鐘空間，是送給自己的禮物。",
+        "10": "十分鐘通常就足夠讓大多數衝動慢下來。"
+      },
+      "calmNextActions": {
+        "cna1": [
+          "寫日記",
+          "把想法安全地化成文字"
+        ],
+        "cna2": [
+          "和 AI 同伴聊聊",
+          "在平靜的支持下整理"
+        ],
+        "cna3": [
+          "模擬回應",
+          "嘗試不同的溝通方式"
+        ],
+        "cna4": [
+          "使用安全改寫",
+          "寫出一則更平靜的訊息"
+        ],
+        "cna5": [
+          "再做一輪穩定練習",
+          "持續累積平靜"
+        ],
+        "cna6": [
+          "10 分鐘後回來",
+          "給自己一點空間"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "從第一天起全部都已開放：同伴、每日檢視、工具、社群、洞察與進度追蹤。",
+    "whatHelpsWith": "會員制能幫助你什麼",
+    "fullAccessIncludes": "完整權限包含",
+    "alsoIncluded": "也包含",
+    "tryAgain": "再試一次",
+    "restore": "恢復購買",
+    "restoring": "正在恢復中……",
+    "processing": "處理中……",
+    "manageTitle": "管理訂閱",
+    "manageFallback": "前往你的 App Store 或 Google Play 訂閱設定來管理會員資格。",
+    "loadingTitle": "正在載入會員選項",
+    "unavailableTitle": "會員選項無法使用",
+    "loadingBody": "會員選項正在載入。請稍後再試一次。你仍然可以恢復既有訂閱。",
+    "unavailableBody": "請再試一次。你仍然可以恢復既有訂閱。",
+    "loadingAlertTitle": "會員選項正在載入中",
+    "loadingAlertBody": "請稍後再試一次。",
+    "closeRequiresTrial": "先開始免費試用，才能進入 BPD Companion。",
+    "restoreActive": "訂閱已恢復。會員資格已啟用。",
+    "restoreNone": "此商店帳號找不到有效的會員資格。",
+    "restoreFailed": "無法完成恢復。請再試一次。",
+    "currentPlan": "目前方案",
+    "bestValue": "最超值",
+    "scheduled": "已排程",
+    "trialEligible": "符合資格的新訂閱者可享 {{trialLength}} 的試用期 · 可隨時取消",
+    "cancelAnytime": "可隨時取消",
+    "trialClarifier": "請在 {{trialLength}} 試用期結束前隨時取消。試用結束前不會向你收費。",
+    "settingsClarifier": "可隨時在你的 App Store 或 Google Play 訂閱設定中取消。",
+    "disclaimer": "付款將在確認購買時從你的 Apple ID 或 Google Play 帳號扣款。除非在目前期間結束前取消，訂閱將自動續訂。你可以在商店帳號設定中管理和取消訂閱。本應用為同伴工具，不能取代治療或醫療建議。",
+    "plans": {
+      "monthly": "每月",
+      "yearly": "每年"
+    },
+    "valueItems": {
+      "patternsTitle": "理解情緒模式",
+      "patternsDescription": "連結觸發、情緒、恐懼、衝動、行動與結果。",
+      "pauseTitle": "暫停衝動反應",
+      "pauseDescription": "在傳訊息、衝突或後悔之前，先使用 Companion 和「不要傳出去」。",
+      "skillsTitle": "建立調節技巧",
+      "skillsDescription": "練習安定工具、DBT 風格技巧與簡短的實際生活課程。"
+    },
+    "features": {
+      "companionTitle": "無限次 AI 同伴",
+      "companionDescription": "在個人化情境與記憶的幫助下，陪你度過艱難時刻。",
+      "checkinsTitle": "每日檢視與情緒追蹤",
+      "checkinsDescription": "追蹤強度、情緒、觸發因素、衝動、關係與筆記。",
+      "insightsTitle": "個人化洞察與情緒地圖",
+      "insightsDescription": "查看已儲存的洞察、重複模式、觸發因素，以及隨時間的進展。",
+      "cbtDbtTitle": "CBT 思考紀錄與 DBT 工具",
+      "cbtDbtDescription": "練習思考重整、痛苦容忍、STOP 與因應技巧。",
+      "calmTitle": "讓我冷靜下來",
+      "calmDescription": "當情緒很強烈時，使用引導式調節工具。",
+      "pauseTitle": "傳送前先暫停",
+      "pauseDescription": "在傳訊息、寄 email 或回覆前，先檢視反應性訊息。",
+      "relationshipsTitle": "關係支持與觸發理解",
+      "relationshipsDescription": "理解衝突、被遺棄感、被拒絕、羞愧與修復。",
+      "communityTitle": "社群與反思工具",
+      "communityDescription": "在界線清楚區分危機與醫療支援的前提下，讓你不那麼孤單。"
+    },
+    "includes": [
+      "無每日限制",
+      "無限 AI 陪伴",
+      "無限次登入與情緒追蹤",
+      "無限的反思、認知行為治療（CBT）、辯證行為治療（DBT）、安定與溝通工具",
+      "個人化洞察、已儲存模式與情緒地圖",
+      "社群與危機安全的支援語言"
+    ],
+    "status": {
+      "yourMembership": "你的會員資格",
+      "startTrialHero": "開始你的 {{trialLength}} 試用。",
+      "startMembershipHero": "開始你的會員方案。",
+      "managePlan": "管理你的方案",
+      "choosePlan": "選擇你的方案",
+      "checkingTitle": "正在檢查會員狀態",
+      "checkingBody": "在顯示方案變更前，先載入你目前的會員狀態。",
+      "membershipActive": "會員有效",
+      "membershipExpired": "會員已到期",
+      "billingIssue": "帳單問題",
+      "renewalDate": "你的續訂日期",
+      "startTrialTitle": "開始你的 {{trialLength}} 試用",
+      "startMembershipTitle": "開始你的會員資格",
+      "fullAccess": "你可完整使用每項功能，包括 Companion、簽到、工具、洞察與社群。",
+      "expired": "你的先前會員資格已於 {{date}} 到期。重新開始會員資格，即可從第一天起完整使用。",
+      "trial": "目前方案：{{plan}}。試用將於 {{date}} 轉為正式會員。你在商店試用期間可解鎖所有功能。",
+      "trialDays": "目前方案：{{plan}}。試用還有 {{count}} 天結束。你在商店試用期間可解鎖所有功能。",
+      "trialOneDay": "目前方案：{{plan}}。試用還有 1 天結束。你在商店試用期間可解鎖所有功能。",
+      "renews": "目前方案：{{plan}}。將於 {{date}} 續訂。你可完整使用每項功能，包括 Companion、簽到、工具、洞察與社群。",
+      "activeNoDate": "目前方案：{{plan}}。你可完整使用每項功能，包括 Companion、簽到、工具、洞察與社群。",
+      "cancelled": "目前方案：{{plan}}。你的使用權限將於 {{date}} 結束。你可以隨時管理帳單或選擇其他方案。",
+      "cancelledNoDate": "目前方案：{{plan}}。目前已付費期間結束前，你的使用權限都會維持有效。",
+      "billing": "目前方案：{{plan}}。我們偵測到帳單問題{{dateText}}。請管理你的商店訂閱以維持使用權限。",
+      "pending": "目前方案：{{source}}。目前方案會維持有效至 {{date}}。已排定下一個方案：{{target}}。你的 {{target}} 會員資格會在目前 {{source}} 期間於 {{date}} 結束後開始。",
+      "startTrialBody": "開始你的 {{trialLength}} 試用，從第一天起完整使用。試用結束前可隨時取消。",
+      "startMembershipBody": "開始會員資格，從第一天起完整使用。可隨時取消。",
+      "membershipActiveTitle": "{{plan}} 會員資格有效",
+      "trialActiveTitle": "{{plan}} 試用中",
+      "membershipCancelledTitle": "{{plan}} 會員資格已取消"
+    },
+    "actions": {
+      "continue": "繼續前往 BPD Companion",
+      "manage": "管理現有訂閱",
+      "scheduled": "{{plan}} 已排定切換",
+      "switch": "切換到 {{plan}}",
+      "purchaseTrial": "開始 {{trialLength}} 試用",
+      "purchaseMembership": "開始會員資格",
+      "loading": "正在載入會員方案…"
+    },
+    "planChange": {
+      "androidDated": "你的 {{source}} 會員資格會保留到 {{date}}。之後你的 {{target}} 會員資格會開始。",
+      "androidGeneric": "你的 {{source}} 會員資格會保留到目前帳單週期結束。之後你的 {{target}} 會員資格會開始。",
+      "iosMonthlyToYearly": "你的年度會員資格可能會立即開始。Apple 會在你確認前顯示確切扣款金額及任何適用的調整。",
+      "iosYearlyToMonthly": "你的月訂閱預計會在目前年度期間結束後開始。Apple 會在你確認前確認生效日期。",
+      "iosGeneric": "Apple 會在你確認前顯示新方案何時開始，以及任何帳單調整。"
+    },
+    "personalization": {
+      "relationship": "最近看起來關係壓力很活躍。會員資格可讓 Companion、「不要傳出去」以及關係支援持續可用。",
+      "intense": "看起來這週壓力很大。會員資格可讓你在需要時使用安定工具與 Companion 支援。",
+      "practice": "會員資格幫助你持續練習：了解模式、暫停反應、選擇下一步。"
+    },
+    "anchors": {
+      "weekly_reflection": "繼續使用更深入的每週反思洞察",
+      "therapist_report": "保留完整的治療師報告歷史",
+      "unlimited_ai": "繼續使用無限 AI 陪伴支援",
+      "relationship_analysis": "繼續使用關係模式支援",
+      "emotional_profile": "探索更深入的情緒模式智慧",
+      "secure_rewrite": "繼續使用冷靜且保有自尊的改寫",
+      "message_simulation": "先查看你傳送前可能的結果",
+      "message_health_scoring": "取得詳細的訊息健康評分",
+      "communication_insights": "探索你的溝通模式",
+      "unlimited_rewrites": "繼續使用無限訊息改寫",
+      "fallback": "繼續使用更深入的支援工具"
+    },
+    "trialReminder": {
+      "today": "今天 — 開始你的 {{trialLength}} 試用",
+      "reminder": "結束前 — 我們會提醒你",
+      "day3": "試用結束後 — 若你未取消，將繼續你選擇的方案",
+      "reassurance": "我們會在試用結束前提醒你。",
+      "permissionNote": "如果你在結帳後允許通知，BPD Companion 會在試用結束前約 24 小時發送一則提醒。"
+    }
+  },
+  "today": {
+    "checkInToday": "今天簽到一下",
+    "complete": "今天的簽到已完成",
+    "viewInsights": "查看今天的洞察",
+    "intensityQuestion": "你現在覺得這有多強烈？",
+    "intensityLow": "1 = 非常可控",
+    "intensityHigh": "10 = 壓倒性強烈",
+    "custom": {
+      "trigger": "寫下觸發這件事的原因",
+      "emotion": "寫下你的感受",
+      "sensation": "寫下你在身體哪裡感受到它",
+      "urge": "寫下衝動",
+      "notes": "你想說什麼都可以…"
+    },
+    "actions": {
+      "back": "返回",
+      "done": "完成",
+      "save": "儲存",
+      "next": "下一步",
+      "lastHint": "點按一個工具來試用，或點選「完成」以關閉",
+      "notesHint": "這會儲存到你的日誌中",
+      "skipHint": "你可以略過 — 選擇你覺得合適的",
+      "talkThrough": "把這件事聊一聊",
+      "companionHigh": "透過 AI Companion 取得更安定的支援",
+      "companionProcess": "透過 AI Companion 處理你的感受"
+    },
+    "options": {
+      "emotions": {
+        "e1": "焦慮不安",
+        "e2": "生氣",
+        "e3": "難過",
+        "e4": "空虛",
+        "e5": "羞愧",
+        "e6": "孤獨",
+        "e7": "感到被拒絕",
+        "e8": "感到被遺棄",
+        "e9": "嫉妒",
+        "e10": "麻木",
+        "e11": "不堪負荷",
+        "e12": "平靜",
+        "e13": "其他"
+      },
+      "triggers": {
+        "t1": "回覆延遲",
+        "t2": "語氣轉變",
+        "t3": "感覺被忽略",
+        "t4": "批評",
+        "t5": "衝突",
+        "t6": "羞愧",
+        "t7": "孤獨感",
+        "t8": "睡眠",
+        "t9": "工作／學校",
+        "t10": "家人",
+        "t11": "金錢",
+        "t12": "其他"
+      },
+      "body": {
+        "b1": "胸部",
+        "b2": "胃部",
+        "b3": "喉嚨",
+        "b4": "頭部",
+        "b5": "下顎",
+        "b6": "肩膀",
+        "b7": "手",
+        "b8": "全身／各處",
+        "b9": "我不知道",
+        "b10": "其他地方"
+      },
+      "urges": {
+        "u1": "再傳一次訊息",
+        "u2": "反覆打電話",
+        "u3": "爭吵",
+        "u4": "退縮",
+        "u5": "過度道歉",
+        "u6": "查看社群媒體",
+        "u7": "尋求保證",
+        "u8": "花錢",
+        "u9": "喝酒／使用物質",
+        "u10": "結束這段關係",
+        "u11": "說出傷人的話",
+        "u12": "我不知道",
+        "u13": "其他"
+      },
+      "relationships": {
+        "partner": "伴侶",
+        "parent": "父母",
+        "friend": "朋友",
+        "ex": "前任",
+        "coworker": "同事",
+        "other": "其他"
+      }
+    },
+    "steps": {
+      "triggersTitle": "是什麼引發了這件事？",
+      "triggersSubtitle": "請全選符合的項目。這裡沒有批判。",
+      "relationshipsTitle": "這件事涉及誰？",
+      "relationshipsSubtitle": "可選。這有助於讓關係洞察更具體。",
+      "emotionsTitle": "你感覺到什麼？",
+      "emotionsSubtitle": "替感受命名，會讓它更容易被安定。選最符合的。",
+      "bodyTitle": "你身體哪裡有感覺？",
+      "bodySubtitle": "你的身體蘊含智慧。留意感覺出現在哪裡。",
+      "urgesTitle": "出現了哪些衝動？",
+      "urgesSubtitle": "有衝動是可以的。把它們說出來，能讓你更有力量。",
+      "intensityTitle": "現在這種感覺有多強烈？",
+      "intensitySubtitle": "1 = 非常可應付 · 10 = 壓倒性地難以承受",
+      "notesTitle": "還有別的嗎？",
+      "notesSubtitle": "可選。寫下你需要抒發的任何事。",
+      "suggestionsTitle": "在這裡陪你",
+      "suggestionsSubtitle": "根據你分享的內容，這些現在也許有幫助。"
+    },
+    "intensityLabels": {
+      "manageable": "可應付",
+      "difficult": "困難",
+      "veryIntense": "非常強烈",
+      "overwhelming": "壓倒性"
+    },
+    "home": {
+      "today": "今天",
+      "subtitle": "只要一個誠實的訊號，就能開始。",
+      "quickCheckIn": "快速檢查一下",
+      "checkInTitle": "你現在感覺如何？",
+      "completedTitle": "今天的檢查已完成 ✓",
+      "notesHeader": "今日快速檢查",
+      "whatFeelsClosest": "最接近的是什麼？",
+      "whatInfluenced": "是什麼影響了這件事？",
+      "optionalChoose": "可選。選任何符合的項目。",
+      "customInfluence": "寫下影響這件事的因素",
+      "anyoneInvolved": "有其他人參與嗎？",
+      "contextHint": "可選。可以只是你自己、另一個人，或一個情境。",
+      "customContext": "寫下是誰或什麼情境",
+      "recommendedNextStep": "建議的下一步",
+      "medicationDue": "該吃藥了",
+      "appointmentToday": "今天有預約",
+      "upcomingAppointment": "即將到來的預約",
+      "quietWin": "小小的成就",
+      "greetings": {
+        "stillUp": "還沒睡嗎？",
+        "morning": "早安",
+        "afternoon": "午安",
+        "evening": "晚安",
+        "windingDown": "要準備休息了嗎？"
+      },
+      "saved": {
+        "created": "今天的檢查已儲存。",
+        "updated": "今天的檢查已更新。"
+      },
+      "actions": {
+        "calmMeDown": "讓我冷靜下來",
+        "companion": "陪伴",
+        "dontSendIt": "先不要傳",
+        "taken": "已選取",
+        "talkToCompanion": "跟 Companion 聊聊",
+        "viewInsights": "查看洞察",
+        "editCheckIn": "編輯簽到",
+        "saveCheckIn": "儲存簽到",
+        "saveFirst": "請先儲存簽到",
+        "gotIt": "知道了",
+        "continue": "繼續"
+      },
+      "spiral": {
+        "kicker": "情緒循環偵測",
+        "title": "我們以前看過類似的模式。",
+        "body": "這看起來像是過去曾導致痛苦的模式。這不一定會發生，但現在先放慢下來也許會有幫助。",
+        "evidence": "訊號：{{signals}}。信心：{{confidence}}%。"
+      },
+      "detailLabels": {
+        "emotion": "情緒",
+        "strength": "強度",
+        "intensity": "程度",
+        "influence": "影響",
+        "context": "情境",
+        "time": "時間"
+      },
+      "empty": {
+        "notAdded": "未新增",
+        "noInfluence": "未記錄影響因素",
+        "noContext": "未記錄情境"
+      },
+      "intensityLabels": {
+        "slight": "些微",
+        "noticeable": "明顯",
+        "strong": "強烈",
+        "veryStrong": "非常強烈",
+        "mild": "輕微",
+        "moderate": "中等",
+        "intense": "強烈",
+        "veryIntense": "非常強烈"
+      },
+      "emotions": {
+        "calm": "平靜",
+        "hopeful": "有希望",
+        "proud": "自豪",
+        "grateful": "感激",
+        "happy": "快樂",
+        "connected": "有連結",
+        "motivated": "有動力",
+        "okay": "還好",
+        "anxious": "焦慮",
+        "angry": "生氣",
+        "sad": "難過",
+        "empty": "空虛",
+        "ashamed": "羞愧",
+        "rejected": "被拒絕",
+        "abandoned": "被拋下",
+        "overwhelmed": "不知所措",
+        "numb": "麻木",
+        "lonely": "孤單",
+        "triggered": "被觸發",
+        "other": "其他／自訂"
+      },
+      "triggers": {
+        "abandonment_fear": "害怕被拋棄",
+        "relationship_conflict": "關係衝突",
+        "delayed_reply": "回覆延遲",
+        "feeling_ignored": "覺得被忽略",
+        "criticism": "批評",
+        "loneliness": "孤獨",
+        "shame": "羞愧",
+        "work": "工作／學校",
+        "family": "家人",
+        "money": "金錢",
+        "sleep": "睡眠",
+        "good_sleep": "睡得很好",
+        "exercise": "運動",
+        "supportive_conversation": "支持性的對話",
+        "felt_connected": "感到有連結",
+        "completed_something": "完成了一件事",
+        "time_outside": "到戶外",
+        "therapy_session": "治療／諮商",
+        "medication_routine": "服藥例行",
+        "self_care": "自我照顧",
+        "work_progress": "工作進度",
+        "proud_moment": "我感到驕傲的事",
+        "other": "其他／自訂"
+      },
+      "contexts": {
+        "none": "沒有別人／只有我自己",
+        "partner": "伴侶",
+        "friend": "朋友",
+        "family": "家人",
+        "work_school": "工作／學校",
+        "community": "社群／社區",
+        "other": "其他／自訂"
+      },
+      "relationships": {
+        "partner": "伴侶",
+        "parent": "父母",
+        "friend": "朋友",
+        "ex": "前任",
+        "coworker": "同事",
+        "other": "其他"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "先讓身體冷靜下來",
+          "body": "當情緒很強烈時，BPD Companion 會建議先用接地工具，再做反思。",
+          "cta": "開始安撫我"
+        },
+        "pause": {
+          "title": "先暫停再反應",
+          "body": "送出前先檢查訊息或回覆。",
+          "cta": "打開「先別傳」"
+        },
+        "reflect": {
+          "title": "說出底下真正的感受",
+          "body": "幾個字就能幫你把模糊的感受，變成可以照顧的東西。",
+          "cta": "新增反思"
+        },
+        "positive": {
+          "title": "注意是什麼幫上了忙",
+          "savedBody": "你的簽到已儲存。正向且穩定的時刻，能幫助看出什麼支持著你。",
+          "unsavedBody": "把影響這次的因素存下來，讓未來的洞察更容易看出什麼有幫助。"
+        },
+        "default": {
+          "savedTitle": "你的洞察正在累積",
+          "unsavedTitle": "保持簡單就好",
+          "savedBody": "你的簽到已儲存。時間久了，正是這些小記錄會顯示出模式。",
+          "unsavedBody": "儲存這次簽到。真實而簡短的記錄，才會讓這個 app 隨著時間更有用。"
+        }
+      },
+      "smallInsight": {
+        "title": "小小的洞察",
+        "moreCheckins": "完成更多簽到，解鎖你的第一個情緒模式。",
+        "average": "你最近的簽到平均強度為 {{average}}/10。繼續簽到，這個模式會更清楚。"
+      },
+      "tutorial": {
+        "title": "BPD Companion 如何幫助你",
+        "steps": [
+          "今天：儲存一筆快速的情緒簽到",
+          "Companion：一起聊聊發生了什麼",
+          "工具：在反應前先冷靜、暫停或反思",
+          "洞察：看見模式變得更清楚",
+          "社群：連結同儕支持",
+          "個人檔案：管理會員資格與設定"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "你現在需要什麼？",
+    "homeSubtitle": "選擇你目前的狀態。BPD Companion 會帶你進入一個有用的動作。",
+    "suggested": "推薦",
+    "moreSupport": "更多支持",
+    "secondary": {
+      "medications": {
+        "title": "藥物",
+        "description": "追蹤用藥時間表、劑量、備註，以及今天已服用的劑量。"
+      },
+      "appointments": {
+        "title": "約診",
+        "description": "把心理治療、精神科、醫師和團體的約診整理好。"
+      },
+      "community": {
+        "title": "社群",
+        "description": "閱讀並與能理解的人分享。這是同儕支持，不是危機支援或醫療建議。"
+      },
+      "skillLibrary": "技能庫",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD 學院",
+          "description": "適用於真實時刻的 2–5 分鐘小課程"
+        },
+        "relationshipSimulator": {
+          "title": "關係模擬器",
+          "description": "安全地練習困難對話"
+        },
+        "rewriteMessage": {
+          "title": "改寫訊息",
+          "description": "練習冷靜、清楚的溝通"
+        },
+        "spotDistortion": {
+          "title": "辨識扭曲想法",
+          "description": "辨識讀心、災難化等"
+        },
+        "emotionalDetective": {
+          "title": "情緒偵探",
+          "description": "練習找出觸發點 → 結果的連結"
+        },
+        "dbt": {
+          "title": "DBT 技能學院",
+          "description": "真實情境練習"
+        },
+        "grounding": {
+          "title": "安撫我",
+          "description": "2 分鐘舒緩流程"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT 思考紀錄",
+          "description": "挑戰一個痛苦的自動想法"
+        }
+      }
+    },
+    "calmTitle": "現在就冷靜下來",
+    "calmDescription": "適用於強烈情緒、恐慌或不知所措。開始「安撫我」。",
+    "calmAction": "安撫我",
+    "pauseTitle": "先暫停再反應",
+    "pauseDescription": "適用於傳訊息、爭吵，或衝動。先在行動前留一點空檔。",
+    "pauseAction": "先暫停",
+    "triggerTitle": "理解一個觸發點",
+    "triggerDescription": "把發生的事拆成觸發點、情緒、恐懼和衝動。",
+    "triggerAction": "釐清整個連鎖",
+    "reflectTitle": "反思並學習",
+    "reflectDescription": "事情發生後，萃取學到的事，以及下一步可以嘗試什麼。",
+    "reflectAction": "找出收穫",
+    "structured": {
+      "progress": "{{current}}／{{total}}",
+      "purposeLabel": "此工具回答",
+      "completionThoughtTitle": "思考紀錄已儲存。",
+      "completionReflectionTitle": "反思已儲存。",
+      "completionBody": "它已加入你的情緒地圖，之後 Companion 和洞察可以再使用。",
+      "savedSummary": "已儲存的摘要",
+      "viewRecords": "在洞察／紀錄中查看",
+      "talkToCompanion": "和 Companion 討論這件事",
+      "backToTools": "回到工具",
+      "startAgain": "再反思其他事情",
+      "pastRecords": "過去紀錄",
+      "thoughtRecord": "思考紀錄",
+      "intensity": "強度",
+      "askCompanion": "請 Companion 幫你完成這一步",
+      "saved": "已儲存",
+      "saveReflection": "儲存反思",
+      "next": "下一步",
+      "notRecorded": "未記錄",
+      "notSure": "我還不太確定。"
+    },
+    "reflect": {
+      "eyebrow": "反思與學習",
+      "title": "萃取這次的收穫",
+      "subtitle": "這是給事情發生之後使用的。留意哪些有幫助、哪些讓情況更困難，以及下次你想怎麼試試看。",
+      "purpose": "我可以從中學到什麼？",
+      "steps": {
+        "event": {
+          "label": "事件",
+          "question": "發生了什麼？",
+          "placeholder": "簡短描述一下情況…"
+        },
+        "lesson": {
+          "label": "收穫",
+          "question": "你學到了什麼？",
+          "placeholder": "例如：在尋求安撫前，我需要先停一下…"
+        },
+        "different": {
+          "label": "下次",
+          "question": "下次你會怎麼做得不一樣？",
+          "placeholder": "例如：等 20 分鐘、使用「先別傳送」、直接詢問…"
+        },
+        "helped": {
+          "label": "有幫助",
+          "question": "什麼有幫助？",
+          "placeholder": "例如：深呼吸、先離開一下、和 Companion 聊聊…"
+        },
+        "worse": {
+          "label": "更困難",
+          "question": "什麼讓情況更糟？",
+          "placeholder": "例如：反覆查看手機、很快傳送訊息…"
+        },
+        "emotion": {
+          "label": "情緒",
+          "question": "這次反思中，哪種情緒最重要？",
+          "placeholder": "例如：焦慮、羞愧、憤怒、悲傷……"
+        },
+        "intensity": {
+          "label": "強度",
+          "question": "在最高點時，它有多強烈？",
+          "placeholder": "請選擇 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "發生了什麼：{{value}}",
+        "learned": "我學到的是：{{value}}",
+        "different": "下次我想嘗試：{{value}}",
+        "helped": "有幫助的是：{{value}}",
+        "worse": "讓情況更糟的是：{{value}}"
+      },
+      "companionPrompt": "幫我把這次反思整理成一個實用的心得。\n發生了什麼：{{whatHappened}}\n我學到的是：{{learned}}\n如果重來一次我會怎麼做：{{different}}\n有幫助的是：{{helped}}\n讓情況更糟的是：{{worse}}\n請保持簡短，並幫我選擇一個下次可嘗試的做法。"
+    },
+    "trigger": {
+      "eyebrow": "理解觸發點",
+      "title": "找出情緒脈絡",
+      "subtitle": "把當下慢下來：觸發 → 意義 → 恐懼 → 衝動。這是為了理解情緒上發生了什麼。",
+      "purpose": "這個時刻觸動了我什麼？",
+      "steps": {
+        "whatHappened": {
+          "label": "觸發",
+          "question": "發生了什麼？",
+          "placeholder": "例如：我等了一整天後，他們只回了一個字……"
+        },
+        "meaning": {
+          "label": "意義",
+          "question": "當下這對你意味著什麼？",
+          "placeholder": "例如：我覺得自己是不是做錯了，或是他們要疏遠我……"
+        },
+        "fear": {
+          "label": "恐懼",
+          "question": "你害怕的是什麼？",
+          "placeholder": "例如：他們會離開、拒絕我，或是不再在乎……"
+        },
+        "emotion": {
+          "label": "情緒",
+          "question": "出現了什麼情緒？",
+          "placeholder": "例如：焦慮、憤怒、羞愧、悲傷、空虛……"
+        },
+        "intensity": {
+          "label": "強度",
+          "question": "感覺有多強烈？",
+          "placeholder": "請選擇 1-10"
+        },
+        "urge": {
+          "label": "衝動",
+          "question": "出現了什麼衝動？",
+          "placeholder": "例如：再傳訊息、退縮、爭執、道歉、查看社群媒體……"
+        },
+        "action": {
+          "label": "行動",
+          "question": "你做了什麼？",
+          "placeholder": "例如：我又傳了一則訊息、保持沉默、轉移注意力……"
+        },
+        "outcome": {
+          "label": "結果",
+          "question": "接下來發生了什麼？",
+          "placeholder": "例如：我先鬆了一口氣一分鐘，接著又更焦慮……"
+        }
+      },
+      "summary": {
+        "trigger": "觸發：{{value}}",
+        "meaning": "意義：{{value}}",
+        "fear": "恐懼：{{value}}",
+        "emotion": "情緒：{{value}}",
+        "urge": "衝動：{{value}}",
+        "action": "行動：{{value}}",
+        "outcome": "結果：{{value}}",
+        "possiblePattern": "可能的模式：{{value}}",
+        "patternWithFear": "{{trigger}} 觸碰到了 {{fear}}。",
+        "patternFallback": "請繼續記錄，這樣就能更清楚看出模式。",
+        "suggestedNextStep": "建議的下一步：在進一步反應前，先選一個能讓自己冷靜或延遲反應的行動。"
+      },
+      "companionPrompt": "請用情緒時間軸幫我理解這個觸發。\n發生了什麼：{{whatHappened}}\n這對我的意義：{{meaning}}\n恐懼：{{fear}}\n情緒：{{emotion}}\n衝動：{{urge}}\n行動：{{action}}\n結果：{{outcome}}\n請摘要可能的恐懼、可能的模式，以及一個下一步。"
+    },
+    "calm": {
+      "headerTitle": "讓我冷靜下來",
+      "headerSubtitle": "選擇一個短暫重置步驟",
+      "kicker": "1、2 或 5 分鐘重置",
+      "title": "讓我冷靜下來",
+      "body": "我們會放慢你的呼吸、穩住感官，並說出可能驅動這份急迫感的原因。",
+      "supportItems": [
+        "引導呼吸",
+        "引導安定",
+        "讓我冷靜下來流程"
+      ],
+      "chooseLength": "選擇時長",
+      "durationDescriptions": {
+        "60": "快速重置",
+        "120": "建議",
+        "300": "更深層的平靜"
+      },
+      "durationAccessibility": "選擇 {{label}} 的讓我冷靜下來時段，{{description}}",
+      "intensityBefore": "你現在的強烈程度有多高？",
+      "intensityAfter": "你現在的強烈程度是多少？",
+      "start": "開始讓我冷靜下來",
+      "steps": {
+        "breathe": "第 1 步，共 4 步 · 呼吸",
+        "anchor": "第 2 步，共 4 步 · 定錨",
+        "pattern": "第 3 步，共 4 步 · 個人化",
+        "after": "第 4 步，共 4 步 · 之後"
+      },
+      "breath": {
+        "inhale": "吸氣",
+        "hold": "停留",
+        "exhale": "吐氣"
+      },
+      "cycle": "第 {{current}} 輪，共 {{total}} 輪。{{cue}}",
+      "exhaleCue": "讓吐氣緩慢而完整。",
+      "followCue": "跟著提示，保持溫和。",
+      "skipBreathing": "跳過呼吸",
+      "anchorTitle": "回到此刻",
+      "anchors": [
+        "把雙腳踩實地面，留意是什麼在支撐你。",
+        "找一條直線、一個柔和的顏色，和一個靜止不動的物件。",
+        "把一隻手放在某個穩定的地方。讓身體知道，這是這一刻，不是每一刻。"
+      ],
+      "didThis": "我做到了",
+      "patternTitle": "替這股波命名，不必順著它走",
+      "support": {
+        "relationship": "關係壓力會讓緊迫感像危險一樣真實。現在，你唯一要做的就是讓身體慢下來。",
+        "abandonment": "害怕被留下的感覺，可能很即時、也很逼真。你不需要在這一分鐘內解決這段關係。",
+        "shame": "羞愧感會讓你覺得整個自己都有問題。現在，我們先把感受和你這個人分開。",
+        "conflict": "衝突會讓你的神經系統一直繃著，等著衝擊來臨。先讓身體慢下來，再決定要怎麼做。",
+        "default": "這是一股波浪。它可以很強烈，但不會永遠存在。我們會一起走過接下來兩分鐘。"
+      },
+      "basedOnEntries": "根據你的輸入",
+      "patternBoth": "{{emotion}} 常出現在 {{trigger}} 的時候。",
+      "patternTrigger": "你最近的回報中出現了 {{trigger}}。",
+      "patternEmotion": "你最近的回報中出現了 {{emotion}}。",
+      "patternFallback": "隨著你持續回報與反思，我會把這部分調整得更貼近你。",
+      "statement": "「我可以強烈地感受到這些，仍然先等一下再行動。」",
+      "checkIntensity": "查看我的強烈程度",
+      "afterBody": "你不需要完全平靜。只要下降一格，也算進步。",
+      "finish": "完成",
+      "completeShift_one": "你的強度下降了 {{count}} 格。",
+      "completeShift_other": "你下降了 {{count}} 分。",
+      "completeNoShift": "你和當下待在一起。",
+      "completeBody": "這就是練習：讓身體慢下來，說出這股波動，再從更穩定的地方選擇下一步。",
+      "talkTitle": "談一談",
+      "talkBody": "讓 Companion 幫你決定下一步怎麼做。",
+      "pauseTitle": "先不要送出",
+      "pauseBody": "先看一眼訊息再回應。",
+      "okay": "我現在還好",
+      "intensityLabels": {
+        "calmer": "有點平靜了",
+        "activated": "還是很被觸發",
+        "intense": "非常強烈",
+        "overwhelming": "難以承受"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "不要送出",
+      "title": "送出前先停一下",
+      "subtitle": "貼上訊息。我們會幫你釐清你想要的結果，並從更穩定的狀態回應。",
+      "inputTitle": "把訊息貼在這裡",
+      "placeholder": "把訊息貼在這裡...",
+      "recipientQuestion": "這是要傳給誰？",
+      "outcomeQuestion": "你真正想要的結果是什麼？",
+      "outcomeHint": "先選擇你想要的結果，這樣改寫才能更符合情緒調節，也更有效。",
+      "instructionQuestion": "調整改寫內容（可選）",
+      "analyze": "送出前先分析",
+      "noBlock": "這不會阻止你送出。它只是讓你先停一下、檢查模式，並提供更平靜的選項。",
+      "reactiveTitle": "這可能是反應性的",
+      "groundedTitle": "看起來大致上是穩定的",
+      "scoreBody": "可能的情緒狀態：{{state}} · 衝動風險：{{risk}}",
+      "sections": {
+        "hearing": "我注意到的",
+        "intensity": "情緒強度",
+        "risk": "為什麼是這個風險等級",
+        "consequences": "可能的後果",
+        "pattern": "模式檢查",
+        "noticing": "我注意到的",
+        "rewrites": "更平靜的版本",
+        "waiting": "等待建議"
+      },
+      "estimatedIntensity": "估計為 {{intensity}}/10。可能的情緒狀態：{{state}}。",
+      "copied": "已複製",
+      "copy": "複製版本",
+      "saved": "已儲存",
+      "saveDraft": "儲存暫停草稿",
+      "saveExplanation": "儲存暫停草稿會把原文和選定的改寫版本都保留為尚未送出，方便你之後在訊息紀錄中查看。",
+      "discuss": "與 Companion 一起討論",
+      "recipients": {
+        "partner": "伴侶",
+        "parent": "父母",
+        "friend": "朋友",
+        "ex": "前任",
+        "coworker": "同事",
+        "other": "其他"
+      },
+      "outcomes": {
+        "express_hurt": "表達受傷",
+        "set_boundary": "設下界線",
+        "start_conversation": "開始對話",
+        "get_response": "取得回應",
+        "end_relationship": "結束這段關係",
+        "vent_only": "只是抒發"
+      },
+      "instructions": {
+        "more_direct": "更直接",
+        "less_direct": "更不直接",
+        "more_compassionate": "更有同理心",
+        "more_assertive": "更堅定",
+        "shorter": "更短",
+        "longer": "更長"
+      },
+      "risk": {
+        "low": "低",
+        "medium": "中",
+        "high": "高",
+        "very_high": "非常高"
+      },
+      "signals": {
+        "threatening language": "威脅性語言",
+        "personal attack": "人身攻擊",
+        "hostility": "敵意",
+        "repeated accusations": "反覆指控",
+        "urgency or pressure": "急迫感或施壓",
+        "contempt or cutoff language": "輕蔑或切斷關係的語氣",
+        "high activation in tone": "語氣高度激動",
+        "emotional venting": "情緒宣洩"
+      },
+      "waiting": {
+        "5 min": "5 分鐘",
+        "20 min": "20 分鐘",
+        "1 hour": "1 小時",
+        "Tomorrow": "明天"
+      },
+      "companionPrompt": "我用了「不要送出」，想先一起釐清這件事，再決定怎麼回。\n\n原始訊息：{{message}}\n\n情緒強度：{{intensity}}/10\n可能的情緒狀態：{{state}}\n衝動風險：{{risk}}\n原因：{{reason}}\n對象：{{recipient}}\n想要的結果：{{outcome}}\n模式檢查：{{patterns}}\n\n改寫選項：{{rewrites}}\n等待建議：{{waiting}}\n\n請幫我理解我真正需要的是什麼，以及在送出任何內容前，我是否應該先等等。"
+    }
+  }
+}

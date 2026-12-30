@@ -43,3 +43,10 @@ yarn-error.*
 core
 node_modules
 .expo
+
+.npm-cache/
+.tmp/
+artifacts/
+
+# Private localization job artifacts (not part of the mobile app)
+.localization-work/

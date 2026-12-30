@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Konto prywatne",
+      "heroText": "Zrozum wzorce emocjonalne, zatrzymuj impulsywne reakcje i ćwicz umiejętności regulacji.",
+      "featurePatternsTitle": "Zrozum swoje wzorce",
+      "featurePatternsBody": "Śledź emocje, wyzwalacze, lęki, impulsy i skutki",
+      "featurePauseTitle": "Zatrzymaj się przed reakcją",
+      "featurePauseBody": "W trudnych momentach użyj Companion, Nie wysyłaj tego i narzędzi uspokajających",
+      "createAccount": "Utwórz konto",
+      "haveAccount": "Mam już konto"
+    },
+    "signIn": {
+      "title": "Witamy ponownie",
+      "subtitle": "Kontynuuj z Companion, narzędziami i zapisanym mapą emocji.",
+      "missing": "Wpisz swój adres e-mail i hasło.",
+      "invalidEmail": "Wpisz prawidłowy adres e-mail.",
+      "failed": "Logowanie nie powiodło się",
+      "forgot": "Nie pamiętasz hasła?",
+      "submit": "Zaloguj się",
+      "switchPrefix": "Nowy tutaj?",
+      "switchAction": "Utwórz konto"
+    },
+    "signUp": {
+      "title": "Utwórz swoje konto",
+      "subtitle": "Rozpocznij prywatną przestrzeń, aby lepiej rozumieć swoje wzorce, regulować emocje, poprawiać relacje i budować umiejętności, które pomagają zatrzymać się przed reakcją.",
+      "displayName": "Twoje imię",
+      "displayNamePlaceholder": "Jak mamy się do Ciebie zwracać?",
+      "passwordPlaceholder": "Co najmniej 6 znaków",
+      "termsPrefix": "Tworząc konto, zgadzasz się z naszymi",
+      "termsMiddle": "i",
+      "submit": "Utwórz konto",
+      "switchPrefix": "Masz już konto?",
+      "switchAction": "Zaloguj się",
+      "validationName": "Wpisz swoje imię.",
+      "validationEmail": "Wpisz prawidłowy adres e-mail.",
+      "validationPassword": "Hasło musi mieć co najmniej 6 znaków.",
+      "errors": {
+        "duplicate": "Konto z tym adresem e-mail już istnieje. Spróbuj się zamiast tego zalogować.",
+        "rateLimit": "Za dużo prób rejestracji. Odczekaj chwilę i spróbuj ponownie.",
+        "invalidEmail": "Wpisz prawidłowy adres e-mail.",
+        "weakPassword": "Wybierz mocniejsze hasło z co najmniej 6 znakami.",
+        "network": "Problem z połączeniem. Spróbuj ponownie.",
+        "missingConfig": "Tworzenie konta jest tymczasowo niedostępne. Spróbuj ponownie za chwilę.",
+        "unknown": "Rejestracja nie została ukończona. Spróbuj ponownie."
+      }
+    },
+    "forgot": {
+      "title": "Zresetuj hasło",
+      "subtitle": "Wpisz adres e-mail swojego konta, a wyślemy bezpieczny link do resetu hasła.",
+      "invalidEmail": "Wpisz adres e-mail przypisany do Twojego konta.",
+      "success": "Instrukcje resetowania hasła wysłano na {{email}}.",
+      "alertTitle": "Sprawdź swoją pocztę",
+      "failed": "Nie można wysłać instrukcji resetowania.",
+      "submit": "Wyślij link do resetowania",
+      "backToSignIn": "Wróć do logowania"
+    }
+  },
+  "common": {
+    "language": "Język",
+    "english": "Angielski",
+    "spanish": "Hiszpański",
+    "back": "Wstecz",
+    "continue": "Dalej",
+    "save": "Zapisz",
+    "saving": "Zapisywanie",
+    "cancel": "Anuluj",
+    "tryAgain": "Spróbuj ponownie",
+    "loading": "Ładowanie...",
+    "email": "E-mail",
+    "password": "Hasło",
+    "name": "Imię",
+    "privacyPolicy": "Polityka prywatności",
+    "termsOfService": "Warunki korzystania z usługi",
+    "notTherapy": "BPD Companion to wsparcie edukacyjne, a nie porada medyczna, wsparcie kryzysowe ani zastępstwo terapii."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Spokojne miejsce, by zrozumieć, co się stało, co czujesz i co zwykle dzieje się dalej.",
+    "cardTitle": "Co się teraz dzieje?",
+    "placeholderWithMic": "Napisz kilka słów albo użyj mikrofonu. Przed wysłaniem możesz wszystko edytować.",
+    "placeholder": "Napisz kilka słów. Przed wysłaniem możesz wszystko edytować.",
+    "talkItThrough": "Porozmawiaj o tym",
+    "gps": "Emocjonalny GPS",
+    "learning": "Czego się o Tobie uczę",
+    "emptyMemory": "Będę poznawać Twoje wzorce, gdy będziesz się meldować i je odzwierciedlać.",
+    "pauseKicker": "Zatrzymaj się przed wysłaniem",
+    "pauseBody": "Najpierw wklej wiadomość. Companion pomoże sprawdzić ton, wzorce i spokojniejszą wersję.",
+    "recent": "Ostatnie rozmowy",
+    "conversation": "Rozmowa",
+    "continueConversation": "Kontynuuj tam, gdzie skończyłeś/skończyłaś.",
+    "quickPrompts": "Szybkie podpowiedzi",
+    "startVoice": "Rozpocznij wprowadzanie głosowe",
+    "stopVoice": "Zatrzymaj wprowadzanie głosowe",
+    "promptOverwhelmed": "Czuję się przytłoczony/przytłoczona",
+    "promptRejected": "Czuję się odrzucony/odrzucona",
+    "promptReact": "Chcę napisać albo zareagować",
+    "promptCalm": "Pomóż mi się uspokoić",
+    "promptMessages": {
+      "overwhelmed": "Czuję się przytłoczony/przytłoczona. Pomóż mi zrozumieć, co to uruchomiło i czego potrzebuje moje ciało.",
+      "rejected": "Czuję się odrzucony/odrzucona. Pomóż mi oddzielić to, co się stało, od tego, co mój umysł mówi, że to znaczy.",
+      "react": "Chcę napisać wiadomość albo zareagować impulsywnie. Pomóż mi nazwać to, co się stało, co czuję i co zwykle robię potem.",
+      "calm": "Pomóż mi najpierw się uspokoić, a potem pomóż mi nazwać to, co wydarzyło się tuż przed tym, zanim zrobiło się tak intensywnie."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Częsty wyzwalacz: {{value}}",
+      "recentEmotion": "Niedawna emocja: {{value}}",
+      "recurringLoop": "Powtarzający się schemat: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Pamiętam, że niedawno pojawiła się {{emotion}}. Czy dzisiejsza sytuacja jest z tym powiązana, czy to inne uczucie?"
+    },
+    "greetingFallback": "Cześć. O czym najważniejszym chcesz teraz porozmawiać?",
+    "greetingWithName": "Cześć {{name}}. {{question}}",
+    "aiLanguageInstruction": "Preferencja językowa: odpowiadaj domyślnie po neutralnym hiszpańsku latynoamerykańskim. Zachowuj tekst użytkownika bez zmian. Nie tłumacz automatycznie wcześniejszej historii rozmowy. Kontynuuj po hiszpańsku, nawet jeśli wewnętrzny kontekst aplikacji jest po angielsku, chyba że użytkownik wyraźnie poprosi o inny język. Zachowaj bez zmian wszystkie zasady dotyczące kryzysu i bezpieczeństwa.",
+    "chat": {
+      "thinking": "Companion myśli...",
+      "saveInsight": "⭐ Zapisz spostrzeżenie",
+      "savedInsight": "Spostrzeżenie zapisano w Spostrzeżeniach",
+      "saveInsightHint": "Zapisz to spostrzeżenie z rozmowy, aby pojawiło się później w Spostrzeżeniach.",
+      "feedback": "Czy to było pomocne?",
+      "emptyTitle": "Zacznij od tego, co pilne",
+      "emptySubtitle": "Mogę wykorzystać Twoje ostatnie meldunki, wyzwalacze i cele, aby pomóc Ci zwolnić, zastanowić się albo zatrzymać się przed reakcją.",
+      "orStartWith": "lub zacznij od",
+      "newConversation": "Nowa rozmowa",
+      "deleteConversation": "Usuń rozmowę",
+      "chooseSupportStyle": "Wybierz styl wsparcia",
+      "autoDetect": "Wykryj automatycznie",
+      "memoryActive": "Pamięć aktywna",
+      "safetyTitle": "Może pomóc natychmiastowe wsparcie",
+      "safetyText": "Jeśli możesz zrobić krzywdę sobie lub komuś innemu, skontaktuj się teraz z lokalnymi służbami ratunkowymi lub linią kryzysową.",
+      "inputPlaceholder": "Napisz, co Ci chodzi po głowie...",
+      "privateHelper": "Wszystko tutaj jest prywatne i wspierające",
+      "voiceStart": "Rozpocznij wprowadzanie głosowe",
+      "voiceStop": "Zatrzymaj wprowadzanie głosowe",
+      "quickActions": {
+        "Ground me": "Uziem mnie",
+        "Show coping tools": "Pokaż narzędzia radzenia sobie",
+        "Journal this": "Zapisz to w dzienniku",
+        "Help me rewrite a message": "Pomóż mi przeredagować wiadomość",
+        "Don't Send It": "Nie wysyłaj tego",
+        "Slow this down": "Zwolnij to",
+        "Safety mode": "Tryb bezpieczeństwa",
+        "Reflection": "Refleksja",
+        "What pattern do you see?": "Jaki wzorzec widzisz?",
+        "Help me respond securely": "Pomóż mi odpowiedzieć w bezpieczny sposób"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Potrzebuję to zwolnić. Czy możemy przejść przez to małymi krokami?",
+        "Reflection": "Chcę zastanowić się nad tym, co teraz czuję. Czy możesz mi pomóc to zbadać?",
+        "What pattern do you see?": "Na podstawie tego, co o mnie wiesz, jakie wzorce tu zauważasz?",
+        "Help me respond securely": "Pomóż mi ułożyć odpowiedź, która płynie z poczucia bezpieczeństwa, a nie z reaktywności."
+      },
+      "contextLabels": {
+        "topic": "Temat: {{value}}",
+        "sharing": "To, czym się dzieliłem(-am): {{value}}",
+        "noted": "Towarzysz zanotował: {{value}}",
+        "prefill": "Z rozmowy z towarzyszem:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Co się wydarzyło?",
+        "factsPrompt": "Pomóż mi zacząć od faktów dotyczących tego, co się stało.",
+        "emotionLabel": "Nazwij emocję",
+        "emotionPrompt": "Pomóż mi nazwać najsilniejszą emocję, którą teraz czuję.",
+        "urgeLabel": "Co chcę zrobić?",
+        "urgePrompt": "Pomóż mi nazwać, do czego czuję się pociągany(-a), by zrobić dalej.",
+        "bodyFirstLabel": "Najpierw uspokój moje ciało",
+        "bodyFirstPrompt": "Pomóż mi uspokoić ciało, zanim zdecyduję, co powiedzieć lub zrobić.",
+        "beforeAngerLabel": "Co wydarzyło się najpierw?",
+        "beforeAngerPrompt": "Pomóż mi ustalić, co wydarzyło się tuż przed złością.",
+        "waitLabel": "Co zauważyłem(-am)?",
+        "waitPrompt": "Pomóż mi nazwać konkretną rzecz, którą zauważyłem(-am), zanim to uczucie się nasiliło.",
+        "emptyTypeLabel": "Jaki rodzaj pustki?",
+        "emptyTypePrompt": "Pomóż mi określić, czy to uczucie jest bardziej odrętwieniem, samotnością, odłączeniem, nudą czy beznadzieją.",
+        "whenStartedLabel": "Kiedy to się zaczęło?",
+        "whenStartedPrompt": "Pomóż mi ustalić, kiedy to uczucie się zaczęło.",
+        "rewriteLabel": "Pomóż mi to przeformułować",
+        "rewritePrompt": "Pomóż mi przeformułować to, co chcę powiedzieć, w spokojniejszy i jaśniejszy sposób.",
+        "patternLabel": "Co zwykle się dzieje?",
+        "patternPrompt": "Pomóż mi nazwać, co zwykle się dzieje, gdy to się zaczyna."
+      },
+      "starterChips": [
+        [
+          "Czuję się porzucony(-a)",
+          "Czuję się porzucony(-a). Pomóż mi zwolnić i zrozumieć, czego to we mnie dotyka."
+        ],
+        [
+          "Chcę napisać do nich jeszcze raz",
+          "Chcę napisać do nich jeszcze raz. Pomóż mi nazwać, co się wydarzyło, co czuję i co zwykle robię potem."
+        ],
+        [
+          "Czuję pustkę",
+          "Czuję pustkę i odłączenie. Pobądź ze mną i pomóż mi nazwać, co może się dziać."
+        ],
+        [
+          "Mogę powiedzieć coś, czego potem pożałuję",
+          "Jestem zły(-a) i mogę powiedzieć coś, czego potem pożałuję. Pomóż mi ustalić, co wydarzyło się tuż przed złością."
+        ],
+        [
+          "Pomóż mi zrozumieć ten wyzwalacz",
+          "Pomóż mi prześledzić ten wyzwalacz: co się wydarzyło, co to dla mnie znaczyło, jaki lęk się pojawił i jaka potrzeba działania przyszła potem."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 marca 2026",
+      "title": "Polityka prywatności",
+      "heroTitle": "Twoja prywatność ma znaczenie",
+      "heroDescription": "{{brand}} został zaprojektowany z myślą o Twoim bezpieczeństwie emocjonalnym i prywatności danych. Zbieramy tylko to, co jest niezbędne, aby zapewnić Ci wartościowe doświadczenie.",
+      "lastUpdatedLabel": "Ostatnia aktualizacja: {{date}}",
+      "sections": [
+        {
+          "title": "Co zbieramy",
+          "body": [
+            "Zbieramy informacje, które podajesz dobrowolnie, w tym:",
+            "Nie zbieramy Twojego prawdziwego imienia i nazwiska, kontaktów telefonicznych, lokalizacji ani żadnych danych spoza tej aplikacji, chyba że podasz je nam wprost."
+          ],
+          "bullets": [
+            "Wpisy do dziennika i dane z check-inów",
+            "Informacje o stanie emocjonalnym i nastroju",
+            "Szkice wiadomości i wzorce komunikacji",
+            "Preferencje profilu i ustawienia",
+            "Anonimowe analizy użycia"
+          ]
+        },
+        {
+          "title": "Jak chronimy Twoje dane",
+          "body": [
+            "Domyślnie wszystkie dane osobowe są przechowywane lokalnie na Twoim urządzeniu. Jeśli włączona jest synchronizacja w chmurze, dane są szyfrowane podczas przesyłania i przechowywania."
+          ],
+          "bullets": [
+            "Szyfrowanie end-to-end dla synchronizowanych danych",
+            "Brak reklam firm trzecich ani sprzedaży danych",
+            "Opcjonalna blokada biometryczna dostępu do aplikacji",
+            "Anonimowe publikowanie w społeczności domyślnie"
+          ]
+        },
+        {
+          "title": "Przetwarzanie AI",
+          "body": [
+            "Gdy korzystasz z funkcji opartych na AI (rozmowa z towarzyszem, analiza wiadomości, wglądy), Twoje dane wejściowe są przetwarzane przez nasze systemy AI, aby wygenerować odpowiedzi."
+          ],
+          "bullets": [
+            "Rozmowy z AI nie są wykorzystywane do trenowania modeli",
+            "Przetwarzanie odbywa się bezpiecznie, z użyciem szyfrowanych połączeń",
+            "Możesz usunąć historię rozmów z AI w dowolnym momencie",
+            "Pamięć AI można wyczyścić w ustawieniach profilu"
+          ]
+        },
+        {
+          "title": "Usuwanie danych",
+          "body": [
+            "Masz prawo usunąć swoje dane w dowolnym momencie. Możesz:",
+            "Pełne usunięcie danych można zgłosić przez Ustawienia aplikacji lub kontaktując się z pomocą techniczną. Usunięcie jest realizowane w ciągu 30 dni."
+          ],
+          "bullets": [
+            "Usuwać pojedyncze wpisy (dzienniki, wiadomości itp.)",
+            "Wyczyścić pamięć asystenta AI",
+            "Zażądać całkowitego usunięcia konta i danych",
+            "Wyeksportować swoje dane przed usunięciem"
+          ]
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "Jeśli masz pytania dotyczące tej polityki prywatności lub swoich danych, skontaktuj się z nami:",
+            "Staramy się odpowiadać na wszystkie pytania dotyczące prywatności w ciągu 48 godzin."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Korzystając z {{brand}}, zgadzasz się na zbieranie i używanie informacji zgodnie z tą polityką. Możemy od czasu do czasu aktualizować tę politykę i poinformujemy Cię o istotnych zmianach."
+    },
+    "terms": {
+      "lastUpdated": "14 marca 2026",
+      "title": "Warunki korzystania z usługi",
+      "heroDescription": "Prosimy uważnie przeczytać niniejsze warunki. Korzystając z {{brand}}, zgadzasz się być nimi związany(-a).",
+      "effectiveLabel": "Obowiązuje od: {{date}}",
+      "sections": [
+        {
+          "title": "Akceptacja warunków",
+          "body": [
+            "Pobierając, instalując lub korzystając z {{brand}} (\"Aplikacja\"), zgadzasz się na niniejsze Warunki korzystania z usługi. Jeśli nie zgadzasz się z tymi warunkami, nie korzystaj z Aplikacji.",
+            "Musisz mieć co najmniej 16 lat, aby korzystać z tej Aplikacji. Jeśli masz mniej niż 18 lat, poproś rodzica lub opiekuna, aby przejrzał(-a) z Tobą te warunki."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Charakter aplikacji",
+          "warning": "{{brand}} jest narzędziem wspierającym samopomoc. Nie zastępuje profesjonalnego leczenia zdrowia psychicznego, terapii ani porady medycznej.",
+          "body": [
+            "Aplikacja oferuje narzędzia do świadomości emocjonalnej, prowadzenia dziennika, wsparcia komunikacji i autorefleksji. Treści generowane przez funkcje AI służą wyłącznie celom informacyjnym i refleksyjnym.",
+            "Jeśli jesteś w kryzysie lub doświadczasz nagłego zagrożenia zdrowia psychicznego, natychmiast skontaktuj się z lokalnymi służbami ratunkowymi lub linią wsparcia kryzysowego w swoim kraju."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Konta użytkowników i dane",
+          "body": [
+            "Odpowiadasz za zachowanie poufności swojego konta. Wszystkie dane, które wpisujesz do Aplikacji (wpisy do dziennika, wiadomości, check-iny), są Twoimi danymi osobowymi."
+          ],
+          "bullets": [
+            "Zachowujesz własność swoich treści",
+            "Przechowujemy dane zgodnie z opisem w naszej Polityce prywatności",
+            "Możesz w dowolnym momencie zażądać usunięcia danych",
+            "Nie będziemy udostępniać Twoich danych osobowych podmiotom trzecim w celach reklamowych"
+          ]
+        },
+        {
+          "title": "Subskrypcje i płatności",
+          "label": "Zakupy w aplikacji",
+          "body": [
+            "BPD Companion wymaga aktywnego abonamentu. Subskrypcje są rozliczane przez Twoje konto w App Store lub Google Play."
+          ],
+          "bullets": [
+            "Subskrypcje odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu.",
+            "Subskrypcjami możesz zarządzać w ustawieniach urządzenia",
+            "Zwroty są obsługiwane przez Apple/Google zgodnie z ich zasadami",
+            "Darmowe funkcje, w tym wsparcie kryzysowe, pozostają zawsze dostępne"
+          ]
+        },
+        {
+          "title": "Dozwolone korzystanie",
+          "body": [
+            "Zgadzasz się nie:"
+          ],
+          "bullets": [
+            "Używać Aplikacji do krzywdzenia, grożenia lub nękania innych",
+            "Publikować szkodliwych, obraźliwych lub nielegalnych treści w funkcjach społecznościowych",
+            "Próbować odtwarzać kod źródłowy lub w inny sposób wykorzystywać Aplikację w nieuprawniony sposób",
+            "Używać funkcji AI do generowania szkodliwych treści",
+            "Udostępniać innym danych do logowania do swojego konta"
+          ]
+        },
+        {
+          "title": "Zasady społeczności",
+          "body": [
+            "Funkcje społecznościowe są przeznaczone do wzajemnego wsparcia. Wszystkie interakcje w społeczności muszą być pełne szacunku, wspierające i konstruktywne.",
+            "Zastrzegamy sobie prawo do usuwania treści lub zawieszania kont, które naruszają te zasady."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Ograniczenie odpowiedzialności",
+          "label": "Zastrzeżenie prawne",
+          "body": [
+            "Aplikacja jest udostępniana „w stanie takim, w jakim jest”, bez jakichkolwiek gwarancji. Nie ponosimy odpowiedzialności za decyzje podjęte na podstawie treści Aplikacji, sugestii generowanych przez AI ani interakcji w społeczności.",
+            "W najszerszym zakresie dozwolonym przez prawo nie ponosimy odpowiedzialności za jakiekolwiek pośrednie, przypadkowe lub wynikowe szkody wynikające z korzystania z Aplikacji."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Zmiany warunków",
+          "body": [
+            "Możemy od czasu do czasu aktualizować te warunki. Dalsze korzystanie z Aplikacji po wprowadzeniu zmian oznacza akceptację zaktualizowanych warunków. O istotnych zmianach poinformujemy Cię w Aplikacji."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "W razie pytań dotyczących tych warunków:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Korzystając z {{brand}}, potwierdzasz, że przeczytałeś(-aś), zrozumiałeś(-aś) i zgadzasz się z niniejszymi Warunkami korzystania z usługi."
+    }
+  },
+  "navigation": {
+    "today": "Dzisiaj",
+    "companion": "Towarzysz",
+    "insights": "Wgląd",
+    "tools": "Narzędzia",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Jest tu dla Ciebie chwila wsparcia.",
+    "daily_checkin": [
+      {
+        "title": "Chwila dla Ciebie",
+        "body": "Zatrzymaj się na moment i sprawdź, jak się masz."
+      },
+      {
+        "title": "Jak się dziś masz?",
+        "body": "Krótki check-in może pomóc Ci lepiej uporządkować dzień."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Twoja cotygodniowa refleksja jest gotowa",
+        "body": "Spójrz na miniony tydzień z życzliwością i ciekawością."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Delikatna pauza",
+        "body": "Może Ci pomóc zwolnić przed odpowiedzią."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Jak się teraz masz?",
+        "body": "Wcześniej było intensywnie. Spokojniejsze miejsce jest tu, gdy go potrzebujesz."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Zapisywanie Twoich ustawień personalizacji",
+      "preparing": "Przygotowywanie opcji członkostwa",
+      "secure": "Twoje odpowiedzi są bezpiecznie zapisywane.",
+      "errorTitle": "Nie udało się zakończyć konfiguracji",
+      "errorBody": "Sprawdź połączenie i spróbuj ponownie."
+    },
+    "welcome": {
+      "headline": "BPD Companion został stworzony dla osób żyjących z osobowością borderline.",
+      "subtext": "Spersonalizujemy Twoje doświadczenie w mniej niż 2 minuty."
+    },
+    "steps": {
+      "personalize": "Spersonalizuj",
+      "hardMoments": "Trudne momenty",
+      "goals": "Twoje cele",
+      "focus": "Spersonalizowany obszar fokusowania",
+      "howHelps": "Jak pomaga aplikacja",
+      "membership": "Członkostwo"
+    },
+    "questions": {
+      "reasonsTitle": "Co sprowadza Cię tu dziś?",
+      "reasonsSubtitle": "Wybierz wszystko, co pasuje. Możesz później zmienić kierunek.",
+      "reasonsOther": "Powiedz nam, co Cię tu sprowadziło",
+      "situationsTitle": "Jakie sytuacje są dla Ciebie najtrudniejsze?",
+      "situationsSubtitle": "To pomaga BPD Companion zrozumieć, gdzie wsparcie powinno pojawić się najpierw.",
+      "situationsOther": "Dodaj kolejną sytuację",
+      "successTitle": "Jak będzie wyglądał sukces za 3 miesiące?",
+      "successSubtitle": "Wybierz zmiany, które byłyby dla Ciebie ważne.",
+      "successOther": "Dodaj własny cel",
+      "selectAtLeastOne": "Wybierz co najmniej jedną opcję."
+    },
+    "options": {
+      "emotional_overwhelm": "Przytłoczenie emocjami",
+      "fear_of_abandonment": "Lęk przed porzuceniem",
+      "relationship_problems": "Problemy w relacjach",
+      "mood_swings": "Wahania nastroju",
+      "anger": "Złość",
+      "impulsive_behaviours": "Impulsywne zachowania",
+      "anxiety": "Lęk",
+      "depression": "Depresja",
+      "self_esteem": "Poczucie własnej wartości",
+      "recently_diagnosed": "Niedawno otrzymałem(-am) diagnozę",
+      "understand_myself": "Chcę lepiej zrozumieć siebie",
+      "arguments": "Kłótnie",
+      "feeling_ignored": "Poczucie bycia ignorowanym(-ą)",
+      "rejection": "Odrzucenie",
+      "breakups": "Rozstania",
+      "loneliness": "Samotność",
+      "family": "Rodzina",
+      "dating": "Randkowanie",
+      "work": "Praca",
+      "stress": "Stres",
+      "better_emotional_control": "Lepsza kontrola emocji",
+      "healthier_relationships": "Zdrowsze relacje",
+      "less_anxiety": "Mniej lęku",
+      "fewer_emotional_crises": "Mniej kryzysów emocjonalnych",
+      "better_communication": "Lepsza komunikacja",
+      "feeling_calmer": "Większy spokój",
+      "understanding_triggers": "Zrozumienie moich wyzwalaczy",
+      "building_healthy_habits": "Budowanie zdrowych nawyków",
+      "other": "Inne"
+    },
+    "focus": {
+      "intro": "Na podstawie Twoich odpowiedzi, Twój spersonalizowany obszar fokusowania to:",
+      "relationship": "Stabilność relacji",
+      "regulation": "Regulacja emocji",
+      "pause": "Zatrzymywanie się przed reakcją",
+      "triggers": "Rozumienie wyzwalaczy",
+      "steadiness": "Codzienna równowaga",
+      "supportWith": "Wsparcie z {{answer}}",
+      "helps": "BPD Companion może w tym pomóc.",
+      "primary": "Główny obszar fokusowania",
+      "secondary": "Drugorzędny obszar fokusowania",
+      "third": "Trzeci obszar fokusowania"
+    },
+    "helps": {
+      "headline": "BPD Companion może pomóc Ci w {{items}}.",
+      "companion": "Asystent AI pomaga uporządkować trudne chwile, zanim przerodzą się w kryzysy.",
+      "checkins": "Codzienne meldunki pomagają rozpoznawać wzorce emocjonalne.",
+      "tools": "Prowadzone narzędzia pomagają zatrzymać się przed reakcją.",
+      "insights": "Wglądy pomagają zrozumieć wyzwalacze i postępy.",
+      "community": "Społeczność pomaga użytkownikom czuć się mniej osamotnionymi.",
+      "checkinsTitle": "Codzienne check-iny",
+      "toolsTitle": "Narzędzia do zatrzymania się",
+      "insightsTitle": "Spersonalizowane wglądy"
+    },
+    "membership": {
+      "headline": "Rozpocznij bezpłatny okres próbny.",
+      "subheadline": "Wszystko jest odblokowane od pierwszego dnia.",
+      "transformTitle": "Wyobraź sobie, że czujesz się:",
+      "includesTitle": "Twój plan członkostwa obejmuje:",
+      "trialNote": "Anuluj w dowolnym momencie przed końcem okresu próbnego. Nie zostaniesz obciążony(-a) opłatą, dopóki okres próbny się nie skończy.",
+      "primary": "Rozpocznij bezpłatny okres próbny",
+      "marketingTitle": "Wyciągnij więcej z okresu próbnego BPD Companion",
+      "marketingDescription": "Otrzymuj praktyczne narzędzia związane z BPD, informacje o nowych funkcjach i oferty tylko dla członków e-mailem.",
+      "marketingSaveError": "Nie udało się zapisać Twojej preferencji dotyczącej e-maili. Możesz to zmienić później w Profilu.",
+      "referralLabel": "Kod polecający",
+      "referralDescription": "Masz kod od twórcy BPD Companion? Wpisz go tutaj.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Ten kod twórcy nie jest aktywny. Sprawdź kod i spróbuj ponownie.",
+      "referralSelf": "Kody twórców nie mogą być użyte na własnym koncie twórcy.",
+      "referralSaveError": "Nie udało się zastosować tego kodu twórcy. Możesz kontynuować bez niego.",
+      "transformations": [
+        "Spokój podczas kłótni zamiast natychmiastowej reakcji",
+        "Umieć zrozumieć, dlaczego dziś zmienił Ci się nastrój",
+        "Świadomość wyzwalaczy, zanim się nasilą",
+        "Większa pewność siebie przed wysyłaniem trudnych wiadomości",
+        "Mniej samotności i mniej oceniania ze strony innych",
+        "Wsparcie każdego dnia, nie tylko w chwilach kryzysowych"
+      ],
+      "benefits": [
+        "Nieograniczony Asystent AI",
+        "Nieograniczone check-iny",
+        "Rejestr myśli CBT",
+        "Narzędzia DBT",
+        "Uspokój mnie i zatrzymaj się przed wysłaniem",
+        "Rozumienie wyzwalaczy",
+        "Mapa emocji",
+        "Wsparcie relacji",
+        "Narzędzia do refleksji",
+        "Społeczność",
+        "Śledzenie postępów",
+        "Przyszłe aktualizacje w cenie"
+      ],
+      "marketingConsentLabel": "Wysyłaj mi pomocne e-maile i oferty specjalne",
+      "marketingFooter": "Opcjonalne. Możesz zrezygnować w dowolnym momencie."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Nie zalogowano",
+    "you": "Ty",
+    "sections": {
+      "subscription": "SUBSKRYPCJA",
+      "account": "KONTO",
+      "communityProfile": "PROFIL SPOŁECZNOŚCIOWY",
+      "notifications": "POWIADOMIENIA",
+      "appearance": "WYGLĄD",
+      "privacySafety": "PRYWATNOŚĆ I BEZPIECZEŃSTWO",
+      "legalHelp": "POMOC PRAWNA I WSPARCIE",
+      "accountControl": "KONTROLA KONTA"
+    },
+    "header": {
+      "eyebrow": "Konto",
+      "title": "Profil i ustawienia",
+      "signedInAs": "Zalogowano jako"
+    },
+    "membership": {
+      "expoLocalDescription": "Zobacz miesięczne i roczne plany subskrypcji.",
+      "startTitle": "Rozpocznij subskrypcję",
+      "membershipTitle": "Subskrypcja",
+      "manageTitle": "Zarządzaj subskrypcją",
+      "trialDescription": "Twój 3-dniowy okres próbny jest aktywny. Możesz zarządzać subskrypcją w dowolnym momencie.",
+      "activeDescription": "Zobacz plany, szczegóły odnowienia i dostęp do subskrypcji.",
+      "plansDescription": "Zobacz miesięczne i roczne plany subskrypcji.",
+      "restoreTitle": "Przywróć zakupy",
+      "restoringTitle": "Przywracanie zakupów...",
+      "restoreDescription": "Przywróć aktywną subskrypcję w App Store lub Google Play.",
+      "restoreActive": "Subskrypcję przywrócono. Subskrypcja jest aktywna.",
+      "restoreInactive": "Nie znaleziono aktywnej subskrypcji.",
+      "restoreLoadingTitle": "Przywróć zakup",
+      "restoreLoadingMessage": "Opcje subskrypcji się ładują. Spróbuj ponownie za chwilę."
+    },
+    "account": {
+      "email": "E-mail",
+      "changePassword": "Zmień hasło",
+      "changePasswordDescription": "Wyślij bezpiecznego e-maila z instrukcją resetowania hasła.",
+      "emailRequiredTitle": "E-mail wymagany",
+      "emailRequiredMessage": "Zaloguj się za pomocą adresu e-mail, aby zresetować hasło.",
+      "resetSent": "E-mail z instrukcją resetowania hasła wysłano na {{email}}.",
+      "resetFailedTitle": "Nie udało się zresetować hasła",
+      "resetFailedMessage": "Nie udało nam się wysłać e-maila z instrukcją resetowania hasła.",
+      "sendResetTitle": "Wysłać reset hasła?",
+      "sendResetMessage": "Wyślemy instrukcje resetowania hasła na {{email}}.",
+      "send": "Wyślij"
+    },
+    "community": {
+      "setup": "Skonfiguruj profil społecznościowy",
+      "description": "Społeczność pokazuje Twoją nazwę użytkownika lub nazwę wyświetlaną, nigdy adres e-mail.",
+      "username": "Nazwa użytkownika",
+      "usernamePlaceholder": "nazwa użytkownika",
+      "usernameHelp": "3–20 znaków. Tylko litery, cyfry i podkreślenia.",
+      "displayName": "Nazwa wyświetlana — opcjonalna",
+      "displayNamePlaceholder": "Jak inni mogą Cię nazywać",
+      "avatarColor": "Kolor awatara",
+      "saving": "Zapisywanie...",
+      "saved": "Zapisano",
+      "save": "Zapisz profil społecznościowy",
+      "create": "Utwórz profil społecznościowy",
+      "saveError": "Nie udało się zapisać profilu społecznościowego.",
+      "errors": {
+        "tooShort": "Nazwa użytkownika musi mieć co najmniej 3 znaki.",
+        "tooLong": "Nazwa użytkownika może mieć najwyżej 20 znaków.",
+        "invalidCharacters": "Używaj tylko liter, cyfr i podkreśleń. Bez spacji.",
+        "taken": "Ta nazwa użytkownika jest już zajęta. Spróbuj innej."
+      }
+    },
+    "notifications": {
+      "settings": "Ustawienia powiadomień",
+      "summary": "Częstotliwość: {{frequency}} · {{quietHours}}",
+      "quietOn": "Godziny wyciszenia włączone",
+      "quietOff": "Godziny wyciszenia wyłączone",
+      "frequencies": {
+        "minimal": "Minimalna",
+        "balanced": "Zrównoważona",
+        "supportive": "Wspierająca"
+      },
+      "dailyReminder": "Codzienne przypomnienie o meldunku",
+      "dailyReminderDescription": "Delikatna zachęta, by utrzymać nawyk."
+    },
+    "appearance": {
+      "language": "Język",
+      "theme": "Preferencja motywu",
+      "themeDescription": "Wybierz jasny lub ciemny interfejs.",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "replayTutorial": "Odtwórz samouczek aplikacji",
+      "replayTutorialDescription": "Przejrzyj sekcje Dzisiaj, Towarzysz, Narzędzia, Wglądy, Społeczność i ustawienia profilu.",
+      "tutorialReady": "Samouczek aplikacji jest gotowy do ponownego odtworzenia.",
+      "tutorialFailedTitle": "Nie udało się odtworzyć samouczka"
+    },
+    "privacy": {
+      "shareContext": "Udostępnij kontekst Towarzyszowi AI",
+      "shareContextDescription": "Pozwól AI odwoływać się do Twoich zapisanych wzorców.",
+      "medicalDisclaimer": "Zastrzeżenie medyczne / zasoby kryzysowe",
+      "medicalDisclaimerDescription": "Przeczytaj wskazówki dotyczące bezpieczeństwa i znajdź opcje pilnego wsparcia.",
+      "crisisSettings": "Ustawienia wsparcia kryzysowego",
+      "crisisSettingsDescription": "Kontakty alarmowe i preferencje dotyczące wsparcia kryzysowego."
+    },
+    "legal": {
+      "privacyPolicy": "Polityka prywatności",
+      "privacyPolicyDescription": "Jak Twoje dane są chronione i wykorzystywane.",
+      "terms": "Warunki korzystania",
+      "termsDescription": "Warunki dotyczące subskrypcji, konta i korzystania z aplikacji.",
+      "support": "Skontaktuj się z pomocą techniczną",
+      "supportDescription": "Uzyskaj pomoc, zgłoś problem lub prześlij opinię.",
+      "rate": "Oceń BPD Companion",
+      "rateDescription": "Podziel się szczerą opinią, jeśli aplikacja okazała się pomocna."
+    },
+    "accountControl": {
+      "delete": "Usuń konto",
+      "deleteDescription": "Złóż prośbę o usunięcie konta i danych osobowych.",
+      "logout": "Wyloguj się",
+      "logoutDescription": "Wyloguj się z tego urządzenia.",
+      "logoutFailedTitle": "Nie udało się wylogować",
+      "logoutConfirmWeb": "Wylogować się z BPD Companion?",
+      "logoutTitle": "Wylogować się?",
+      "logoutMessage": "Możesz zalogować się ponownie w dowolnym momencie.",
+      "tryAgain": "Spróbuj ponownie."
+    },
+    "notificationPreferences": {
+      "title": "Preferencje powiadomień",
+      "subtitle": "Wybierz przypomnienia odpowiednie dla Ciebie. Mają wspierać, nigdy nie wywierać presji.",
+      "sections": {
+        "frequency": "CZĘSTOTLIWOŚĆ PRZYPOMNIEŃ",
+        "daily": "CODZIENNE PRZYPOMNIENIA",
+        "weekly": "TYGODNIOWE PRZYPOMNIENIA",
+        "contextual": "WSPARCIE KONTEKSTOWE",
+        "membership": "CZŁONKOSTWO",
+        "smart": "INTELIGENTNE POWIADOMIENIA O ZACHOWANIU",
+        "quiet": "GODZINY WYCISZENIA"
+      },
+      "frequencyHints": {
+        "minimal": "Tylko najważniejsze przypomnienia, takie jak codzienny meldunek i tygodniowa refleksja.",
+        "balanced": "Podstawowe przypomnienia oraz delikatne wsparcie kontekstowe.",
+        "supportive": "Wszystkie dostępne przypomnienia, w tym zachęty do podtrzymania serii i ponownego zaangażowania."
+      },
+      "labels": {
+        "reminderTime": "Godzina przypomnienia",
+        "morningTime": "Godzina poranna",
+        "eveningTime": "Godzina wieczorna",
+        "preferredDay": "Preferowany dzień",
+        "preferredTime": "Preferowana pora",
+        "start": "Początek",
+        "end": "Koniec",
+        "to": "do"
+      },
+      "weekdaysShort": [
+        "Niedz.",
+        "Pon.",
+        "Wt.",
+        "Śr.",
+        "Czw.",
+        "Pt.",
+        "Sob."
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Codzienny check-in",
+          "Delikatne przypomnienie, by zatrzymać się i sprawdzić, jak się masz"
+        ],
+        "morningRitual": [
+          "Poranny rytuał",
+          "Zacznij dzień od uważności emocjonalnej"
+        ],
+        "streakSupport": [
+          "Wsparcie dla ciągłości",
+          "Zachęta, by utrzymać rytm check-inów"
+        ],
+        "weeklyReflection": [
+          "Cotygodniowa refleksja",
+          "Gdy podsumowanie Twojej cotygodniowej refleksji będzie gotowe"
+        ],
+        "therapistReport": [
+          "Raport dla terapeuty",
+          "Gdy zostanie wygenerowany nowy raport z terapii"
+        ],
+        "weekendReminders": [
+          "Przypomnienia na weekend",
+          "Otrzymuj przypomnienia także w weekendy"
+        ],
+        "relationshipSupport": [
+          "Wsparcie w relacjach",
+          "Delikatne przypomnienia o przerwie w trudnych sytuacjach w relacjach"
+        ],
+        "regulationFollowUps": [
+          "Przypomnienia po zdarzeniach silnego napięcia",
+          "Sprawdź, jak się masz po epizodach wysokiego napięcia"
+        ],
+        "calmFollowups": [
+          "Spokojne przypomnienia po okresach intensywnych emocji",
+          "Delikatne sprawdzenie, jak się masz, gdy intensywne chwile już miną"
+        ],
+        "gentleNudges": [
+          "Delikatne przypomnienia",
+          "Wspierające przypomnienia na koniec dnia"
+        ],
+        "reengagement": [
+          "Ponowne zaangażowanie",
+          "Wspierająca zachęta, jeśli dawno Cię tu nie było"
+        ],
+        "membershipInsights": [
+          "Wglądy dotyczące członkostwa",
+          "Powiadomienia o głębszych wzorcach emocjonalnych"
+        ],
+        "featureReminders": [
+          "Przypomnienia o funkcjach",
+          "Okazjonalne przypomnienia o zaawansowanych funkcjach, które już poznałeś(-aś)"
+        ],
+        "membershipReminders": [
+          "Przypomnienia o członkostwie",
+          "Życzliwe przypomnienia o korzyściach z członkostwa"
+        ],
+        "behaviorCheckIns": [
+          "Delikatne sprawdzanie, jak się masz",
+          "Wspierająca zachęta, jeśli od dłuższego czasu Cię tu nie było"
+        ],
+        "distressSupport": [
+          "Wsparcie w silnym napięciu",
+          "Wspierające przypomnienia, gdy wzorce emocjonalne są bardzo intensywne"
+        ],
+        "reflectionPrompts": [
+          "Pytania do refleksji",
+          "Pytania do dziennika po intensywnych wymianach wiadomości"
+        ],
+        "progressCelebrations": [
+          "Świętowanie postępów",
+          "Świętuj serie, wglądy i rozwój emocjonalny"
+        ],
+        "quietHours": [
+          "Włącz ciche godziny",
+          "Brak powiadomień w tym przedziale czasu"
+        ]
+      },
+      "membershipNote": "Przypomnienia o członkostwie nigdy nie są wysyłane w chwilach silnego napięcia ani kryzysu.",
+      "smartNote": "Te powiadomienia dostosowują się do Twojego zachowania i wzorców emocjonalnych. Zawsze uwzględniają Twój aktualny stan emocjonalny.",
+      "safetyNote": "Nigdy nie wysyłamy przypomnień opartych na poczuciu winy, nacisku ani zachęt do członkostwa w czasie silnego napięcia. Najważniejsze jest Twoje bezpieczeństwo emocjonalne."
+    },
+    "crisisSettings": {
+      "title": "Wsparcie kryzysowe",
+      "save": "Zapisz",
+      "intro": "Te ustawienia pomagają aplikacji wspierać Cię w chwilach silnego napięcia. Wszystko pozostaje prywatne na Twoim urządzeniu.",
+      "emergencyContact": "Kontakt alarmowy",
+      "phoneOrName": "Numer telefonu lub imię",
+      "phonePlaceholder": "np. 555-123-4567 lub Mama",
+      "crisisLine": "Linia kryzysowa",
+      "preferredLine": "Preferowany numer linii kryzysowej",
+      "linePlaceholder": "np. lokalna linia kryzysowa",
+      "lineHelper": "Tryb bezpieczeństwa może też automatycznie pokazywać zasoby regionalne, jeśli są dostępne.",
+      "threshold": "Próg Trybu Bezpieczeństwa",
+      "thresholdDescription": "Gdy poziom Twojego napięcia osiągnie ten próg, aplikacja zasugeruje aktywowanie Trybu Bezpieczeństwa.",
+      "reminder": "Przypomnienie o Trybie bezpieczeństwa",
+      "reminderDescription": "Pokaż delikatne przypomnienie, gdy napięcie jest wysokie",
+      "note": "Ustawienie siatki bezpieczeństwa to akt troski o siebie. Zasługujesz na wsparcie w najtrudniejszych chwilach."
+    },
+    "dataDeletion": {
+      "title": "Usuń moje dane",
+      "warningTitle": "Usuwanie danych jest nieodwracalne",
+      "warningDescription": "Wybrane dane zostaną trwale usunięte z tego urządzenia. Nie można tego cofnąć.",
+      "selectData": "Wybierz dane do usunięcia",
+      "selectAll": "Zaznacz wszystko",
+      "deselectAll": "Odznacz wszystko",
+      "deleted": "Usunięto",
+      "deleteButton": "Usuń {{count}} kategorię",
+      "deleteButton_plural": "Usuń {{count}} kategorie",
+      "confirmAllTitle": "Usunąć wszystkie dane?",
+      "confirmSomeTitle": "Usunąć wybrane dane?",
+      "confirmAllMessage": "Spowoduje to trwałe usunięcie wszystkich Twoich danych z tego urządzenia. Tego działania nie można cofnąć.",
+      "confirmSomeMessage": "Spowoduje to trwałe usunięcie {{count}} kategorii danych. Tego działania nie można cofnąć.",
+      "confirmSomeMessage_plural": "Spowoduje to trwałe usunięcie {{count}} kategorii danych. Tego działania nie można cofnąć.",
+      "deletePermanently": "Usuń trwale",
+      "errorTitle": "Błąd",
+      "errorMessage": "Coś poszło nie tak podczas usuwania Twoich danych. Spróbuj ponownie.",
+      "needHelp": "Potrzebujesz pomocy?",
+      "helpText": "Jeśli chcesz całkowicie usunąć swoje konto, w tym wszelkie dane po stronie serwera, skontaktuj się z nami pod adresem:",
+      "email": "E-mail",
+      "processing": "Wnioski o usunięcie konta są realizowane w ciągu 30 dni. Po zakończeniu otrzymasz e-mail z potwierdzeniem.",
+      "categories": {
+        "journal": [
+          "Wpisy do dziennika",
+          "Wszystkie wpisy do dziennika, prowadzone dzienniki i refleksje"
+        ],
+        "messages": [
+          "Szkice wiadomości i historia",
+          "Wszystkie szkice wiadomości, przeredagowania, wyniki i wzorce komunikacji"
+        ],
+        "companion": [
+          "Dane asystenta AI",
+          "Historia rozmów, pamięć asystenta i wyuczone preferencje"
+        ],
+        "emotions": [
+          "Dane emocjonalne",
+          "Check-iny, profile emocjonalne, historia nastroju i wglądy"
+        ],
+        "profile": [
+          "Profil i preferencje",
+          "Ustawienia profilu, dane z onboardingu i wszystkie preferencje aplikacji"
+        ]
+      }
+    },
+    "support": {
+      "title": "Wsparcie i opinie",
+      "quickLinks": "SZYBKIE LINKI",
+      "emailSupport": "Wsparcie e-mailowe",
+      "privacyDescription": "Jak chronimy Twoje dane",
+      "termsDescription": "Warunki korzystania",
+      "deleteDescription": "Usuń swoje dane osobowe",
+      "sendFeedback": "WYŚLIJ OPINIĘ",
+      "feedbackType": "Jakiego rodzaju opinię chcesz przesłać?",
+      "experience": "Jak oceniasz swoje doświadczenie?",
+      "message": "Twoja wiadomość",
+      "messagePlaceholder": "Napisz, co masz na myśli...",
+      "submit": "Wyślij opinię",
+      "missingTitle": "Brak informacji",
+      "missingMessage": "Wybierz rodzaj opinii i napisz swoją wiadomość.",
+      "errorTitle": "Błąd",
+      "errorMessage": "Nie udało się zapisać Twojej opinii. Spróbuj ponownie.",
+      "thanks": "Dziękujemy",
+      "thanksDescription": "Twoja opinia pomaga nam ulepszać {{brand}} dla wszystkich. Czytamy każdą wiadomość.",
+      "sendMore": "Wyślij więcej opinii",
+      "done": "Gotowe",
+      "faqTitle": "NAJCZĘŚCIEJ ZADAWANE PYTANIA",
+      "types": {
+        "bug": "Zgłoszenie błędu",
+        "feature": "Pomysł na funkcję",
+        "general": "Ogólna opinia",
+        "appreciation": "Wyrazy uznania"
+      },
+      "faq": [
+        [
+          "Czy moje dane są prywatne?",
+          "Tak. Domyślnie wszystkie dane są przechowywane lokalnie na Twoim urządzeniu. Szczegóły znajdziesz w naszej Polityce prywatności."
+        ],
+        [
+          "Jak anulować subskrypcję?",
+          "Subskrypcjami możesz zarządzać w ustawieniach urządzenia (App Store lub Google Play)."
+        ],
+        [
+          "Czy mogę usunąć moje dane?",
+          "Tak. Przejdź do Profil > Usuń moje dane, aby usunąć wybrane kategorie lub wszystkie dane."
+        ],
+        [
+          "Czy AI jest prawdziwym terapeutą?",
+          "Nie. Towarzysz AI to narzędzie samopomocowe, a nie zamiennik profesjonalnej opieki psychicznej."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Zastrzeżenie dotyczące zdrowia psychicznego",
+      "heroTitle": "Ważne informacje",
+      "heroDescription": "Przeczytaj uważnie przed użyciem {{brand}}",
+      "primaryWarning": "{{brand}} to aplikacja wspierająca samopomoc. Nie zastępuje profesjonalnej opieki psychicznej, terapii, diagnozy ani leków.",
+      "whatItIs": "Czym jest ta aplikacja",
+      "whatItIsNot": "Czym ta aplikacja nie jest",
+      "aiTitle": "Treści generowane przez AI",
+      "aiIntro": "Towarzysz AI, analiza wiadomości i funkcje wglądu korzystają ze sztucznej inteligencji do generowania odpowiedzi. Te odpowiedzi są:",
+      "aiFooter": "Zawsze konsultuj decyzje kliniczne z wykwalifikowanymi specjalistami zdrowia psychicznego.",
+      "crisisTitle": "Zasoby kryzysowe",
+      "crisisDescription": "Jeśli Ty lub ktoś, kogo znasz, jest w bezpośrednim niebezpieczeństwie albo doświadcza kryzysu psychicznego, skontaktuj się z jednym z tych zasobów:",
+      "immediateDanger": "Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod lokalny numer alarmowy.",
+      "footer": "Bardzo zależy nam na Twoim dobrostanie. Jeśli jest Ci trudno, skontaktuj się ze specjalistą zdrowia psychicznego. Zasługujesz na prawdziwe, wykwalifikowane wsparcie.",
+      "isItems": [
+        "Narzędzie do świadomości emocji i autorefleksji",
+        "Towarzysz do ćwiczenia umiejętności komunikacji",
+        "Miejsce do prowadzenia dziennika i śledzenia nastroju",
+        "Uzupełnienie profesjonalnego leczenia",
+        "Przestrzeń do ćwiczenia umiejętności radzenia sobie inspirowanych DBT"
+      ],
+      "notItems": [
+        "Nie terapeuta ani specjalista zdrowia psychicznego",
+        "Nie narzędzie diagnostyczne",
+        "Nie zastępuje zarządzania leczeniem farmakologicznym",
+        "Nie jest usługą ratunkową ani kryzysową",
+        "Nie jest wykwalifikowana do udzielania porad klinicznych"
+      ],
+      "aiItems": [
+        "Nie jest poradą kliniczną",
+        "Nie zawsze dokładne ani odpowiednie do Twojej sytuacji",
+        "Generowane na podstawie wzorców, a nie profesjonalnej oceny",
+        "Przeznaczone do wspierania refleksji, a nie zastępowania fachowych wskazówek"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion nie jest wsparciem kryzysowym. Jeśli możesz zrobić krzywdę sobie lub komuś innemu, skontaktuj się teraz z lokalnymi służbami ratunkowymi lub linią kryzysową.",
+    "notTherapy": "Ta aplikacja wspiera refleksję i ćwiczenie umiejętności. Nie zastępuje terapii, opieki medycznej ani pomocy w nagłym wypadku.",
+    "banner": {
+      "compactCrisis": "Jesteś ważna/y. Wsparcie jest dostępne 24/7.",
+      "compactElevated": "Przechodzisz przez coś bardzo trudnego. Narzędzia są tu dla Ciebie.",
+      "crisisHeader": "Nie jesteś teraz sama/sam.",
+      "supportHeader": "Wsparcie jest tu dla Ciebie",
+      "dismiss": "OK",
+      "immediateDanger": "Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod lokalny numer alarmowy.",
+      "calmTool": "Uspokój mnie",
+      "crisisMode": "Tryb kryzysowy",
+      "trustedContactPrompt": "Czy jest ktoś zaufany, do kogo możesz teraz się odezwać?"
+    },
+    "mode": {
+      "title": "Przeżywasz trudny moment",
+      "subtitle": "To minie. Zadbajmy teraz o Twoje bezpieczeństwo.",
+      "breathe": "Oddychaj ze mną",
+      "breathingInstruction": "Wdech... 2... 3... 4... Zatrzymaj... Wydech... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Skontaktuj się teraz",
+      "grounding": "Spróbuj ćwiczenia uziemiającego",
+      "guided": "Tryb prowadzonej regulacji",
+      "reminder": "Przetrwałaś/przetrwałeś już każdy trudny moment przed tym.\nPrzetrwasz także ten."
+    },
+    "crisisMode": {
+      "title": "Tryb kryzysowy",
+      "subtitle": "Krok po kroku. Jesteś tu bezpieczna/y.",
+      "breathHint": "Wdech przez 4... Wstrzymaj przez 4... Wydech przez 6...",
+      "continueGrounding": "Przejdź do uziemiania",
+      "groundingTitle": "Uziemienie 5-4-3-2-1",
+      "groundingSubtitle": "Połącz się z teraźniejszością za pomocą zmysłów",
+      "done": "Gotowe",
+      "progress": "{{done}} z {{total}} ukończone",
+      "previous": "Poprzedni",
+      "next": "Następny",
+      "calmTitle": "Spokojne wsparcie",
+      "calmSubtitle": "Krótkie, proste wskazówki — krok po kroku",
+      "anotherThought": "Jeszcze jedna łagodna myśl",
+      "openCompanion": "Otwórz towarzysza AI",
+      "delayTitle": "Zatrzymaj się przed wysłaniem",
+      "delaySubtitle": "Daj sobie przestrzeń. Zawsze możesz wysłać to później.",
+      "setPause": "Ustaw {{minutes}}-minutową przerwę",
+      "pauseSet": "Pauza w wiadomości ustawiona na {{minutes}} minut",
+      "pauseHint": "Wykorzystaj ten czas, by oddychać, uziemić się albo po prostu być bez ruchu.",
+      "crisisLines": "Linie kryzysowe",
+      "contactReminder": "Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod lokalny numer alarmowy.\n\nPrzetrwałaś/przetrwałeś już każdy trudny moment przed tym.\nPrzetrwasz także ten.",
+      "phases": {
+        "breathing": "Oddychaj",
+        "grounding": "Uziem się",
+        "ai_calm": "Wsparcie",
+        "message_delay": "Pauza",
+        "contact_safe": "Nawiąż kontakt"
+      },
+      "breathLabels": {
+        "inhale": "Wdech...",
+        "hold": "Przytrzymaj...",
+        "exhale": "Wydech..."
+      },
+      "senses": {
+        "sight": "Wzrok",
+        "touch": "Dotyk",
+        "sound": "Dźwięk",
+        "smell": "Zapach",
+        "taste": "Smak"
+      },
+      "groundingPrompts": {
+        "g1": "Wymień 5 rzeczy, które widzisz teraz",
+        "g2": "Wymień 4 rzeczy, których możesz dotknąć lub które czujesz",
+        "g3": "Wymień 3 rzeczy, które słyszysz",
+        "g4": "Wymień 2 rzeczy, które możesz poczuć nosem",
+        "g5": "Wymień 1 rzecz, którą możesz poczuć smakiem"
+      },
+      "calmResponses": [
+        "Jesteś teraz bezpieczna/y. Zajmijmy się tym po jednym momencie naraz.",
+        "To uczucie jest silne, ale minie. Już wcześniej przez to przeszłaś/przeszedłeś.",
+        "Na razie nie trzeba niczego decydować. Po prostu oddychaj.",
+        "Nie musisz teraz na nic odpowiadać. Ten moment jest tylko dla Ciebie.",
+        "Twoje uczucia są ważne. Zwolnijmy po prostu razem.",
+        "Jeden oddech naraz. Tylko tyle musisz teraz zrobić.",
+        "To w porządku czuć przytłoczenie. Już samo to, że tu jesteś, jest odważne.",
+        "Nic pilnego nie wymaga teraz Twojej uwagi. Po prostu bądź tu."
+      ]
+    },
+    "regulation": {
+      "title": "Regulacja kryzysowa",
+      "subtitle": "Krok po kroku. Jesteś tu bezpieczna/y.",
+      "entryMessages": [
+        "Wygląda na to, że teraz możesz odczuwać silne emocje. Uprośćmy to.",
+        "Nie musisz teraz rozwiązywać wszystkiego. Najpierw jeden mały krok.",
+        "Zwolnijmy to razem. Jesteś tu bezpieczna/y."
+      ],
+      "startCalming": "Zacznij się teraz uspokajać",
+      "orChoose": "lub wybierz, czego potrzebujesz",
+      "choosePace": "Wybierz swoje tempo",
+      "durationQuestion": "Jak długo chcesz oddychać?",
+      "beginBreathing": "Rozpocznij oddychanie",
+      "breathHint": "Wdech na 4... Wstrzymaj na 4... Wydech na 6...",
+      "continueGrounding": "Przejdź do uziemiania",
+      "feelCalmer": "Czuję się teraz spokojniej",
+      "groundTitle": "Uziem się",
+      "groundSubtitle": "Połącz się z teraźniejszością, po jednym zmyśle naraz",
+      "done": "Gotowe",
+      "progress": "{{done}} z {{total}} ukończone",
+      "previous": "Wstecz",
+      "next": "Dalej",
+      "nextStep": "Następny krok",
+      "urgeTitle": "Zauważ impuls",
+      "urgeSubtitle": "Jaki impuls jest teraz najsilniejszy?",
+      "intensity": "Jak silne to jest?",
+      "breatheFirst": "Najpierw oddech",
+      "groundMe": "Uziem mnie",
+      "delayAction": "Odłóż działanie",
+      "calmerNext": "Zobacz spokojniejsze kolejne kroki",
+      "helpNotTextTitle": "Pomóż mi jeszcze nie wysyłać wiadomości",
+      "helpNotTextSubtitle": "Możesz zapisać wersję roboczą bez wysyłania. Wróć, gdy będziesz spokojny/spokojna.",
+      "draftLabel": "Napisz to tutaj zamiast tego (opcjonalnie)",
+      "draftPlaceholder": "Co chcesz powiedzieć? Wyrzuć to tutaj bezpiecznie...",
+      "saveDraft": "Zapisz wersję roboczą bezpiecznie",
+      "draftSaved": "Wersja robocza zapisana. Możesz wrócić do niej później.",
+      "pauseTitle": "Ustaw przerwę przed wysłaniem",
+      "pauseSubtitle": "Wróć po upływie timera — impuls często słabnie",
+      "breatheWaiting": "Oddychaj w czasie oczekiwania",
+      "otherOptions": "Zobacz inne opcje",
+      "calmNextTitle": "Zwolniłeś/Zwolniłaś tempo. To wymaga prawdziwej siły.",
+      "calmNextSubtitle": "Wybierz spokojniejszy kolejny krok albo zamknij to, kiedy będziesz gotowy/gotowa.",
+      "feelBetter": "Teraz czuję się lepiej",
+      "entryChoices": {
+        "ec1": "Oddychaj ze mną",
+        "ec2": "Uziem mnie",
+        "ec3": "Pomóż mi jeszcze nie pisać",
+        "ec4": "Czuję silny impuls"
+      },
+      "urges": {
+        "ru1": "Napisz do nich",
+        "ru2": "Zadzwoń do nich",
+        "ru3": "Wytłumacz wszystko",
+        "ru4": "Zniknij",
+        "ru5": "Wyładuj złość",
+        "ru6": "Poproś o uspokojenie",
+        "ru7": "Odizoluj się",
+        "ru8": "Przepraszaj za często"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Nazwij 5 rzeczy, które widzisz teraz",
+          "WIDZĘ"
+        ],
+        "gs2": [
+          "Nazwij 4 rzeczy, które możesz fizycznie poczuć",
+          "CZUJĘ"
+        ],
+        "gs3": [
+          "Nazwij 3 rzeczy, które słyszysz",
+          "SŁYSZĘ"
+        ],
+        "gs4": [
+          "Zorientuj się w pokoju — powoli spójrz w lewo, potem w prawo",
+          "ZORIENTUJ SIĘ"
+        ],
+        "gs5": [
+          "Poczuj stopy na podłodze. Delikatnie dociśnij je do podłogi.",
+          "OPIERZ SIĘ"
+        ]
+      },
+      "compassion": [
+        "Ten impuls ma sens. Wynika z prawdziwej potrzeby w Tobie.",
+        "Możesz odczuwać ten impuls, nie poddając się mu. Minie.",
+        "Impuls może minąć, jeśli mu nie ulegniesz.",
+        "Impulsy osiągają szczyt i słabną. Wystarczy poczekać, nie działać.",
+        "To mówi twój układ nerwowy. Możesz go usłyszeć, nie podążając za nim."
+      ],
+      "intensityLabels": {
+        "mild": "łagodny",
+        "moderate": "umiarkowany",
+        "strong": "silny",
+        "very strong": "bardzo silny",
+        "overwhelming": "przytłaczający"
+      },
+      "delayEncouragement": {
+        "2": "Dwie minuty mogą zmienić wszystko. Po prostu oddychaj.",
+        "5": "Pięć minut przestrzeni to prezent dla ciebie.",
+        "10": "Dziesięć minut wystarczy, by większość impulsów osłabła."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Napisz w dzienniku",
+          "Ujmij myśli w słowa w bezpieczny sposób"
+        ],
+        "cna2": [
+          "Porozmawiaj z AI Companion",
+          "Pracuj nad tym przy spokojnym wsparciu"
+        ],
+        "cna3": [
+          "Symuluj odpowiedzi",
+          "Wypróbuj różne sposoby komunikacji"
+        ],
+        "cna4": [
+          "Użyj bezpiecznego przeredagowania",
+          "Ułóż spokojniejszą wiadomość"
+        ],
+        "cna5": [
+          "Zrób kolejną rundę uziemiania",
+          "Buduj dalej spokój"
+        ],
+        "cna6": [
+          "Wróć za 10 minut",
+          "Daj sobie przestrzeń"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Wszystko jest odblokowane od pierwszego dnia: Companion, check-iny, narzędzia, społeczność, wglądy i śledzenie postępów.",
+    "whatHelpsWith": "W czym pomaga członkostwo",
+    "fullAccessIncludes": "Pełny dostęp obejmuje",
+    "alsoIncluded": "W zestawie także",
+    "tryAgain": "Spróbuj ponownie",
+    "restore": "Przywróć zakup",
+    "restoring": "Przywracanie...",
+    "processing": "Przetwarzanie...",
+    "manageTitle": "Zarządzaj subskrypcją",
+    "manageFallback": "Otwórz ustawienia subskrypcji w App Store lub Google Play, aby zarządzać swoim członkostwem.",
+    "loadingTitle": "Wczytywanie opcji członkostwa",
+    "unavailableTitle": "Opcje członkostwa są niedostępne",
+    "loadingBody": "Opcje członkostwa są wczytywane. Spróbuj ponownie za chwilę. Nadal możesz przywrócić istniejącą subskrypcję.",
+    "unavailableBody": "Spróbuj ponownie. Nadal możesz przywrócić istniejącą subskrypcję.",
+    "loadingAlertTitle": "Opcje członkostwa są wczytywane",
+    "loadingAlertBody": "Spróbuj ponownie za chwilę.",
+    "closeRequiresTrial": "Rozpocznij bezpłatny okres próbny, aby uzyskać dostęp do BPD Companion.",
+    "restoreActive": "Subskrypcja przywrócona. Dostęp do członkostwa jest aktywny.",
+    "restoreNone": "Nie znaleziono aktywnego członkostwa dla tego konta w sklepie.",
+    "restoreFailed": "Nie udało się przywrócić zakupu. Spróbuj ponownie.",
+    "currentPlan": "Aktualny plan",
+    "bestValue": "Najlepsza wartość",
+    "scheduled": "Zaplanowane",
+    "trialEligible": "{{trialLength}}-dniowy okres próbny dla nowych, kwalifikujących się subskrybentów · Anuluj w dowolnym momencie",
+    "cancelAnytime": "Anuluj w dowolnym momencie",
+    "trialClarifier": "Anuluj w dowolnym momencie przed końcem okresu próbnego {{trialLength}}. Opłata nie zostanie pobrana do czasu zakończenia okresu próbnego.",
+    "settingsClarifier": "Anuluj w dowolnym momencie w ustawieniach subskrypcji w App Store lub Google Play.",
+    "disclaimer": "Opłata zostanie pobrana z Twojego Apple ID lub konta Google Play po potwierdzeniu zakupu. Subskrypcja odnawia się automatycznie, chyba że zostanie anulowana przed końcem bieżącego okresu. Subskrypcją możesz zarządzać i ją anulować w ustawieniach konta w sklepie. To aplikacja towarzysząca, nie zamiennik terapii ani porady medycznej.",
+    "plans": {
+      "monthly": "Miesięcznie",
+      "yearly": "Rocznie"
+    },
+    "valueItems": {
+      "patternsTitle": "Zrozum emocjonalne wzorce",
+      "patternsDescription": "Połącz wyzwalacze, emocje, lęki, impulsy, działania i skutki.",
+      "pauseTitle": "Zatrzymaj impulsywne reakcje",
+      "pauseDescription": "Użyj Companion i Don't Send It przed wysłaniem wiadomości, w konflikcie lub gdy możesz tego później żałować.",
+      "skillsTitle": "Buduj umiejętności regulacji",
+      "skillsDescription": "Ćwicz narzędzia uspokajające, umiejętności w stylu DBT oraz krótkie lekcje z życia codziennego."
+    },
+    "features": {
+      "companionTitle": "Nieograniczony AI Companion",
+      "companionDescription": "Przejdź przez trudne chwile z dopasowanym kontekstem i pamięcią.",
+      "checkinsTitle": "Codzienne check-iny i śledzenie emocji",
+      "checkinsDescription": "Śledź intensywność, emocje, wyzwalacze, impulsy, relacje i notatki.",
+      "insightsTitle": "Spersonalizowane wglądy i mapa emocji",
+      "insightsDescription": "Zobacz zapisane wglądy, powtarzające się wzorce, wyzwalacze i postępy w czasie.",
+      "cbtDbtTitle": "Dziennik myśli CBT i narzędzia DBT",
+      "cbtDbtDescription": "Ćwicz przeformułowanie myśli, tolerancję dyskomfortu, STOP i umiejętności radzenia sobie.",
+      "calmTitle": "Uspokój mnie",
+      "calmDescription": "Korzystaj z prowadzonych narzędzi regulacji, gdy emocje są bardzo silne.",
+      "pauseTitle": "Zatrzymaj się przed wysłaniem",
+      "pauseDescription": "Przejrzyj reaktywne wiadomości przed wysłaniem SMS-a, e-maila lub odpowiedzią.",
+      "relationshipsTitle": "Wsparcie w relacjach i rozumienie wyzwalaczy",
+      "relationshipsDescription": "Zrozum konflikt, lęk przed porzuceniem, odrzucenie, wstyd i naprawę.",
+      "communityTitle": "Narzędzia społeczności i refleksji",
+      "communityDescription": "Poczuj się mniej samotnie, zachowując jasne granice wsparcia kryzysowego i medycznego."
+    },
+    "includes": [
+      "Bez dziennych limitów",
+      "Nielimitowany Towarzysz AI",
+      "Nielimitowane check-iny i śledzenie emocji",
+      "Nielimitowane narzędzia do refleksji, CBT, DBT, wyciszania i komunikacji",
+      "Spersonalizowane wglądy, zapisane wzorce i mapa emocji",
+      "Bezpieczne dla kryzysu komunikaty wsparcia społeczności"
+    ],
+    "status": {
+      "yourMembership": "Twoje członkostwo",
+      "startTrialHero": "Rozpocznij okres próbny {{trialLength}}.",
+      "startMembershipHero": "Rozpocznij członkostwo.",
+      "managePlan": "Zarządzaj swoim planem",
+      "choosePlan": "Wybierz swój plan",
+      "checkingTitle": "Sprawdzanie statusu członkostwa",
+      "checkingBody": "Ładowanie Twojego obecnego członkostwa przed pokazaniem zmian planu.",
+      "membershipActive": "Członkostwo aktywne",
+      "membershipExpired": "Członkostwo wygasło",
+      "billingIssue": "Problem z rozliczeniem",
+      "renewalDate": "Twoja data odnowienia",
+      "startTrialTitle": "Rozpocznij okres próbny {{trialLength}}",
+      "startMembershipTitle": "Rozpocznij członkostwo",
+      "fullAccess": "Masz pełny dostęp do wszystkich funkcji, w tym Towarzysza, check-inów, narzędzi, wglądów i Społeczności.",
+      "expired": "Twoje poprzednie członkostwo wygasło {{date}}. Rozpocznij członkostwo ponownie, aby mieć pełny dostęp od pierwszego dnia.",
+      "trial": "Obecny plan: {{plan}}. Próba zakończy się {{date}}. Wszystko jest odblokowane podczas Twojego okresu próbnego w sklepie.",
+      "trialDays": "Obecny plan: {{plan}}. Próba kończy się za {{count}} dni. Wszystko jest odblokowane podczas Twojego okresu próbnego w sklepie.",
+      "trialOneDay": "Obecny plan: {{plan}}. Próba kończy się za 1 dzień. Wszystko jest odblokowane podczas Twojego okresu próbnego w sklepie.",
+      "renews": "Obecny plan: {{plan}}. Odnowienie nastąpi {{date}}. Masz pełny dostęp do wszystkich funkcji, w tym Towarzysza, check-inów, narzędzi, wglądów i Społeczności.",
+      "activeNoDate": "Obecny plan: {{plan}}. Masz pełny dostęp do wszystkich funkcji, w tym Towarzysza, check-inów, narzędzi, wglądów i Społeczności.",
+      "cancelled": "Obecny plan: {{plan}}. Dostęp kończy się {{date}}. Możesz w dowolnym momencie zarządzać rozliczeniem lub wybrać inny plan.",
+      "cancelledNoDate": "Obecny plan: {{plan}}. Dostęp pozostaje aktywny do końca bieżącego opłaconego okresu.",
+      "billing": "Obecny plan: {{plan}}. Wykryliśmy problem z rozliczeniem{{dateText}}. Zarządzaj subskrypcją w sklepie, aby zachować aktywny dostęp.",
+      "pending": "Obecny plan: {{source}}. Obecny plan pozostaje aktywny do {{date}}. Zaplanowany kolejny plan: {{target}}. Twoje członkostwo {{target}} rozpocznie się po zakończeniu bieżącego okresu {{source}} {{date}}.",
+      "startTrialBody": "Rozpocznij {{trialLength}} próbę, aby mieć pełny dostęp od pierwszego dnia. Anuluj w dowolnym momencie przed końcem próby.",
+      "startMembershipBody": "Rozpocznij członkostwo, aby mieć pełny dostęp od pierwszego dnia. Anuluj w dowolnym momencie.",
+      "membershipActiveTitle": "Członkostwo {{plan}} aktywne",
+      "trialActiveTitle": "Próba {{plan}} aktywna",
+      "membershipCancelledTitle": "Członkostwo {{plan}} anulowane"
+    },
+    "actions": {
+      "continue": "Przejdź do BPD Companion",
+      "manage": "Zarządzaj istniejącą subskrypcją",
+      "scheduled": "Zaplanowano zmianę na {{plan}}",
+      "switch": "Przełącz na {{plan}}",
+      "purchaseTrial": "Rozpocznij {{trialLength}} próbę",
+      "purchaseMembership": "Rozpocznij członkostwo",
+      "loading": "Ładowanie opcji członkostwa..."
+    },
+    "planChange": {
+      "androidDated": "Zachowasz członkostwo {{source}} do {{date}}. Potem rozpocznie się Twoje członkostwo {{target}}.",
+      "androidGeneric": "Zachowasz członkostwo {{source}} do końca bieżącego okresu rozliczeniowego. Potem rozpocznie się Twoje członkostwo {{target}}.",
+      "iosMonthlyToYearly": "Twoje roczne członkostwo może rozpocząć się od razu. Apple pokaże dokładną kwotę opłaty i ewentualną korektę przed potwierdzeniem.",
+      "iosYearlyToMonthly": "Twoje miesięczne członkostwo ma rozpocząć się po zakończeniu bieżącego rocznego okresu. Apple potwierdzi datę wejścia w życie przed potwierdzeniem.",
+      "iosGeneric": "Apple pokaże, kiedy zacznie się nowy plan, oraz ewentualną korektę rozliczenia przed potwierdzeniem."
+    },
+    "personalization": {
+      "relationship": "Napięcie w relacjach wydaje się ostatnio aktywne. Członkostwo utrzymuje dostęp do Companion, Nie wysyłaj tego i wsparcia w relacjach.",
+      "intense": "Wygląda na to, że to był intensywny tydzień. Członkostwo utrzymuje dostęp do narzędzi wyciszania i wsparcia Companion, gdy ich potrzebujesz.",
+      "practice": "Członkostwo pomaga dalej ćwiczyć: rozumieć wzorzec, zatrzymać reakcję, wybrać kolejny krok."
+    },
+    "anchors": {
+      "weekly_reflection": "Kontynuuj z głębszymi cotygodniowymi wglądami z refleksji",
+      "therapist_report": "Zachowaj pełną historię swoich raportów dla terapeuty",
+      "unlimited_ai": "Kontynuuj z nielimitowanym wsparciem Towarzysza AI",
+      "relationship_analysis": "Kontynuuj ze wsparciem analizy wzorców relacyjnych",
+      "emotional_profile": "Odkryj głębszą inteligencję wzorców emocjonalnych",
+      "secure_rewrite": "Kontynuuj z łagodnymi, pełnymi szacunku przeredagowaniami",
+      "message_simulation": "Zobacz prawdopodobne skutki, zanim wyślesz",
+      "message_health_scoring": "Uzyskaj szczegółową analizę kondycji wiadomości",
+      "communication_insights": "Odkryj swoje wzorce komunikacji",
+      "unlimited_rewrites": "Kontynuuj z nielimitowanymi przeredagowaniami wiadomości",
+      "fallback": "Kontynuuj z głębszymi narzędziami wsparcia"
+    },
+    "trialReminder": {
+      "today": "Dzisiaj — Rozpocznij {{trialLength}} próbę",
+      "reminder": "Przed końcem — Przypomnimy Ci",
+      "day3": "Po próbie — Kontynuuj wybrany plan, chyba że anulujesz",
+      "reassurance": "Przypomnimy Ci przed końcem próby.",
+      "permissionNote": "Jeśli po zakupie pozwolisz na powiadomienia, BPD Companion wyśle jedno przypomnienie około 24 godziny przed końcem próby."
+    }
+  },
+  "today": {
+    "checkInToday": "Zrób dzisiejszy check-in",
+    "complete": "Dzisiejszy check-in ukończony",
+    "viewInsights": "Zobacz dzisiejsze wglądy",
+    "intensityQuestion": "Jak intensywne jest to teraz?",
+    "intensityLow": "1 = bardzo do opanowania",
+    "intensityHigh": "10 = przytłaczające",
+    "custom": {
+      "trigger": "Opisz, co to wywołało",
+      "emotion": "Opisz, co czujesz",
+      "sensation": "Opisz, gdzie to czujesz",
+      "urge": "Opisz impuls",
+      "notes": "Cokolwiek chcesz powiedzieć..."
+    },
+    "actions": {
+      "back": "Wstecz",
+      "done": "Gotowe",
+      "save": "Zapisz",
+      "next": "Dalej",
+      "lastHint": "Dotknij narzędzia, aby je wypróbować, lub Gotowe, aby zamknąć",
+      "notesHint": "To zostanie zapisane w Twoim dzienniku",
+      "skipHint": "Możesz pominąć — wybierz to, co wydaje się właściwe",
+      "talkThrough": "Przejdź przez to",
+      "companionHigh": "Uzyskaj spokojniejsze wsparcie z Towarzyszem AI",
+      "companionProcess": "Przepracuj to, co czujesz, z Towarzyszem AI"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Lękliwy",
+        "e2": "Złość",
+        "e3": "Smutny",
+        "e4": "Pustka",
+        "e5": "Zawstydzony",
+        "e6": "Samotny",
+        "e7": "Odrzucony",
+        "e8": "Porzucony",
+        "e9": "Zazdrość",
+        "e10": "Odrętwiały",
+        "e11": "Przytłoczony",
+        "e12": "Spokojny",
+        "e13": "Coś innego"
+      },
+      "triggers": {
+        "t1": "Opóźniona odpowiedź",
+        "t2": "Zmiana tonu",
+        "t3": "Poczucie bycia ignorowanym",
+        "t4": "Krytyka",
+        "t5": "Konflikt",
+        "t6": "Wstyd",
+        "t7": "Samotność",
+        "t8": "Sen",
+        "t9": "Praca/szkoła",
+        "t10": "Rodzina",
+        "t11": "Pieniądze",
+        "t12": "Coś innego"
+      },
+      "body": {
+        "b1": "Klatka piersiowa",
+        "b2": "Żołądek",
+        "b3": "Gardło",
+        "b4": "Głowa",
+        "b5": "Szczęka",
+        "b6": "Barki",
+        "b7": "Dłonie",
+        "b8": "Całe ciało / wszędzie",
+        "b9": "Nie wiem",
+        "b10": "Gdzie indziej"
+      },
+      "urges": {
+        "u1": "Napisz ponownie",
+        "u2": "Dzwonić wielokrotnie",
+        "u3": "Kłócić się",
+        "u4": "Wycofać się",
+        "u5": "Przepraszać za dużo",
+        "u6": "Sprawdzić media społecznościowe",
+        "u7": "Prosić o uspokojenie",
+        "u8": "Wydać pieniądze",
+        "u9": "Pić/używać substancji",
+        "u10": "Zakończyć związek",
+        "u11": "Powiedzieć coś raniącego",
+        "u12": "Nie wiem",
+        "u13": "Coś innego"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Rodzic",
+        "friend": "Przyjaciel",
+        "ex": "Były partner/partnerka",
+        "coworker": "Współpracownik",
+        "other": "Inne"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Co to wywołało?",
+      "triggersSubtitle": "Zaznacz wszystkie pasujące opcje. Bez oceniania.",
+      "relationshipsTitle": "Kogo to dotyczyło?",
+      "relationshipsSubtitle": "Opcjonalne. To pomaga utrzymać konkretne spostrzeżenia dotyczące relacji.",
+      "emotionsTitle": "Co czujesz?",
+      "emotionsSubtitle": "Nazwij to, by to oswoić. Wybierz to, co pasuje.",
+      "bodyTitle": "Gdzie to czujesz?",
+      "bodySubtitle": "Twoje ciało ma w sobie mądrość. Zauważ, gdzie.",
+      "urgesTitle": "Jakie pojawiają się impulsy?",
+      "urgesSubtitle": "To w porządku, że pojawiają się impulsy. Nazwanie ich daje Ci wpływ.",
+      "intensityTitle": "Jak intensywne jest to teraz?",
+      "intensitySubtitle": "1 = bardzo do opanowania · 10 = przytłaczające",
+      "notesTitle": "Jeszcze coś?",
+      "notesSubtitle": "Opcjonalne. Napisz wszystko, co musisz z siebie wyrzucić.",
+      "suggestionsTitle": "Jestem tu dla Ciebie",
+      "suggestionsSubtitle": "Na podstawie tego, co napisałeś/aś, może to teraz pomóc."
+    },
+    "intensityLabels": {
+      "manageable": "Do opanowania",
+      "difficult": "Trudne",
+      "veryIntense": "Bardzo intensywne",
+      "overwhelming": "Przytłaczające"
+    },
+    "home": {
+      "today": "Dzisiaj",
+      "subtitle": "Wystarczy jeden szczery sygnał, żeby zacząć.",
+      "quickCheckIn": "Szybkie sprawdzenie",
+      "checkInTitle": "Jak się teraz czujesz?",
+      "completedTitle": "Dzisiejsze sprawdzenie ukończone ✓",
+      "notesHeader": "Szybkie dzisiejsze sprawdzenie",
+      "whatFeelsClosest": "Co jest najbliższe?",
+      "whatInfluenced": "Co na to wpłynęło?",
+      "optionalChoose": "Opcjonalne. Wybierz wszystko, co pasuje.",
+      "customInfluence": "Napisz, co na to wpłynęło",
+      "anyoneInvolved": "Czy ktoś był w to zaangażowany?",
+      "contextHint": "Opcjonalne. Może to być tylko Ty, inna osoba albo sytuacja.",
+      "customContext": "Napisz, kto lub jaki to kontekst",
+      "recommendedNextStep": "Zalecany następny krok",
+      "medicationDue": "Czas na lek",
+      "appointmentToday": "Dzisiejsza wizyta",
+      "upcomingAppointment": "Nadchodząca wizyta",
+      "quietWin": "Cichy sukces",
+      "greetings": {
+        "stillUp": "Nie śpisz jeszcze?",
+        "morning": "Dzień dobry",
+        "afternoon": "Dzień dobry",
+        "evening": "Dobry wieczór",
+        "windingDown": "Szykujesz się do snu?"
+      },
+      "saved": {
+        "created": "Dzisiejsze sprawdzenie zapisane.",
+        "updated": "Dzisiejsze sprawdzenie zaktualizowane."
+      },
+      "actions": {
+        "calmMeDown": "Uspokój mnie",
+        "companion": "Towarzysz",
+        "dontSendIt": "Nie wysyłaj tego",
+        "taken": "Zażyte",
+        "talkToCompanion": "Porozmawiaj z Towarzyszem",
+        "viewInsights": "Zobacz spostrzeżenia",
+        "editCheckIn": "Edytuj sprawdzenie",
+        "saveCheckIn": "Zapisz sprawdzenie",
+        "saveFirst": "Najpierw zapisz sprawdzenie",
+        "gotIt": "Rozumiem",
+        "continue": "Kontynuuj"
+      },
+      "spiral": {
+        "kicker": "Wykrycie spirali",
+        "title": "Widzieliśmy już podobne wzorce.",
+        "body": "To przypomina wzorzec, który wcześniej prowadził do cierpienia. To nie jest pewne, ale zwolnienie teraz może pomóc.",
+        "evidence": "Sygnały: {{signals}}. Pewność: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Emocja",
+        "strength": "Nasilenie",
+        "intensity": "Intensywność",
+        "influence": "Wpływ",
+        "context": "Kontekst",
+        "time": "Czas"
+      },
+      "empty": {
+        "notAdded": "Nie dodano",
+        "noInfluence": "Brak zapisanych wpływów",
+        "noContext": "Brak zapisanego kontekstu"
+      },
+      "intensityLabels": {
+        "slight": "Lekki",
+        "noticeable": "Zauważalny",
+        "strong": "Silny",
+        "veryStrong": "Bardzo silny",
+        "mild": "Łagodny",
+        "moderate": "Umiarkowany",
+        "intense": "Silny",
+        "veryIntense": "Bardzo silny"
+      },
+      "emotions": {
+        "calm": "Spokojny",
+        "hopeful": "Pełen nadziei",
+        "proud": "Dumny/dumna",
+        "grateful": "Wdzięczny/wdzięczna",
+        "happy": "Szczęśliwy/szczęśliwa",
+        "connected": "Połączony/połączona",
+        "motivated": "Zmotywowany/zmotywowana",
+        "okay": "W porządku",
+        "anxious": "Zaniepokojony/zaniepokojona",
+        "angry": "Zły/zła",
+        "sad": "Smutny/smutna",
+        "empty": "Pusty/pusta",
+        "ashamed": "Zawstydzony/zawstydzona",
+        "rejected": "Odrzucony/odrzucona",
+        "abandoned": "Porzucony/porzucona",
+        "overwhelmed": "Przytłoczony/przytłoczona",
+        "numb": "Odrętwiały/odrętwiała",
+        "lonely": "Samotny/samotna",
+        "triggered": "Pobudzony",
+        "other": "Inne / własne"
+      },
+      "triggers": {
+        "abandonment_fear": "Lęk przed porzuceniem",
+        "relationship_conflict": "Konflikt w relacji",
+        "delayed_reply": "Opóźniona odpowiedź",
+        "feeling_ignored": "Poczucie bycia ignorowaną/ignorowanym",
+        "criticism": "Krytyka",
+        "loneliness": "Samotność",
+        "shame": "Wstyd",
+        "work": "Praca/szkoła",
+        "family": "Rodzina",
+        "money": "Pieniądze",
+        "sleep": "Sen",
+        "good_sleep": "Dobry sen",
+        "exercise": "Ćwiczenia",
+        "supportive_conversation": "Wspierająca rozmowa",
+        "felt_connected": "Poczucie bliskości",
+        "completed_something": "Udało mi się coś skończyć",
+        "time_outside": "Czas na zewnątrz",
+        "therapy_session": "Terapia/spotkanie",
+        "medication_routine": "Rutyna przyjmowania leków",
+        "self_care": "Troska o siebie",
+        "work_progress": "Postęp w pracy",
+        "proud_moment": "Coś, z czego jestem dumna/dumny",
+        "other": "Inne / własne"
+      },
+      "contexts": {
+        "none": "Nikt / tylko ja",
+        "partner": "Partner/partnerka",
+        "friend": "Przyjaciel/przyjaciółka",
+        "family": "Rodzina",
+        "work_school": "Praca/szkoła",
+        "community": "Społeczność",
+        "other": "Inne / własne"
+      },
+      "relationships": {
+        "partner": "Partner/partnerka",
+        "parent": "Rodzic",
+        "friend": "Przyjaciel/przyjaciółka",
+        "ex": "Były/była",
+        "coworker": "Współpracownik/współpracowniczka",
+        "other": "Inne"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Zacznij od uspokojenia ciała",
+          "body": "Gdy emocje są bardzo silne, BPD Companion sugeruje najpierw narzędzie uziemienia, a dopiero potem refleksję.",
+          "cta": "Otwórz Uspokój mnie"
+        },
+        "pause": {
+          "title": "Zrób pauzę, zanim zareagujesz",
+          "body": "Sprawdź wiadomość lub odpowiedź, zanim ją wyślesz.",
+          "cta": "Otwórz Nie wysyłaj tego"
+        },
+        "reflect": {
+          "title": "Nazwij to, co pod spodem",
+          "body": "Kilka słów może pomóc zamienić niejasne uczucie w coś, o co możesz zadbać.",
+          "cta": "Dodaj refleksję"
+        },
+        "positive": {
+          "title": "Zauważ, co pomogło",
+          "savedBody": "Twoje zgłoszenie zostało zapisane. Pozytywne i stabilne chwile pomagają zobaczyć, co Cię wspiera.",
+          "unsavedBody": "Zapisz, co miało na to wpływ, aby Twoje przyszłe wglądy mogły rozpoznać, co pomaga."
+        },
+        "default": {
+          "savedTitle": "Twój wgląd się buduje",
+          "unsavedTitle": "Zachowaj prostotę",
+          "savedBody": "Twoje zgłoszenie zostało zapisane. Małe wpisy pokazują wzorce z czasem.",
+          "unsavedBody": "Zapisz to zgłoszenie. Małe, szczere wpisy sprawiają, że aplikacja z czasem staje się bardziej użyteczna."
+        }
+      },
+      "smallInsight": {
+        "title": "Mały wgląd",
+        "moreCheckins": "Uzupełnij więcej zgłoszeń, aby odblokować swój pierwszy wzorzec emocjonalny.",
+        "average": "Twoje ostatnie zgłoszenia mają średnią intensywność {{average}}/10. Kontynuuj zgłaszanie, aby ten wzorzec stał się jaśniejszy."
+      },
+      "tutorial": {
+        "title": "Jak pomaga BPD Companion",
+        "steps": [
+          "Dziś: zapisz jedno szybkie emocjonalne zgłoszenie",
+          "Companion: porozmawiaj o tym, co się wydarzyło",
+          "Narzędzia: uspokój się, zrób pauzę albo zastanów się, zanim zareagujesz",
+          "Wglądy: obserwuj, jak wzorce stają się jaśniejsze",
+          "Społeczność: połącz się ze wsparciem osób z podobnymi doświadczeniami",
+          "Profil: zarządzaj członkostwem i ustawieniami"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Czego potrzebujesz teraz?",
+    "homeSubtitle": "Wybierz moment, w którym jesteś. BPD Companion przeniesie Cię do jednego pomocnego działania.",
+    "suggested": "Polecane",
+    "moreSupport": "Więcej wsparcia",
+    "secondary": {
+      "medications": {
+        "title": "Leki",
+        "description": "Śledź harmonogram przyjmowania leków, dawki, notatki i dzisiejsze przyjęte dawki."
+      },
+      "appointments": {
+        "title": "Terminy",
+        "description": "Porządkuj wizyty u terapeuty, psychiatry, lekarza i spotkania grupowe."
+      },
+      "community": {
+        "title": "Społeczność",
+        "description": "Czytaj i dziel się z innymi, którzy rozumieją. Wsparcie od rówieśników, nie wsparcie kryzysowe ani porada medyczna."
+      },
+      "skillLibrary": "Biblioteka umiejętności",
+      "library": {
+        "bpdAcademy": {
+          "title": "Akademia BPD",
+          "description": "Krótkie lekcje trwające 2–5 minut na prawdziwe sytuacje"
+        },
+        "relationshipSimulator": {
+          "title": "Symulator relacji",
+          "description": "Ćwicz trudne rozmowy w bezpieczny sposób"
+        },
+        "rewriteMessage": {
+          "title": "Przeredaguj wiadomość",
+          "description": "Ćwicz spokojną, jasną komunikację"
+        },
+        "spotDistortion": {
+          "title": "Wykryj zniekształcenie",
+          "description": "Rozpoznaj czytanie w myślach, katastrofizowanie i inne zniekształcenia"
+        },
+        "emotionalDetective": {
+          "title": "Detektyw emocji",
+          "description": "Ćwicz znajdowanie łańcuchów: wyzwalacz → skutek"
+        },
+        "dbt": {
+          "title": "Akademia umiejętności DBT",
+          "description": "Scenariusze ćwiczeń oparte na realnych sytuacjach"
+        },
+        "grounding": {
+          "title": "Uspokój mnie",
+          "description": "2-minutowy cykl ukojenia"
+        },
+        "cbtThoughtRecord": {
+          "title": "Rejestr myśli CBT",
+          "description": "Zakwestionuj bolesną automatyczną myśl"
+        }
+      }
+    },
+    "calmTitle": "Uspokój się teraz",
+    "calmDescription": "Na silne emocje, panikę lub przytłoczenie. Uruchom Uspokój mnie.",
+    "calmAction": "Uspokój mnie",
+    "pauseTitle": "Zrób pauzę, zanim zareagujesz",
+    "pauseDescription": "Do pisania SMS-ów, kłótni lub impulsywnych działań. Zrób małą przerwę przed działaniem.",
+    "pauseAction": "Najpierw zrób pauzę",
+    "triggerTitle": "Zrozum wyzwalacz",
+    "triggerDescription": "Zmapuj to, co się wydarzyło, na wyzwalacz, emocję, lęk i impuls.",
+    "triggerAction": "Odkryj łańcuch",
+    "reflectTitle": "Zastanów się i wyciągnij wnioski",
+    "reflectDescription": "Po tym, co się wydarzyło, wyciągnij lekcję i zdecyduj, co wypróbować dalej.",
+    "reflectAction": "Znajdź lekcję",
+    "structured": {
+      "progress": "{{current}} z {{total}}",
+      "purposeLabel": "To narzędzie odpowiada na",
+      "completionThoughtTitle": "Rejestr myśli zapisany.",
+      "completionReflectionTitle": "Refleksja zapisana.",
+      "completionBody": "Zostało to dodane do Twojej mapy emocji, aby Companion i Wglądy mogły później z tego skorzystać.",
+      "savedSummary": "Zapisane podsumowanie",
+      "viewRecords": "Zobacz we Wglądach / Rejestrach",
+      "talkToCompanion": "Porozmawiaj o tym z Companion",
+      "backToTools": "Wróć do Narzędzi",
+      "startAgain": "Zastanów się nad czymś innym",
+      "pastRecords": "Poprzednie rejestry",
+      "thoughtRecord": "Rejestr myśli",
+      "intensity": "intensywność",
+      "askCompanion": "Poproś Companion o pomoc z tym krokiem",
+      "saved": "Zapisano",
+      "saveReflection": "Zapisz refleksję",
+      "next": "Dalej",
+      "notRecorded": "Nie zapisano",
+      "notSure": "Nie jestem jeszcze pewna."
+    },
+    "reflect": {
+      "eyebrow": "Refleksja i nauka",
+      "title": "Wyciągnij wnioski",
+      "subtitle": "To jest na czas po tym, jak coś się wydarzyło. Zauważ, co pomogło, co utrudniło sprawę i co chcesz spróbować następnym razem.",
+      "purpose": "Czego mogę się z tego nauczyć?",
+      "steps": {
+        "event": {
+          "label": "Wydarzenie",
+          "question": "Co się stało?",
+          "placeholder": "Krótko opisz sytuację..."
+        },
+        "lesson": {
+          "label": "Wniosek",
+          "question": "Czego się nauczyłaś/eś?",
+          "placeholder": "Przykład: Muszę zrobić pauzę, zanim poproszę o zapewnienie..."
+        },
+        "different": {
+          "label": "Następnym razem",
+          "question": "Co zrobił(a)byś inaczej następnym razem?",
+          "placeholder": "Przykład: Poczekaj 20 minut, użyj „Nie wysyłaj tego”, zapytaj wprost..."
+        },
+        "helped": {
+          "label": "Pomogło",
+          "question": "Co pomogło?",
+          "placeholder": "Przykład: Oddychanie, odejście na chwilę, rozmowa z Towarzyszem..."
+        },
+        "worse": {
+          "label": "Trudniej",
+          "question": "Co pogorszyło sytuację?",
+          "placeholder": "Przykład: Wielokrotne sprawdzanie telefonu, szybkie wysyłanie wiadomości..."
+        },
+        "emotion": {
+          "label": "Emocja",
+          "question": "Która emocja była najważniejsza w tej refleksji?",
+          "placeholder": "Przykład: Lęk, wstyd, złość, smutek..."
+        },
+        "intensity": {
+          "label": "Nasilenie",
+          "question": "Jak silne było to w szczytowym momencie?",
+          "placeholder": "Wybierz 1–10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Co się stało: {{value}}",
+        "learned": "Czego się nauczyłem/am: {{value}}",
+        "different": "Następnym razem chcę spróbować: {{value}}",
+        "helped": "Co pomogło: {{value}}",
+        "worse": "Co pogorszyło sytuację: {{value}}"
+      },
+      "companionPrompt": "Pomóż mi zamienić tę refleksję w jedną praktyczną lekcję.\nCo się stało: {{whatHappened}}\nCzego się nauczyłem/am: {{learned}}\nCo zrobił(a)bym inaczej: {{different}}\nCo pomogło: {{helped}}\nCo pogorszyło sytuację: {{worse}}\nProszę, zachowaj krótkość i pomóż mi wybrać jeden kolejny eksperyment."
+    },
+    "trigger": {
+      "eyebrow": "Zrozum wyzwalacz",
+      "title": "Odkryj łańcuch emocji",
+      "subtitle": "Zwolnij chwilę: wyzwalacz → znaczenie → lęk → impuls. To służy zrozumieniu, co wydarzyło się emocjonalnie.",
+      "purpose": "Co to we mnie poruszyło?",
+      "steps": {
+        "whatHappened": {
+          "label": "Wyzwalacz",
+          "question": "Co się stało?",
+          "placeholder": "Przykład: Odpowiedzieli jednym słowem, chociaż czekałem/am cały dzień..."
+        },
+        "meaning": {
+          "label": "Znaczenie",
+          "question": "Co to dla ciebie znaczyło w tamtym momencie?",
+          "placeholder": "Przykład: Poczułem/am, że zrobiłem/am coś źle albo że się odsuwają..."
+        },
+        "fear": {
+          "label": "Lęk",
+          "question": "Czego się obawiałeś/aś?",
+          "placeholder": "Przykład: Że odejdą, odrzucą mnie albo przestaną się troszczyć..."
+        },
+        "emotion": {
+          "label": "Emocja",
+          "question": "Jaka emocja się pojawiła?",
+          "placeholder": "Przykład: Lęk, złość, wstyd, smutek, pustka..."
+        },
+        "intensity": {
+          "label": "Nasilenie",
+          "question": "Jak silnie to odczuwałeś/aś?",
+          "placeholder": "Wybierz 1–10"
+        },
+        "urge": {
+          "label": "Impuls",
+          "question": "Jaki pojawił się impuls?",
+          "placeholder": "Przykład: Napisać znowu, wycofać się, kłócić się, przeprosić, sprawdzić media społecznościowe..."
+        },
+        "action": {
+          "label": "Działanie",
+          "question": "Co zrobiłeś/aś?",
+          "placeholder": "Przykład: Wysłałem/am kolejną wiadomość, milczałem/am, odwróciłem/am uwagę..."
+        },
+        "outcome": {
+          "label": "Skutek",
+          "question": "Co wydarzyło się potem?",
+          "placeholder": "Przykład: Przez chwilę poczułem/am ulgę, a potem większy lęk..."
+        }
+      },
+      "summary": {
+        "trigger": "Wyzwalacz: {{value}}",
+        "meaning": "Znaczenie: {{value}}",
+        "fear": "Lęk: {{value}}",
+        "emotion": "Emocja: {{value}}",
+        "urge": "Impuls: {{value}}",
+        "action": "Działanie: {{value}}",
+        "outcome": "Skutek: {{value}}",
+        "possiblePattern": "Możliwy wzorzec: {{value}}",
+        "patternWithFear": "{{trigger}} poruszył(a) {{fear}}.",
+        "patternFallback": "Kontynuuj zapisywanie, aby wyraźniej zobaczyć wzorzec.",
+        "suggestedNextStep": "Sugerowany kolejny krok: wybierz jedno uspokajające działanie albo takie, które da ci czas, zanim zareagujesz dalej."
+      },
+      "companionPrompt": "Pomóż mi zrozumieć ten wyzwalacz, korzystając z emocjonalnej osi czasu.\nCo się stało: {{whatHappened}}\nCo to dla mnie znaczyło: {{meaning}}\nLęk: {{fear}}\nEmocja: {{emotion}}\nImpuls: {{urge}}\nDziałanie: {{action}}\nSkutek: {{outcome}}\nProszę, podsumuj możliwy lęk, możliwy wzorzec i jeden kolejny krok."
+    },
+    "calm": {
+      "headerTitle": "Uspokój się",
+      "headerSubtitle": "Wybierz krótki reset",
+      "kicker": "Reset na 1, 2 lub 5 minut",
+      "title": "Uspokój mnie",
+      "body": "Spowolnimy oddech, zakotwiczymy zmysły i nazwijemy to, co może napędzać poczucie pilności.",
+      "supportItems": [
+        "Prowadzone ćwiczenie oddechowe",
+        "Prowadzone uziemianie",
+        "Przebieg sesji „Uspokój się”"
+      ],
+      "chooseLength": "Wybierz czas trwania",
+      "durationDescriptions": {
+        "60": "Szybki reset",
+        "120": "Polecane",
+        "300": "Głębszy spokój"
+      },
+      "durationAccessibility": "Wybierz sesję „Uspokój się” {{label}}, {{description}}",
+      "intensityBefore": "Jak silne jest to teraz?",
+      "intensityAfter": "Gdzie jest teraz twoje nasilenie?",
+      "start": "Rozpocznij sesję „Uspokój się”",
+      "steps": {
+        "breathe": "Krok 1 z 4 · oddychaj",
+        "anchor": "Krok 2 z 4 · zakotwicz",
+        "pattern": "Krok 3 z 4 · personalizuj",
+        "after": "Krok 4 z 4 · po"
+      },
+      "breath": {
+        "inhale": "Wdech",
+        "hold": "Wstrzymaj",
+        "exhale": "Wydech"
+      },
+      "cycle": "Cykl {{current}} z {{total}}. {{cue}}",
+      "exhaleCue": "Niech wydech będzie powolny i pełny.",
+      "followCue": "Podążaj za wskazówką i zachowaj łagodność.",
+      "skipBreathing": "Pomiń oddychanie",
+      "anchorTitle": "Wróć do teraźniejszości",
+      "anchors": [
+        "Dociśnij stopy do podłogi i zauważ, co cię podtrzymuje.",
+        "Znajdź jedną prostą linię, jeden delikatny kolor i jeden nieruchomy przedmiot.",
+        "Połóż jedną dłoń w stałym miejscu. Pokaż ciału, że to jest ta chwila, a nie każda chwila."
+      ],
+      "didThis": "Zrobiłem/am to",
+      "patternTitle": "Nazwij falę, nie poddając się jej",
+      "support": {
+        "relationship": "Stres w relacji może sprawiać, że poczucie pilności wydaje się zagrożeniem. Teraz twoim jedynym zadaniem jest uspokoić ciało.",
+        "abandonment": "Lęk przed porzuceniem może wydawać się natychmiastowy i przekonujący. Nie musisz rozwiązywać relacji w tej jednej minucie.",
+        "shame": "Wstyd może sprawiać, że całe twoje „ja” wydaje się problemem. Teraz oddzielamy to uczucie od tego, kim jesteś.",
+        "conflict": "Konflikt może sprawiać, że układ nerwowy pozostaje w gotowości na uderzenie. Pozwól ciału się uspokoić, zanim zdecydujesz, co zrobić.",
+        "default": "To jest fala. Może być silna, ale nie musi trwać wiecznie. Przejdziemy razem przez najbliższe dwie minuty."
+      },
+      "basedOnEntries": "Na podstawie twoich wpisów",
+      "patternBoth": "{{emotion}} często pojawia się wokół {{trigger}}.",
+      "patternTrigger": "{{trigger}} pojawiało się w twoich ostatnich check-inach.",
+      "patternEmotion": "{{emotion}} pojawiało się w twoich ostatnich check-inach.",
+      "patternFallback": "Dopasuję to bardziej, gdy będziesz się meldować i reflektować.",
+      "statement": "„Mogę czuć to bardzo mocno i nadal poczekać, zanim zadziałam.”",
+      "checkIntensity": "Sprawdź moje nasilenie",
+      "afterBody": "Nie musisz być idealnie spokojny/a. Zmiana o jeden punkt też się liczy.",
+      "finish": "Gotowe",
+      "completeShift_one": "Twoje nasilenie spadło o {{count}} punkt.",
+      "completeShift_other": "Spadłeś(-aś) o {{count}} punktów.",
+      "completeNoShift": "Zostałeś(-aś) przy chwili.",
+      "completeBody": "To właśnie jest praktyka: zwolnij ciało, nazwij falę i wybierz następny krok z bardziej stabilnego miejsca.",
+      "talkTitle": "Porozmawiaj o tym",
+      "talkBody": "Niech Companion pomoże Ci zdecydować, co zrobić dalej.",
+      "pauseTitle": "Jeszcze nie wysyłaj",
+      "pauseBody": "Sprawdź wiadomość, zanim zareagujesz.",
+      "okay": "Na razie wszystko w porządku",
+      "intensityLabels": {
+        "calmer": "Trochę spokojniej",
+        "activated": "Wciąż pobudzone",
+        "intense": "Bardzo intensywne",
+        "overwhelming": "Przytłaczające"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Nie wysyłaj tego",
+      "title": "Zatrzymaj się przed wysłaniem",
+      "subtitle": "Wklej wiadomość. Pomożemy Ci doprecyzować, jaki efekt chcesz osiągnąć, i odpowiedzieć z bardziej stabilnego miejsca.",
+      "inputTitle": "Wklej wiadomość tutaj",
+      "placeholder": "Wklej wiadomość tutaj...",
+      "recipientQuestion": "Dla kogo to jest?",
+      "outcomeQuestion": "Jaki efekt naprawdę chcesz osiągnąć?",
+      "outcomeHint": "Najpierw wybierz wynik, żeby przeredagowana wersja była emocjonalnie uregulowana i skuteczna.",
+      "instructionQuestion": "Dostosuj przeredagowanie (opcjonalnie)",
+      "analyze": "Przeanalizuj przed wysłaniem",
+      "noBlock": "To nigdy nie zablokuje możliwości wysłania. Daje Ci pauzę, sprawdzenie wzorca i spokojniejszą opcję.",
+      "reactiveTitle": "To może być reaktywne",
+      "groundedTitle": "To wygląda głównie na ugruntowane",
+      "scoreBody": "Prawdopodobny stan emocjonalny: {{state}} · Ryzyko impulsywności: {{risk}}",
+      "sections": {
+        "hearing": "To, co zauważam",
+        "intensity": "Nasilenie emocji",
+        "risk": "Dlaczego taki poziom ryzyka",
+        "consequences": "Możliwe konsekwencje",
+        "pattern": "Sprawdzenie wzorca",
+        "noticing": "To, co zauważam",
+        "rewrites": "Spokojniejsze wersje",
+        "waiting": "Sugestia czekania"
+      },
+      "estimatedIntensity": "Szacowane na {{intensity}}/10. Prawdopodobny stan emocjonalny: {{state}}.",
+      "copied": "Skopiowano",
+      "copy": "Skopiuj wersję",
+      "saved": "Zapisano",
+      "saveDraft": "Zapisz wstrzymany szkic",
+      "saveExplanation": "Zapisanie wstrzymanego szkicu przechowuje oryginał i wybraną wersję jako niewysłane, aby można je było później przejrzeć w historii wiadomości.",
+      "discuss": "Omów z Towarzyszem",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Rodzic",
+        "friend": "Przyjaciel",
+        "ex": "Były partner",
+        "coworker": "Współpracownik",
+        "other": "Inne"
+      },
+      "outcomes": {
+        "express_hurt": "Wyrażenie zranienia",
+        "set_boundary": "Postawienie granicy",
+        "start_conversation": "Rozpoczęcie rozmowy",
+        "get_response": "Uzyskanie odpowiedzi",
+        "end_relationship": "Zakończenie relacji",
+        "vent_only": "Tylko wyrzucenie z siebie"
+      },
+      "instructions": {
+        "more_direct": "Bardziej bezpośrednio",
+        "less_direct": "Mniej bezpośrednio",
+        "more_compassionate": "Bardziej współczująco",
+        "more_assertive": "Bardziej stanowczo",
+        "shorter": "Krócej",
+        "longer": "Dłużej"
+      },
+      "risk": {
+        "low": "Niskie",
+        "medium": "Średnie",
+        "high": "Wysokie",
+        "very_high": "Bardzo wysokie"
+      },
+      "signals": {
+        "threatening language": "grożący język",
+        "personal attack": "osobisty atak",
+        "hostility": "wrogość",
+        "repeated accusations": "powtarzające się oskarżenia",
+        "urgency or pressure": "pilność lub presja",
+        "contempt or cutoff language": "pogarda lub język odcięcia",
+        "high activation in tone": "wysokie pobudzenie w tonie",
+        "emotional venting": "emocjonalne wyrzucanie z siebie"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 godz.",
+        "Tomorrow": "Jutro"
+      },
+      "companionPrompt": "Użyłem(-am) Nie wysyłaj tego i chcę o tym porozmawiać, zanim odpowiem.\n\nOryginalna wiadomość: {{message}}\n\nNasilenie emocji: {{intensity}}/10\nPrawdopodobny stan emocjonalny: {{state}}\nRyzyko impulsywności: {{risk}}\nDlaczego: {{reason}}\nDla kogo to jest: {{recipient}}\nPożądany efekt: {{outcome}}\nSprawdzenie wzorca: {{patterns}}\n\nOpcje przeredagowania: {{rewrites}}\nSugestia czekania: {{waiting}}\n\nPomóż mi zrozumieć, czego naprawdę potrzebuję i czy powinnam/powinienem poczekać, zanim cokolwiek wyślę."
+    }
+  }
+}

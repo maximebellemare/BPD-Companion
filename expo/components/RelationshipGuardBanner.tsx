@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -111,7 +112,7 @@ export default React.memo(function RelationshipGuardBanner({
           </View>
           <View style={styles.headerText}>
             <View style={styles.titleRow}>
-              <Text style={[styles.title, { color: theme.accent }]}>Spiral Guard</Text>
+              <Text style={[styles.title, { color: theme.accent }]}><StaticCopy english={"Spiral Guard"} lookup={"Spiral Guard"} /></Text>
               <View style={[styles.badge, { backgroundColor: theme.accent + '18' }]}>
                 <Text style={[styles.badgeText, { color: theme.accent }]}>{theme.label}</Text>
               </View>
@@ -158,7 +159,7 @@ export default React.memo(function RelationshipGuardBanner({
               ]}
             />
           ))}
-          <Text style={styles.tapHint}>Tap to see full analysis</Text>
+          <Text style={styles.tapHint}><StaticCopy english={"Tap to see full analysis"} lookup={"Tap to see full analysis"} /></Text>
         </View>
       </TouchableOpacity>
     </Animated.View>

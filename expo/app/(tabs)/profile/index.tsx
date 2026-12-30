@@ -1,3 +1,5 @@
+import { getIntlLocale, normalizeLanguageTag } from '@/lib/i18n/languages';
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
@@ -12,12 +14,14 @@ import {
   View,
 } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
+import Constants from 'expo-constants';
 import {
   AlertTriangle,
   Bell,
   ChevronRight,
   Crown,
   FileText,
+  Globe2,
   HelpCircle,
   Lock,
   LogOut,
@@ -26,6 +30,7 @@ import {
   RefreshCw,
   Shield,
   Sparkles,
+  Star,
   Sun,
   Trash2,
   User,
@@ -38,10 +43,15 @@ import { useProfile } from '@/providers/ProfileProvider';
 import { useSubscription } from '@/providers/SubscriptionProvider';
 import { useUserProfile } from '@/providers/UserProfileProvider';
 import { useAppTheme } from '@/providers/ThemeProvider';
+import { useReviewPrompt } from '@/providers/ReviewPromptProvider';
 import { updateProfile as updateAccountProfile } from '@/lib/supabase/profiles';
 import { storageService } from '@/services/storage/storageService';
-import { PURCHASES_UNAVAILABLE_MESSAGE } from '@/services/subscription/purchasesService';
 import { resetTodayTutorial } from '@/services/habits/tutorialAndRewardsService';
+import {
+  getAndroidActivePeriodFromProductIdentifier,
+  getIosActivePeriodFromProductIdentifier,
+  getMembershipManagementRoute,
+} from '@/services/subscription/membershipPrimaryActionModel';
 import {
   CommunityProfile,
   loadCommunityProfile,
@@ -49,6 +59,11 @@ import {
   validateUsername,
   normalizeUsername,
 } from '@/services/community/communityProfileService';
+import { useLanguage } from '@/hooks/useLanguage';
+import { useTranslation } from 'react-i18next';
+import { LANGUAGE_SELECTION_ENABLED } from '@/lib/i18n/languageStorage';
+import { getLanguageLabel } from '@/lib/i18n/languages';
+import LanguagePicker from '@/components/LanguagePicker';
 
 const OWNER_QA_EMAIL = 'valmontmarketing@gmail.com';
 const AVATAR_COLORS = ['#2E2A72', '#3B82F6', '#14B8A6', '#67E8F9', '#059669'];
@@ -63,22 +78,44 @@ type SettingsRowProps = {
   destructive?: boolean;
 };
 
+function translateCommunityProfileError(message: string, translate: (key: string) => string): string {
+  if (/at least 3 characters/i.test(message)) return translate('profile:community.errors.tooShort');
+  if (/20 characters or fewer/i.test(message)) return translate('profile:community.errors.tooLong');
+  if (/letters, numbers, and underscores/i.test(message)) return translate('profile:community.errors.invalidCharacters');
+  if (/already taken/i.test(message)) return translate('profile:community.errors.taken');
+  return message;
+}
+
 function getDaysUntil(timestamp: number | null | undefined): number {
   if (!timestamp) return 0;
   return Math.max(0, Math.ceil((timestamp - Date.now()) / (24 * 60 * 60 * 1000)));
 }
 
-function titleCase(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
+function formatMembershipDate(timestamp: number | null | undefined, language?: string): string | null {
+  if (!timestamp) return null;
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString(language === 'en' || !language ? undefined : getIntlLocale(normalizeLanguageTag(language) ?? 'en'), {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { profile, updateNotifications, updatePrivacy } = useProfile();
   const { theme, colors: palette, setTheme } = useAppTheme();
+  const { language } = useLanguage();
+  const { t } = useTranslation(['common', 'navigation', 'profile', 'subscription']);
+  const { openManualReviewPrompt } = useReviewPrompt();
   const {
     isPremium,
     isEntitlementActive,
+    activeProductIdentifier,
+    activeWillRenew,
+    activeBillingIssueDetectedAt,
+    inactiveExpirationAt,
     isRestoring,
     restore,
     restoreError,
@@ -93,6 +130,7 @@ export default function ProfileScreen() {
   const [communityAvatarColor, setCommunityAvatarColor] = useState(AVATAR_COLORS[0]);
   const [communityProfileError, setCommunityProfileError] = useState<string | null>(null);
   const [isSavingCommunityProfile, setIsSavingCommunityProfile] = useState(false);
+  const [communityProfileSaved, setCommunityProfileSaved] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(18)).current;
 
@@ -117,8 +155,14 @@ export default function ProfileScreen() {
     }
   }, []);
 
-  const profileEmail = user?.email || 'Not signed in';
+  const profileEmail = user?.email || t('profile:notSignedIn');
   const isOwnerQa = __DEV__ && user?.email?.toLowerCase() === OWNER_QA_EMAIL;
+  const isExpoGo = Constants.appOwnership === 'expo';
+  const activePeriodForStatus = Platform.OS === 'android'
+    ? getAndroidActivePeriodFromProductIdentifier(activeProductIdentifier)
+    : Platform.OS === 'ios'
+      ? getIosActivePeriodFromProductIdentifier(activeProductIdentifier)
+      : subscriptionState.plan?.period ?? null;
 
   useEffect(() => {
     let mounted = true;
@@ -146,7 +190,7 @@ export default function ProfileScreen() {
     const normalized = normalizeUsername(communityUsername);
     const validation = validateUsername(normalized);
     if (validation) {
-      setCommunityProfileError(validation);
+      setCommunityProfileError(translateCommunityProfileError(validation, t));
       return;
     }
     setIsSavingCommunityProfile(true);
@@ -179,48 +223,99 @@ export default function ProfileScreen() {
             throw profileError;
           }
         }
-        await refreshAccountProfile();
       }
-      setNotice('Community profile saved.');
+      setCommunityProfileSaved(true);
+      setNotice(t('profile:community.saved'));
     } catch (error) {
-      setCommunityProfileError(error instanceof Error ? error.message : 'Could not save community profile.');
+      setCommunityProfileError(error instanceof Error ? translateCommunityProfileError(error.message, t) : t('profile:community.saveError'));
     } finally {
       setIsSavingCommunityProfile(false);
     }
-  }, [communityAvatarColor, communityDisplayName, communityUsername, refreshAccountProfile, user]);
+  }, [communityAvatarColor, communityDisplayName, communityUsername, t, user]);
   const trialDaysRemaining = getDaysUntil(subscriptionState.trialEndsAt);
+  const planLabel = activePeriodForStatus ? t(`subscription:plans.${activePeriodForStatus}`) : t('profile:membership.membershipTitle');
+  const activeExpirationDateLabel = formatMembershipDate(subscriptionState.expiresAt, language);
+  const billingIssueDateLabel = formatMembershipDate(activeBillingIssueDetectedAt, language);
+  const inactiveExpirationDateLabel = formatMembershipDate(inactiveExpirationAt, language);
+
   const statusLabel = useMemo(() => {
-    if (isEntitlementActive) return 'Premium active';
-    if (subscriptionState.isTrialActive) {
-      return trialDaysRemaining === 1 ? 'Trial ends in 1 day' : `Trial ends in ${trialDaysRemaining} days`;
-    }
-    return 'Subscription required';
-  }, [isEntitlementActive, subscriptionState.isTrialActive, trialDaysRemaining]);
+    if (isExpoGo && !isEntitlementActive) return t('profile:membership.membershipTitle');
+    if (activeBillingIssueDetectedAt && isEntitlementActive) return t('subscription:status.billingIssue');
+    if (isEntitlementActive && subscriptionState.isTrialActive) return t('subscription:status.trialActiveTitle', { plan: planLabel });
+    if (isEntitlementActive && activeWillRenew === false) return t('subscription:status.membershipCancelledTitle', { plan: planLabel });
+    if (isEntitlementActive) return t('subscription:status.membershipActiveTitle', { plan: planLabel });
+    if (inactiveExpirationAt) return t('subscription:status.membershipExpired');
+    return t('profile:membership.startTitle');
+  }, [
+    activeBillingIssueDetectedAt,
+    activeWillRenew,
+    inactiveExpirationAt,
+    isEntitlementActive,
+    isExpoGo,
+    planLabel,
+    subscriptionState.isTrialActive,
+    t,
+  ]);
 
   const statusDescription = useMemo(() => {
+    if (isExpoGo && !isEntitlementActive) {
+      return t('profile:membership.expoLocalDescription');
+    }
+    if (activeBillingIssueDetectedAt && isEntitlementActive) {
+      return t('subscription:status.billing', {
+        plan: planLabel,
+        dateText: billingIssueDateLabel ? ` ${language === 'es' ? 'el' : 'on'} ${billingIssueDateLabel}` : '',
+      });
+    }
+    if (isEntitlementActive && subscriptionState.isTrialActive) {
+      if (trialDaysRemaining === 1) return t('subscription:status.trialOneDay', { plan: planLabel });
+      if (trialDaysRemaining > 1) return t('subscription:status.trialDays', { plan: planLabel, count: trialDaysRemaining });
+      return t('subscription:status.trial', { plan: planLabel, date: activeExpirationDateLabel ?? t('subscription:status.renewalDate') });
+    }
+    if (isEntitlementActive && activeWillRenew === false) {
+      return activeExpirationDateLabel
+        ? t('subscription:status.cancelled', { plan: planLabel, date: activeExpirationDateLabel })
+        : t('subscription:status.cancelledNoDate', { plan: planLabel });
+    }
     if (isEntitlementActive) {
-      return 'Premium active. Unlimited Companion and Premium insights are unlocked.';
+      return activeExpirationDateLabel
+        ? t('subscription:status.renews', { plan: planLabel, date: activeExpirationDateLabel })
+        : t('subscription:status.activeNoDate', { plan: planLabel });
     }
-    if (subscriptionState.isTrialActive) {
-      return 'Upgrade anytime to unlock unlimited Companion and Premium insights.';
+    if (inactiveExpirationAt) {
+      return t('subscription:status.expired', { date: inactiveExpirationDateLabel ?? t('subscription:status.renewalDate') });
     }
-    return 'Upgrade to keep emotional patterns and premium insights available.';
-  }, [isEntitlementActive, subscriptionState.isTrialActive]);
+    return t('subscription:status.startMembershipBody');
+  }, [
+    activeBillingIssueDetectedAt,
+    activeExpirationDateLabel,
+    activeWillRenew,
+    billingIssueDateLabel,
+    inactiveExpirationAt,
+    inactiveExpirationDateLabel,
+    isEntitlementActive,
+    isExpoGo,
+    language,
+    planLabel,
+    subscriptionState.isTrialActive,
+    t,
+    trialDaysRemaining,
+  ]);
 
   const handleResetPassword = useCallback(() => {
     if (!user?.email) {
-      Alert.alert('Email required', 'Sign in with an email address to reset your password.');
+      Alert.alert(t('profile:account.emailRequiredTitle'), t('profile:account.emailRequiredMessage'));
       return;
     }
     const sendReset = async () => {
       setNotice(null);
       try {
         await resetPassword(user.email);
-        setNotice(`Password reset email sent to ${user.email}.`);
+        setNotice(t('profile:account.resetSent', { email: user.email }));
       } catch (error) {
         Alert.alert(
-          'Reset failed',
-          error instanceof Error ? error.message : 'We could not send a password reset email.',
+          t('profile:account.resetFailedTitle'),
+          error instanceof Error ? error.message : t('profile:account.resetFailedMessage'),
         );
       }
     };
@@ -228,29 +323,26 @@ export default function ProfileScreen() {
       void sendReset();
       return;
     }
-    Alert.alert('Send password reset?', `We will email reset instructions to ${user.email}.`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Send', onPress: () => void sendReset() },
+    Alert.alert(t('profile:account.sendResetTitle'), t('profile:account.sendResetMessage', { email: user.email }), [
+      { text: t('common:cancel'), style: 'cancel' },
+      { text: t('profile:account.send'), onPress: () => void sendReset() },
     ]);
-  }, [resetPassword, user?.email]);
+  }, [resetPassword, t, user?.email]);
 
   const handleRestore = useCallback(() => {
     setNotice(null);
     restore()
       .then((active) => {
-        setNotice(active ? 'Purchase restored. Premium is active.' : 'No active subscription was found.');
+        setNotice(active ? t('profile:membership.restoreActive') : t('profile:membership.restoreInactive'));
       })
       .catch(() => {
-        Alert.alert('Purchases unavailable', PURCHASES_UNAVAILABLE_MESSAGE);
+        Alert.alert(t('profile:membership.restoreLoadingTitle'), t('profile:membership.restoreLoadingMessage'));
       });
-  }, [restore]);
+  }, [restore, t]);
 
   const handleManageSubscription = useCallback(() => {
     setNotice(null);
-    router.push('/upgrade' as never);
-    if (__DEV__) {
-      setNotice(PURCHASES_UNAVAILABLE_MESSAGE);
-    }
+    router.push(getMembershipManagementRoute() as never);
   }, [router]);
 
   const updateOwnerAccountProfile = useCallback(async (updates: Parameters<typeof updateAccountProfile>[1]) => {
@@ -273,14 +365,14 @@ export default function ProfileScreen() {
       trial_started_at: started.toISOString(),
       trial_ends_at: ends.toISOString(),
     })
-      .then(() => setNotice('QA: 7-day trial restarted for this account.'))
+      .then(() => setNotice('QA: legacy profile trial metadata refreshed. Store membership still controls access.'))
       .catch((error) => Alert.alert('QA action failed', error instanceof Error ? error.message : 'Please try again.'));
   }, [updateOwnerAccountProfile]);
 
   const handleForceTrialExpired = useCallback(() => {
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
     updateOwnerAccountProfile({ trial_ends_at: yesterday.toISOString() })
-      .then(() => setNotice('QA: trial forced expired for this account.'))
+      .then(() => setNotice('QA: legacy profile trial forced expired. Store membership still controls access.'))
       .catch((error) => Alert.alert('QA action failed', error instanceof Error ? error.message : 'Please try again.'));
   }, [updateOwnerAccountProfile]);
 
@@ -293,31 +385,34 @@ export default function ProfileScreen() {
   const handleReplayTutorial = useCallback(() => {
     resetTodayTutorial()
       .then(() => {
-        setNotice('QA: Today tutorial reset. Open Today to replay it.');
-        router.push('/(tabs)/(home)' as never);
+        setNotice(t('profile:appearance.tutorialReady'));
+        router.push({
+          pathname: '/(tabs)/(home)',
+          params: { tutorial: '1' },
+        } as never);
       })
-      .catch((error) => Alert.alert('QA action failed', error instanceof Error ? error.message : 'Please try again.'));
-  }, [router]);
+      .catch((error) => Alert.alert(t('profile:appearance.tutorialFailedTitle'), error instanceof Error ? error.message : t('profile:accountControl.tryAgain')));
+  }, [router, t]);
 
   const handleSignOut = useCallback(() => {
     const doSignOut = async () => {
       try {
         await signOut();
       } catch (error) {
-        Alert.alert('Logout failed', error instanceof Error ? error.message : 'Please try again.');
+        Alert.alert(t('profile:accountControl.logoutFailedTitle'), error instanceof Error ? error.message : t('profile:accountControl.tryAgain'));
       }
     };
     if (Platform.OS === 'web') {
-      if (typeof window !== 'undefined' && window.confirm('Log out of BPD Companion?')) {
+      if (typeof window !== 'undefined' && window.confirm(t('profile:accountControl.logoutConfirmWeb'))) {
         void doSignOut();
       }
       return;
     }
-    Alert.alert('Log out?', 'You can sign back in anytime.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Log out', style: 'destructive', onPress: () => void doSignOut() },
+    Alert.alert(t('profile:accountControl.logoutTitle'), t('profile:accountControl.logoutMessage'), [
+      { text: t('common:cancel'), style: 'cancel' },
+      { text: t('profile:accountControl.logout'), style: 'destructive', onPress: () => void doSignOut() },
     ]);
-  }, [signOut]);
+  }, [signOut, t]);
 
   const renderSettingsRow = useCallback(({
     icon,
@@ -356,7 +451,15 @@ export default function ProfileScreen() {
         {content}
       </TouchableOpacity>
     );
-  }, [handleHaptic]);
+  }, [
+    handleHaptic,
+    palette.card,
+    palette.danger,
+    palette.surface,
+    palette.text,
+    palette.textMuted,
+    palette.textSecondary,
+  ]);
 
   return (
     <View style={[styles.container, { backgroundColor: palette.background }]}>
@@ -371,8 +474,8 @@ export default function ProfileScreen() {
             <BrandLogo size={42} />
           </View>
           <View style={styles.headerCopy}>
-            <Text style={styles.eyebrow}>Account</Text>
-            <Text style={[styles.headerTitle, { color: palette.text }]}>Profile & settings</Text>
+            <Text style={styles.eyebrow}>{t('profile:header.eyebrow')}</Text>
+            <Text style={[styles.headerTitle, { color: palette.text }]}>{t('profile:header.title')}</Text>
           </View>
         </Animated.View>
 
@@ -382,7 +485,7 @@ export default function ProfileScreen() {
               <User size={22} color={palette.primary} />
             </View>
             <View style={styles.accountText}>
-              <Text style={[styles.accountLabel, { color: palette.textMuted }]}>Signed in as</Text>
+              <Text style={[styles.accountLabel, { color: palette.textMuted }]}>{t('profile:header.signedInAs')}</Text>
               <Text style={[styles.accountEmail, { color: palette.text }]} numberOfLines={1}>{profileEmail}</Text>
             </View>
           </View>
@@ -401,24 +504,30 @@ export default function ProfileScreen() {
         {restoreError ? <Text style={styles.errorText}>{restoreError}</Text> : null}
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>SUBSCRIPTION</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.subscription')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             {renderSettingsRow({
               icon: <Crown size={17} color={Colors.primary} />,
-              title: isEntitlementActive ? 'Manage subscription' : 'Upgrade to Premium',
-              description: isEntitlementActive
-                ? 'View plans, renewal details, and premium access.'
-                : subscriptionState.isTrialActive
-                  ? 'Trial active. Upgrade anytime for unlimited Companion.'
-                  : 'View monthly and yearly Premium plans.',
+              title: subscriptionState.isTrialActive || isEntitlementActive
+                ? t('profile:membership.manageTitle')
+                : isExpoGo
+                  ? t('profile:membership.membershipTitle')
+                  : t('profile:membership.startTitle'),
+              description: subscriptionState.isTrialActive
+                ? t('profile:membership.trialDescription')
+                : isEntitlementActive
+                ? t('profile:membership.activeDescription')
+                : isExpoGo
+                  ? t('profile:membership.plansDescription')
+                  : t('profile:membership.plansDescription'),
               onPress: handleManageSubscription,
               testID: 'manage-subscription-btn',
             })}
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <RefreshCw size={17} color={Colors.brandTeal} />,
-              title: isRestoring ? 'Restoring purchases...' : 'Restore purchases',
-              description: 'Recover an active App Store or Google Play subscription.',
+              title: isRestoring ? t('profile:membership.restoringTitle') : t('profile:membership.restoreTitle'),
+              description: t('profile:membership.restoreDescription'),
               onPress: handleRestore,
               testID: 'restore-purchases-btn',
             })}
@@ -426,18 +535,18 @@ export default function ProfileScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>ACCOUNT</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.account')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             {renderSettingsRow({
               icon: <Mail size={17} color={Colors.accent} />,
-              title: 'Email',
+              title: t('profile:account.email'),
               description: profileEmail,
             })}
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <Lock size={17} color={Colors.primary} />,
-              title: 'Change password',
-              description: 'Send a secure password reset email.',
+              title: t('profile:account.changePassword'),
+              description: t('profile:account.changePasswordDescription'),
               onPress: handleResetPassword,
               testID: 'reset-password-btn',
             })}
@@ -445,53 +554,57 @@ export default function ProfileScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>COMMUNITY PROFILE</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.communityProfile')}</Text>
           <View style={[styles.card, styles.communityProfileCard, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             <View style={styles.communityProfileTop}>
               <View style={[styles.communityAvatarPreview, { backgroundColor: communityAvatarColor }]}>
                 <Text style={styles.communityAvatarText}>
-                  {(communityDisplayName || communityUsername || 'You').slice(0, 2).toUpperCase()}
+                  {(communityDisplayName || communityUsername || t('profile:you')).slice(0, 2).toUpperCase()}
                 </Text>
               </View>
               <View style={styles.communityProfileCopy}>
                 <Text style={[styles.rowTitle, { color: palette.text }]}>
-                  {communityProfile ? `@${communityProfile.username}` : 'Set up community profile'}
+                  {communityProfile ? `@${communityProfile.username}` : t('profile:community.setup')}
                 </Text>
                 <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>
-                  Community shows your username or display name, never your email.
+                  {t('profile:community.description')}
                 </Text>
               </View>
             </View>
 
-            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>Username</Text>
+            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>{t('profile:community.username')}</Text>
             <TextInput
               style={[styles.profileInput, { color: palette.text, backgroundColor: palette.surface, borderColor: palette.borderLight }]}
               value={communityUsername}
               onChangeText={(value) => {
                 setCommunityUsername(normalizeUsername(value));
                 setCommunityProfileError(null);
+                setCommunityProfileSaved(false);
               }}
-              placeholder="username"
+              placeholder={t('profile:community.usernamePlaceholder')}
               placeholderTextColor={palette.textMuted}
               autoCapitalize="none"
               autoCorrect={false}
               maxLength={20}
               testID="community-username-input"
             />
-            <Text style={[styles.inputHelp, { color: palette.textMuted }]}>3-20 characters. Letters, numbers, and underscores only.</Text>
+            <Text style={[styles.inputHelp, { color: palette.textMuted }]}>{t('profile:community.usernameHelp')}</Text>
 
-            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>Display name optional</Text>
+            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>{t('profile:community.displayName')}</Text>
             <TextInput
               style={[styles.profileInput, { color: palette.text, backgroundColor: palette.surface, borderColor: palette.borderLight }]}
               value={communityDisplayName}
-              onChangeText={setCommunityDisplayName}
-              placeholder="What people can call you"
+              onChangeText={(value) => {
+                setCommunityDisplayName(value);
+                setCommunityProfileSaved(false);
+              }}
+              placeholder={t('profile:community.displayNamePlaceholder')}
               placeholderTextColor={palette.textMuted}
               maxLength={40}
               testID="community-display-name-input"
             />
 
-            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>Avatar color</Text>
+            <Text style={[styles.inputLabel, { color: palette.textSecondary }]}>{t('profile:community.avatarColor')}</Text>
             <View style={styles.avatarColorRow}>
               {AVATAR_COLORS.map((color) => (
                 <TouchableOpacity
@@ -500,7 +613,10 @@ export default function ProfileScreen() {
                     styles.avatarColorSwatch,
                     { backgroundColor: color, borderColor: communityAvatarColor === color ? palette.text : 'transparent' },
                   ]}
-                  onPress={() => setCommunityAvatarColor(color)}
+                  onPress={() => {
+                    setCommunityAvatarColor(color);
+                    setCommunityProfileSaved(false);
+                  }}
                   activeOpacity={0.78}
                   testID={`avatar-color-${color}`}
                 />
@@ -517,19 +633,22 @@ export default function ProfileScreen() {
               testID="save-community-profile-btn"
             >
               <Text style={styles.saveCommunityButtonText}>
-                {isSavingCommunityProfile ? 'Saving...' : communityProfile ? 'Save community profile' : 'Create community profile'}
+                {isSavingCommunityProfile ? t('profile:community.saving') : communityProfileSaved ? t('profile:community.saved') : communityProfile ? t('profile:community.save') : t('profile:community.create')}
               </Text>
             </TouchableOpacity>
           </View>
         </Animated.View>
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>NOTIFICATIONS</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.notifications')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             {renderSettingsRow({
               icon: <Bell size={17} color={Colors.brandTeal} />,
-              title: 'Notification settings',
-              description: `${titleCase(profile.notifications.frequency ?? 'balanced')} frequency · ${profile.notifications.quietHoursEnabled ? 'Quiet hours on' : 'Quiet hours off'}`,
+              title: t('profile:notifications.settings'),
+              description: t('profile:notifications.summary', {
+                frequency: t(`profile:notifications.frequencies.${profile.notifications.frequency ?? 'balanced'}`),
+                quietHours: profile.notifications.quietHoursEnabled ? t('profile:notifications.quietOn') : t('profile:notifications.quietOff'),
+              }),
               onPress: () => router.push('/profile/notification-preferences' as never),
               testID: 'notification-preferences-btn',
             })}
@@ -539,8 +658,8 @@ export default function ProfileScreen() {
                 <Bell size={17} color={Colors.accent} />
               </View>
               <View style={styles.rowText}>
-                <Text style={[styles.rowTitle, { color: palette.text }]}>Daily check-in reminder</Text>
-                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>A gentle prompt to keep the habit alive.</Text>
+                <Text style={[styles.rowTitle, { color: palette.text }]}>{t('profile:notifications.dailyReminder')}</Text>
+                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>{t('profile:notifications.dailyReminderDescription')}</Text>
               </View>
               <Switch
                 value={profile.notifications.dailyCheckInReminder}
@@ -553,21 +672,38 @@ export default function ProfileScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>APPEARANCE</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.appearance')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
+            {LANGUAGE_SELECTION_ENABLED && (
+              <>
+                <View style={styles.themeHeader}>
+                  <View style={styles.rowIcon}>
+                    <Globe2 size={17} color={Colors.brandTeal} />
+                  </View>
+                  <View style={styles.rowText}>
+                    <Text style={[styles.rowTitle, { color: palette.text }]}>{t('profile:appearance.language')}</Text>
+                    <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>
+                      {getLanguageLabel(language)}
+                    </Text>
+                  </View>
+                </View>
+                <View style={{ paddingHorizontal: 14 }}><LanguagePicker /></View>
+                <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
+              </>
+            )}
             <View style={styles.themeHeader}>
               <View style={styles.rowIcon}>
                 <Sun size={17} color={Colors.primary} />
               </View>
               <View style={styles.rowText}>
-                <Text style={[styles.rowTitle, { color: palette.text }]}>Theme preference</Text>
-                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>Choose a bright or dark interface.</Text>
+                <Text style={[styles.rowTitle, { color: palette.text }]}>{t('profile:appearance.theme')}</Text>
+                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>{t('profile:appearance.themeDescription')}</Text>
               </View>
             </View>
             <View style={[styles.segmentedControl, { backgroundColor: palette.surface }]}>
               {[
-                { id: 'light', label: 'Light', icon: Sun },
-                { id: 'dark', label: 'Dark', icon: Moon },
+                { id: 'light', label: t('profile:appearance.light'), icon: Sun },
+                { id: 'dark', label: t('profile:appearance.dark'), icon: Moon },
               ].map((option) => {
                 const Icon = option.icon;
                 const active = theme === option.id;
@@ -591,9 +727,9 @@ export default function ProfileScreen() {
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <Sparkles size={17} color={Colors.brandTeal} />,
-              title: 'Replay app tutorial',
-              description: 'Review Daily Check-Ins, Companion, Insights, Calm Me Down, Community, DBT Academy, and Don’t Send It.',
-              onPress: () => router.push('/onboarding' as never),
+              title: t('profile:appearance.replayTutorial'),
+              description: t('profile:appearance.replayTutorialDescription'),
+              onPress: handleReplayTutorial,
               testID: 'replay-onboarding-tutorial-btn',
             })}
           </View>
@@ -601,7 +737,7 @@ export default function ProfileScreen() {
 
         {isOwnerQa ? (
           <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>OWNER QA</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}><StaticCopy english={"OWNER QA"} lookup={"OWNER QA"} /></Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
               {renderSettingsRow({
                 icon: <RefreshCw size={17} color={Colors.primary} />,
@@ -613,8 +749,8 @@ export default function ProfileScreen() {
               <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
               {renderSettingsRow({
                 icon: <Crown size={17} color={Colors.brandTeal} />,
-                title: 'Restart 7-day trial',
-                description: 'Set trial start to now and trial end to 7 days from now.',
+                title: 'Refresh legacy trial metadata',
+                description: 'Updates profile trial fields only. Store membership still controls access.',
                 onPress: handleRestartTrial,
                 testID: 'qa-restart-trial-btn',
               })}
@@ -622,7 +758,7 @@ export default function ProfileScreen() {
               {renderSettingsRow({
                 icon: <AlertTriangle size={17} color={Colors.danger} />,
                 title: 'Force trial expired',
-                description: 'Set trial end to yesterday for paywall QA.',
+                description: 'Sets legacy profile trial end to yesterday. Store membership still controls access.',
                 onPress: handleForceTrialExpired,
                 testID: 'qa-force-expired-btn',
               })}
@@ -655,15 +791,15 @@ export default function ProfileScreen() {
         ) : null}
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>PRIVACY & SAFETY</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.privacySafety')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             <View style={styles.settingsRow}>
               <View style={styles.rowIcon}>
                 <Shield size={17} color={Colors.primary} />
               </View>
               <View style={styles.rowText}>
-                <Text style={[styles.rowTitle, { color: palette.text }]}>Share context with AI Companion</Text>
-                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>Allow the AI to reference your saved patterns.</Text>
+                <Text style={[styles.rowTitle, { color: palette.text }]}>{t('profile:privacy.shareContext')}</Text>
+                <Text style={[styles.rowDescription, { color: palette.textSecondary }]}>{t('profile:privacy.shareContextDescription')}</Text>
               </View>
               <Switch
                 value={profile.privacy.shareInsightsWithCompanion}
@@ -675,16 +811,16 @@ export default function ProfileScreen() {
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <AlertTriangle size={17} color={Colors.danger} />,
-              title: 'Medical disclaimer / crisis resources',
-              description: 'Read safety guidance and find urgent support options.',
+              title: t('profile:privacy.medicalDisclaimer'),
+              description: t('profile:privacy.medicalDisclaimerDescription'),
               onPress: () => router.push('/mental-health-disclaimer' as never),
               testID: 'medical-disclaimer-btn',
             })}
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <Shield size={17} color={Colors.danger} />,
-              title: 'Crisis support settings',
-              description: 'Emergency contacts and crisis support preferences.',
+              title: t('profile:privacy.crisisSettings'),
+              description: t('profile:privacy.crisisSettingsDescription'),
               onPress: () => router.push('/profile/crisis-settings' as never),
               testID: 'crisis-settings-btn',
             })}
@@ -692,42 +828,50 @@ export default function ProfileScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>LEGAL & HELP</Text>
+          <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.legalHelp')}</Text>
           <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
             {renderSettingsRow({
               icon: <Shield size={17} color={Colors.brandTeal} />,
-              title: 'Privacy Policy',
-              description: 'How your information is protected and used.',
+              title: t('profile:legal.privacyPolicy'),
+              description: t('profile:legal.privacyPolicyDescription'),
               onPress: () => router.push('/privacy-policy' as never),
               testID: 'privacy-policy-btn',
             })}
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <FileText size={17} color={Colors.primary} />,
-              title: 'Terms of Use',
-              description: 'Subscription, account, and app usage terms.',
+              title: t('profile:legal.terms'),
+              description: t('profile:legal.termsDescription'),
               onPress: () => router.push('/terms-of-service' as never),
               testID: 'terms-of-use-btn',
             })}
             <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
             {renderSettingsRow({
               icon: <HelpCircle size={17} color={Colors.accent} />,
-              title: 'Contact support',
-              description: 'Get help, report a problem, or send feedback.',
+              title: t('profile:legal.support'),
+              description: t('profile:legal.supportDescription'),
               onPress: () => router.push('/support-feedback' as never),
               testID: 'contact-support-btn',
+            })}
+            <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
+            {renderSettingsRow({
+              icon: <Star size={17} color={Colors.brandTeal} />,
+              title: t('profile:legal.rate'),
+              description: t('profile:legal.rateDescription'),
+              onPress: openManualReviewPrompt,
+              testID: 'rate-app-btn',
             })}
           </View>
         </Animated.View>
 
         {isAuthenticated ? (
           <Animated.View style={[styles.section, { opacity: fadeAnim }]}>
-            <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>ACCOUNT CONTROL</Text>
+            <Text style={[styles.sectionLabel, { color: palette.textMuted }]}>{t('profile:sections.accountControl')}</Text>
             <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.borderLight }]}>
               {renderSettingsRow({
                 icon: <Trash2 size={17} color={Colors.danger} />,
-                title: 'Delete account',
-                description: 'Request account and personal data deletion.',
+                title: t('profile:accountControl.delete'),
+                description: t('profile:accountControl.deleteDescription'),
                 onPress: () => router.push('/data-deletion' as never),
                 testID: 'delete-account-btn',
                 destructive: true,
@@ -735,8 +879,8 @@ export default function ProfileScreen() {
               <View style={[styles.divider, { backgroundColor: palette.borderLight }]} />
               {renderSettingsRow({
                 icon: <LogOut size={17} color={Colors.danger} />,
-                title: 'Logout',
-                description: 'Sign out of this device.',
+                title: t('profile:accountControl.logout'),
+                description: t('profile:accountControl.logoutDescription'),
                 onPress: handleSignOut,
                 testID: 'logout-btn',
                 destructive: true,

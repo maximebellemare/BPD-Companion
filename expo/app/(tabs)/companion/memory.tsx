@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   View,
@@ -32,6 +33,8 @@ import { useUserMemory } from '@/hooks/useUserMemory';
 import { generateMemoryInsights } from '@/services/memory/emotionalMemoryService';
 import { MemoryInsight, PatternItem } from '@/types/memory';
 import { UserMemory, MemoryNarrative } from '@/types/userMemory';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const CATEGORY_CONFIG: Record<string, { color: string; bg: string; icon: string }> = {
   trigger: { color: '#3B82F6', bg: '#FFFFFF', icon: '⚡' },
@@ -139,7 +142,7 @@ function MemoryItem({ memory, index }: { memory: UserMemory; index: number }) {
           <Text style={miStyles.label} numberOfLines={1}>{memory.label}</Text>
           <View style={miStyles.metaRow}>
             <StrengthDots strength={memory.strength} />
-            <Text style={miStyles.metaText}>{memory.occurrences}x</Text>
+            <Text style={miStyles.metaText}>{memory.occurrences}<StaticCopy english={"x"} lookup={"x"} /></Text>
             <Text style={miStyles.metaDivider}>·</Text>
             <Text style={miStyles.metaText}>{timeAgo}</Text>
           </View>
@@ -149,7 +152,7 @@ function MemoryItem({ memory, index }: { memory: UserMemory; index: number }) {
         <View style={miStyles.connectionRow}>
           <Link2 size={10} color={Colors.textMuted} />
           <Text style={miStyles.connectionText}>
-            {memory.relatedMemoryIds.length} connection{memory.relatedMemoryIds.length !== 1 ? 's' : ''}
+            {memory.relatedMemoryIds.length}<StaticCopy english={" connection"} lookup={"connection"} />{memory.relatedMemoryIds.length !== 1 ? 's' : ''}
           </Text>
         </View>
       )}
@@ -445,6 +448,7 @@ const pbStyles = StyleSheet.create({
 });
 
 export default function MemoryScreen() {
+  useLanguage();
   const { memoryProfile } = useAICompanion();
   const { summary, rebuildMemories } = useUserMemory();
 
@@ -531,19 +535,15 @@ export default function MemoryScreen() {
           <View style={styles.heroIconWrap}>
             <Brain size={26} color={Colors.primary} />
           </View>
-          <Text style={styles.heroTitle}>Your Emotional Memory</Text>
-          <Text style={styles.heroSubtitle}>
-            What your companion has learned about you over time.
-          </Text>
+          <Text style={styles.heroTitle}>{localizedText('Your Emotional Memory', 'Tu memoria emocional')}</Text>
+          <Text style={styles.heroSubtitle}><StaticCopy english={"What your companion has learned about you over time."} lookup={"What your companion has learned about you over time."} /></Text>
         </Animated.View>
 
         {!hasData && !hasMemories ? (
           <View style={styles.emptyState}>
             <Sparkles size={40} color={Colors.textMuted} />
-            <Text style={styles.emptyTitle}>Building your memory</Text>
-            <Text style={styles.emptyDesc}>
-              Complete check-ins and journal entries. Your companion will learn your patterns and remember what helps.
-            </Text>
+            <Text style={styles.emptyTitle}><StaticCopy english={"Building your memory"} lookup={"Building your memory"} /></Text>
+            <Text style={styles.emptyDesc}><StaticCopy english={"Complete check-ins and journal entries. Your companion will learn your patterns and remember what helps."} lookup={"Complete check-ins and journal entries. Your companion will learn your patterns and remember what helps."} /></Text>
           </View>
         ) : (
           <>
@@ -551,11 +551,11 @@ export default function MemoryScreen() {
               <View style={styles.memoryStatsRow}>
                 <View style={styles.memoryStatCard}>
                   <Text style={styles.memoryStatValue}>{summary.totalMemories}</Text>
-                  <Text style={styles.memoryStatLabel}>Memories</Text>
+                  <Text style={styles.memoryStatLabel}><StaticCopy english={"Memories"} lookup={"Memories"} /></Text>
                 </View>
                 <View style={styles.memoryStatCard}>
                   <Text style={styles.memoryStatValue}>{summary.strongMemoryCount}</Text>
-                  <Text style={styles.memoryStatLabel}>Strong</Text>
+                  <Text style={styles.memoryStatLabel}><StaticCopy english={"Strong"} lookup={"Strong"} /></Text>
                 </View>
                 <View style={styles.memoryStatCard}>
                   <View style={styles.trendRow}>
@@ -564,7 +564,7 @@ export default function MemoryScreen() {
                       {trendLabel}
                     </Text>
                   </View>
-                  <Text style={styles.memoryStatLabel}>Trend</Text>
+                  <Text style={styles.memoryStatLabel}><StaticCopy english={"Trend"} lookup={"Trend"} /></Text>
                 </View>
               </View>
             )}
@@ -575,7 +575,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: Colors.primaryLight }]}>
                     <Compass size={16} color={Colors.primary} />
                   </View>
-                  <Text style={styles.sectionTitle}>What I Know About You</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('What I Know About You', 'Lo que se de ti')}</Text>
                 </View>
                 {summary.narratives.slice(0, 5).map((narrative, i) => (
                   <MemoizedNarrativeCard key={narrative.id} narrative={narrative} index={i} />
@@ -589,7 +589,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#FFFFFF' }]}>
                     <Zap size={16} color="#3B82F6" />
                   </View>
-                  <Text style={styles.sectionTitle}>Known Triggers</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('Known Triggers', 'Disparadores conocidos')}</Text>
                 </View>
                 {summary.topTriggers.slice(0, 5).map((memory, i) => (
                   <MemoizedMemoryItem key={memory.id} memory={memory} index={i} />
@@ -603,7 +603,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#FFFFFF' }]}>
                     <Repeat size={16} color="#3B82F6" />
                   </View>
-                  <Text style={styles.sectionTitle}>Common Loops</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Common Loops"} lookup={"Common Loops"} /></Text>
                 </View>
                 {summary.commonLoops.slice(0, 5).map((memory, i) => (
                   <MemoizedMemoryItem key={memory.id} memory={memory} index={i} />
@@ -617,7 +617,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#FFFFFF' }]}>
                     <Shield size={16} color={Colors.success} />
                   </View>
-                  <Text style={styles.sectionTitle}>What Helps</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('What Helps', 'Que ayuda')}</Text>
                 </View>
                 {summary.helpfulTools.slice(0, 5).map((memory, i) => (
                   <MemoizedMemoryItem key={memory.id} memory={memory} index={i} />
@@ -631,7 +631,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#D9E2EC' }]}>
                     <Users size={16} color={Colors.accent} />
                   </View>
-                  <Text style={styles.sectionTitle}>Relationship Patterns</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('Relationship Patterns', 'Patrones relacionales')}</Text>
                 </View>
                 {summary.relationshipPatterns.slice(0, 4).map((memory, i) => (
                   <MemoizedMemoryItem key={memory.id} memory={memory} index={i} />
@@ -645,7 +645,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: Colors.successLight }]}>
                     <Leaf size={16} color={Colors.success} />
                   </View>
-                  <Text style={styles.sectionTitle}>Growth Signals</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('Growth Signals', 'Senales de crecimiento')}</Text>
                 </View>
                 {summary.growthSignals.map((memory, i) => (
                   <MemoizedMemoryItem key={memory.id} memory={memory} index={i} />
@@ -659,7 +659,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#FFFFFF' }]}>
                     <Zap size={16} color="#3B82F6" />
                   </View>
-                  <Text style={styles.sectionTitle}>Trigger Frequency</Text>
+                  <Text style={styles.sectionTitle}>{localizedText('Trigger Frequency', 'Frecuencia de disparadores')}</Text>
                 </View>
                 {memoryProfile.topTriggers.slice(0, 5).map((item, i) => (
                   <MemoizedPatternBar
@@ -679,7 +679,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#D9E2EC' }]}>
                     <Heart size={16} color={Colors.primary} />
                   </View>
-                  <Text style={styles.sectionTitle}>Emotion Frequency</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Emotion Frequency"} lookup={"Emotion Frequency"} /></Text>
                 </View>
                 {memoryProfile.topEmotions.slice(0, 5).map((item, i) => (
                   <MemoizedPatternBar
@@ -698,7 +698,7 @@ export default function MemoryScreen() {
                   <View style={[styles.sectionIcon, { backgroundColor: '#FFFFFF' }]}>
                     <Shield size={16} color={Colors.success} />
                   </View>
-                  <Text style={styles.sectionTitle}>Coping Tool Usage</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Coping Tool Usage"} lookup={"Coping Tool Usage"} /></Text>
                 </View>
                 {memoryProfile.copingToolsUsed.slice(0, 5).map((item, i) => (
                   <MemoizedPatternBar
@@ -714,10 +714,8 @@ export default function MemoryScreen() {
 
             {memoryInsights.length > 0 && (
               <View style={styles.section} testID="memory-insights-list">
-                <Text style={styles.insightsSectionTitle}>Personalized Insights</Text>
-                <Text style={styles.insightsSectionDesc}>
-                  Patterns your companion uses to support you
-                </Text>
+                <Text style={styles.insightsSectionTitle}>{localizedText('Personalized Insights', 'Insights personalizados')}</Text>
+                <Text style={styles.insightsSectionDesc}><StaticCopy english={"Patterns your companion uses to support you"} lookup={"Patterns your companion uses to support you"} /></Text>
                 {memoryInsights.map((insight, i) => (
                   <MemoizedInsightItem key={insight.id} insight={insight} index={i} />
                 ))}
@@ -726,7 +724,7 @@ export default function MemoryScreen() {
 
             {memoryProfile.recentImprovements.length > 0 && (
               <View style={styles.section} testID="memory-improvements-section">
-                <Text style={styles.insightsSectionTitle}>Recent Improvements</Text>
+                <Text style={styles.insightsSectionTitle}><StaticCopy english={"Recent Improvements"} lookup={"Recent Improvements"} /></Text>
                 {memoryProfile.recentImprovements.map((imp) => (
                   <View key={imp.id} style={styles.improvementCard}>
                     <View style={styles.improvementDot} />

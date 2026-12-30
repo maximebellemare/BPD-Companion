@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useMemo, useState } from 'react';
 import {
   View,
@@ -33,6 +34,8 @@ import {
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useLoopInterruptPlans } from '@/hooks/useLoopInterruptPlans';
 import { useEmotionalLoops } from '@/hooks/useEmotionalLoops';
 import { generateDefaultPlan } from '@/services/patterns/loopInterruptService';
@@ -45,6 +48,7 @@ const STEP_ICONS: Record<string, typeof Timer> = {
 export default function LoopInterruptPlanScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  useLanguage();
   const { planId } = useLocalSearchParams<{ planId?: string }>();
   const { plans, savePlan, toggleFavorite, markHelpful, deletePlan } = useLoopInterruptPlans();
   const report = useEmotionalLoops();
@@ -152,7 +156,7 @@ export default function LoopInterruptPlanScreen() {
             <View style={styles.headerIconWrap}>
               <Shield size={18} color={Colors.primary} />
             </View>
-            <Text style={styles.headerTitle}>Interrupt Plan</Text>
+            <Text style={styles.headerTitle}><StaticCopy english={"Interrupt Plan"} lookup={"Interrupt Plan"} /></Text>
           </View>
           <TouchableOpacity onPress={handleClose} style={styles.closeButton} testID="close-plan">
             <X size={22} color={Colors.textSecondary} />
@@ -162,7 +166,7 @@ export default function LoopInterruptPlanScreen() {
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           <Animated.View style={{ opacity: fadeAnim }}>
             <View style={styles.triggerSection}>
-              <Text style={styles.triggerLabel}>When I notice...</Text>
+              <Text style={styles.triggerLabel}>{localizedText('When I notice...', 'Cuando noto...')}</Text>
               {editingTrigger ? (
                 <View style={styles.triggerEditRow}>
                   <TextInput
@@ -170,7 +174,7 @@ export default function LoopInterruptPlanScreen() {
                     value={triggerText}
                     onChangeText={setTriggerText}
                     multiline
-                    placeholder="Describe what starts this loop..."
+                    placeholder={localizedText('Describe what starts this loop...', 'Describe qué inicia este ciclo...')}
                     placeholderTextColor={Colors.textMuted}
                     testID="trigger-input"
                   />
@@ -190,7 +194,7 @@ export default function LoopInterruptPlanScreen() {
               )}
             </View>
 
-            <Text style={styles.stepsLabel}>My steps:</Text>
+            <Text style={styles.stepsLabel}><StaticCopy english={"My steps:"} lookup={"My steps:"} /></Text>
 
             <View style={styles.stepsContainer}>
               {selectedPlan.steps.map((step, idx) => {
@@ -247,7 +251,7 @@ export default function LoopInterruptPlanScreen() {
                   color={selectedPlan.isHelpful === true ? Colors.primary : Colors.textMuted}
                   fill={selectedPlan.isHelpful === true ? Colors.primaryLight : 'transparent'}
                 />
-                <Text style={[styles.actionButtonLabel, selectedPlan.isHelpful === true && { color: Colors.primary }]}>Helpful</Text>
+                <Text style={[styles.actionButtonLabel, selectedPlan.isHelpful === true && { color: Colors.primary }]}><StaticCopy english={"Helpful"} lookup={"Helpful"} /></Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -259,7 +263,7 @@ export default function LoopInterruptPlanScreen() {
                   size={16}
                   color={selectedPlan.isHelpful === false ? Colors.danger : Colors.textMuted}
                 />
-                <Text style={[styles.actionButtonLabel, selectedPlan.isHelpful === false && { color: Colors.danger }]}>Not yet</Text>
+                <Text style={[styles.actionButtonLabel, selectedPlan.isHelpful === false && { color: Colors.danger }]}><StaticCopy english={"Not yet"} lookup={"Not yet"} /></Text>
               </TouchableOpacity>
             </View>
 
@@ -270,7 +274,7 @@ export default function LoopInterruptPlanScreen() {
               testID="delete-plan"
             >
               <Trash2 size={16} color={Colors.danger} />
-              <Text style={styles.deleteButtonText}>Remove this plan</Text>
+              <Text style={styles.deleteButtonText}><StaticCopy english={"Remove this plan"} lookup={"Remove this plan"} /></Text>
             </TouchableOpacity>
 
             <View style={{ height: 40 }} />
@@ -287,7 +291,7 @@ export default function LoopInterruptPlanScreen() {
           <View style={styles.headerIconWrap}>
             <Shield size={18} color={Colors.primary} />
           </View>
-          <Text style={styles.headerTitle}>Interrupt Plans</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Interrupt Plans"} lookup={"Interrupt Plans"} /></Text>
         </View>
         <TouchableOpacity onPress={handleClose} style={styles.closeButton} testID="close-plans">
           <X size={22} color={Colors.textSecondary} />
@@ -301,16 +305,14 @@ export default function LoopInterruptPlanScreen() {
               <View style={styles.emptyIconWrap}>
                 <Shield size={32} color={Colors.textMuted} />
               </View>
-              <Text style={styles.emptyTitle}>No interrupt plans yet</Text>
-              <Text style={styles.emptyDesc}>
-                When you view a loop detail, you can create a personalized interrupt plan with steps to follow when that pattern starts.
-              </Text>
+              <Text style={styles.emptyTitle}>{localizedText('No interrupt plans yet', 'Aún no hay planes de interrupción')}</Text>
+              <Text style={styles.emptyDesc}><StaticCopy english={"When you view a loop detail, you can create a personalized interrupt plan with steps to follow when that pattern starts."} lookup={"When you view a loop detail, you can create a personalized interrupt plan with steps to follow when that pattern starts."} /></Text>
             </View>
           )}
 
           {plans.length > 0 && (
             <>
-              <Text style={styles.listSectionTitle}>Your Plans</Text>
+              <Text style={styles.listSectionTitle}>{localizedText('Your Plans', 'Tus planes')}</Text>
               {plans.map(plan => (
                 <PlanListItem
                   key={plan.id}
@@ -328,7 +330,7 @@ export default function LoopInterruptPlanScreen() {
 
           {loopsWithoutPlans.length > 0 && (
             <>
-              <Text style={[styles.listSectionTitle, { marginTop: 24 }]}>Create a plan for...</Text>
+              <Text style={[styles.listSectionTitle, { marginTop: 24 }]}><StaticCopy english={"Create a plan for..."} lookup={"Create a plan for..."} /></Text>
               {loopsWithoutPlans.slice(0, 5).map(loop => (
                 <TouchableOpacity
                   key={loop.id}
@@ -375,7 +377,7 @@ const PlanListItem = React.memo(function PlanListItem({
         )}
         <View style={styles.planItemTextWrap}>
           <Text style={styles.planItemTrigger} numberOfLines={1}>{plan.triggerDescription}</Text>
-          <Text style={styles.planItemSteps}>{plan.steps.length} step{plan.steps.length !== 1 ? 's' : ''}</Text>
+          <Text style={styles.planItemSteps}>{plan.steps.length}<StaticCopy english={" step"} lookup={"step"} />{plan.steps.length !== 1 ? 's' : ''}</Text>
         </View>
       </View>
       <View style={styles.planItemRight}>

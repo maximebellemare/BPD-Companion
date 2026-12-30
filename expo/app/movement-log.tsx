@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useCallback, useRef, useEffect } from 'react';
 import {
   View,
@@ -24,6 +25,8 @@ import {
   getIntensityColor,
   MovementEntry,
 } from '@/types/movement';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 function MoodShiftBadge({ before, after }: { before: number; after: number }) {
   const diff = after - before;
@@ -89,6 +92,7 @@ function EntryCard({ entry, onPress }: { entry: MovementEntry; onPress: () => vo
 }
 
 export default function MovementLogScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { trackEvent } = useAnalytics();
@@ -154,7 +158,7 @@ export default function MovementLogScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.closeBtn} testID="movement-close">
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Movement</Text>
+        <Text style={styles.headerTitle}><StaticCopy english={"Movement"} lookup={"Movement"} /></Text>
         <TouchableOpacity onPress={handleHistory} style={styles.historyBtn} testID="movement-history-btn">
           <Calendar size={20} color={Colors.primary} />
         </TouchableOpacity>
@@ -170,55 +174,51 @@ export default function MovementLogScreen() {
             <View style={styles.heroIconWrap}>
               <Footprints size={28} color={Colors.primary} />
             </View>
-            <Text style={styles.heroTitle}>Supportive Movement</Text>
-            <Text style={styles.heroSubtitle}>
-              Movement as regulation — track how it shifts your emotional state
-            </Text>
+            <Text style={styles.heroTitle}>{localizedText('Supportive Movement', 'Movimiento de apoyo')}</Text>
+            <Text style={styles.heroSubtitle}><StaticCopy english={"Movement as regulation — track how it shifts your emotional state"} lookup={"Movement as regulation — track how it shifts your emotional state"} /></Text>
           </View>
 
           <View style={styles.statsGrid}>
             <View style={styles.statCard}>
               <Clock size={16} color={Colors.primary} />
               <Text style={styles.statValue}>{formatDuration(totalMinutesToday)}</Text>
-              <Text style={styles.statLabel}>Today</Text>
+              <Text style={styles.statLabel}>{localizedText('Today', 'Hoy')}</Text>
             </View>
             <View style={styles.statCard}>
               <Activity size={16} color={Colors.accent} />
               <Text style={styles.statValue}>{formatDuration(totalMinutesWeek)}</Text>
-              <Text style={styles.statLabel}>This week</Text>
+              <Text style={styles.statLabel}><StaticCopy english={"This week"} lookup={"This week"} /></Text>
             </View>
             <View style={styles.statCard}>
               <TrendingUp size={16} color={averageMoodShift >= 0 ? Colors.success : Colors.danger} />
               <Text style={styles.statValue}>
                 {averageMoodShift > 0 ? '+' : ''}{averageMoodShift}
               </Text>
-              <Text style={styles.statLabel}>Avg shift</Text>
+              <Text style={styles.statLabel}><StaticCopy english={"Avg shift"} lookup={"Avg shift"} /></Text>
             </View>
           </View>
 
           {moodImpact.total > 0 && (
             <View style={styles.impactCard}>
-              <Text style={styles.impactTitle}>How movement helps</Text>
+              <Text style={styles.impactTitle}>{localizedText('How movement helps', 'Como ayuda el movimiento')}</Text>
               <View style={styles.impactRow}>
                 <View style={styles.impactItem}>
                   <Text style={styles.impactNumber}>{moodImpact.improved}</Text>
-                  <Text style={styles.impactLabel}>Felt better</Text>
+                  <Text style={styles.impactLabel}><StaticCopy english={"Felt better"} lookup={"Felt better"} /></Text>
                 </View>
                 <View style={styles.impactDivider} />
                 <View style={styles.impactItem}>
                   <Text style={styles.impactNumber}>{moodImpact.same}</Text>
-                  <Text style={styles.impactLabel}>Same</Text>
+                  <Text style={styles.impactLabel}><StaticCopy english={"Same"} lookup={"Same"} /></Text>
                 </View>
                 <View style={styles.impactDivider} />
                 <View style={styles.impactItem}>
                   <Text style={styles.impactNumber}>{moodImpact.declined}</Text>
-                  <Text style={styles.impactLabel}>Felt lower</Text>
+                  <Text style={styles.impactLabel}><StaticCopy english={"Felt lower"} lookup={"Felt lower"} /></Text>
                 </View>
               </View>
               {moodImpact.improved > moodImpact.declined && (
-                <Text style={styles.impactNote}>
-                  Movement seems to help you feel better most of the time
-                </Text>
+                <Text style={styles.impactNote}><StaticCopy english={"Movement seems to help you feel better most of the time"} lookup={"Movement seems to help you feel better most of the time"} /></Text>
               )}
             </View>
           )}
@@ -227,8 +227,8 @@ export default function MovementLogScreen() {
             <View style={styles.streakBanner}>
               <Text style={styles.streakEmoji}>🌿</Text>
               <View style={styles.streakText}>
-                <Text style={styles.streakTitle}>{streakDays}-day movement streak</Text>
-                <Text style={styles.streakSubtitle}>Showing up for yourself consistently</Text>
+                <Text style={styles.streakTitle}>{streakDays}<StaticCopy english={"-day movement streak"} lookup={"-day movement streak"} /></Text>
+                <Text style={styles.streakSubtitle}><StaticCopy english={"Showing up for yourself consistently"} lookup={"Showing up for yourself consistently"} /></Text>
               </View>
             </View>
           )}
@@ -249,16 +249,14 @@ export default function MovementLogScreen() {
           ) : (
             <View style={styles.emptyState}>
               <Text style={styles.emptyEmoji}>🌱</Text>
-              <Text style={styles.emptyTitle}>No movement logged yet</Text>
-              <Text style={styles.emptySubtitle}>
-                Log a walk, stretch, or any calming movement to see how it affects your mood
-              </Text>
+              <Text style={styles.emptyTitle}>{localizedText('No movement logged yet', 'Aun no registraste movimiento')}</Text>
+              <Text style={styles.emptySubtitle}><StaticCopy english={"Log a walk, stretch, or any calming movement to see how it affects your mood"} lookup={"Log a walk, stretch, or any calming movement to see how it affects your mood"} /></Text>
             </View>
           )}
 
           {entries.length > 20 && (
             <TouchableOpacity style={styles.viewAllBtn} onPress={handleHistory}>
-              <Text style={styles.viewAllText}>View full history</Text>
+              <Text style={styles.viewAllText}>{localizedText('View full history', 'Ver historial completo')}</Text>
               <ChevronRight size={16} color={Colors.primary} />
             </TouchableOpacity>
           )}
@@ -268,7 +266,7 @@ export default function MovementLogScreen() {
       <View style={[styles.fabContainer, { bottom: insets.bottom + 20 }]}>
         <TouchableOpacity style={styles.fab} onPress={handleAdd} testID="movement-add-btn">
           <Plus size={24} color={Colors.white} />
-          <Text style={styles.fabText}>Log Movement</Text>
+          <Text style={styles.fabText}><StaticCopy english={"Log Movement"} lookup={"Log Movement"} /></Text>
         </TouchableOpacity>
       </View>
     </View>

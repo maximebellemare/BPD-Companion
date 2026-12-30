@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -140,8 +141,7 @@ function SpiralInterventionCardInner({ result, compact = false }: SpiralInterven
             {isHigh ? 'High emotional intensity' : 'Something may be building'}
           </Text>
           <Text style={[styles.subtitle, { color: isHigh ? 'rgba(255,255,255,0.6)' : Colors.textSecondary }]}>
-            {result.signals.length} pattern{result.signals.length !== 1 ? 's' : ''} detected
-          </Text>
+            {result.signals.length}<StaticCopy english={" pattern"} lookup={"pattern"} />{result.signals.length !== 1 ? 's' : ''}<StaticCopy english={" detected"} lookup={"detected"} /></Text>
         </View>
       </View>
 

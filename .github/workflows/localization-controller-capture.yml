@@ -1,0 +1,149 @@
+name: BPD 280 real localized screens via native controller
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-controller-capture.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bpd-controller-native-screens
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 100
+    env:
+      CI: 'true'
+      BPD_CAPTURE_ONLY: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DOTENV: '1'
+      BPD_LOCALIZATION_QA_LOCAL: '1'
+    defaults:
+      run:
+        working-directory: expo
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate disposable screenshot source
+        run: |
+          node --check scripts/prepare-localization-capture.mjs
+          python3 -m py_compile scripts/native-capture-driver.py
+          node scripts/prepare-localization-capture.mjs
+      - name: Install locked app dependencies and official Maestro simulator test tool
+        run: |
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          java -version
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Boot iPhone 16 Pro simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[d for xs in json.load(sys.stdin)["devices"].values() for d in xs if "iPhone" in d.get("name","")]; assert ds,"No available iOS simulator"; p=[d for d in ds if d["name"] == "iPhone 16 Pro"]; assert p,"No iPhone 16 Pro"; print(p[-1]["udid"])')
+          echo "CAPTURE_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo "Status bar override unavailable; visual QA required"
+          xcrun simctl list devices booted
+      - name: Start localhost driver and open Expo Go only once
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw" "$RUNNER_TEMP/bpd-control"
+          LOCALES=$(node -p "require('./lib/i18n/qaLanguages.json').filter(x=>!['en','es','fr','ar','he'].includes(x)).join(' ')")
+          python3 -u scripts/native-capture-driver.py --udid "$CAPTURE_UDID" --out "$RUNNER_TEMP/bpd-raw" --control "$RUNNER_TEMP/bpd-control" --locales es fr $LOCALES ar he > "$RUNNER_TEMP/bpd-controller.log" 2>&1 &
+          npx expo start --go --ios --localhost --port 8081 --no-dev > "$RUNNER_TEMP/bpd-metro.log" 2>&1 &
+          for i in $(seq 1 240); do
+            if test -e "$RUNNER_TEMP/bpd-control/connected"; then break; fi
+            if grep -E 'iOS Bundling failed|Unable to resolve module|SyntaxError' "$RUNNER_TEMP/bpd-metro.log"; then tail -n 100 "$RUNNER_TEMP/bpd-metro.log"; exit 1; fi
+            sleep 5
+          done
+          test -e "$RUNNER_TEMP/bpd-control/connected" || { tail -n 80 "$RUNNER_TEMP/bpd-metro.log"; cat "$RUNNER_TEMP/bpd-controller.log"; exit 1; }
+          sleep 5
+          cat > "$RUNNER_TEMP/close-expo.yaml" <<'YAML'
+          appId: host.exp.Exponent
+          ---
+          - tapOn:
+              text: "Continue"
+              optional: true
+          - tapOn:
+              id: "today-tutorial-got-it"
+              optional: true
+          YAML
+          maestro --device "$CAPTURE_UDID" test "$RUNNER_TEMP/close-expo.yaml"
+          xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/initial.png"
+      - name: Capture French and Spanish first, using in-app route confirmations
+        run: |
+          touch "$RUNNER_TEMP/bpd-control/active"
+          for i in $(seq 1 140); do
+            if test -e "$RUNNER_TEMP/bpd-control/pilot-ready"; then break; fi
+            sleep 5
+          done
+          cat "$RUNNER_TEMP/bpd-controller.log"
+          test -e "$RUNNER_TEMP/bpd-control/pilot-ready"
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-pilot.json"
+          python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'ocr-pilot.json').read_text())
+          assert len(r)==20,len(r)
+          assert all(not x['needsReview'] and x['nativeWidth']==1206 and x['nativeHeight']==2622 for x in r),'Bad screenshot: review required'
+          for loc,words in [('es',r'\b(hoy|emociones|diario|herramientas|aprende|aprendizaje|compañero|relaciones)\b'),('fr',r'\b(aujourd|émotions|journal|outils|apprendre|compagnon|relations|compétences)')]:
+            matches=[x for x in r if x['locale']==loc and re.search(words,' '.join(x['lines']),re.I)]
+            assert len(matches)>=7, f'Insufficient {loc} translated UI evidence: {len(matches)}/10'
+          print('Native pilot passes automated checks. Manual review still required.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-controller-pilot
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-pilot.json
+            ${{ runner.temp }}/bpd-controller.log
+            ${{ runner.temp }}/bpd-metro.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Continue remaining 26 locales and restart once when RTL is required
+        run: |
+          touch "$RUNNER_TEMP/bpd-control/active"
+          for i in $(seq 1 600); do
+            if test -e "$RUNNER_TEMP/bpd-control/done"; then break; fi
+            if test -e "$RUNNER_TEMP/bpd-control/restart"; then
+              cat "$RUNNER_TEMP/bpd-control/restart"
+              rm -f "$RUNNER_TEMP/bpd-control/restart" "$RUNNER_TEMP/bpd-control/connected"
+              xcrun simctl terminate "$CAPTURE_UDID" host.exp.Exponent || true
+              sleep 2
+              xcrun simctl openurl "$CAPTURE_UDID" "exp://127.0.0.1:8081"
+              for j in $(seq 1 100); do test -e "$RUNNER_TEMP/bpd-control/connected" && break; sleep 4; done
+              test -e "$RUNNER_TEMP/bpd-control/connected"
+              maestro --device "$CAPTURE_UDID" test "$RUNNER_TEMP/close-expo.yaml"
+              touch "$RUNNER_TEMP/bpd-control/active"
+            fi
+            sleep 5
+          done
+          cat "$RUNNER_TEMP/bpd-controller.log"
+          test -e "$RUNNER_TEMP/bpd-control/done"
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-all.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((p/'ocr-all.json').read_text())
+          assert len(r)==280,len(r)
+          assert len(list((p/'bpd-raw').glob('*/*.png')))==280
+          assert all(x['nativeWidth']==1206 and x['nativeHeight']==2622 and not x['needsReview'] for x in r),'Review flags found; do not publish.'
+          print('280 real native captures, all automated checks passed; visual and language review still required.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-controller-all-native
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-all.json
+            ${{ runner.temp }}/bpd-controller.log
+            ${{ runner.temp }}/bpd-metro.log
+          if-no-files-found: warn
+          retention-days: 14

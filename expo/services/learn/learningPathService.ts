@@ -1,3 +1,6 @@
+import { localizedText } from '@/lib/i18n/staticText';
+import { i18n } from '@/lib/i18n';
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LEARNING_PATHS } from '@/data/learningPaths';
 import { EMOTIONAL_PATTERNS } from '@/data/emotionalPatterns';
@@ -195,14 +198,14 @@ export function generateWeeklyLearningInsight(
     suggestedPathId,
     suggestedPatternIds: [...new Set(suggestedPatternIds)],
     suggestedLessonIds,
-    message: messages[0],
+    message: localizedText(messages[0], messages[0]),
     generatedAt: now,
   };
 }
 
 export async function getWeeklyLearningInsight(): Promise<WeeklyLearningInsight | null> {
   try {
-    const stored = await AsyncStorage.getItem(WEEKLY_INSIGHT_KEY);
+    const stored = await AsyncStorage.getItem(`${WEEKLY_INSIGHT_KEY}_${i18n.language ?? 'en'}`);
     if (stored) {
       const insight = JSON.parse(stored) as WeeklyLearningInsight;
       const weekMs = 7 * 24 * 60 * 60 * 1000;
@@ -219,7 +222,7 @@ export async function getWeeklyLearningInsight(): Promise<WeeklyLearningInsight 
 
 export async function saveWeeklyLearningInsight(insight: WeeklyLearningInsight): Promise<void> {
   try {
-    await AsyncStorage.setItem(WEEKLY_INSIGHT_KEY, JSON.stringify(insight));
+    await AsyncStorage.setItem(`${WEEKLY_INSIGHT_KEY}_${i18n.language ?? 'en'}`, JSON.stringify(insight));
     console.log('[LearningPathService] Saved weekly learning insight');
   } catch (err) {
     console.log('[LearningPathService] Error saving weekly insight:', err);

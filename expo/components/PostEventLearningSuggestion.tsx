@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useCallback } from 'react';
 import {
   View,
@@ -97,7 +98,7 @@ const PostEventLearningSuggestion = React.memo(function PostEventLearningSuggest
           <View style={[styles.iconWrap, { backgroundColor: catColor + '18' }]}>
             <BookOpen size={16} color={catColor} />
           </View>
-          <Text style={styles.headerText}>Want to learn more?</Text>
+          <Text style={styles.headerText}><StaticCopy english={"Want to learn more?"} lookup={"Want to learn more?"} /></Text>
         </View>
         {onDismiss && (
           <TouchableOpacity onPress={handleDismiss} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
@@ -116,7 +117,7 @@ const PostEventLearningSuggestion = React.memo(function PostEventLearningSuggest
         <View style={[styles.dot, { backgroundColor: catColor }]} />
         <View style={styles.articleInfo}>
           <Text style={styles.articleTitle} numberOfLines={1}>{lesson.title}</Text>
-          <Text style={styles.articleTime}>{lesson.readingTime} min read</Text>
+          <Text style={styles.articleTime}>{lesson.readingTime}<StaticCopy english={" min read"} lookup={"min read"} /></Text>
         </View>
         <ChevronRight size={16} color={Colors.textMuted} />
       </TouchableOpacity>
@@ -134,7 +135,7 @@ const PostEventLearningSuggestion = React.memo(function PostEventLearningSuggest
             <View style={[styles.dot, { backgroundColor: secondColor }]} />
             <View style={styles.articleInfo}>
               <Text style={styles.articleTitle} numberOfLines={1}>{secondLesson.title}</Text>
-              <Text style={styles.articleTime}>{secondLesson.readingTime} min read</Text>
+              <Text style={styles.articleTime}>{secondLesson.readingTime}<StaticCopy english={" min read"} lookup={"min read"} /></Text>
             </View>
             <ChevronRight size={16} color={Colors.textMuted} />
           </TouchableOpacity>

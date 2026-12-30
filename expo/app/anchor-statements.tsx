@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -15,12 +16,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X, Plus, Pin, Heart, Trash2, Anchor, Sparkles } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useAnchorStatements } from '@/hooks/useIdentity';
 import { EXAMPLE_ANCHOR_STATEMENTS } from '@/services/identity/valuesService';
 
 export default function AnchorStatementsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  useLanguage();
   const { anchors, pinnedAnchors, save, isSaving, togglePin, toggleFavorite, remove } = useAnchorStatements();
   const [isAdding, setIsAdding] = useState(false);
   const [newText, setNewText] = useState('');
@@ -87,8 +91,8 @@ export default function AnchorStatementsScreen() {
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>Anchor Statements</Text>
-          <Text style={styles.headerSubtitle}>Words to hold onto</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Anchor Statements"} lookup={"Anchor Statements"} /></Text>
+          <Text style={styles.headerSubtitle}><StaticCopy english={"Words to hold onto"} lookup={"Words to hold onto"} /></Text>
         </View>
         <TouchableOpacity
           style={styles.addBtnHeader}
@@ -102,19 +106,17 @@ export default function AnchorStatementsScreen() {
         <Animated.View style={{ opacity: fadeAnim }}>
           <View style={styles.introCard}>
             <Anchor size={20} color="#14B8A6" />
-            <Text style={styles.introText}>
-              Anchor statements are short truths you can return to when emotions try to pull you away from who you are.
-            </Text>
+            <Text style={styles.introText}><StaticCopy english={"Anchor statements are short truths you can return to when emotions try to pull you away from who you are."} lookup={"Anchor statements are short truths you can return to when emotions try to pull you away from who you are."} /></Text>
           </View>
 
           {isAdding && (
             <Animated.View style={[styles.addCard, { opacity: addAnim }]}>
-              <Text style={styles.addLabel}>Write your own anchor</Text>
+              <Text style={styles.addLabel}><StaticCopy english={"Write your own anchor"} lookup={"Write your own anchor"} /></Text>
               <TextInput
                 style={styles.addInput}
                 value={newText}
                 onChangeText={setNewText}
-                placeholder="I can pause and still care..."
+                placeholder={localizedText('I can pause and still care...', 'Puedo pausar y seguir cuidando...')}
                 placeholderTextColor={Colors.textMuted}
                 multiline
                 autoFocus
@@ -125,7 +127,7 @@ export default function AnchorStatementsScreen() {
                   style={styles.addCancel}
                   onPress={() => { setIsAdding(false); setNewText(''); }}
                 >
-                  <Text style={styles.addCancelText}>Cancel</Text>
+                  <Text style={styles.addCancelText}>{localizedText('Cancel', 'Cancelar')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.addSave, !newText.trim() && styles.addSaveDisabled]}
@@ -133,7 +135,7 @@ export default function AnchorStatementsScreen() {
                   disabled={!newText.trim() || isSaving}
                   testID="save-anchor"
                 >
-                  <Text style={styles.addSaveText}>Save</Text>
+                  <Text style={styles.addSaveText}>{localizedText('Save', 'Guardar')}</Text>
                 </TouchableOpacity>
               </View>
             </Animated.View>
@@ -143,7 +145,7 @@ export default function AnchorStatementsScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Pin size={14} color={Colors.primary} />
-                <Text style={styles.sectionTitle}>Pinned</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Pinned"} lookup={"Pinned"} /></Text>
               </View>
               {pinnedAnchors.map((anchor) => (
                 <View key={anchor.id} style={[styles.anchorCard, styles.anchorCardPinned]}>
@@ -173,8 +175,7 @@ export default function AnchorStatementsScreen() {
 
           {anchors.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
-                Your Anchors ({anchors.length})
+              <Text style={styles.sectionTitle}><StaticCopy english={"Your Anchors ("} lookup={"Your Anchors ("} />{anchors.length})
               </Text>
               {anchors.filter(a => !a.isPinned).map((anchor) => (
                 <View key={anchor.id} style={styles.anchorCard}>
@@ -212,11 +213,9 @@ export default function AnchorStatementsScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Sparkles size={14} color={Colors.accent} />
-                <Text style={styles.sectionTitle}>Inspiration</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Inspiration"} lookup={"Inspiration"} /></Text>
               </View>
-              <Text style={styles.sectionDesc}>
-                Tap to add any of these to your collection.
-              </Text>
+              <Text style={styles.sectionDesc}><StaticCopy english={"Tap to add any of these to your collection."} lookup={"Tap to add any of these to your collection."} /></Text>
               {availableExamples.map((text, index) => (
                 <TouchableOpacity
                   key={index}

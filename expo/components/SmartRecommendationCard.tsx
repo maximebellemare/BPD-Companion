@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -193,9 +194,9 @@ const SmartRecommendationCard = React.memo(function SmartRecommendationCard() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Compass size={15} color={Colors.accent} />
-          <Text style={styles.headerTitle}>For You</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"For You"} lookup={"For You"} /></Text>
         </View>
-        <Text style={styles.headerHint}>Based on how things are going</Text>
+        <Text style={styles.headerHint}><StaticCopy english={"Based on how things are going"} lookup={"Based on how things are going"} /></Text>
       </View>
 
       <TouchableOpacity

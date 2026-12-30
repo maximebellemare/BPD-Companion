@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -15,6 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X, Send, Heart, Star, ChevronRight } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useSelfTrustPrompts } from '@/hooks/useIdentity';
 import { SELF_TRUST_PROMPTS } from '@/services/identity/valuesService';
 import type { SelfTrustPrompt } from '@/types/identity';
@@ -30,6 +33,7 @@ const CATEGORY_COLORS: Record<string, { color: string; bg: string }> = {
 export default function SelfTrustPromptsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  useLanguage();
   const { responses, saveResponse, isSaving, toggleFavorite } = useSelfTrustPrompts();
   const [activePrompt, setActivePrompt] = useState<SelfTrustPrompt | null>(null);
   const [responseText, setResponseText] = useState('');
@@ -94,7 +98,7 @@ export default function SelfTrustPromptsScreen() {
             <X size={22} color={Colors.text} />
           </TouchableOpacity>
           <View style={styles.headerCenter}>
-            <Text style={styles.headerTitle}>Self-Trust Moment</Text>
+            <Text style={styles.headerTitle}><StaticCopy english={"Self-Trust Moment"} lookup={"Self-Trust Moment"} /></Text>
           </View>
           <View style={styles.closeBtn} />
         </View>
@@ -110,15 +114,13 @@ export default function SelfTrustPromptsScreen() {
             <Text style={styles.promptSessionText}>{activePrompt.text}</Text>
           </View>
 
-          <Text style={styles.promptSessionHint}>
-            Write what feels true, even if it is just a few words.
-          </Text>
+          <Text style={styles.promptSessionHint}><StaticCopy english={"Write what feels true, even if it is just a few words."} lookup={"Write what feels true, even if it is just a few words."} /></Text>
 
           <TextInput
             style={styles.promptSessionInput}
             value={responseText}
             onChangeText={setResponseText}
-            placeholder="What comes up for you..."
+            placeholder={localizedText('What comes up for you...', '¿Qué aparece para ti?...')}
             placeholderTextColor={Colors.textMuted}
             multiline
             textAlignVertical="top"
@@ -134,7 +136,7 @@ export default function SelfTrustPromptsScreen() {
             testID="submit-response"
           >
             <Send size={18} color={Colors.white} />
-            <Text style={styles.submitBtnText}>Save Response</Text>
+            <Text style={styles.submitBtnText}>{localizedText('Save Response', 'Guardar respuesta')}</Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -153,8 +155,8 @@ export default function SelfTrustPromptsScreen() {
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>Self-Trust Prompts</Text>
-          <Text style={styles.headerSubtitle}>Reconnect to what you know</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Self-Trust Prompts"} lookup={"Self-Trust Prompts"} /></Text>
+          <Text style={styles.headerSubtitle}><StaticCopy english={"Reconnect to what you know"} lookup={"Reconnect to what you know"} /></Text>
         </View>
         <View style={styles.closeBtn} />
       </View>
@@ -163,22 +165,20 @@ export default function SelfTrustPromptsScreen() {
         <Animated.View style={{ opacity: fadeAnim }}>
           <View style={styles.introCard}>
             <Text style={styles.introEmoji}>🧭</Text>
-            <Text style={styles.introText}>
-              These prompts help you reconnect with your inner compass, especially during moments of doubt or emotional intensity.
-            </Text>
+            <Text style={styles.introText}><StaticCopy english={"These prompts help you reconnect with your inner compass, especially during moments of doubt or emotional intensity."} lookup={"These prompts help you reconnect with your inner compass, especially during moments of doubt or emotional intensity."} /></Text>
           </View>
 
           {showHistory ? (
             <View style={styles.historySection}>
               <View style={styles.historyHeader}>
-                <Text style={styles.sectionTitle}>Your Responses</Text>
+                <Text style={styles.sectionTitle}>{localizedText('Your Responses', 'Tus respuestas')}</Text>
                 <TouchableOpacity onPress={() => setShowHistory(false)}>
-                  <Text style={styles.toggleLink}>Show prompts</Text>
+                  <Text style={styles.toggleLink}><StaticCopy english={"Show prompts"} lookup={"Show prompts"} /></Text>
                 </TouchableOpacity>
               </View>
               {responses.length === 0 ? (
                 <View style={styles.emptyCard}>
-                  <Text style={styles.emptyText}>No responses yet. Start by choosing a prompt above.</Text>
+                  <Text style={styles.emptyText}>{localizedText('No responses yet. Start by choosing a prompt above.', 'Aún no hay respuestas. Empieza eligiendo una pregunta arriba.')}</Text>
                 </View>
               ) : (
                 responses.map((r) => (
@@ -208,8 +208,7 @@ export default function SelfTrustPromptsScreen() {
             <>
               {responses.length > 0 && (
                 <TouchableOpacity style={styles.historyToggle} onPress={() => setShowHistory(true)}>
-                  <Text style={styles.historyToggleText}>
-                    View {responses.length} past response{responses.length !== 1 ? 's' : ''}
+                  <Text style={styles.historyToggleText}><StaticCopy english={"View "} lookup={"View"} />{responses.length}<StaticCopy english={" past response"} lookup={"past response"} />{responses.length !== 1 ? 's' : ''}
                   </Text>
                   <ChevronRight size={16} color={Colors.primary} />
                 </TouchableOpacity>
@@ -217,7 +216,7 @@ export default function SelfTrustPromptsScreen() {
 
               {favoriteResponses.length > 0 && (
                 <View style={styles.favoritesSection}>
-                  <Text style={styles.sectionTitle}>Favorite Responses</Text>
+                  <Text style={styles.sectionTitle}><StaticCopy english={"Favorite Responses"} lookup={"Favorite Responses"} /></Text>
                   {favoriteResponses.slice(0, 3).map((r) => (
                     <View key={r.id} style={styles.favoriteCard}>
                       <Heart size={14} color="#3B82F6" fill="#3B82F6" />
@@ -230,7 +229,7 @@ export default function SelfTrustPromptsScreen() {
                 </View>
               )}
 
-              <Text style={styles.sectionTitle}>Choose a Prompt</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Choose a Prompt"} lookup={"Choose a Prompt"} /></Text>
 
               {SELF_TRUST_PROMPTS.map((prompt, index) => {
                 const meta = CATEGORY_COLORS[prompt.category] ?? { color: Colors.primary, bg: Colors.primaryLight };

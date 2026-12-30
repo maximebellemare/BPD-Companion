@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import {
   View,
@@ -28,6 +29,8 @@ import {
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useRelationshipDetail } from '@/hooks/useRelationships';
 import {
   RELATIONSHIP_TYPE_META,
@@ -146,6 +149,7 @@ function EventItem({ event }: { event: RelationshipEvent }) {
 }
 
 export default function RelationshipDetailScreen() {
+  useLanguage();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { profile, analysis, isLoading, updateProfile, deleteProfile } = useRelationshipDetail(id ?? '');
@@ -252,19 +256,19 @@ export default function RelationshipDetailScreen() {
             <View style={styles.overviewRow}>
               <View style={styles.overviewCard}>
                 <Text style={styles.overviewValue}>{analysis.eventCount}</Text>
-                <Text style={styles.overviewLabel}>Events</Text>
+                <Text style={styles.overviewLabel}><StaticCopy english={"Events"} lookup={"Events"} /></Text>
               </View>
               <View style={styles.overviewCard}>
                 <Text style={styles.overviewValue}>
                   {analysis.recentDistressAvg > 0 ? analysis.recentDistressAvg.toFixed(1) : '—'}
                 </Text>
-                <Text style={styles.overviewLabel}>Avg Distress</Text>
+                <Text style={styles.overviewLabel}><StaticCopy english={"Avg Distress"} lookup={"Avg Distress"} /></Text>
               </View>
               <View style={styles.overviewCard}>
                 <Text style={styles.overviewValue}>
                   {analysis.helpfulCopingTools.length > 0 ? analysis.helpfulCopingTools[0] : '—'}
                 </Text>
-                <Text style={styles.overviewLabel}>Top Tool</Text>
+                <Text style={styles.overviewLabel}><StaticCopy english={"Top Tool"} lookup={"Top Tool"} /></Text>
               </View>
             </View>
           </AnimatedSection>
@@ -277,8 +281,8 @@ export default function RelationshipDetailScreen() {
                 <Sparkles size={16} color="#3B82F6" />
               </View>
               <View>
-                <Text style={styles.sectionTitle}>Emotional Patterns</Text>
-                <Text style={styles.sectionSubtitle}>What your data suggests</Text>
+                <Text style={styles.sectionTitle}>{localizedText('Emotional Patterns', 'Patrones emocionales')}</Text>
+                <Text style={styles.sectionSubtitle}>{localizedText('What your data suggests', 'Lo que sugieren tus datos')}</Text>
               </View>
             </View>
             {insights.map((insight, i) => (
@@ -294,8 +298,8 @@ export default function RelationshipDetailScreen() {
                 <Shield size={16} color={Colors.primary} />
               </View>
               <View>
-                <Text style={styles.sectionTitle}>Support Suggestions</Text>
-                <Text style={styles.sectionSubtitle}>Calming steps that may help</Text>
+                <Text style={styles.sectionTitle}>{localizedText('Support Suggestions', 'Sugerencias de apoyo')}</Text>
+                <Text style={styles.sectionSubtitle}><StaticCopy english={"Calming steps that may help"} lookup={"Calming steps that may help"} /></Text>
               </View>
             </View>
             {interventions.map((intervention, i) => (
@@ -315,8 +319,8 @@ export default function RelationshipDetailScreen() {
               <Heart size={16} color={Colors.success} />
             </View>
             <View style={styles.sectionHeaderTextWrap}>
-              <Text style={styles.sectionTitle}>Positive Moments</Text>
-              <Text style={styles.sectionSubtitle}>Good things to remember</Text>
+              <Text style={styles.sectionTitle}><StaticCopy english={"Positive Moments"} lookup={"Positive Moments"} /></Text>
+              <Text style={styles.sectionSubtitle}><StaticCopy english={"Good things to remember"} lookup={"Good things to remember"} /></Text>
             </View>
             <TouchableOpacity
               style={styles.addSmallBtn}
@@ -339,7 +343,7 @@ export default function RelationshipDetailScreen() {
               <View style={styles.addPositiveRow}>
                 <TextInput
                   style={styles.positiveInput}
-                  placeholder="Something positive about this relationship..."
+                  placeholder={localizedText('Something positive about this relationship...', 'Algo positivo sobre esta relación...')}
                   placeholderTextColor={Colors.textMuted}
                   value={positiveText}
                   onChangeText={setPositiveText}
@@ -352,7 +356,7 @@ export default function RelationshipDetailScreen() {
                   disabled={!positiveText.trim()}
                   activeOpacity={0.7}
                 >
-                  <Text style={styles.savePositiveBtnText}>Save</Text>
+                  <Text style={styles.savePositiveBtnText}>{localizedText('Save', 'Guardar')}</Text>
                 </TouchableOpacity>
               </View>
             </AnimatedSection>
@@ -369,9 +373,7 @@ export default function RelationshipDetailScreen() {
             </View>
           ) : (
             <View style={styles.emptyPositive}>
-              <Text style={styles.emptyPositiveText}>
-                Recording positive moments can help balance your perspective during harder times
-              </Text>
+              <Text style={styles.emptyPositiveText}><StaticCopy english={"Recording positive moments can help balance your perspective during harder times"} lookup={"Recording positive moments can help balance your perspective during harder times"} /></Text>
             </View>
           )}
         </View>
@@ -383,8 +385,8 @@ export default function RelationshipDetailScreen() {
                 <Clock size={16} color="#3B82F6" />
               </View>
               <View>
-                <Text style={styles.sectionTitle}>Recent Activity</Text>
-                <Text style={styles.sectionSubtitle}>Events linked to {profile.name}</Text>
+                <Text style={styles.sectionTitle}><StaticCopy english={"Recent Activity"} lookup={"Recent Activity"} /></Text>
+                <Text style={styles.sectionSubtitle}><StaticCopy english={"Events linked to "} lookup={"Events linked to"} />{profile.name}</Text>
               </View>
             </View>
             <AnimatedSection delay={500}>
@@ -398,9 +400,7 @@ export default function RelationshipDetailScreen() {
         )}
 
         <View style={styles.footerNote}>
-          <Text style={styles.footerNoteText}>
-            These patterns are generated from your local data using gentle language. They reflect tendencies, not certainties.
-          </Text>
+          <Text style={styles.footerNoteText}><StaticCopy english={"These patterns are generated from your local data using gentle language. They reflect tendencies, not certainties."} lookup={"These patterns are generated from your local data using gentle language. They reflect tendencies, not certainties."} /></Text>
         </View>
 
         <View style={styles.bottomSpacer} />

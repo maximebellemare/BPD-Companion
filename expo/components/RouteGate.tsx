@@ -1,16 +1,16 @@
+import StaticCopy from '@/components/StaticCopy';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import Constants from 'expo-constants';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { useAuth } from '@/providers/AuthProvider';
 import { useSubscription } from '@/providers/SubscriptionProvider';
 import { useUserProfile } from '@/providers/UserProfileProvider';
 import { useProfile } from '@/providers/ProfileProvider';
 import { useAppTheme } from '@/providers/ThemeProvider';
-import { isProfileTrialActive } from '@/lib/supabase/profiles';
-import { supabaseConfig } from '@/lib/supabase/client';
-import Colors from '@/constants/colors';
 import BrandLogo from '@/components/branding/BrandLogo';
+import { computeRouteGateDecision } from '@/services/routing/routeGateModel';
 
 function getTopRoute(segments: string[]): string {
   return String(segments[0] ?? '');
@@ -31,7 +31,6 @@ export default function RouteGate() {
   const { colors } = useAppTheme();
   const {
     hasPremiumAccess,
-    isEntitlementActive,
     isLoading: subscriptionLoading,
   } = useSubscription();
   const router = useRouter();
@@ -39,50 +38,29 @@ export default function RouteGate() {
   const lastTarget = useRef<string | null>(null);
   const [nativeSplashHidden, setNativeSplashHidden] = useState<boolean>(Platform.OS === 'web');
   const [pendingTarget, setPendingTarget] = useState<string | null>(null);
+  const isExpoGo = Constants.appOwnership === 'expo';
+  const effectiveHasPremiumAccess = isExpoGo || hasPremiumAccess;
 
   const gateState = useMemo(() => {
     const topRoute = getTopRoute(segments as string[]);
-    const inAuth = topRoute === 'auth';
-    const inOnboarding = topRoute === 'onboarding';
-    const inPaywall = topRoute === 'upgrade';
-
-    let target: string | null = null;
-    let decision = 'loading-session';
-
-    if (!isInitialized || authLoading || themeProfileLoading) {
-      decision = 'loading-session';
-    } else if (!isAuthenticated) {
-      target = inAuth ? null : '/auth/welcome';
-      decision = inAuth ? 'show-auth' : 'redirect-auth';
-    } else if (profileLoading || !profile) {
-      target = null;
-      decision = 'loading-profile';
-    } else if (!profile.onboarding_completed) {
-      target = inOnboarding ? null : '/onboarding';
-      decision = inOnboarding ? 'show-onboarding' : 'redirect-onboarding';
-    } else if (subscriptionLoading) {
-      target = null;
-      decision = 'loading-access';
-    } else if (!hasPremiumAccess) {
-      target = inPaywall ? null : '/upgrade';
-      decision = inPaywall ? 'show-paywall' : 'redirect-paywall';
-    } else if (inAuth) {
-      target = '/(tabs)/(home)';
-      decision = 'redirect-main-app';
-    } else if (inOnboarding) {
-      target = null;
-      decision = 'show-onboarding-replay';
-    } else if (inPaywall) {
-      target = null;
-      decision = 'show-subscription-management';
-    } else {
-      decision = 'allow-main-app';
-    }
-
-    return { topRoute, target, decision };
+    return {
+      topRoute,
+      ...computeRouteGateDecision({
+        topRoute,
+        isInitialized,
+        authLoading,
+        themeProfileLoading,
+        isAuthenticated,
+        profileLoading,
+        hasProfile: !!profile,
+        onboardingCompleted: profile?.onboarding_completed === true,
+        subscriptionLoading,
+        hasPremiumAccess: effectiveHasPremiumAccess,
+      }),
+    };
   }, [
     authLoading,
-    hasPremiumAccess,
+    effectiveHasPremiumAccess,
     isAuthenticated,
     isInitialized,
     profile,
@@ -144,8 +122,6 @@ export default function RouteGate() {
     gateState.decision.startsWith('loading') ||
     gateState.decision.startsWith('redirect');
 
-  const trialActive = isProfileTrialActive(profile);
-
   return (
     <>
       {shouldBlockRender ? (
@@ -160,35 +136,12 @@ export default function RouteGate() {
           testID="route-gate-loading"
         >
           <BrandLogo size={88} animated />
-          <Text style={[styles.loadingTitle, { color: colors.text }]}>BPD Companion</Text>
-          <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Preparing your space</Text>
+          <Text style={[styles.loadingTitle, { color: colors.text }]}><StaticCopy english={"BPD Companion"} lookup={"BPD Companion"} /></Text>
+          <Text style={[styles.loadingText, { color: colors.textSecondary }]}><StaticCopy english={"Preparing your space"} lookup={"Preparing your space"} /></Text>
           <ActivityIndicator size="small" color={colors.brandTeal} style={styles.loadingSpinner} />
         </View>
       ) : null}
 
-      {__DEV__ ? (
-        <View pointerEvents="none" style={styles.debugPanel}>
-          <Text style={styles.debugTitle}>Access Flow Debug</Text>
-          {supabaseConfig.error ? (
-            <Text style={styles.configError}>Missing Supabase configuration</Text>
-          ) : null}
-          <Text style={styles.debugText}>session: {isAuthenticated ? 'signed in' : 'signed out'}</Text>
-          <Text style={styles.debugText}>supabase url: {supabaseConfig.url ? 'set' : 'missing'}</Text>
-          <Text style={styles.debugText}>supabase anon key: {supabaseConfig.hasAnonKey ? 'set' : 'missing'}</Text>
-          <Text style={styles.debugText}>
-            onboarding_completed: {profile?.onboarding_completed === true ? 'true' : 'false'}
-          </Text>
-          <Text style={styles.debugText}>
-            trial_ends_at: {profile?.trial_ends_at ?? 'none'}
-          </Text>
-          <Text style={styles.debugText}>trial active: {trialActive ? 'true' : 'false'}</Text>
-          <Text style={styles.debugText}>
-            premium active: {isEntitlementActive ? 'true' : 'false'}
-          </Text>
-          <Text style={styles.debugText}>route: /{gateState.topRoute || '(root)'}</Text>
-          <Text style={styles.debugText}>decision: {gateState.decision}</Text>
-        </View>
-      ) : null}
     </>
   );
 }
@@ -215,34 +168,5 @@ const styles = StyleSheet.create({
   },
   loadingSpinner: {
     marginTop: 24,
-  },
-  debugPanel: {
-    position: 'absolute',
-    left: 10,
-    right: 10,
-    bottom: 10,
-    zIndex: 9999,
-    backgroundColor: 'rgba(2, 6, 23, 0.88)',
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
-    padding: 10,
-  },
-  debugTitle: {
-    color: Colors.brandCyan,
-    fontSize: 11,
-    fontWeight: '800' as const,
-    marginBottom: 4,
-  },
-  configError: {
-    color: Colors.danger,
-    fontSize: 11,
-    fontWeight: '800' as const,
-    marginBottom: 4,
-  },
-  debugText: {
-    color: Colors.text,
-    fontSize: 10,
-    lineHeight: 14,
   },
 });

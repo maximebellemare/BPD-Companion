@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   View,
@@ -28,8 +29,11 @@ import { useDailyInsight } from '@/hooks/useDailyInsight';
 import { getInsightById } from '@/services/learn/dailyInsightService';
 import { useAnalytics } from '@/providers/AnalyticsProvider';
 import { InsightFeedback } from '@/types/dailyInsight';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function DailyInsightScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -127,10 +131,10 @@ export default function DailyInsightScreen() {
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.emptyState}>
           <Lightbulb size={48} color={Colors.textMuted} />
-          <Text style={styles.emptyTitle}>No insight available</Text>
-          <Text style={styles.emptyDesc}>Check back tomorrow for a new insight.</Text>
+          <Text style={styles.emptyTitle}>{localizedText('No insight available', 'No hay insight disponible')}</Text>
+          <Text style={styles.emptyDesc}><StaticCopy english={"Check back tomorrow for a new insight."} lookup={"Check back tomorrow for a new insight."} /></Text>
           <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
-            <Text style={styles.closeButtonText}>Go back</Text>
+            <Text style={styles.closeButtonText}><StaticCopy english={"Go back"} lookup={"Go back"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -148,7 +152,7 @@ export default function DailyInsightScreen() {
         >
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Daily Insight</Text>
+        <Text style={styles.headerTitle}>{localizedText('Daily Insight', 'Insight diario')}</Text>
         <TouchableOpacity
           onPress={handleSave}
           style={styles.headerButton}
@@ -178,7 +182,7 @@ export default function DailyInsightScreen() {
           {isPatternTriggered && (
             <View style={styles.personalizedBanner}>
               <Sparkles size={14} color={Colors.brandTeal} />
-              <Text style={styles.personalizedText}>Selected based on your recent patterns</Text>
+              <Text style={styles.personalizedText}><StaticCopy english={"Selected based on your recent patterns"} lookup={"Selected based on your recent patterns"} /></Text>
             </View>
           )}
 
@@ -192,19 +196,19 @@ export default function DailyInsightScreen() {
             <View style={styles.patternCard}>
               <View style={styles.patternHeader}>
                 <Sparkles size={14} color={Colors.brandTeal} />
-                <Text style={styles.patternLabel}>Pattern Notice</Text>
+                <Text style={styles.patternLabel}>{localizedText('Pattern Notice', 'Aviso de patron')}</Text>
               </View>
               <Text style={styles.patternText}>{patternMessage}</Text>
             </View>
           )}
 
           <View style={styles.scenarioCard}>
-            <Text style={styles.scenarioLabel}>Example</Text>
+            <Text style={styles.scenarioLabel}><StaticCopy english={"Example"} lookup={"Example"} /></Text>
             <Text style={styles.scenarioText}>{insight.scenario}</Text>
           </View>
 
           <View style={styles.actionsSection}>
-            <Text style={styles.actionsSectionTitle}>What you can do</Text>
+            <Text style={styles.actionsSectionTitle}>{localizedText('What you can do', 'Que puedes hacer')}</Text>
 
             <TouchableOpacity
               style={styles.actionCard}
@@ -216,7 +220,7 @@ export default function DailyInsightScreen() {
                 <Wrench size={18} color={Colors.brandAmber} />
               </View>
               <View style={styles.actionContent}>
-                <Text style={styles.actionTitle}>Try this skill</Text>
+                <Text style={styles.actionTitle}>{localizedText('Try this skill', 'Probar esta habilidad')}</Text>
                 <Text style={styles.actionDesc}>{insight.suggestedToolLabel}</Text>
               </View>
               <ChevronRight size={16} color={Colors.textMuted} />
@@ -232,8 +236,8 @@ export default function DailyInsightScreen() {
                 <PenLine size={18} color={Colors.brandTeal} />
               </View>
               <View style={styles.actionContent}>
-                <Text style={styles.actionTitle}>Journal about this</Text>
-                <Text style={styles.actionDesc}>Reflect on how this applies to you</Text>
+                <Text style={styles.actionTitle}>{localizedText('Journal about this', 'Escribir sobre esto')}</Text>
+                <Text style={styles.actionDesc}><StaticCopy english={"Reflect on how this applies to you"} lookup={"Reflect on how this applies to you"} /></Text>
               </View>
               <ChevronRight size={16} color={Colors.textMuted} />
             </TouchableOpacity>
@@ -248,16 +252,16 @@ export default function DailyInsightScreen() {
                 <MessageCircle size={18} color={Colors.brandLilac} />
               </View>
               <View style={styles.actionContent}>
-                <Text style={styles.actionTitle}>Discuss with Companion</Text>
-                <Text style={styles.actionDesc}>Explore this insight further</Text>
+                <Text style={styles.actionTitle}><StaticCopy english={"Discuss with Companion"} lookup={"Discuss with Companion"} /></Text>
+                <Text style={styles.actionDesc}><StaticCopy english={"Explore this insight further"} lookup={"Explore this insight further"} /></Text>
               </View>
               <ChevronRight size={16} color={Colors.textMuted} />
             </TouchableOpacity>
           </View>
 
           <View style={styles.feedbackSection}>
-            <Text style={styles.feedbackTitle}>Was this helpful?</Text>
-            <Text style={styles.feedbackDesc}>Your feedback helps personalize future insights.</Text>
+            <Text style={styles.feedbackTitle}><StaticCopy english={"Was this helpful?"} lookup={"Was this helpful?"} /></Text>
+            <Text style={styles.feedbackDesc}>{localizedText('Your feedback helps personalize future insights.', 'Tu respuesta ayuda a personalizar futuros insights.')}</Text>
 
             <View style={styles.feedbackButtons}>
               <TouchableOpacity
@@ -278,9 +282,7 @@ export default function DailyInsightScreen() {
                     styles.feedbackButtonText,
                     currentFeedback === 'helpful' && styles.feedbackButtonTextActive,
                   ]}
-                >
-                  This helped
-                </Text>
+                ><StaticCopy english={"This helped"} lookup={"This helped"} /></Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -301,9 +303,7 @@ export default function DailyInsightScreen() {
                     styles.feedbackButtonText,
                     currentFeedback === 'not_relevant' && styles.feedbackButtonTextInactive,
                   ]}
-                >
-                  Not relevant
-                </Text>
+                ><StaticCopy english={"Not relevant"} lookup={"Not relevant"} /></Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -324,16 +324,14 @@ export default function DailyInsightScreen() {
                     styles.feedbackButtonText,
                     currentFeedback === 'more_like_this' && styles.feedbackButtonTextActive,
                   ]}
-                >
-                  More like this
-                </Text>
+                ><StaticCopy english={"More like this"} lookup={"More like this"} /></Text>
               </TouchableOpacity>
             </View>
           </View>
 
           {insight.relatedPatternTags.length > 0 && (
             <View style={styles.tagsSection}>
-              <Text style={styles.tagsLabel}>Related topics</Text>
+              <Text style={styles.tagsLabel}><StaticCopy english={"Related topics"} lookup={"Related topics"} /></Text>
               <View style={styles.tagsWrap}>
                 {insight.relatedPatternTags.map(tag => (
                   <View key={tag} style={styles.tag}>

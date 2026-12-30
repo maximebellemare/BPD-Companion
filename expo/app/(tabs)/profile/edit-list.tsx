@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useCallback, useMemo } from 'react';
 import {
   View,
@@ -119,9 +120,7 @@ export default function EditListScreen() {
               disabled={!hasChanges}
               testID="save-btn"
             >
-              <Text style={[styles.saveButton, !hasChanges && styles.saveButtonDisabled]}>
-                Save
-              </Text>
+              <Text style={[styles.saveButton, !hasChanges && styles.saveButtonDisabled]}><StaticCopy english={"Save"} lookup={"Save"} /></Text>
             </TouchableOpacity>
           ),
         }}
@@ -157,8 +156,7 @@ export default function EditListScreen() {
         </View>
 
         <Text style={styles.countText}>
-          {selected.length} selected
-        </Text>
+          {selected.length}<StaticCopy english={" selected"} lookup={"selected"} /></Text>
 
         <View style={styles.bottomSpacer} />
       </ScrollView>

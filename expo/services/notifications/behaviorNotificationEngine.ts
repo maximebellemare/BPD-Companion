@@ -9,6 +9,11 @@ import { behaviorTrackingService } from './behaviorTrackingService';
 import { notificationService } from './notificationService';
 import { QuietHours, NotificationCategory } from '@/types/notifications';
 import { analyticsEngine } from '@/services/analytics/analyticsEngine';
+import { localizedText } from '@/lib/i18n/staticText';
+import {
+  selectPersonalizedNotificationCopy,
+  type PersonalizedNotificationContext,
+} from '@/services/notifications/personalizedNotificationModel';
 
 const ANALYTICS_KEY = 'bpd_behavior_notif_analytics';
 const MAX_DAILY_BEHAVIOR_NOTIFS = 2;
@@ -43,7 +48,7 @@ const SIGNAL_COOLDOWN_HOURS: Record<BehaviorSignalType, number> = {
   evening_unprocessed: 24,
 };
 
-const SIGNAL_COPY: Record<BehaviorSignalType, Array<{ title: string; body: string }>> = {
+const SIGNAL_COPY: Record<BehaviorSignalType, { title: string; body: string }[]> = {
   inactivity: [
     { title: 'This space is here for you', body: 'No pressure — just a reminder that support is always available.' },
     { title: 'A quiet moment waiting', body: 'Whenever you need it, a calmer space is here.' },
@@ -87,6 +92,50 @@ const SIGNAL_COPY: Record<BehaviorSignalType, Array<{ title: string; body: strin
   ],
 };
 
+const SIGNAL_COPY_ES: Record<BehaviorSignalType, { title: string; body: string }[]> = {
+  inactivity: [
+    { title: 'Este espacio está aquí para ti', body: 'Sin presión; solo un recordatorio de que el apoyo sigue disponible.' },
+    { title: 'Un momento tranquilo te espera', body: 'Cuando lo necesites, aquí tienes un espacio más calmado.' },
+    { title: 'Pensando en ti', body: 'Han pasado unos días. Incluso un check-in breve puede ayudar a sentirte más en el presente.' },
+  ],
+  distress_pattern: [
+    { title: 'Notando algo', body: 'Las cosas han estado intensas últimamente. No tienes que cargarlo solo/a.' },
+    { title: 'Un patrón que vale la pena notar', body: 'La intensidad emocional ha estado alta recientemente. Las herramientas de apoyo están listas.' },
+    { title: 'Un check-in suave', body: 'Ha sido una etapa pesada. ¿Ayudaría un check-in rápido?' },
+  ],
+  message_session_intense: [
+    { title: 'Después de esa sesión de mensajes', body: 'Escribir después del estrés de comunicación puede ayudarte a procesar.' },
+    { title: 'Un momento para reflexionar', body: 'Fue una sesión intensa. Escribir sobre eso podría traer claridad.' },
+    { title: 'Procesar lo que pasó', body: 'Una entrada breve de diario puede ayudarte a entender qué sentiste.' },
+  ],
+  streak_milestone: [
+    { title: 'Mírate presentándote por ti', body: 'Tu constancia está construyendo autoconciencia real.' },
+    { title: 'Un logro que vale notar', body: 'Has estado apareciendo con constancia. Eso importa.' },
+    { title: 'Tu ritmo está creciendo', body: 'Los check-ins constantes construyen una comprensión emocional más profunda.' },
+  ],
+  growth_signal: [
+    { title: 'Progreso para celebrar', body: 'Estás avanzando: pausas más, reaccionas menos.' },
+    { title: 'Algo positivo', body: 'Tus patrones se están moviendo en una dirección saludable.' },
+    { title: 'Progreso silencioso', body: 'Quizá todavía no lo sientas, pero estás construyendo patrones mejores.' },
+  ],
+  journal_prompt: [
+    { title: 'Un pensamiento para explorar', body: 'Escribir unas líneas puede ayudar a ordenar tus sentimientos.' },
+    { title: 'Reflexión al final del día', body: 'Antes de que termine el día, escribir un momento puede traer cierre.' },
+  ],
+  regulation_success: [
+    { title: 'Esa regulación funcionó', body: 'Usaste una herramienta de afrontamiento y ayudó. Vale recordarlo.' },
+    { title: 'Un logro para notar', body: 'La forma en que manejaste esa intensidad muestra crecimiento real.' },
+  ],
+  companion_absence: [
+    { title: 'Tu Companion está aquí', body: 'Ha pasado un tiempo desde que hablaron. No hace falta una agenda.' },
+    { title: 'Una conversación te espera', body: 'A veces hablar lo que sientes ayuda más de lo esperado.' },
+  ],
+  evening_unprocessed: [
+    { title: 'Antes de que termine el día', body: 'Un check-in emocional rápido puede ayudarte a dormir mejor.' },
+    { title: 'Reflexión nocturna', body: 'Notar cómo te sientes ahora puede cerrar el día con suavidad.' },
+  ],
+};
+
 const SIGNAL_DEEP_LINKS: Record<BehaviorSignalType, string> = {
   inactivity: '/check-in',
   distress_pattern: '/guided-regulation',
@@ -124,6 +173,7 @@ class BehaviorNotificationEngine {
     quietHours: QuietHours,
     frequency: 'minimal' | 'balanced' | 'supportive',
     preferences?: BehaviorNotificationPreferences,
+    personalizationContext?: PersonalizedNotificationContext,
   ): Promise<{ fired: BehaviorNotificationDecision[]; suppressed: BehaviorNotificationDecision[] }> {
     const signals = await behaviorTrackingService.detectSignals();
     const fired: BehaviorNotificationDecision[] = [];
@@ -140,14 +190,14 @@ class BehaviorNotificationEngine {
 
     if (dailyCount >= effectiveMax) {
       for (const signal of signals) {
-        suppressed.push(this.buildDecision(signal, false, `Daily limit reached (${dailyCount}/${effectiveMax})`));
+        suppressed.push(this.buildDecision(signal, false, `Daily notification cap reached (${dailyCount}/${effectiveMax})`, personalizationContext));
       }
       return { fired, suppressed };
     }
 
     if (notificationService.isWithinQuietHours(quietHours)) {
       for (const signal of signals) {
-        suppressed.push(this.buildDecision(signal, false, 'Quiet hours active'));
+        suppressed.push(this.buildDecision(signal, false, 'Quiet hours active', personalizationContext));
       }
       return { fired, suppressed };
     }
@@ -158,33 +208,33 @@ class BehaviorNotificationEngine {
       if (preferences) {
         const prefKey = SIGNAL_PREFERENCE_MAP[signal.type];
         if (prefKey && !preferences[prefKey]) {
-          suppressed.push(this.buildDecision(signal, false, `Preference disabled: ${prefKey}`));
+          suppressed.push(this.buildDecision(signal, false, `Preference disabled: ${prefKey}`, personalizationContext));
           continue;
         }
       }
 
       if (fired.length >= (effectiveMax - dailyCount)) {
-        suppressed.push(this.buildDecision(signal, false, 'Already queued enough for today'));
+        suppressed.push(this.buildDecision(signal, false, 'Already queued enough for today', personalizationContext));
         continue;
       }
 
       if (currentDistress >= 8 && signal.type !== 'distress_pattern') {
-        suppressed.push(this.buildDecision(signal, false, `High distress (${currentDistress}) — only support nudges allowed`));
+        suppressed.push(this.buildDecision(signal, false, `High distress (${currentDistress}) — only support nudges allowed`, personalizationContext));
         continue;
       }
 
       const cooldown = SIGNAL_COOLDOWN_HOURS[signal.type];
       if (behaviorTrackingService.isCooldownActive(signal.type, cooldown)) {
-        suppressed.push(this.buildDecision(signal, false, `Cooldown active (${cooldown}h)`));
+        suppressed.push(this.buildDecision(signal, false, `Cooldown active (${cooldown}h)`, personalizationContext));
         continue;
       }
 
       if (currentDistress >= 6 && (signal.type === 'streak_milestone' || signal.type === 'growth_signal')) {
-        suppressed.push(this.buildDecision(signal, false, 'Celebratory notifications suppressed during moderate distress'));
+        suppressed.push(this.buildDecision(signal, false, 'Celebratory notifications suppressed during moderate distress', personalizationContext));
         continue;
       }
 
-      const decision = this.buildDecision(signal, true, 'Signal conditions met');
+      const decision = this.buildDecision(signal, true, 'Signal conditions met', personalizationContext);
       fired.push(decision);
     }
 
@@ -250,9 +300,11 @@ class BehaviorNotificationEngine {
     signal: BehaviorSignal,
     shouldFire: boolean,
     reason: string,
+    personalizationContext?: PersonalizedNotificationContext,
   ): BehaviorNotificationDecision {
-    const copies = SIGNAL_COPY[signal.type];
-    const copy = copies[Math.floor(Math.random() * copies.length)];
+    const copies = localizedText('en', 'es') === 'es' ? SIGNAL_COPY_ES[signal.type] : SIGNAL_COPY[signal.type];
+    const fallbackCopy = copies[Math.floor(Math.random() * copies.length)];
+    const copy = selectPersonalizedNotificationCopy(signal.type, personalizationContext, fallbackCopy);
     const deepLink = SIGNAL_DEEP_LINKS[signal.type];
     const cooldown = SIGNAL_COOLDOWN_HOURS[signal.type];
 

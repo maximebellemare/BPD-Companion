@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -41,6 +42,8 @@ import {
   AIHistoryInsight,
   DistressDataPoint,
 } from '@/services/history/emotionalHistoryService';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const INSIGHT_ICONS: Record<string, React.ElementType> = {
   TrendingDown,
@@ -56,9 +59,9 @@ const INSIGHT_ICONS: Record<string, React.ElementType> = {
 };
 
 const TREND_CONFIG = {
-  up: { icon: TrendingUp, color: '#3B82F6', label: 'Rising' },
-  down: { icon: TrendingDown, color: '#14B8A6', label: 'Declining' },
-  stable: { icon: Minus, color: '#2E2A72', label: 'Stable' },
+  up: { icon: TrendingUp, color: '#3B82F6', get label() { return localizedText('Rising', 'Subiendo'); } },
+  down: { icon: TrendingDown, color: '#14B8A6', get label() { return localizedText('Declining', 'Bajando'); } },
+  stable: { icon: Minus, color: '#2E2A72', get label() { return localizedText('Stable', 'Estable'); } },
 } as const;
 
 const GROWTH_TYPE_CONFIG = {
@@ -68,6 +71,7 @@ const GROWTH_TYPE_CONFIG = {
 } as const;
 
 export default function EmotionalTimeMachineScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { snapshot, selectedPeriod, changePeriod, periods, isLoading, hasData } = useEmotionalHistory();
@@ -119,7 +123,7 @@ export default function EmotionalTimeMachineScreen() {
     return (
       <View style={[styles.loadingContainer, { paddingTop: insets.top }]}>
         <ActivityIndicator size="large" color={Colors.primary} />
-        <Text style={styles.loadingText}>Loading your emotional history...</Text>
+        <Text style={styles.loadingText}>{localizedText('Loading your emotional history...', 'Cargando tu historial emocional...')}</Text>
       </View>
     );
   }
@@ -138,11 +142,9 @@ export default function EmotionalTimeMachineScreen() {
           <View style={styles.headerContent}>
             <View style={styles.headerIconRow}>
               <Clock size={20} color="rgba(255,255,255,0.8)" />
-              <Text style={styles.headerTitle}>Emotional Time Machine</Text>
+              <Text style={styles.headerTitle}>{localizedText('Emotional Time Machine', 'Maquina del tiempo emocional')}</Text>
             </View>
-            <Text style={styles.headerSubtitle}>
-              Explore your emotional journey over time
-            </Text>
+            <Text style={styles.headerSubtitle}><StaticCopy english={"Explore your emotional journey over time"} lookup={"Explore your emotional journey over time"} /></Text>
           </View>
         </Animated.View>
 
@@ -228,10 +230,8 @@ function EmptyState() {
       <View style={styles.emptyIconWrap}>
         <Clock size={48} color={Colors.textMuted} />
       </View>
-      <Text style={styles.emptyTitle}>No data yet</Text>
-      <Text style={styles.emptySubtitle}>
-        Complete check-ins and use tools to build your emotional history.
-      </Text>
+      <Text style={styles.emptyTitle}>{localizedText('No data yet', 'Aun no hay datos')}</Text>
+      <Text style={styles.emptySubtitle}><StaticCopy english={"Complete check-ins and use tools to build your emotional history."} lookup={"Complete check-ins and use tools to build your emotional history."} /></Text>
     </View>
   );
 }
@@ -256,7 +256,7 @@ const OverviewCards = React.memo(function OverviewCards({
       <View style={[styles.overviewCard, styles.overviewCardWide]}>
         <View style={styles.overviewCardHeader}>
           <Activity size={16} color={Colors.primary} />
-          <Text style={styles.overviewLabel}>Avg Distress</Text>
+          <Text style={styles.overviewLabel}><StaticCopy english={"Avg Distress"} lookup={"Avg Distress"} /></Text>
         </View>
         <Text style={styles.overviewValue}>{avgDistress.toFixed(1)}</Text>
         {distressChange !== 0 && (
@@ -267,8 +267,7 @@ const OverviewCards = React.memo(function OverviewCards({
               <TrendingUp size={14} color={distressChangeColor} />
             )}
             <Text style={[styles.changeText, { color: distressChangeColor }]}>
-              {distressChange > 0 ? '+' : ''}{distressChange.toFixed(1)} vs previous
-            </Text>
+              {distressChange > 0 ? '+' : ''}{distressChange.toFixed(1)}<StaticCopy english={" vs previous"} lookup={"vs previous"} /></Text>
           </View>
         )}
       </View>
@@ -276,7 +275,7 @@ const OverviewCards = React.memo(function OverviewCards({
       <View style={styles.overviewCard}>
         <View style={styles.overviewCardHeader}>
           <Eye size={14} color={Colors.accent} />
-          <Text style={styles.overviewLabelSmall}>Check-ins</Text>
+          <Text style={styles.overviewLabelSmall}>{localizedText('Check-ins', 'Check-ins')}</Text>
         </View>
         <Text style={styles.overviewValueSmall}>{totalEntries}</Text>
       </View>
@@ -284,7 +283,7 @@ const OverviewCards = React.memo(function OverviewCards({
       <View style={styles.overviewCard}>
         <View style={styles.overviewCardHeader}>
           <Pause size={14} color={Colors.success} />
-          <Text style={styles.overviewLabelSmall}>Pauses</Text>
+          <Text style={styles.overviewLabelSmall}><StaticCopy english={"Pauses"} lookup={"Pauses"} /></Text>
         </View>
         <Text style={styles.overviewValueSmall}>{pauseCount}</Text>
       </View>
@@ -292,7 +291,7 @@ const OverviewCards = React.memo(function OverviewCards({
       <View style={styles.overviewCard}>
         <View style={styles.overviewCardHeader}>
           <AlertTriangle size={14} color={Colors.danger} />
-          <Text style={styles.overviewLabelSmall}>Crisis</Text>
+          <Text style={styles.overviewLabelSmall}>{localizedText('Crisis', 'Crisis')}</Text>
         </View>
         <Text style={styles.overviewValueSmall}>{crisisCount}</Text>
       </View>
@@ -329,7 +328,7 @@ const DistressChart = React.memo(function DistressChart({
 
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Distress Over Time</Text>
+      <Text style={styles.sectionTitle}><StaticCopy english={"Distress Over Time"} lookup={"Distress Over Time"} /></Text>
       <View style={styles.chartContainer}>
         <View style={styles.chartYAxis}>
           <Text style={styles.chartYLabel}>{maxValue.toFixed(0)}</Text>
@@ -385,7 +384,7 @@ const EmotionsSection = React.memo(function EmotionsSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Heart size={18} color={Colors.danger} />
-        <Text style={styles.sectionTitle}>Top Emotions</Text>
+        <Text style={styles.sectionTitle}><StaticCopy english={"Top Emotions"} lookup={"Top Emotions"} /></Text>
       </View>
       {emotions.map((em) => {
         const trendCfg = TREND_CONFIG[em.trend];
@@ -419,7 +418,7 @@ const TriggersSection = React.memo(function TriggersSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Zap size={18} color="#3B82F6" />
-        <Text style={styles.sectionTitle}>Common Triggers</Text>
+        <Text style={styles.sectionTitle}>{localizedText('Common Triggers', 'Disparadores comunes')}</Text>
       </View>
       {triggers.map((tr) => {
         const trendCfg = TREND_CONFIG[tr.trend];
@@ -455,7 +454,7 @@ const CopingSection = React.memo(function CopingSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Shield size={18} color={Colors.primary} />
-        <Text style={styles.sectionTitle}>Coping Tool Effectiveness</Text>
+        <Text style={styles.sectionTitle}><StaticCopy english={"Coping Tool Effectiveness"} lookup={"Coping Tool Effectiveness"} /></Text>
       </View>
       {tools.map((tool) => {
         const effectColor = tool.avgReduction > 1.5
@@ -467,7 +466,7 @@ const CopingSection = React.memo(function CopingSection({
           <View key={tool.tool} style={styles.copingRow}>
             <View style={styles.copingInfo}>
               <Text style={styles.copingName}>{tool.tool}</Text>
-              <Text style={styles.copingUsage}>Used {tool.timesUsed}x</Text>
+              <Text style={styles.copingUsage}><StaticCopy english={"Used "} lookup={"Used"} />{tool.timesUsed}<StaticCopy english={"x"} lookup={"x"} /></Text>
             </View>
             <View style={styles.copingRight}>
               <View style={[styles.effectBadge, { backgroundColor: effectColor + '18' }]}>
@@ -477,8 +476,7 @@ const CopingSection = React.memo(function CopingSection({
               </View>
               {tool.avgReduction > 0 && (
                 <Text style={[styles.reductionText, { color: effectColor }]}>
-                  -{tool.avgReduction} pts
-                </Text>
+                  -{tool.avgReduction}<StaticCopy english={" pts"} lookup={"pts"} /></Text>
               )}
             </View>
           </View>
@@ -509,30 +507,30 @@ const RelationshipSection = React.memo(function RelationshipSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Users size={18} color="#2E2A72" />
-        <Text style={styles.sectionTitle}>Relationship Stress</Text>
+        <Text style={styles.sectionTitle}>{localizedText('Relationship Stress', 'Estres relacional')}</Text>
       </View>
       <View style={styles.relCard}>
         <View style={styles.relStatRow}>
           <View style={styles.relStat}>
             <Text style={styles.relStatValue}>{stress.totalConflicts}</Text>
-            <Text style={styles.relStatLabel}>Conflicts</Text>
+            <Text style={styles.relStatLabel}><StaticCopy english={"Conflicts"} lookup={"Conflicts"} /></Text>
           </View>
           <View style={styles.relDivider} />
           <View style={styles.relStat}>
             <Text style={styles.relStatValue}>{stress.avgIntensity.toFixed(1)}</Text>
-            <Text style={styles.relStatLabel}>Avg Intensity</Text>
+            <Text style={styles.relStatLabel}><StaticCopy english={"Avg Intensity"} lookup={"Avg Intensity"} /></Text>
           </View>
           <View style={styles.relDivider} />
           <View style={styles.relStat}>
             <Text style={[styles.relStatValue, { color: trendColor, textTransform: 'capitalize' as const }]}>
               {trendLabel}
             </Text>
-            <Text style={styles.relStatLabel}>Trend</Text>
+            <Text style={styles.relStatLabel}><StaticCopy english={"Trend"} lookup={"Trend"} /></Text>
           </View>
         </View>
         {stress.topTriggers.length > 0 && (
           <View style={styles.relTriggers}>
-            <Text style={styles.relTriggersLabel}>Top triggers:</Text>
+            <Text style={styles.relTriggersLabel}><StaticCopy english={"Top triggers:"} lookup={"Top triggers:"} /></Text>
             <Text style={styles.relTriggersText}>{stress.topTriggers.join(', ')}</Text>
           </View>
         )}
@@ -550,7 +548,7 @@ const AIInsightsSection = React.memo(function AIInsightsSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Lightbulb size={18} color="#67E8F9" />
-        <Text style={styles.sectionTitle}>AI Insights</Text>
+        <Text style={styles.sectionTitle}>{localizedText('AI Insights', 'Insights de IA')}</Text>
       </View>
       {insights.map((insight) => {
         const IconComp = INSIGHT_ICONS[insight.icon] ?? Lightbulb;
@@ -587,7 +585,7 @@ const GrowthSection = React.memo(function GrowthSection({
     <View style={styles.section}>
       <View style={styles.sectionHeader}>
         <Sprout size={18} color={Colors.success} />
-        <Text style={styles.sectionTitle}>Growth Markers</Text>
+        <Text style={styles.sectionTitle}>{localizedText('Growth Markers', 'Marcadores de crecimiento')}</Text>
       </View>
       {markers.map((marker) => {
         const cfg = GROWTH_TYPE_CONFIG[marker.type];

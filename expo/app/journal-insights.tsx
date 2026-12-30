@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useMemo, useRef, useEffect } from 'react';
 import {
   View,
@@ -23,8 +24,11 @@ import {
 import Colors from '@/constants/colors';
 import { useJournal } from '@/providers/JournalProvider';
 import { useAnalytics } from '@/providers/AnalyticsProvider';
+import { localizedText } from '@/lib/i18n/staticText';
+import { useLanguage } from '@/hooks/useLanguage';
 
 export default function JournalInsightsScreen() {
+  useLanguage();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { smartEntries, stats, patterns, weeklyReport } = useJournal();
@@ -58,7 +62,7 @@ export default function JournalInsightsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.closeBtn}>
           <X size={22} color={Colors.textSecondary} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Journal Insights</Text>
+        <Text style={styles.headerTitle}>{localizedText('Journal Insights', 'Insights del diario')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -70,31 +74,29 @@ export default function JournalInsightsScreen() {
           {!hasData ? (
             <View style={styles.emptyState}>
               <BarChart3 size={48} color={Colors.border} />
-              <Text style={styles.emptyTitle}>Not enough data yet</Text>
-              <Text style={styles.emptyDesc}>
-                Write a few more journal entries and patterns will emerge here.
-              </Text>
+              <Text style={styles.emptyTitle}><StaticCopy english={"Not enough data yet"} lookup={"Not enough data yet"} /></Text>
+              <Text style={styles.emptyDesc}><StaticCopy english={"Write a few more journal entries and patterns will emerge here."} lookup={"Write a few more journal entries and patterns will emerge here."} /></Text>
             </View>
           ) : (
             <>
               <View style={styles.statsGrid}>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.totalEntries}</Text>
-                  <Text style={styles.statLabel}>Total entries</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Total entries"} lookup={"Total entries"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.streakDays}</Text>
-                  <Text style={styles.statLabel}>Day streak</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Day streak"} lookup={"Day streak"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={[styles.statValue, { color: stats.avgDistress > 6 ? Colors.danger : stats.avgDistress > 3 ? Colors.accent : Colors.success }]}>
                     {stats.avgDistress}
                   </Text>
-                  <Text style={styles.statLabel}>Avg distress</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"Avg distress"} lookup={"Avg distress"} /></Text>
                 </View>
                 <View style={styles.statCard}>
                   <Text style={styles.statValue}>{stats.thisWeekEntries}</Text>
-                  <Text style={styles.statLabel}>This week</Text>
+                  <Text style={styles.statLabel}><StaticCopy english={"This week"} lookup={"This week"} /></Text>
                 </View>
               </View>
 
@@ -130,7 +132,7 @@ export default function JournalInsightsScreen() {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionHeader}>
                     <AlertTriangle size={18} color={Colors.accent} />
-                    <Text style={styles.sectionTitle}>Top Triggers</Text>
+                    <Text style={styles.sectionTitle}>{localizedText('Top Triggers', 'Disparadores principales')}</Text>
                   </View>
                   {patterns.commonTriggers.slice(0, 5).map((t) => (
                     <View key={t.label} style={styles.barRow}>
@@ -156,7 +158,7 @@ export default function JournalInsightsScreen() {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionHeader}>
                     <Heart size={18} color={Colors.brandLilac} />
-                    <Text style={styles.sectionTitle}>Most Felt Emotions</Text>
+                    <Text style={styles.sectionTitle}><StaticCopy english={"Most Felt Emotions"} lookup={"Most Felt Emotions"} /></Text>
                   </View>
                   {patterns.recurringEmotions.slice(0, 5).map((e) => (
                     <View key={e.label} style={styles.barRow}>
@@ -182,7 +184,7 @@ export default function JournalInsightsScreen() {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionHeader}>
                     <Zap size={18} color={Colors.brandTeal} />
-                    <Text style={styles.sectionTitle}>Emotional Patterns</Text>
+                    <Text style={styles.sectionTitle}>{localizedText('Emotional Patterns', 'Patrones emocionales')}</Text>
                   </View>
                   {patterns.emotionalCycles.map((cycle, i) => (
                     <Text key={i} style={styles.cycleText}>{cycle}</Text>
@@ -194,7 +196,7 @@ export default function JournalInsightsScreen() {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionHeader}>
                     <Lightbulb size={18} color={Colors.brandAmber} />
-                    <Text style={styles.sectionTitle}>Key Insights</Text>
+                    <Text style={styles.sectionTitle}>{localizedText('Key Insights', 'Insights clave')}</Text>
                   </View>
                   {patterns.insights.map((insight, i) => (
                     <Text key={i} style={styles.insightText}>{insight}</Text>
@@ -207,11 +209,11 @@ export default function JournalInsightsScreen() {
                   style={styles.weeklyCard}
                   onPress={() => router.push('/journal-weekly-report' as never)}
                 >
-                  <Text style={styles.weeklyTitle}>Weekly Reflection</Text>
+                  <Text style={styles.weeklyTitle}>{localizedText('Weekly Reflection', 'Reflexion semanal')}</Text>
                   <Text style={styles.weeklyDesc}>
                     {weeklyReport.reflectionLetter.slice(0, 100)}...
                   </Text>
-                  <Text style={styles.weeklyLink}>Read full report →</Text>
+                  <Text style={styles.weeklyLink}><StaticCopy english={"Read full report →"} lookup={"Read full report →"} /></Text>
                 </TouchableOpacity>
               )}
             </>

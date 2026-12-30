@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Cont privat",
+      "heroText": "Înțelege tiparele emoționale, oprește reacțiile impulsive și exersează abilități de reglare.",
+      "featurePatternsTitle": "Înțelege-ți tiparele",
+      "featurePatternsBody": "Urmărește emoțiile, factorii declanșatori, temerile, impulsurile și rezultatele",
+      "featurePauseTitle": "Pauză înainte de a reacționa",
+      "featurePauseBody": "Folosește Companion, Don't Send It și instrumente de calmare în momentele dificile",
+      "createAccount": "Creează cont",
+      "haveAccount": "Am deja un cont"
+    },
+    "signIn": {
+      "title": "Bine ai revenit",
+      "subtitle": "Continuă cu Companionul, instrumentele și harta emoțională salvată.",
+      "missing": "Te rugăm să introduci adresa de e-mail și parola.",
+      "invalidEmail": "Te rugăm să introduci o adresă de e-mail validă.",
+      "failed": "Autentificare eșuată",
+      "forgot": "Ai uitat parola?",
+      "submit": "Autentificare",
+      "switchPrefix": "Ești nou aici?",
+      "switchAction": "Creează un cont"
+    },
+    "signUp": {
+      "title": "Creează-ți contul",
+      "subtitle": "Începe un spațiu privat pentru a-ți înțelege tiparele, a-ți regla emoțiile, a-ți îmbunătăți relațiile și a-ți dezvolta abilități care te ajută să faci o pauză înainte de a reacționa.",
+      "displayName": "Numele tău",
+      "displayNamePlaceholder": "Cum vrei să îți spunem?",
+      "passwordPlaceholder": "Cel puțin 6 caractere",
+      "termsPrefix": "Prin crearea unui cont, ești de acord cu",
+      "termsMiddle": "și",
+      "submit": "Creează cont",
+      "switchPrefix": "Ai deja un cont?",
+      "switchAction": "Autentificare",
+      "validationName": "Te rugăm să introduci numele tău.",
+      "validationEmail": "Te rugăm să introduci o adresă de e-mail validă.",
+      "validationPassword": "Parola trebuie să aibă cel puțin 6 caractere.",
+      "errors": {
+        "duplicate": "Există deja un cont pentru această adresă de e-mail. Încearcă să te autentifici.",
+        "rateLimit": "Prea multe încercări de creare a contului. Te rugăm să aștepți puțin și să încerci din nou.",
+        "invalidEmail": "Te rugăm să introduci o adresă de e-mail validă.",
+        "weakPassword": "Te rugăm să alegi o parolă mai puternică, cu cel puțin 6 caractere.",
+        "network": "Problemă de conexiune. Te rugăm să încerci din nou.",
+        "missingConfig": "Crearea contului nu este disponibilă temporar. Te rugăm să încerci din nou peste puțin timp.",
+        "unknown": "Crearea contului nu s-a finalizat. Te rugăm să încerci din nou."
+      }
+    },
+    "forgot": {
+      "title": "Resetare parolă",
+      "subtitle": "Introdu adresa de e-mail a contului tău și îți vom trimite un link securizat pentru resetare.",
+      "invalidEmail": "Introdu adresa de e-mail a contului tău.",
+      "success": "Instrucțiunile pentru resetarea parolei au fost trimise la {{email}}.",
+      "alertTitle": "Verifică-ți e-mailul",
+      "failed": "Nu am putut trimite instrucțiunile pentru resetare.",
+      "submit": "Trimite linkul de resetare",
+      "backToSignIn": "Înapoi la autentificare"
+    }
+  },
+  "common": {
+    "language": "Limbă",
+    "english": "Engleză",
+    "spanish": "Spaniolă",
+    "back": "Înapoi",
+    "continue": "Continuă",
+    "save": "Salvează",
+    "saving": "Se salvează",
+    "cancel": "Renunță",
+    "tryAgain": "Încearcă din nou",
+    "loading": "Se încarcă...",
+    "email": "E-mail",
+    "password": "Parolă",
+    "name": "Nume",
+    "privacyPolicy": "Politica de confidențialitate",
+    "termsOfService": "Termenii și condițiile",
+    "notTherapy": "BPD Companion oferă sprijin educațional, nu sfaturi medicale, sprijin în criză sau un înlocuitor pentru terapie."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Un loc liniștit pentru a înțelege ce s-a întâmplat, ce simți și ce tinde să urmeze.",
+    "cardTitle": "Ce se întâmplă acum?",
+    "placeholderWithMic": "Scrie câteva cuvinte sau folosește microfonul. Poți edita înainte de a trimite.",
+    "placeholder": "Scrie câteva cuvinte. Poți edita înainte de a trimite.",
+    "talkItThrough": "Vorbește despre asta",
+    "gps": "GPS emoțional",
+    "learning": "Ce învăț despre tine",
+    "emptyMemory": "Voi învăța tiparele tale pe măsură ce faci check-in și reflectezi.",
+    "pauseKicker": "Pauză înainte de a trimite",
+    "pauseBody": "Lipește mai întâi mesajul. Companion te va ajuta să verifici tonul, tiparele și o variantă mai calmă.",
+    "recent": "Conversații recente",
+    "conversation": "Conversație",
+    "continueConversation": "Continuă de unde ai rămas",
+    "quickPrompts": "Îndemnuri rapide",
+    "startVoice": "Pornește intrarea vocală",
+    "stopVoice": "Oprește intrarea vocală",
+    "promptOverwhelmed": "Mă simt copleșit(ă)",
+    "promptRejected": "Mă simt respins(ă)",
+    "promptReact": "Vreau să trimit un mesaj / să reacționez",
+    "promptCalm": "Ajută-mă să mă calmez",
+    "promptMessages": {
+      "overwhelmed": "Mă simt copleșit(ă). Ajută-mă să înțeleg ce a declanșat asta și de ce are nevoie corpul meu.",
+      "rejected": "Mă simt respins(ă). Ajută-mă să separ ce s-a întâmplat de ceea ce spune mintea mea că înseamnă.",
+      "react": "Vreau să trimit un mesaj sau să reacționez impulsiv. Ajută-mă să numesc ce s-a întâmplat, ce simt și ce fac de obicei mai departe.",
+      "calm": "Ajută-mă mai întâi să mă calmez, apoi ajută-mă să numesc ce s-a întâmplat chiar înainte ca asta să devină intens."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Factor declanșator frecvent: {{value}}",
+      "recentEmotion": "Emoție recentă: {{value}}",
+      "recurringLoop": "Buclă recurentă: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Îmi amintesc că {{emotion}} a apărut recent. Azi pare legat de asta sau este un sentiment diferit?"
+    },
+    "greetingFallback": "Bună. Ce pare cel mai important de discutat?",
+    "greetingWithName": "Bună {{name}}. {{question}}",
+    "aiLanguageInstruction": "Preferință de limbă: răspunde implicit în spaniolă neutră din America Latină. Păstrează textul utilizatorului neschimbat. Nu traduce automat istoricul conversației anterioare. Continuă în spaniolă chiar dacă contextul intern al aplicației este în engleză, cu excepția cazului în care utilizatorul cere explicit o altă limbă. Păstrează neschimbat tot comportamentul de criză și siguranță.",
+    "chat": {
+      "thinking": "Companion se gândește...",
+      "saveInsight": "⭐ Salvează ideea",
+      "savedInsight": "Ideea a fost salvată în Informații",
+      "saveInsightHint": "Salvează această idee din conversație ca să apară mai târziu în Idei.",
+      "feedback": "A fost util?",
+      "emptyTitle": "Începe cu ce pare urgent",
+      "emptySubtitle": "Pot folosi check-in-urile tale recente, factorii declanșatori și obiectivele pentru a te ajuta să încetinești, să reflectezi sau să faci o pauză înainte de a reacționa.",
+      "orStartWith": "sau începe cu",
+      "newConversation": "Conversație nouă",
+      "deleteConversation": "Șterge conversația",
+      "chooseSupportStyle": "Alege stilul de sprijin",
+      "autoDetect": "Detectare automată",
+      "memoryActive": "Memorie activă",
+      "safetyTitle": "Sprijinul imediat poate ajuta",
+      "safetyText": "Dacă s-ar putea să te rănești pe tine sau pe altcineva, contactează acum serviciile locale de urgență sau o linie de criză.",
+      "inputPlaceholder": "Spune ce ai pe suflet...",
+      "privateHelper": "Totul de aici este privat și oferă sprijin",
+      "voiceStart": "Pornește intrarea vocală",
+      "voiceStop": "Oprește intrarea vocală",
+      "quickActions": {
+        "Ground me": "Ancorează-mă",
+        "Show coping tools": "Arată instrumentele de coping",
+        "Journal this": "Notează asta",
+        "Help me rewrite a message": "Ajută-mă să rescriu un mesaj",
+        "Don't Send It": "Don't Send It",
+        "Slow this down": "Încetinește ritmul",
+        "Safety mode": "Mod de siguranță",
+        "Reflection": "Reflecție",
+        "What pattern do you see?": "Ce tipar observi?",
+        "Help me respond securely": "Ajută-mă să răspund în siguranță"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Trebuie să încetinesc lucrurile. Putem lua totul pas cu pas, în pași mici?",
+        "Reflection": "Vreau să reflectez la ce simt acum. Mă poți ajuta să explorez asta?",
+        "What pattern do you see?": "Pe baza a ceea ce știi despre mine, ce tipare observi aici?",
+        "Help me respond securely": "Ajută-mă să formulez un răspuns care vine din siguranță, nu din reactivitate."
+      },
+      "contextLabels": {
+        "topic": "Subiect: {{value}}",
+        "sharing": "Ce împărtășeam: {{value}}",
+        "noted": "Companion a notat: {{value}}",
+        "prefill": "Din conversația cu Companion:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Ce s-a întâmplat?",
+        "factsPrompt": "Ajută-mă să încep cu faptele despre ce s-a întâmplat.",
+        "emotionLabel": "Denumește emoția",
+        "emotionPrompt": "Ajută-mă să numesc emoția cea mai puternică acum.",
+        "urgeLabel": "Ce vreau să fac?",
+        "urgePrompt": "Ajută-mă să numesc la ce simt impulsul să fac în continuare.",
+        "bodyFirstLabel": "Liniștesc mai întâi corpul",
+        "bodyFirstPrompt": "Ajută-mă să-mi liniștesc corpul înainte să decid ce să spun sau să fac.",
+        "beforeAngerLabel": "Ce s-a întâmplat mai întâi?",
+        "beforeAngerPrompt": "Ajută-mă să identific ce s-a întâmplat chiar înainte de furie.",
+        "waitLabel": "Ce am observat?",
+        "waitPrompt": "Ajută-mă să numesc lucrul concret pe care l-am observat înainte ca senzația să devină mai puternică.",
+        "emptyTypeLabel": "Ce fel de gol?",
+        "emptyTypePrompt": "Ajută-mă să spun dacă asta se simte ca amorțeală, singurătate, deconectare, plictiseală sau disperare.",
+        "whenStartedLabel": "Când a început?",
+        "whenStartedPrompt": "Ajută-mă să identific când a început această senzație.",
+        "rewriteLabel": "Ajută-mă să-l reformulez",
+        "rewritePrompt": "Ajută-mă să reformulez ce vreau să spun într-un mod mai calm și mai clar.",
+        "patternLabel": "Ce se întâmplă de obicei?",
+        "patternPrompt": "Ajută-mă să numesc ce se întâmplă de obicei când începe asta."
+      },
+      "starterChips": [
+        [
+          "Mă simt abandonat",
+          "Mă simt abandonat. Ajută-mă să încetinesc și să înțeleg ce atinge asta în mine."
+        ],
+        [
+          "Vreau să le trimit mesaj din nou",
+          "Vreau să le trimit mesaj din nou. Ajută-mă să numesc ce s-a întâmplat, ce simt și ce fac de obicei mai departe."
+        ],
+        [
+          "Mă simt gol",
+          "Mă simt gol și deconectat. Stai cu mine și ajută-mă să numesc ce s-ar putea întâmpla."
+        ],
+        [
+          "Aș putea să spun ceva ce voi regreta",
+          "Sunt furios și aș putea să spun ceva ce voi regreta. Ajută-mă să identific ce s-a întâmplat chiar înainte de furie."
+        ],
+        [
+          "Ajută-mă să înțeleg acest declanșator",
+          "Ajută-mă să urmăresc acest declanșator: ce s-a întâmplat, ce a însemnat pentru mine, ce frică a apărut și ce impuls a urmat."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 martie 2026",
+      "title": "Politica de confidențialitate",
+      "heroTitle": "Confidențialitatea ta contează",
+      "heroDescription": "{{brand}} este conceput cu siguranța ta emoțională și confidențialitatea datelor în centrul său. Colectăm doar ce este necesar pentru a-ți oferi o experiență relevantă.",
+      "lastUpdatedLabel": "Ultima actualizare: {{date}}",
+      "sections": [
+        {
+          "title": "Ce colectăm",
+          "body": [
+            "Colectăm informațiile pe care le oferi de bunăvoie, inclusiv:",
+            "Nu colectăm numele tău real, contactele din telefon, locația sau orice date din afara acestei aplicații, decât dacă le oferi tu în mod explicit."
+          ],
+          "bullets": [
+            "Înregistrări din jurnal și datele de check-in",
+            "Informații despre starea emoțională și dispoziție",
+            "Ciorne de mesaje și tipare de comunicare",
+            "Preferințe și setări de profil",
+            "Analize anonime ale utilizării"
+          ]
+        },
+        {
+          "title": "Cum îți protejăm datele",
+          "body": [
+            "Toate datele personale sunt stocate implicit local, pe dispozitivul tău. Dacă este activată sincronizarea în cloud, datele sunt criptate în tranzit și în repaus."
+          ],
+          "bullets": [
+            "Criptare end-to-end pentru datele sincronizate",
+            "Fără publicitate sau vânzare de date către terți",
+            "Blocare biometrică opțională pentru accesul la aplicație",
+            "Postare anonimă în comunitate, implicit"
+          ]
+        },
+        {
+          "title": "Procesarea AI",
+          "body": [
+            "Când folosești funcțiile bazate pe AI (chatul cu Companion, analiza mesajelor, insight-uri), informațiile pe care le introduci sunt procesate de sistemele noastre AI pentru a genera răspunsuri."
+          ],
+          "bullets": [
+            "Conversațiile cu AI nu sunt folosite pentru antrenarea modelelor",
+            "Procesarea se face în siguranță, cu conexiuni criptate",
+            "Poți șterge istoricul conversațiilor cu AI oricând",
+            "Memoria AI poate fi ștearsă din setările profilului tău"
+          ]
+        },
+        {
+          "title": "Ștergerea datelor",
+          "body": [
+            "Ai dreptul să-ți ștergi datele oricând. Poți:",
+            "Ștergerea completă a datelor poate fi solicitată din Setările aplicației sau contactând suportul. Ștergerea este procesată în termen de 30 de zile."
+          ],
+          "bullets": [
+            "Șterge intrări individuale (jurnale, mesaje etc.)",
+            "Șterge memoria companionului AI",
+            "Solicită ștergerea completă a contului și a datelor",
+            "Exportă-ți datele înainte de ștergere"
+          ]
+        },
+        {
+          "title": "Contactează-ne",
+          "body": [
+            "Dacă ai întrebări despre această politică de confidențialitate sau despre datele tale, te rugăm să ne contactezi:",
+            "Ne propunem să răspundem la toate solicitările legate de confidențialitate în termen de 48 de ore."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "Email",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Prin folosirea {{brand}}, ești de acord cu colectarea și utilizarea informațiilor în conformitate cu această politică. Putem actualiza această politică din când în când și te vom anunța despre schimbările semnificative."
+    },
+    "terms": {
+      "lastUpdated": "14 martie 2026",
+      "title": "Termeni și condiții",
+      "heroDescription": "Te rugăm să citești cu atenție acești termeni. Prin folosirea {{brand}}, ești de acord să respecți acești termeni.",
+      "effectiveLabel": "În vigoare de la: {{date}}",
+      "sections": [
+        {
+          "title": "Acceptarea termenilor",
+          "body": [
+            "Prin descărcarea, instalarea sau folosirea {{brand}} (\"Aplicația\"), ești de acord cu acești Termeni și condiții. Dacă nu ești de acord cu acești termeni, te rugăm să nu folosești Aplicația.",
+            "Trebuie să ai cel puțin 16 ani pentru a folosi această Aplicație. Dacă ai sub 18 ani, ar trebui ca un părinte sau un tutore să citească acești termeni împreună cu tine."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Natura aplicației",
+          "warning": "{{brand}} este un instrument de autoajutor. Nu înlocuiește tratamentul profesional de sănătate mintală, terapia sau sfatul medical.",
+          "body": [
+            "Aplicația oferă instrumente pentru conștientizarea emoțională, jurnal, sprijin pentru comunicare și auto-reflecție. Conținutul generat de funcțiile AI este doar în scop informativ și de reflecție.",
+            "Dacă ești în criză sau treci printr-o urgență de sănătate mintală, te rugăm să contactezi imediat serviciile locale de urgență sau o linie de sprijin pentru criză din țara ta."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Conturi de utilizator și date",
+          "body": [
+            "Ești responsabil(ă) pentru păstrarea confidențialității contului tău. Toate datele pe care le introduci în Aplicație (înregistrări din jurnal, mesaje, check-in-uri) sunt datele tale personale."
+          ],
+          "bullets": [
+            "Păstrezi dreptul de proprietate asupra conținutului tău",
+            "Stocăm datele așa cum este descris în Politica noastră de confidențialitate",
+            "Poți solicita ștergerea datelor oricând",
+            "Nu vom partaja datele tale personale cu terți în scop publicitar"
+          ]
+        },
+        {
+          "title": "Abonamente și plăți",
+          "label": "Cumpărături în aplicație",
+          "body": [
+            "BPD Companion necesită un abonament activ. Abonamentele sunt facturate prin contul tău App Store sau Google Play."
+          ],
+          "bullets": [
+            "Abonamentele se reînnoiesc automat, dacă nu sunt anulate cu cel puțin 24 de ore înainte de sfârșitul perioadei curente",
+            "Poți gestiona abonamentele din setările dispozitivului tău",
+            "Rambursările sunt gestionate de Apple/Google conform politicilor lor",
+            "Funcțiile gratuite, inclusiv sprijinul în criză, rămân mereu accesibile"
+          ]
+        },
+        {
+          "title": "Utilizare acceptabilă",
+          "body": [
+            "Ești de acord să nu:"
+          ],
+          "bullets": [
+            "Să folosești aplicația pentru a răni, amenința sau hărțui alte persoane",
+            "Să publici conținut dăunător, abuziv sau ilegal în funcțiile comunității",
+            "Să încerci să faci reverse-engineering sau să exploatezi aplicația",
+            "Să folosești funcțiile AI pentru a genera conținut dăunător",
+            "Îți împărtășești datele de autentificare ale contului cu alte persoane"
+          ]
+        },
+        {
+          "title": "Ghidul comunității",
+          "body": [
+            "Funcțiile comunității sunt concepute pentru sprijin între persoane. Toate interacțiunile din comunitate trebuie să fie respectuoase, susținătoare și constructive.",
+            "Ne rezervăm dreptul de a elimina conținutul sau de a suspenda conturile care încalcă aceste ghiduri."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Limitarea răspunderii",
+          "label": "Declinarea răspunderii legale",
+          "body": [
+            "Aplicația este furnizată \"ca atare\", fără nicio garanție de niciun fel. Nu suntem răspunzători pentru nicio decizie luată pe baza conținutului Aplicației, a sugestiilor generate de AI sau a interacțiunilor din comunitate.",
+            "În măsura maximă permisă de lege, nu vom fi răspunzători pentru niciun fel de daune indirecte, incidentale sau consecutive rezultate din utilizarea Aplicației."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Modificări ale termenilor",
+          "body": [
+            "Putem actualiza acești termeni din când în când. Continuarea utilizării Aplicației după modificări constituie acceptarea termenilor actualizați. Te vom anunța despre schimbările semnificative prin intermediul Aplicației."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Pentru întrebări despre acești termeni:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Prin utilizarea {{brand}}, confirmați că ați citit, ați înțeles și sunteți de acord cu acești Termeni și condiții de utilizare."
+    }
+  },
+  "navigation": {
+    "today": "Astăzi",
+    "companion": "Companion",
+    "insights": "Informații",
+    "tools": "Instrumente",
+    "profile": "Profil"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Un moment de sprijin este aici pentru tine.",
+    "daily_checkin": [
+      {
+        "title": "Un moment pentru tine",
+        "body": "Ia-ți un moment să te oprești și să te observi."
+      },
+      {
+        "title": "Cum te simți astăzi?",
+        "body": "O scurtă verificare te poate ajuta să-ți clarifici ziua."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Reflecția ta săptămânală este gata",
+        "body": "Privește înapoi la săptămâna aceasta cu compasiune și curiozitate."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "O pauză blândă",
+        "body": "S-ar putea să-ți prindă bine să încetinești înainte de a răspunde."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Cum te simți acum?",
+        "body": "Lucrurile au părut intense mai devreme. Un spațiu mai calm este aici când ai nevoie de el."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Se salvează personalizarea ta",
+      "preparing": "Se pregătesc opțiunile abonamentului",
+      "secure": "Răspunsurile tale sunt salvate în siguranță.",
+      "errorTitle": "Nu s-a putut finaliza configurarea",
+      "errorBody": "Verifică conexiunea și încearcă din nou."
+    },
+    "welcome": {
+      "headline": "BPD Companion a fost creat pentru persoanele care trăiesc cu tulburare de personalitate borderline.",
+      "subtext": "Îți vom personaliza experiența în mai puțin de 2 minute."
+    },
+    "steps": {
+      "personalize": "Personalizează",
+      "hardMoments": "Momente dificile",
+      "goals": "Obiectivele tale",
+      "focus": "Concentrare personalizată",
+      "howHelps": "Cum ajută aplicația",
+      "membership": "Abonament"
+    },
+    "questions": {
+      "reasonsTitle": "Ce te-a adus aici astăzi?",
+      "reasonsSubtitle": "Alege orice ți se potrivește. Poți schimba direcția mai târziu.",
+      "reasonsOther": "Spune-ne ce te-a adus aici",
+      "situationsTitle": "Ce situații sunt cele mai dificile pentru tine?",
+      "situationsSubtitle": "Asta ajută BPD Companion să înțeleagă unde ar trebui să apară mai întâi sprijinul.",
+      "situationsOther": "Adaugă o altă situație",
+      "successTitle": "Cum ar arăta succesul peste 3 luni?",
+      "successSubtitle": "Alege schimbările care ar conta pentru tine.",
+      "successOther": "Adaugă propriul obiectiv",
+      "selectAtLeastOne": "Selectează cel puțin unul."
+    },
+    "options": {
+      "emotional_overwhelm": "Copleșire emoțională",
+      "fear_of_abandonment": "Teamă de abandon",
+      "relationship_problems": "Probleme în relații",
+      "mood_swings": "Schimbări bruște de dispoziție",
+      "anger": "Furie",
+      "impulsive_behaviours": "Comportamente impulsive",
+      "anxiety": "Anxietate",
+      "depression": "Depresie",
+      "self_esteem": "Stima de sine",
+      "recently_diagnosed": "Am primit recent diagnosticul",
+      "understand_myself": "Vreau să mă înțeleg mai bine",
+      "arguments": "Certuri",
+      "feeling_ignored": "Sentimentul că sunt ignorat",
+      "rejection": "Respingere",
+      "breakups": "Despărțiri",
+      "loneliness": "Singurătate",
+      "family": "Familie",
+      "dating": "Întâlniri",
+      "work": "Muncă",
+      "stress": "Stres",
+      "better_emotional_control": "Control emoțional mai bun",
+      "healthier_relationships": "Relații mai sănătoase",
+      "less_anxiety": "Mai puțină anxietate",
+      "fewer_emotional_crises": "Mai puține crize emoționale",
+      "better_communication": "Comunicare mai bună",
+      "feeling_calmer": "Să mă simt mai calm",
+      "understanding_triggers": "Înțelegerea factorilor declanșatori",
+      "building_healthy_habits": "Construirea unor obiceiuri sănătoase",
+      "other": "Altele"
+    },
+    "focus": {
+      "intro": "Pe baza răspunsurilor tale, concentrarea ta personalizată este:",
+      "relationship": "Stabilitate în relații",
+      "regulation": "Reglare emoțională",
+      "pause": "Pauză înainte de a reacționa",
+      "triggers": "Înțelegerea factorilor declanșatori",
+      "steadiness": "Echilibru zilnic",
+      "supportWith": "Sprijin pentru {{answer}}",
+      "helps": "BPD Companion te poate ajuta cu asta.",
+      "primary": "Concentrare principală",
+      "secondary": "Concentrare secundară",
+      "third": "A treia concentrare"
+    },
+    "helps": {
+      "headline": "BPD Companion te poate ajuta cu {{items}}.",
+      "companion": "Asistentul AI te ajută să procesezi momentele dificile înainte să devină crize.",
+      "checkins": "Verificările zilnice te ajută să identifici tipare emoționale.",
+      "tools": "Instrumentele ghidate te ajută să faci o pauză înainte de a reacționa.",
+      "insights": "Informațiile te ajută să înțelegi factorii declanșatori și progresul.",
+      "community": "Comunitatea îi ajută pe utilizatori să se simtă mai puțin singuri.",
+      "checkinsTitle": "Verificări zilnice",
+      "toolsTitle": "Instrumente pentru a face o pauză",
+      "insightsTitle": "Perspectivă personalizată"
+    },
+    "membership": {
+      "headline": "Începe perioada ta de probă gratuită.",
+      "subheadline": "Totul este deblocat din prima zi.",
+      "transformTitle": "Imaginează-ți că te simți:",
+      "includesTitle": "Abonamentul tău include:",
+      "trialNote": "Poți anula oricând înainte să se termine perioada de probă. Nu ți se va percepe nicio taxă până la finalul perioadei de probă.",
+      "primary": "Începe perioada de probă gratuită",
+      "marketingTitle": "Obține mai mult din perioada ta de probă BPD Companion",
+      "marketingDescription": "Primește prin e-mail instrumente practice pentru BPD, actualizări despre funcții noi și oferte exclusive pentru membri.",
+      "marketingSaveError": "Nu am putut salva preferința ta pentru e-mail. O poți actualiza mai târziu în Profil.",
+      "referralLabel": "Cod de recomandare",
+      "referralDescription": "Ai un cod de la un creator BPD Companion? Introdu-l aici.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Acest cod de creator nu este activ. Verifică-l și încearcă din nou.",
+      "referralSelf": "Codurile de creator nu pot fi aplicate propriului cont al creatorului.",
+      "referralSaveError": "Nu am putut aplica acest cod de creator. Poți continua fără el.",
+      "transformations": [
+        "Mai calm în timpul certurilor, în loc să reacționezi imediat",
+        "Să poți înțelege de ce ți s-a schimbat dispoziția astăzi",
+        "Să fii conștient de factorii declanșatori înainte să escaladeze",
+        "Mai sigur pe tine înainte de a trimite mesaje dificile",
+        "Mai puțin singur și mai puțin judecat",
+        "Sprijinit în fiecare zi, nu doar în momentele de criză"
+      ],
+      "benefits": [
+        "Asistent AI nelimitat",
+        "Verificări nelimitate",
+        "Fișa CBT pentru gânduri",
+        "Instrumente DBT",
+        "Liniștește-mă și fă o pauză înainte să trimiți",
+        "Înțelegerea factorilor declanșatori",
+        "Hartă emoțională",
+        "Sprijin pentru relații",
+        "Instrumente de reflecție",
+        "Comunitate",
+        "Urmărirea progresului",
+        "Actualizările viitoare incluse"
+      ],
+      "marketingConsentLabel": "Trimite-mi e-mailuri utile și oferte speciale",
+      "marketingFooter": "Opțional. Te poți dezabona oricând."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Nu ești conectat",
+    "you": "Tu",
+    "sections": {
+      "subscription": "ABONAMENT",
+      "account": "CONT",
+      "communityProfile": "PROFILUL COMUNITĂȚII",
+      "notifications": "NOTIFICĂRI",
+      "appearance": "ASPECT",
+      "privacySafety": "CONFIDENȚIALITATE ȘI SIGURANȚĂ",
+      "legalHelp": "ASPECTE LEGALE ȘI AJUTOR",
+      "accountControl": "CONTROLUL CONTULUI"
+    },
+    "header": {
+      "eyebrow": "Cont",
+      "title": "Profil și setări",
+      "signedInAs": "Conectat ca"
+    },
+    "membership": {
+      "expoLocalDescription": "Vezi planurile de abonament lunare și anuale.",
+      "startTitle": "Începe-ți abonamentul",
+      "membershipTitle": "Abonament",
+      "manageTitle": "Gestionează abonamentul",
+      "trialDescription": "Perioada ta de probă de 3 zile este activă. Gestionează-ți abonamentul oricând.",
+      "activeDescription": "Vezi planurile, detaliile reînnoirii și accesul la abonament.",
+      "plansDescription": "Vezi planurile de abonament lunare și anuale.",
+      "restoreTitle": "Restaurează achizițiile",
+      "restoringTitle": "Se restaurează achizițiile...",
+      "restoreDescription": "Recuperează un abonament activ din App Store sau Google Play.",
+      "restoreActive": "Abonamentul a fost restaurat. Abonamentul este activ.",
+      "restoreInactive": "Nu a fost găsit niciun abonament activ.",
+      "restoreLoadingTitle": "Restaurează achiziția",
+      "restoreLoadingMessage": "Opțiunile de abonament se încarcă. Te rugăm să încerci din nou peste un moment."
+    },
+    "account": {
+      "email": "E-mail",
+      "changePassword": "Schimbă parola",
+      "changePasswordDescription": "Trimite un e-mail securizat pentru resetarea parolei.",
+      "emailRequiredTitle": "Este necesar e-mailul",
+      "emailRequiredMessage": "Conectează-te cu o adresă de e-mail pentru a-ți reseta parola.",
+      "resetSent": "E-mailul pentru resetarea parolei a fost trimis la {{email}}.",
+      "resetFailedTitle": "Resetarea a eșuat",
+      "resetFailedMessage": "Nu am putut trimite un e-mail pentru resetarea parolei.",
+      "sendResetTitle": "Trimiți resetarea parolei?",
+      "sendResetMessage": "Îți vom trimite prin e-mail instrucțiunile de resetare la {{email}}.",
+      "send": "Trimite"
+    },
+    "community": {
+      "setup": "Setează profilul comunității",
+      "description": "Comunitatea afișează numele tău de utilizator sau numele afișat, niciodată e-mailul.",
+      "username": "Nume de utilizator",
+      "usernamePlaceholder": "nume de utilizator",
+      "usernameHelp": "3-20 de caractere. Doar litere, cifre și underscore-uri.",
+      "displayName": "Nume afișat opțional",
+      "displayNamePlaceholder": "Cum îți pot spune ceilalți",
+      "avatarColor": "Culoarea avatarului",
+      "saving": "Se salvează...",
+      "saved": "Salvat",
+      "save": "Salvează profilul comunității",
+      "create": "Creează profilul comunității",
+      "saveError": "Nu am putut salva profilul comunității.",
+      "errors": {
+        "tooShort": "Numele de utilizator trebuie să aibă cel puțin 3 caractere.",
+        "tooLong": "Numele de utilizator trebuie să aibă 20 de caractere sau mai puțin.",
+        "invalidCharacters": "Folosește doar litere, cifre și underscore-uri. Fără spații.",
+        "taken": "Acest nume de utilizator este deja folosit. Încearcă altul."
+      }
+    },
+    "notifications": {
+      "settings": "Setări pentru notificări",
+      "summary": "{{frequency}} · {{quietHours}}",
+      "quietOn": "Ore liniștite activate",
+      "quietOff": "Ore liniștite dezactivate",
+      "frequencies": {
+        "minimal": "Minim",
+        "balanced": "Echilibrat",
+        "supportive": "De susținere"
+      },
+      "dailyReminder": "Memento zilnic de check-in",
+      "dailyReminderDescription": "O reamintire blândă pentru a păstra obiceiul."
+    },
+    "appearance": {
+      "language": "Limba",
+      "theme": "Preferință de temă",
+      "themeDescription": "Alege o interfață deschisă sau închisă.",
+      "light": "Deschis",
+      "dark": "Închis",
+      "replayTutorial": "Redă tutorialul aplicației",
+      "replayTutorialDescription": "Revizuiește Today, Companion, Tools, Insights, Community și setările Profile.",
+      "tutorialReady": "Tutorialul aplicației este gata pentru redare.",
+      "tutorialFailedTitle": "Nu s-a putut reda tutorialul"
+    },
+    "privacy": {
+      "shareContext": "Partajează contextul cu Companionul AI",
+      "shareContextDescription": "Permite AI-ului să facă referire la tiparele tale salvate.",
+      "medicalDisclaimer": "Declinarea responsabilității medicale / resurse pentru criză",
+      "medicalDisclaimerDescription": "Citește recomandările de siguranță și găsește opțiuni de sprijin urgent.",
+      "crisisSettings": "Setări pentru sprijin în criză",
+      "crisisSettingsDescription": "Contacte de urgență și preferințe pentru sprijin în criză."
+    },
+    "legal": {
+      "privacyPolicy": "Politica de confidențialitate",
+      "privacyPolicyDescription": "Cum sunt protejate și folosite informațiile tale.",
+      "terms": "Termeni de utilizare",
+      "termsDescription": "Termeni privind abonamentul, contul și utilizarea aplicației.",
+      "support": "Contactează suportul",
+      "supportDescription": "Primește ajutor, raportează o problemă sau trimite feedback.",
+      "rate": "Evaluează BPD Companion",
+      "rateDescription": "Lasă o recenzie sinceră dacă aplicația ți-a fost de ajutor."
+    },
+    "accountControl": {
+      "delete": "Șterge contul",
+      "deleteDescription": "Solicită ștergerea contului și a datelor personale.",
+      "logout": "Deconectare",
+      "logoutDescription": "Deconectează-te de pe acest dispozitiv.",
+      "logoutFailedTitle": "Deconectarea a eșuat",
+      "logoutConfirmWeb": "Vrei să te deconectezi de la BPD Companion?",
+      "logoutTitle": "Te deconectezi?",
+      "logoutMessage": "Te poți reconecta oricând.",
+      "tryAgain": "Te rugăm să încerci din nou."
+    },
+    "notificationPreferences": {
+      "title": "Preferințe pentru notificări",
+      "subtitle": "Alege ce mementouri ți se potrivesc. Acestea sunt concepute să te sprijine, niciodată să pună presiune.",
+      "sections": {
+        "frequency": "FRECVENȚA MEMENTOURILOR",
+        "daily": "MEMENTOURI ZILNICE",
+        "weekly": "MEMENTOURI SĂPTĂMÂNALE",
+        "contextual": "SUPORT CONTEXTUAL",
+        "membership": "ABONAMENT",
+        "smart": "NOTIFICĂRI INTELIGENTE DE COMPORTAMENT",
+        "quiet": "ORE LINIȘTITE"
+      },
+      "frequencyHints": {
+        "minimal": "Doar mementourile esențiale, cum ar fi check-in-ul zilnic și reflecția săptămânală.",
+        "balanced": "Mementourile de bază plus sprijin contextual blând.",
+        "supportive": "Toate mementourile disponibile, inclusiv impulsurile pentru continuitate și reactivare."
+      },
+      "labels": {
+        "reminderTime": "Ora memento-ului",
+        "morningTime": "Ora de dimineață",
+        "eveningTime": "Ora de seară",
+        "preferredDay": "Ziua preferată",
+        "preferredTime": "Timp preferat",
+        "start": "Început",
+        "end": "Sfârșit",
+        "to": "până la"
+      },
+      "weekdaysShort": [
+        "Dum",
+        "Lun",
+        "Mar",
+        "Mie",
+        "Joi",
+        "Vin",
+        "Sâm"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Verificare zilnică",
+          "Un memento blând să te conectezi cu tine"
+        ],
+        "morningRitual": [
+          "Ritual de dimineață",
+          "Începe-ți ziua cu conștientizarea emoțională"
+        ],
+        "streakSupport": [
+          "Sprijin pentru continuitate",
+          "Încurajare să îți păstrezi ritmul de verificare"
+        ],
+        "weeklyReflection": [
+          "Reflecție săptămânală",
+          "Când rezumatul reflecției săptămânale este gata"
+        ],
+        "therapistReport": [
+          "Raport pentru terapeut",
+          "Când este generat un nou raport de terapie"
+        ],
+        "weekendReminders": [
+          "Mementouri de weekend",
+          "Primește mementouri și în weekend"
+        ],
+        "relationshipSupport": [
+          "Sprijin pentru relații",
+          "Memento-uri blânde de pauză în timpul declanșatorilor relaționali"
+        ],
+        "regulationFollowUps": [
+          "Urmăriri pentru reglare",
+          "Verifică-te după episoadele cu distres ridicat"
+        ],
+        "calmFollowups": [
+          "Urmăriri pentru calmare",
+          "O verificare blândă după ce momentele intense se liniștesc"
+        ],
+        "gentleNudges": [
+          "Îndemnuri blânde",
+          "Memento-uri de sprijin la sfârșitul zilei"
+        ],
+        "reengagement": [
+          "Reangajare",
+          "Un îndemn de sprijin dacă nu ai mai intrat de ceva timp"
+        ],
+        "membershipInsights": [
+          "Informații despre abonament",
+          "Notificări mai detaliate despre tiparele emoționale"
+        ],
+        "featureReminders": [
+          "Mementouri pentru funcții",
+          "Memento-uri ocazionale despre funcțiile avansate pe care le-ai explorat"
+        ],
+        "membershipReminders": [
+          "Mementouri despre abonament",
+          "Memento-uri respectuoase despre beneficiile abonamentului"
+        ],
+        "behaviorCheckIns": [
+          "Verificări atente",
+          "Un îndemn de sprijin dacă nu ai mai vizitat aplicația de ceva timp"
+        ],
+        "distressSupport": [
+          "Sprijin în distres",
+          "Îndemnuri de sprijin când tiparele emoționale sunt intense"
+        ],
+        "reflectionPrompts": [
+          "Îndemnuri de reflecție",
+          "Îndemnuri pentru jurnal după sesiuni intense de mesaje"
+        ],
+        "progressCelebrations": [
+          "Sărbătorirea progresului",
+          "Sărbătorește continuitatea, insight-urile și creșterea emoțională"
+        ],
+        "quietHours": [
+          "Activează orele de liniște",
+          "Nu există notificări în acest interval"
+        ]
+      },
+      "membershipNote": "Mementourile despre abonament nu sunt trimise niciodată în momente de distres ridicat sau criză.",
+      "smartNote": "Aceste notificări se adaptează la comportamentul și tiparele tale emoționale. Sunt întotdeauna respectuoase față de starea ta emoțională actuală.",
+      "safetyNote": "Nu trimitem niciodată mementouri bazate pe vinovăție, formulări presante sau îndemnuri despre abonament în timpul distresului ridicat. Siguranța ta emoțională este pe primul loc."
+    },
+    "crisisSettings": {
+      "title": "Sprijin în criză",
+      "save": "Salvează",
+      "intro": "Aceste setări ajută aplicația să te sprijine în momentele de distres ridicat. Totul rămâne privat pe dispozitivul tău.",
+      "emergencyContact": "Contact de urgență",
+      "phoneOrName": "Număr de telefon sau nume",
+      "phonePlaceholder": "de ex., 555-123-4567 sau Mama",
+      "crisisLine": "Linie de criză",
+      "preferredLine": "Numărul preferat al liniei de criză",
+      "linePlaceholder": "de ex., linia locală de criză",
+      "lineHelper": "Modul de siguranță poate afișa automat și resurse regionale, atunci când sunt disponibile.",
+      "threshold": "Pragul Modului de siguranță",
+      "thresholdDescription": "Când intensitatea distresului tău ajunge la acest nivel, aplicația va sugera activarea Modului de siguranță.",
+      "reminder": "Memento pentru Modul de siguranță",
+      "reminderDescription": "Afișează un memento blând când distresul este ridicat",
+      "note": "Să îți creezi o plasă de siguranță este un act de iubire de sine. Meriți sprijin în cele mai grele momente."
+    },
+    "dataDeletion": {
+      "title": "Șterge-mi datele",
+      "warningTitle": "Ștergerea datelor este permanentă",
+      "warningDescription": "Datele selectate vor fi eliminate definitiv de pe acest dispozitiv. Acest lucru nu poate fi anulat.",
+      "selectData": "Selectează datele de șters",
+      "selectAll": "Selectează tot",
+      "deselectAll": "Deselectează tot",
+      "deleted": "Șters",
+      "deleteButton": "Șterge {{count}} categorie",
+      "deleteButton_plural": "Șterge {{count}} categorii",
+      "confirmAllTitle": "Ștergi toate datele?",
+      "confirmSomeTitle": "Ștergi datele selectate?",
+      "confirmAllMessage": "Acest lucru va șterge definitiv toate datele tale de pe acest dispozitiv. Această acțiune nu poate fi anulată.",
+      "confirmSomeMessage": "Acest lucru va șterge definitiv {{count}} categorie de date. Această acțiune nu poate fi anulată.",
+      "confirmSomeMessage_plural": "Acest lucru va șterge definitiv {{count}} categorii de date. Această acțiune nu poate fi anulată.",
+      "deletePermanently": "Șterge definitiv",
+      "errorTitle": "Eroare",
+      "errorMessage": "Ceva nu a mers bine la ștergerea datelor tale. Te rugăm să încerci din nou.",
+      "needHelp": "Ai nevoie de ajutor?",
+      "helpText": "Dacă vrei să îți ștergi complet contul, inclusiv orice date de pe server, te rugăm să ne contactezi la:",
+      "email": "E-mail",
+      "processing": "Cererea de ștergere a contului este procesată în 30 de zile. Vei primi un e-mail de confirmare când procesul este finalizat.",
+      "categories": {
+        "journal": [
+          "Înregistrări de jurnal",
+          "Toate înregistrările de jurnal, jurnalele ghidate și reflecțiile"
+        ],
+        "messages": [
+          "Schițe și istoric mesaje",
+          "Toate schițele de mesaje, rescrierile, rezultatele și tiparele de comunicare"
+        ],
+        "companion": [
+          "Datele companionului AI",
+          "Istoricul conversațiilor, memoria companionului și preferințele învățate"
+        ],
+        "emotions": [
+          "Date emoționale",
+          "Verificări, profiluri emoționale, istoricul dispoziției și insight-uri"
+        ],
+        "profile": [
+          "Profil și preferințe",
+          "Setările profilului tău, datele de onboarding și toate preferințele aplicației"
+        ]
+      }
+    },
+    "support": {
+      "title": "Asistență și feedback",
+      "quickLinks": "LINKURI RAPIDE",
+      "emailSupport": "Asistență prin e-mail",
+      "privacyDescription": "Cum îți protejăm datele",
+      "termsDescription": "Termeni și condiții de utilizare",
+      "deleteDescription": "Elimină datele tale personale",
+      "sendFeedback": "TRIMITE FEEDBACK",
+      "feedbackType": "Ce tip de feedback?",
+      "experience": "Cum ai evalua experiența ta?",
+      "message": "Mesajul tău",
+      "messagePlaceholder": "Spune-ne ce ai pe suflet...",
+      "submit": "Trimite feedback",
+      "missingTitle": "Informații lipsă",
+      "missingMessage": "Te rugăm să selectezi un tip de feedback și să scrii mesajul tău.",
+      "errorTitle": "Eroare",
+      "errorMessage": "Nu am putut salva feedback-ul tău. Te rugăm să încerci din nou.",
+      "thanks": "Mulțumim",
+      "thanksDescription": "Feedback-ul tău ne ajută să facem {{brand}} mai bun pentru toată lumea. Citim fiecare mesaj.",
+      "sendMore": "Trimite mai mult feedback",
+      "done": "Gata",
+      "faqTitle": "ÎNTREBĂRI FRECVENTE",
+      "types": {
+        "bug": "Raport de eroare",
+        "feature": "Idee de funcționalitate",
+        "general": "Feedback general",
+        "appreciation": "Aprecieri"
+      },
+      "faq": [
+        [
+          "Datele mele sunt private?",
+          "Da. Toate datele sunt stocate local, pe dispozitivul tău, în mod prestabilit. Vezi Politica noastră de confidențialitate pentru detalii."
+        ],
+        [
+          "Cum îmi anulez abonamentul?",
+          "Poți gestiona abonamentele din setările dispozitivului tău (App Store sau Google Play)."
+        ],
+        [
+          "Pot să îmi șterg datele?",
+          "Da. Mergi la Profil > Șterge datele mele pentru a elimina categorii specifice sau toate datele."
+        ],
+        [
+          "Este AI-ul un terapeut real?",
+          "Nu. Companionul AI este un instrument de autoajutor, nu un substitut pentru îngrijirea profesională a sănătății mintale."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Declinarea răspunderii privind sănătatea mintală",
+      "heroTitle": "Informații importante",
+      "heroDescription": "Te rugăm să citești cu atenție înainte de a folosi {{brand}}",
+      "primaryWarning": "{{brand}} este o aplicație-companion de autoajutor. Nu înlocuiește îngrijirea profesională a sănătății mintale, terapia, diagnosticul sau medicația.",
+      "whatItIs": "Ce este această aplicație",
+      "whatItIsNot": "Ce nu este această aplicație",
+      "aiTitle": "Conținut generat de AI",
+      "aiIntro": "Companionul AI, analiza mesajelor și funcțiile de insight folosesc inteligența artificială pentru a genera răspunsuri. Aceste răspunsuri sunt:",
+      "aiFooter": "Consultă întotdeauna profesioniști calificați în sănătate mintală pentru decizii clinice.",
+      "crisisTitle": "Resurse de criză",
+      "crisisDescription": "Dacă tu sau cineva pe care îl cunoști este în pericol imediat ori trece printr-o criză de sănătate mintală, te rugăm să contactezi una dintre aceste resurse:",
+      "immediateDanger": "Dacă ești în pericol imediat, sună acum la numărul local de urgență.",
+      "footer": "Ne pasă profund de bunăstarea ta. Dacă îți este greu, te rugăm să apelezi la un profesionist în sănătate mintală. Meriți sprijin real, calificat.",
+      "isItems": [
+        "Un instrument pentru conștientizarea emoțională și reflecție asupra propriei persoane",
+        "Un companion pentru exersarea abilităților de comunicare",
+        "Un spațiu pentru jurnal și urmărirea stării de spirit",
+        "Un supliment la tratamentul profesional",
+        "Un spațiu pentru a exersa abilități de coping inspirate din DBT"
+      ],
+      "notItems": [
+        "Nu este un terapeut sau un profesionist în sănătate mintală",
+        "Nu este un instrument de diagnostic",
+        "Nu înlocuiește gestionarea medicației",
+        "Nu este un serviciu de urgență sau de criză",
+        "Nu este calificat să ofere sfaturi clinice"
+      ],
+      "aiItems": [
+        "Nu oferă sfaturi clinice",
+        "Nu este întotdeauna precis sau adecvat pentru situația ta",
+        "Generat pe baza unor tipare, nu pe o evaluare profesională",
+        "Menit să sprijine reflecția, nu să înlocuiască îndrumarea specializată"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion nu oferă sprijin în criză. Dacă ai putea să îți faci rău ție sau altcuiva, contactează acum serviciile locale de urgență sau o linie de criză.",
+    "notTherapy": "Această aplicație sprijină reflecția și exersarea abilităților. Nu înlocuiește terapia, îngrijirea medicală sau sprijinul de urgență.",
+    "banner": {
+      "compactCrisis": "Contezi. Sprijinul este disponibil 24/7.",
+      "compactElevated": "Treci prin ceva greu. Instrumentele sunt aici pentru tine.",
+      "crisisHeader": "Nu ești singur acum",
+      "supportHeader": "Sprijinul este aici pentru tine",
+      "dismiss": "Bine",
+      "immediateDanger": "Dacă ești în pericol imediat, sună acum la numărul local de urgență.",
+      "calmTool": "Calmează-mă",
+      "crisisMode": "Mod criză",
+      "trustedContactPrompt": "Există cineva de încredere căruia i-ai putea scrie sau pe care l-ai putea contacta chiar acum?"
+    },
+    "mode": {
+      "title": "Treci printr-un moment greu",
+      "subtitle": "Va trece. Hai să rămânem în siguranță chiar acum.",
+      "breathe": "Respiră cu mine",
+      "breathingInstruction": "Inspiră... 2... 3... 4... Ține... Expiră... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Caută sprijin acum",
+      "grounding": "Încearcă un exercițiu de ancorare",
+      "guided": "Mod ghidat de reglare",
+      "reminder": "Ai supraviețuit fiecărui moment greu de dinaintea acestuia.\nÎl vei supraviețui și pe acesta."
+    },
+    "crisisMode": {
+      "title": "Mod criză",
+      "subtitle": "Pas cu pas. Ești în siguranță aici.",
+      "breathHint": "Inspiră 4... Ține 4... Expiră 6...",
+      "continueGrounding": "Continuă cu ancorarea",
+      "groundingTitle": "Ancorare 5-4-3-2-1",
+      "groundingSubtitle": "Reconectează-te cu prezentul prin simțurile tale",
+      "done": "Gata",
+      "progress": "{{done}} din {{total}} finalizate",
+      "previous": "Anterior",
+      "next": "Următorul",
+      "calmTitle": "Sprijin calm",
+      "calmSubtitle": "Îndrumare scurtă, simplă - pas cu pas",
+      "anotherThought": "Încă un gând blând",
+      "openCompanion": "Deschide companionul AI",
+      "delayTitle": "Pauză înainte de a trimite",
+      "delaySubtitle": "Oferă-ți spațiu. Poți oricând să trimiți mai târziu.",
+      "setPause": "Setează o pauză de {{minutes}} minute",
+      "pauseSet": "Pauză pentru mesaj setată pentru {{minutes}} minute",
+      "pauseHint": "Folosește acest timp pentru a respira, a te ancora sau doar a sta nemișcat.",
+      "crisisLines": "Linii de criză",
+      "contactReminder": "Dacă ești în pericol imediat, sună acum la numărul local de urgență.\n\nAi supraviețuit fiecărui moment greu de dinaintea acestuia.\nÎl vei supraviețui și pe acesta.",
+      "phases": {
+        "breathing": "Respiră",
+        "grounding": "Ancorează-te",
+        "ai_calm": "Sprijin",
+        "message_delay": "Pauză",
+        "contact_safe": "Contactează pe cineva de încredere"
+      },
+      "breathLabels": {
+        "inhale": "Inspiră...",
+        "hold": "Ține...",
+        "exhale": "Expiră..."
+      },
+      "senses": {
+        "sight": "Văz",
+        "touch": "Atingere",
+        "sound": "Sunet",
+        "smell": "Miros",
+        "taste": "Gust"
+      },
+      "groundingPrompts": {
+        "g1": "Spune 5 lucruri pe care le poți vedea acum",
+        "g2": "Spune 4 lucruri pe care le poți atinge sau simți",
+        "g3": "Spune 3 lucruri pe care le poți auzi",
+        "g4": "Spune 2 lucruri pe care le poți mirosi",
+        "g5": "Spune 1 lucru pe care îl poți gusta"
+      },
+      "calmResponses": [
+        "Ești în siguranță chiar acum. Hai să luăm acest moment pe rând.",
+        "Această stare este intensă, dar va trece. Ai mai reușit și înainte.",
+        "Chiar acum, nu trebuie să decizi nimic. Doar respiră.",
+        "Nu trebuie să răspunzi la nimic chiar acum. Acest moment este doar pentru tine.",
+        "Sentimentele tale sunt valide. Hai să încetinim puțin împreună.",
+        "O respirație pe rând. Atât trebuie să faci acum.",
+        "Este în regulă să te simți copleșit. Faptul că ești aici este deja un gest curajos.",
+        "Nimic urgent nu îți cere atenția acum. Doar fii aici."
+      ]
+    },
+    "regulation": {
+      "title": "Reglare în criză",
+      "subtitle": "Pas cu pas. Ești în siguranță aici.",
+      "entryMessages": [
+        "Se pare că lucrurile pot părea intense acum. Hai să simplificăm.",
+        "Nu trebuie să rezolvi totul acum. Mai întâi, un pas mic.",
+        "Hai să încetinim împreună. Ești în siguranță aici."
+      ],
+      "startCalming": "Începe să te calmezi acum",
+      "orChoose": "sau alege ce ai nevoie",
+      "choosePace": "Alege-ți ritmul",
+      "durationQuestion": "Cât timp vrei să respiri?",
+      "beginBreathing": "Începe respirația",
+      "breathHint": "Inspiră 4... Ține 4... Expiră 6...",
+      "continueGrounding": "Continuă cu ancorarea",
+      "feelCalmer": "Mă simt mai calm acum",
+      "groundTitle": "Așază-te în prezent",
+      "groundSubtitle": "Reconectează-te cu prezentul, un simț pe rând",
+      "done": "Gata",
+      "progress": "{{done}} din {{total}} completate",
+      "previous": "Anterior",
+      "next": "Următorul",
+      "nextStep": "Pasul următor",
+      "urgeTitle": "Observă impulsul",
+      "urgeSubtitle": "Ce impuls se simte cel mai puternic acum?",
+      "intensity": "Cât de intens este?",
+      "breatheFirst": "Respiră mai întâi",
+      "groundMe": "Ancorează-mă",
+      "delayAction": "Amână acțiunea",
+      "calmerNext": "Vezi pașii următori mai liniștiți",
+      "helpNotTextTitle": "Ajută-mă să nu trimit încă mesaj",
+      "helpNotTextSubtitle": "Poți salva o schiță fără să o trimiți. Revino când te simți mai liniștit(ă).",
+      "draftLabel": "Scrie aici în schimb (opțional)",
+      "draftPlaceholder": "Ce vrei să spui? Scoate-l aici, în siguranță...",
+      "saveDraft": "Salvează schița în siguranță",
+      "draftSaved": "Schița a fost salvată. O poți redeschide mai târziu.",
+      "pauseTitle": "Stabilește o pauză înainte de a trimite",
+      "pauseSubtitle": "Revino după ce se termină cronometrul - impulsul adesea se estompează",
+      "breatheWaiting": "Respiră în timp ce aștepți",
+      "otherOptions": "Vezi alte opțiuni",
+      "calmNextTitle": "Ai încetinit. Asta înseamnă forță adevărată.",
+      "calmNextSubtitle": "Alege următorul pas mai liniștit sau închide asta când ești pregătit(ă).",
+      "feelBetter": "Mă simt mai bine acum",
+      "entryChoices": {
+        "ec1": "Respiră cu mine",
+        "ec2": "Ancorează-mă",
+        "ec3": "Ajută-mă să nu trimit încă mesaj",
+        "ec4": "Am un impuls puternic"
+      },
+      "urges": {
+        "ru1": "Trimite-le mesaj",
+        "ru2": "Sună-i",
+        "ru3": "Explică totul",
+        "ru4": "Dispari",
+        "ru5": "Răbufnește",
+        "ru6": "Cere reasigurare",
+        "ru7": "Izolează-te",
+        "ru8": "Îți ceri scuze prea mult"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Spune 5 lucruri pe care le poți vedea acum",
+          "VEZI"
+        ],
+        "gs2": [
+          "Spune 4 lucruri pe care le poți simți fizic",
+          "SIMTE"
+        ],
+        "gs3": [
+          "Spune 3 lucruri pe care le poți auzi",
+          "AUZI"
+        ],
+        "gs4": [
+          "Orientează-te în cameră - uită-te încet la stânga, apoi la dreapta",
+          "ORIENTEAZĂ-TE"
+        ],
+        "gs5": [
+          "Simte-ți tălpile pe podea. Apasă ușor în jos.",
+          "ANCORARE"
+        ]
+      },
+      "compassion": [
+        "Acest impuls are sens. Vine dintr-o nevoie reală din tine.",
+        "Poți simți acest impuls fără să-l urmezi. Va trece.",
+        "Impulsul poate trece fără să-l urmezi.",
+        "Impulsurile ating un vârf și apoi se estompează. Trebuie doar să aștepți, nu să acționezi.",
+        "Acesta este sistemul tău nervos care vorbește. Poți să-l auzi fără să-l urmezi."
+      ],
+      "intensityLabels": {
+        "mild": "ușor",
+        "moderate": "moderat",
+        "strong": "puternic",
+        "very strong": "foarte puternic",
+        "overwhelming": "copleșitor"
+      },
+      "delayEncouragement": {
+        "2": "Două minute pot schimba totul. Respiră pur și simplu.",
+        "5": "Cinci minute de spațiu sunt un cadou pentru tine.",
+        "10": "Zece minute sunt suficiente pentru ca cele mai multe impulsuri să se domolească."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Scrie în jurnal",
+          "Pune-ți gândurile în cuvinte, în siguranță"
+        ],
+        "cna2": [
+          "Vorbește cu Companionul AI",
+          "Procesează cu sprijin liniștit"
+        ],
+        "cna3": [
+          "Simulează răspunsuri",
+          "Încearcă diferite opțiuni de comunicare"
+        ],
+        "cna4": [
+          "Folosește rescrierea sigură",
+          "Construiește un mesaj mai calm"
+        ],
+        "cna5": [
+          "Fă încă o rundă de ancorare",
+          "Continuă să construiești calmul"
+        ],
+        "cna6": [
+          "Revino în 10 minute",
+          "Oferă-ți spațiu"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Totul este deblocat din prima zi: Companion, check-in-uri, instrumente, Comunitate, informații și urmărirea progresului.",
+    "whatHelpsWith": "Cu ce ajută abonamentul",
+    "fullAccessIncludes": "Accesul complet include",
+    "alsoIncluded": "De asemenea inclus",
+    "tryAgain": "Încearcă din nou",
+    "restore": "Restaurează achiziția",
+    "restoring": "Se restaurează...",
+    "processing": "Se procesează...",
+    "manageTitle": "Gestionează abonamentul",
+    "manageFallback": "Deschide setările abonamentului din App Store sau Google Play pentru a-ți gestiona abonamentul.",
+    "loadingTitle": "Se încarcă opțiunile de abonament",
+    "unavailableTitle": "Opțiunile de abonament nu sunt disponibile",
+    "loadingBody": "Opțiunile de abonament se încarcă. Te rugăm să încerci din nou peste puțin timp. Poți restaura în continuare un abonament existent.",
+    "unavailableBody": "Te rugăm să încerci din nou. Poți restaura în continuare un abonament existent.",
+    "loadingAlertTitle": "Opțiunile de abonament se încarcă",
+    "loadingAlertBody": "Te rugăm să încerci din nou peste puțin timp.",
+    "closeRequiresTrial": "Începe perioada de probă gratuită pentru a intra în BPD Companion.",
+    "restoreActive": "Abonamentul a fost restaurat. Accesul la abonament este activ.",
+    "restoreNone": "Nu a fost găsită nicio abonare activă pentru acest cont din magazin.",
+    "restoreFailed": "Restaurarea nu a putut fi finalizată. Te rugăm să încerci din nou.",
+    "currentPlan": "Planul curent",
+    "bestValue": "Cel mai bun raport calitate-preț",
+    "scheduled": "Programat",
+    "trialEligible": "Perioadă de probă de {{trialLength}} pentru noii abonați eligibili · Poți anula oricând",
+    "cancelAnytime": "Poți anula oricând",
+    "trialClarifier": "Poți anula oricând înainte ca perioada ta de probă de {{trialLength}} să se încheie. Nu vei fi taxat(ă) până la finalul perioadei de probă.",
+    "settingsClarifier": "Poți anula oricând din setările abonamentului din App Store sau Google Play.",
+    "disclaimer": "Plata va fi debitată din Apple ID-ul tău sau din contul tău Google Play la confirmarea achiziției. Abonamentul se reînnoiește automat, cu excepția cazului în care este anulat înainte de sfârșitul perioadei curente. Poți gestiona și anula abonamentul din setările contului tău din magazin. Aceasta este o aplicație de sprijin, nu un înlocuitor pentru terapie sau pentru sfaturi medicale.",
+    "plans": {
+      "monthly": "Lunar",
+      "yearly": "Anual"
+    },
+    "valueItems": {
+      "patternsTitle": "Înțelege tiparele emoționale",
+      "patternsDescription": "Conectează declanșatorii, emoțiile, fricile, impulsurile, acțiunile și rezultatele.",
+      "pauseTitle": "Pauzează reacțiile impulsive",
+      "pauseDescription": "Folosește Companion și Nu trimite asta înainte de mesaje, conflicte sau regrete.",
+      "skillsTitle": "Construiește abilități de reglare",
+      "skillsDescription": "Exersează instrumente de liniștire, abilități de tip DBT și lecții scurte din viața reală."
+    },
+    "features": {
+      "companionTitle": "Companion AI nelimitat",
+      "companionDescription": "Vorbește despre momentele dificile cu context și memorie personalizate.",
+      "checkinsTitle": "Check-in-uri zilnice și monitorizare emoțională",
+      "checkinsDescription": "Urmărește intensitatea, emoțiile, declanșatorii, impulsurile, relațiile și notițele.",
+      "insightsTitle": "Informații personalizate și hartă emoțională",
+      "insightsDescription": "Vezi informațiile salvate, tiparele recurente, declanșatorii și progresul de-a lungul timpului.",
+      "cbtDbtTitle": "Jurnal de gânduri CBT și instrumente DBT",
+      "cbtDbtDescription": "Exersează reformularea gândurilor, toleranța la distres, STOP și abilități de coping.",
+      "calmTitle": "Liniștește-mă",
+      "calmDescription": "Folosește instrumente ghidate de reglare când emoțiile par intense.",
+      "pauseTitle": "Pauză înainte să trimiți",
+      "pauseDescription": "Revizuiește mesajele reactive înainte de a trimite mesaje, e-mailuri sau răspunsuri.",
+      "relationshipsTitle": "Sprijin pentru relații și înțelegerea declanșatorilor",
+      "relationshipsDescription": "Înțelege conflictul, frica de abandon, respingerea, rușinea și repararea.",
+      "communityTitle": "Instrumente pentru comunitate și reflecție.",
+      "communityDescription": "Simte-te mai puțin singur/ă, păstrând clare limitele pentru criză și sprijin medical."
+    },
+    "includes": [
+      "Fără limite zilnice",
+      "Companion AI nelimitat",
+      "Check-in-uri și monitorizare emoțională nelimitate",
+      "Instrumente nelimitate pentru reflecție, TCC, DBT, calmare și comunicare",
+      "Perspective personalizate, tipare salvate și hartă emoțională",
+      "Limbaj de sprijin sigur pentru comunitate și criză"
+    ],
+    "status": {
+      "yourMembership": "Abonamentul tău",
+      "startTrialHero": "Începe perioada ta de probă de {{trialLength}}.",
+      "startMembershipHero": "Începe abonamentul.",
+      "managePlan": "Gestionează-ți planul",
+      "choosePlan": "Alege-ți planul",
+      "checkingTitle": "Se verifică statutul abonamentului",
+      "checkingBody": "Se încarcă abonamentul actual înainte de a afișa modificările de plan.",
+      "membershipActive": "Abonament activ",
+      "membershipExpired": "Abonament expirat",
+      "billingIssue": "Problemă de facturare",
+      "renewalDate": "data ta de reînnoire",
+      "startTrialTitle": "Începe perioada de probă de {{trialLength}}",
+      "startMembershipTitle": "Începe abonamentul",
+      "fullAccess": "Ai acces complet la toate funcțiile, inclusiv Companion, check-in-uri, instrumente, perspective și Comunitate.",
+      "expired": "Abonamentul tău anterior a expirat pe {{date}}. Începe din nou abonamentul pentru acces complet de la început.",
+      "trial": "Plan actual: {{plan}}. Perioada de probă se transformă în abonament pe {{date}}. Totul este deblocat în perioada de probă din magazin.",
+      "trialDays": "Plan actual: {{plan}}. Perioada de probă se încheie peste {{count}} zile. Totul este deblocat în perioada de probă din magazin.",
+      "trialOneDay": "Plan actual: {{plan}}. Perioada de probă se încheie peste 1 zi. Totul este deblocat în perioada de probă din magazin.",
+      "renews": "Plan actual: {{plan}}. Se reînnoiește pe {{date}}. Ai acces complet la toate funcțiile, inclusiv Companion, check-in-uri, instrumente, perspective și Comunitate.",
+      "activeNoDate": "Plan actual: {{plan}}. Ai acces complet la toate funcțiile, inclusiv Companion, check-in-uri, instrumente, perspective și Comunitate.",
+      "cancelled": "Plan actual: {{plan}}. Accesul se încheie pe {{date}}. Poți gestiona oricând facturarea sau poți alege alt plan.",
+      "cancelledNoDate": "Plan actual: {{plan}}. Accesul rămâne activ până la sfârșitul perioadei plătite curente.",
+      "billing": "Plan actual: {{plan}}. Am detectat o problemă de facturare{{dateText}}. Gestionează abonamentul din magazin pentru a păstra accesul activ.",
+      "pending": "Plan actual: {{source}}. Planul actual rămâne activ până pe {{date}}. Următorul plan programat: {{target}}. Abonamentul tău {{target}} va începe după ce se încheie perioada curentă {{source}} pe {{date}}.",
+      "startTrialBody": "Începe perioada de probă de {{trialLength}} pentru acces complet de la început. Anulează oricând înainte de sfârșitul perioadei de probă.",
+      "startMembershipBody": "Începe abonamentul pentru acces complet de la început. Anulează oricând.",
+      "membershipActiveTitle": "Abonament {{plan}} activ",
+      "trialActiveTitle": "{{plan}} — perioadă de probă activă",
+      "membershipCancelledTitle": "Abonament {{plan}} anulat"
+    },
+    "actions": {
+      "continue": "Continuă către BPD Companion",
+      "manage": "Gestionează abonamentul existent",
+      "scheduled": "Schimbarea la {{plan}} este programată",
+      "switch": "Treci la {{plan}}",
+      "purchaseTrial": "Începe perioada de probă de {{trialLength}}",
+      "purchaseMembership": "Începe abonamentul",
+      "loading": "Se încarcă opțiunile de abonament..."
+    },
+    "planChange": {
+      "androidDated": "Vei păstra abonamentul {{source}} până pe {{date}}. Abonamentul tău {{target}} va începe după aceea.",
+      "androidGeneric": "Vei păstra abonamentul {{source}} până când se încheie perioada curentă de facturare. Abonamentul tău {{target}} va începe după aceea.",
+      "iosMonthlyToYearly": "Abonamentul tău anual poate începe imediat. Apple va afișa suma exactă și orice ajustare aplicabilă înainte să confirmi.",
+      "iosYearlyToMonthly": "Abonamentul tău lunar este de așteptat să înceapă după ce se încheie perioada ta anuală curentă. Apple va confirma data efectivă înainte să confirmi.",
+      "iosGeneric": "Apple va afișa când începe noul plan și orice ajustare de facturare înainte să confirmi."
+    },
+    "personalization": {
+      "relationship": "Stresul din relații pare activ în ultima vreme. Abonamentul păstrează disponibile Companion, Nu trimite și sprijinul pentru relații.",
+      "intense": "Se pare că a fost o săptămână intensă. Abonamentul păstrează disponibile instrumentele de calmare și sprijinul Companion atunci când ai nevoie de ele.",
+      "practice": "Abonamentul te ajută să continui să exersezi: înțelege tiparul, oprește reacția, alege următorul pas."
+    },
+    "anchors": {
+      "weekly_reflection": "Continuă cu perspective mai profunde din reflecția săptămânală",
+      "therapist_report": "Păstrează un istoric complet al rapoartelor tale pentru terapeut.",
+      "unlimited_ai": "Continuă cu sprijin nelimitat de la companionul AI",
+      "relationship_analysis": "Continuă cu sprijin pentru tiparele relaționale",
+      "emotional_profile": "Descoperă o înțelegere mai profundă a tiparelor emoționale",
+      "secure_rewrite": "Continuă cu rescrieri calme, respectuoase față de tine",
+      "message_simulation": "Vezi rezultatele probabile înainte să trimiți mesajul",
+      "message_health_scoring": "Primește o analiză detaliată a sănătății mesajului",
+      "communication_insights": "Descoperă-ți tiparele de comunicare",
+      "unlimited_rewrites": "Continuă cu rescrieri nelimitate ale mesajelor",
+      "fallback": "Continuă cu instrumente de sprijin mai profunde"
+    },
+    "trialReminder": {
+      "today": "Astăzi — Începe perioada de probă de {{trialLength}}",
+      "reminder": "Înainte să se încheie — Îți vom reaminti",
+      "day3": "După perioada de probă — Continuă cu planul selectat, dacă nu anulezi",
+      "reassurance": "Îți vom reaminti înainte să se încheie perioada de probă.",
+      "permissionNote": "Dacă permiți notificările după finalizarea comenzii, BPD Companion va trimite un singur memento cu aproximativ 24 de ore înainte de sfârșitul perioadei de probă."
+    }
+  },
+  "today": {
+    "checkInToday": "Fă check-in astăzi",
+    "complete": "Check-in-ul de astăzi este complet",
+    "viewInsights": "Vezi perspectivele de azi",
+    "intensityQuestion": "Cât de intens se simte asta acum?",
+    "intensityLow": "1 = foarte ușor de gestionat",
+    "intensityHigh": "10 = copleșitor",
+    "custom": {
+      "trigger": "Scrie ce a declanșat asta",
+      "emotion": "Scrie ce simți",
+      "sensation": "Scrie unde simți în corp",
+      "urge": "Scrie impulsul",
+      "notes": "Orice vrei să spui..."
+    },
+    "actions": {
+      "back": "Înapoi",
+      "done": "Gata",
+      "save": "Salvează",
+      "next": "Următorul",
+      "lastHint": "Atinge un instrument ca să-l încerci, sau Gata pentru a închide.",
+      "notesHint": "Acest lucru va fi salvat în jurnalul tău",
+      "skipHint": "Poți să sari peste — selectează ce ți se pare potrivit",
+      "talkThrough": "Vorbește despre asta",
+      "companionHigh": "Primește sprijin mai calm cu Companionul AI",
+      "companionProcess": "Procesează ce simți cu Companionul AI"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Anxios/Anxioasă",
+        "e2": "Furios",
+        "e3": "Trist",
+        "e4": "Gol",
+        "e5": "Rușinat/Rușinată",
+        "e6": "Singur/Singură",
+        "e7": "Respingere",
+        "e8": "Abandonat",
+        "e9": "Gelos",
+        "e10": "Amorțit",
+        "e11": "Copleșit",
+        "e12": "Liniștit",
+        "e13": "Altceva"
+      },
+      "triggers": {
+        "t1": "Răspuns întârziat",
+        "t2": "Schimbare de ton",
+        "t3": "Te simți ignorat/ă",
+        "t4": "Critică",
+        "t5": "Conflict",
+        "t6": "Rușine",
+        "t7": "Singurătate",
+        "t8": "Somn",
+        "t9": "Muncă/școală",
+        "t10": "Familie",
+        "t11": "Bani",
+        "t12": "Altceva"
+      },
+      "body": {
+        "b1": "Piept",
+        "b2": "Stomac",
+        "b3": "Gât",
+        "b4": "Cap",
+        "b5": "Falca",
+        "b6": "Umeri",
+        "b7": "Mâini",
+        "b8": "Întregul corp / peste tot",
+        "b9": "Nu știu",
+        "b10": "În altă parte"
+      },
+      "urges": {
+        "u1": "Trimite iar un mesaj",
+        "u2": "Sună repetat",
+        "u3": "Te certi",
+        "u4": "Te retragi",
+        "u5": "Îți ceri scuze prea mult",
+        "u6": "Verifică rețelele sociale",
+        "u7": "Cere reasigurări",
+        "u8": "Cheltuie bani",
+        "u9": "Bea/folosește substanțe",
+        "u10": "Încheie relația",
+        "u11": "Spune ceva jignitor",
+        "u12": "Nu știu",
+        "u13": "Altceva"
+      },
+      "relationships": {
+        "partner": "Partener",
+        "parent": "Părinte",
+        "friend": "Prieten",
+        "ex": "Fost/ă",
+        "coworker": "Coleg/ă",
+        "other": "Altul / alta"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Ce a declanșat asta?",
+      "triggersSubtitle": "Selectează tot ce se aplică. Fără judecată aici.",
+      "relationshipsTitle": "Cine a fost implicat?",
+      "relationshipsSubtitle": "Opțional. Asta ajută ca informațiile despre relații să rămână specifice.",
+      "emotionsTitle": "Ce simți?",
+      "emotionsSubtitle": "Numește-l ca să-l poți gestiona. Alege ce se potrivește.",
+      "bodyTitle": "Unde o simți?",
+      "bodySubtitle": "Corpul tău păstrează înțelepciune. Observă unde resimți asta.",
+      "urgesTitle": "Ce impulsuri apar?",
+      "urgesSubtitle": "E în regulă să ai impulsuri. A le numi îți dă putere.",
+      "intensityTitle": "Cât de intens se simte asta acum?",
+      "intensitySubtitle": "1 = foarte ușor de gestionat · 10 = copleșitor",
+      "notesTitle": "Mai este ceva?",
+      "notesSubtitle": "Opțional. Scrie orice ai nevoie să scoți afară.",
+      "suggestionsTitle": "Suntem aici pentru tine",
+      "suggestionsSubtitle": "Pe baza a ceea ce ai spus, acestea te-ar putea ajuta acum."
+    },
+    "intensityLabels": {
+      "manageable": "Gestionabil",
+      "difficult": "Greu",
+      "veryIntense": "Foarte intens",
+      "overwhelming": "Copleșitor"
+    },
+    "home": {
+      "today": "Azi",
+      "subtitle": "Un singur semnal sincer e suficient ca să începi.",
+      "quickCheckIn": "Verificare rapidă",
+      "checkInTitle": "Cum te simți acum?",
+      "completedTitle": "Check-in-ul de azi este complet ✓",
+      "notesHeader": "Check-in rapid pentru azi",
+      "whatFeelsClosest": "Ce se apropie cel mai mult?",
+      "whatInfluenced": "Ce a influențat asta?",
+      "optionalChoose": "Opțional. Alege orice se potrivește.",
+      "customInfluence": "Scrie ce a influențat asta",
+      "anyoneInvolved": "A fost implicat cineva?",
+      "contextHint": "Opțional. Poate fi doar tu, o altă persoană sau un context.",
+      "customContext": "Scrie cine sau ce context este",
+      "recommendedNextStep": "Pasul următor recomandat",
+      "medicationDue": "Este scadentă doza de medicament",
+      "appointmentToday": "Programare azi",
+      "upcomingAppointment": "Programare viitoare",
+      "quietWin": "Mică reușită",
+      "greetings": {
+        "stillUp": "Încă ești treaz?",
+        "morning": "Bună dimineața",
+        "afternoon": "Bună ziua",
+        "evening": "Bună seara",
+        "windingDown": "Te pregătești de culcare?"
+      },
+      "saved": {
+        "created": "Check-in-ul de azi a fost salvat.",
+        "updated": "Check-in-ul de azi a fost actualizat."
+      },
+      "actions": {
+        "calmMeDown": "Liniștește-mă",
+        "companion": "Companion",
+        "dontSendIt": "Nu trimite asta",
+        "taken": "Luate",
+        "talkToCompanion": "Vorbește cu Companion",
+        "viewInsights": "Vezi informațiile",
+        "editCheckIn": "Editează check-in-ul",
+        "saveCheckIn": "Salvează check-in-ul",
+        "saveFirst": "Salvează mai întâi check-in-ul",
+        "gotIt": "Am înțeles",
+        "continue": "Continuă"
+      },
+      "spiral": {
+        "kicker": "Detectarea spiralei",
+        "title": "Am mai văzut tipare asemănătoare înainte.",
+        "body": "Acest lucru seamănă cu un tipar care a dus anterior la suferință. Nu este sigur, dar încetinirea acum ar putea ajuta.",
+        "evidence": "Semnale: {{signals}}. Încredere: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Emoție",
+        "strength": "Intensitate",
+        "intensity": "Intensitate",
+        "influence": "Influență",
+        "context": "Context",
+        "time": "Timp"
+      },
+      "empty": {
+        "notAdded": "Neadăugat",
+        "noInfluence": "Nicio influență înregistrată",
+        "noContext": "Niciun context înregistrat"
+      },
+      "intensityLabels": {
+        "slight": "Ușor",
+        "noticeable": "Observabil",
+        "strong": "Puternic",
+        "veryStrong": "Foarte puternic",
+        "mild": "Ușor",
+        "moderate": "Moderat",
+        "intense": "Intens",
+        "veryIntense": "Foarte intens"
+      },
+      "emotions": {
+        "calm": "Liniștit",
+        "hopeful": "Speranță",
+        "proud": "Mândru",
+        "grateful": "Recunoscător",
+        "happy": "Fericit",
+        "connected": "Conectat",
+        "motivated": "Motivat",
+        "okay": "OK",
+        "anxious": "Anxios",
+        "angry": "Supărat",
+        "sad": "Trist",
+        "empty": "Gol",
+        "ashamed": "Rușinat",
+        "rejected": "Respins",
+        "abandoned": "Abandonat",
+        "overwhelmed": "Copleșit",
+        "numb": "Sorbit",
+        "lonely": "Singur",
+        "triggered": "Declanșat",
+        "other": "Altceva/personalizat"
+      },
+      "triggers": {
+        "abandonment_fear": "Teama de abandon",
+        "relationship_conflict": "Conflict în relație",
+        "delayed_reply": "Răspuns întârziat",
+        "feeling_ignored": "Mă simt ignorat(ă)",
+        "criticism": "Critică",
+        "loneliness": "Singurătate",
+        "shame": "Rușine",
+        "work": "Muncă/școală",
+        "family": "Familie",
+        "money": "Bani",
+        "sleep": "Somn",
+        "good_sleep": "Somn bun",
+        "exercise": "Exercițiu fizic",
+        "supportive_conversation": "Conversație de sprijin",
+        "felt_connected": "M-am simțit conectat(ă)",
+        "completed_something": "Am terminat ceva",
+        "time_outside": "Timp petrecut afară",
+        "therapy_session": "Terapie/sesiune",
+        "medication_routine": "Rutina medicației",
+        "self_care": "Îngrijire de sine",
+        "work_progress": "Progres la muncă",
+        "proud_moment": "Ceva de care sunt mândru(ă)",
+        "other": "Altceva/personalizat"
+      },
+      "contexts": {
+        "none": "Nimeni / doar eu",
+        "partner": "Partener",
+        "friend": "Prieten",
+        "family": "Familie",
+        "work_school": "Muncă/școală",
+        "community": "Comunitate",
+        "other": "Altceva/personalizat"
+      },
+      "relationships": {
+        "partner": "Partener",
+        "parent": "Părinte",
+        "friend": "Prieten",
+        "ex": "Fost(ă) partener(ă)",
+        "coworker": "Colegul de muncă",
+        "other": "Altul"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Începe prin a-ți liniști corpul",
+          "body": "Când emoțiile sunt foarte intense, BPD Companion îți sugerează un instrument de ancorare înainte de reflecție.",
+          "cta": "Începe Calm Me Down"
+        },
+        "pause": {
+          "title": "Pauză înainte de a reacționa",
+          "body": "Verifică mesajul sau răspunsul înainte să-l trimiți.",
+          "cta": "Deschide Don’t Send It"
+        },
+        "reflect": {
+          "title": "Numește ce stă dedesubt",
+          "body": "Câteva cuvinte te pot ajuta să transformi un sentiment vag în ceva de care poți avea grijă.",
+          "cta": "Adaugă o reflecție"
+        },
+        "positive": {
+          "title": "Observă ce a ajutat",
+          "savedBody": "Aprecierea ta este salvată. Momentele pozitive și stabile ajută la evidențierea a ceea ce te sprijină.",
+          "unsavedBody": "Salvează ce a influențat asta, ca viitoarele tale perspective să poată vedea ce ajută."
+        },
+        "default": {
+          "savedTitle": "Perspectiva ta se construiește",
+          "unsavedTitle": "Păstrează-l simplu",
+          "savedBody": "Aprecierea ta este salvată. Intrările mici sunt cele care dezvăluie tipare în timp.",
+          "unsavedBody": "Salvează această apreciere. Intrările mici și sincere sunt cele care fac aplicația mai utilă în timp."
+        }
+      },
+      "smallInsight": {
+        "title": "O mică perspectivă",
+        "moreCheckins": "Completează mai multe check-in-uri pentru a debloca primul tău tipar emoțional.",
+        "average": "Check-in-urile tale recente au o intensitate medie de {{average}}/10. Continuă să faci check-in-uri pentru a face acest tipar mai clar."
+      },
+      "tutorial": {
+        "title": "Cum te ajută BPD Companion",
+        "steps": [
+          "Astăzi: salvează un check-in emoțional scurt",
+          "Companion: discută despre ce s-a întâmplat",
+          "Instrumente: liniștește-te, fă o pauză sau reflectează înainte de a reacționa",
+          "Perspective: urmărește cum tiparele devin mai clare",
+          "Comunitate: conectează-te cu sprijinul oferit de alți membri",
+          "Profil: gestionează abonamentul și setările"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "De ce ai nevoie chiar acum?",
+    "homeSubtitle": "Alege momentul prin care treci chiar acum. BPD Companion te va duce la o acțiune utilă.",
+    "suggested": "Recomandat",
+    "moreSupport": "Mai mult sprijin",
+    "secondary": {
+      "medications": {
+        "title": "Medicamente",
+        "description": "Urmărește programul medicației, dozele, notițele și dozele luate astăzi."
+      },
+      "appointments": {
+        "title": "Programări",
+        "description": "Păstrează organizate ședințele de terapie, psihiatrie, la medic și de grup."
+      },
+      "community": {
+        "title": "Comunitate",
+        "description": "Citește și împărtășește cu alți oameni care înțeleg. Sprijin între egali, nu sprijin de criză și nu sfat medical."
+      },
+      "skillLibrary": "Bibliotecă de abilități",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Academy",
+          "description": "Lecții foarte scurte, de 2-5 minute, pentru situații reale"
+        },
+        "relationshipSimulator": {
+          "title": "Relationship Simulator",
+          "description": "Exersează în siguranță conversații dificile"
+        },
+        "rewriteMessage": {
+          "title": "Rewrite The Message",
+          "description": "Exersează o comunicare calmă și clară"
+        },
+        "spotDistortion": {
+          "title": "Spot The Distortion",
+          "description": "Identifică citirea gândurilor, catastrofizarea și altele"
+        },
+        "emotionalDetective": {
+          "title": "Emotional Detective",
+          "description": "Exersează găsirea lanțurilor declanșator → rezultat"
+        },
+        "dbt": {
+          "title": "DBT Skills Academy",
+          "description": "Scenarii de practică din viața reală"
+        },
+        "grounding": {
+          "title": "Calm Me Down",
+          "description": "Flux de alinare de 2 minute"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT Thought Record",
+          "description": "Contestă un gând automat dureros"
+        }
+      }
+    },
+    "calmTitle": "Liniștește-te acum",
+    "calmDescription": "Pentru emoții intense, panică sau copleșire. Începe Calm Me Down.",
+    "calmAction": "Liniștește-mă",
+    "pauseTitle": "Pauză înainte de a reacționa",
+    "pauseDescription": "Pentru mesaje, certuri sau impulsuri. Creează o mică pauză înainte de acțiune.",
+    "pauseAction": "Mai întâi pauză",
+    "triggerTitle": "Înțelege un declanșator",
+    "triggerDescription": "Structurează ce s-a întâmplat în declanșator, emoție, frică și impuls.",
+    "triggerAction": "Descoperă lanțul",
+    "reflectTitle": "Reflectează și învață",
+    "reflectDescription": "După ce s-a întâmplat ceva, extrage lecția și ce să încerci data viitoare.",
+    "reflectAction": "Găsește lecția",
+    "structured": {
+      "progress": "{{current}} din {{total}}",
+      "purposeLabel": "Acest instrument răspunde la",
+      "completionThoughtTitle": "Jurnalul de gânduri a fost salvat.",
+      "completionReflectionTitle": "Reflecția a fost salvată.",
+      "completionBody": "A fost adăugat la harta ta emoțională, astfel încât Companion și Insights să-l poată folosi mai târziu.",
+      "savedSummary": "Rezumat salvat",
+      "viewRecords": "Vezi în Insights / Înregistrări",
+      "talkToCompanion": "Vorbește cu Companion despre asta",
+      "backToTools": "Înapoi la Instrumente",
+      "startAgain": "Reflectează asupra altui lucru",
+      "pastRecords": "Înregistrări anterioare",
+      "thoughtRecord": "Jurnal de gânduri",
+      "intensity": "intensitate",
+      "askCompanion": "Cere-i lui Companion să te ajute cu acest pas",
+      "saved": "Salvat",
+      "saveReflection": "Salvează reflecția",
+      "next": "Următorul",
+      "notRecorded": "Nu a fost înregistrat",
+      "notSure": "Nu sunt sigur încă."
+    },
+    "reflect": {
+      "eyebrow": "Reflectează și învață",
+      "title": "Extrage învățătura",
+      "subtitle": "Acesta este pentru după ce s-a întâmplat ceva. Observă ce a ajutat, ce a făcut lucrurile mai grele și ce vrei să încerci data viitoare.",
+      "purpose": "Ce pot învăța din asta?",
+      "steps": {
+        "event": {
+          "label": "Eveniment",
+          "question": "Ce s-a întâmplat?",
+          "placeholder": "Descrie pe scurt situația..."
+        },
+        "lesson": {
+          "label": "Lecție",
+          "question": "Ce ai învățat?",
+          "placeholder": "Exemplu: Trebuie să fac o pauză înainte să cer reasigurare..."
+        },
+        "different": {
+          "label": "Data viitoare",
+          "question": "Ce ai face diferit data viitoare?",
+          "placeholder": "Exemplu: Așteaptă 20 de minute, folosește „Nu trimite asta”, cere direct..."
+        },
+        "helped": {
+          "label": "Te-a ajutat",
+          "question": "Ce a ajutat?",
+          "placeholder": "Exemplu: Respirația, să mă îndepărtez, să vorbesc cu Companion..."
+        },
+        "worse": {
+          "label": "Mai greu",
+          "question": "Ce a făcut lucrurile mai rele?",
+          "placeholder": "Exemplu: Verificam telefonul în mod repetat, trimiteam mesaje repede..."
+        },
+        "emotion": {
+          "label": "Emoție",
+          "question": "Ce emoție a contat cel mai mult în această reflecție?",
+          "placeholder": "Exemplu: Anxietate, rușine, furie, tristețe..."
+        },
+        "intensity": {
+          "label": "Intensitate",
+          "question": "Cât de intens a fost la vârf?",
+          "placeholder": "Alege 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Ce s-a întâmplat: {{value}}",
+        "learned": "Ce am învățat: {{value}}",
+        "different": "Data viitoare vreau să încerc: {{value}}",
+        "helped": "Ce a ajutat: {{value}}",
+        "worse": "Ce a făcut lucrurile mai rele: {{value}}"
+      },
+      "companionPrompt": "Ajută-mă să transform această reflecție într-o lecție practică.\nCe s-a întâmplat: {{whatHappened}}\nCe am învățat: {{learned}}\nCe aș face diferit: {{different}}\nCe a ajutat: {{helped}}\nCe a făcut lucrurile mai rele: {{worse}}\nTe rog păstrează-l scurt și ajută-mă să aleg un singur experiment pentru data viitoare."
+    },
+    "trigger": {
+      "eyebrow": "Înțelege declanșatorul",
+      "title": "Descoperă lanțul emoțional",
+      "subtitle": "Încetinește momentul: declanșator → sens → teamă → impuls. Acesta este pentru a înțelege ce s-a întâmplat emoțional.",
+      "purpose": "Ce a atins acest moment în mine?",
+      "steps": {
+        "whatHappened": {
+          "label": "Declanșator",
+          "question": "Ce s-a întâmplat?",
+          "placeholder": "Exemplu: Mi-au răspuns într-un singur cuvânt după ce am așteptat toată ziua..."
+        },
+        "meaning": {
+          "label": "Semnificație",
+          "question": "Ce a însemnat pentru tine în acel moment?",
+          "placeholder": "Exemplu: Părea că am făcut ceva greșit sau că se îndepărtează..."
+        },
+        "fear": {
+          "label": "Teamă",
+          "question": "De ce ți-era teamă?",
+          "placeholder": "Exemplu: Că vor pleca, mă vor respinge sau vor înceta să le pese..."
+        },
+        "emotion": {
+          "label": "Emoție",
+          "question": "Ce emoție a apărut?",
+          "placeholder": "Exemplu: Anxietate, furie, rușine, tristețe, goliciune..."
+        },
+        "intensity": {
+          "label": "Intensitate",
+          "question": "Cât de intens s-a simțit?",
+          "placeholder": "Alege 1-10"
+        },
+        "urge": {
+          "label": "Impuls",
+          "question": "Ce impuls a apărut?",
+          "placeholder": "Exemplu: Să scriu din nou, să mă retrag, să mă cert, să îmi cer scuze, să verific rețelele sociale..."
+        },
+        "action": {
+          "label": "Acțiune",
+          "question": "Ce ai făcut?",
+          "placeholder": "Exemplu: Am trimis încă un mesaj, am rămas tăcut, m-am distras..."
+        },
+        "outcome": {
+          "label": "Rezultat",
+          "question": "Ce s-a întâmplat după?",
+          "placeholder": "Exemplu: Am simțit ușurare pentru un minut, apoi mai multă anxietate..."
+        }
+      },
+      "summary": {
+        "trigger": "Declanșator: {{value}}",
+        "meaning": "Semnificație: {{value}}",
+        "fear": "Teamă: {{value}}",
+        "emotion": "Emoție: {{value}}",
+        "urge": "Impuls: {{value}}",
+        "action": "Acțiune: {{value}}",
+        "outcome": "Rezultat: {{value}}",
+        "possiblePattern": "Model posibil: {{value}}",
+        "patternWithFear": "{{trigger}} a atins {{fear}}.",
+        "patternFallback": "Continuă să urmărești asta ca să vezi modelul mai clar.",
+        "suggestedNextStep": "Pasul următor sugerat: alege o singură acțiune de liniștire sau amânare înainte să reacționezi în continuare."
+      },
+      "companionPrompt": "Ajută-mă să înțeleg acest declanșator folosind linia temporală emoțională.\nCe s-a întâmplat: {{whatHappened}}\nCe a însemnat pentru mine: {{meaning}}\nTeamă: {{fear}}\nEmoție: {{emotion}}\nImpuls: {{urge}}\nAcțiune: {{action}}\nRezultat: {{outcome}}\nTe rog rezumă teama posibilă, modelul posibil și un singur pas următor."
+    },
+    "calm": {
+      "headerTitle": "Liniștește-mă",
+      "headerSubtitle": "Alege o resetare scurtă",
+      "kicker": "Resetare de 1, 2 sau 5 minute",
+      "title": "Liniștește-mă",
+      "body": "Vom încetini respirația, vom ancora simțurile și vom numi ce ar putea alimenta urgența.",
+      "supportItems": [
+        "Respirație ghidată",
+        "Ancorare ghidată",
+        "Fluxul „Liniștește-mă”"
+      ],
+      "chooseLength": "Alege durata",
+      "durationDescriptions": {
+        "60": "Resetare rapidă",
+        "120": "Recomandat",
+        "300": "Liniște mai profundă"
+      },
+      "durationAccessibility": "Alege sesiunea „Liniștește-mă” {{label}}, {{description}}",
+      "intensityBefore": "Cât de intens este acum?",
+      "intensityAfter": "Unde este intensitatea acum?",
+      "start": "Începe Liniștește-mă",
+      "steps": {
+        "breathe": "Pasul 1 din 4 · respiră",
+        "anchor": "Pasul 2 din 4 · ancorare",
+        "pattern": "Pasul 3 din 4 · personalizează",
+        "after": "Pasul 4 din 4 · după"
+      },
+      "breath": {
+        "inhale": "Inspiră",
+        "hold": "Ține",
+        "exhale": "Expiră"
+      },
+      "cycle": "Ciclul {{current}} din {{total}}. {{cue}}",
+      "exhaleCue": "Lasă expirația să fie lentă și completă.",
+      "followCue": "Urmează indicația și păstrează intensitatea blândă.",
+      "skipBreathing": "Treci peste respirație",
+      "anchorTitle": "Revino la prezent",
+      "anchors": [
+        "Apasă tălpile în podea și observă ce te susține.",
+        "Caută o linie dreaptă, o culoare blândă și un obiect care nu se mișcă.",
+        "Pune o mână undeva stabil. Spune-i corpului tău că acesta este momentul acesta, nu orice moment."
+      ],
+      "didThis": "Am făcut asta",
+      "patternTitle": "Numește valul fără să-l asculți",
+      "support": {
+        "relationship": "Stresul din relație poate face urgența să pară pericol. Acum, singura ta sarcină este să încetinești corpul.",
+        "abandonment": "Teama de a fi părăsit poate părea imediată și convingătoare. Nu trebuie să rezolvi relația chiar în acest minut.",
+        "shame": "Rușinea poate face ca tot sinele tău să pară problema. Acum, separăm sentimentul de cine ești tu.",
+        "conflict": "Conflictul îți poate menține sistemul nervos încordat, pregătit de impact. Lasă corpul să se liniștească înainte să decizi ce să faci.",
+        "default": "Acesta este un val. Poate fi intens fără să fie permanent. Vom trece împreună prin următoarele două minute."
+      },
+      "basedOnEntries": "Pe baza înregistrărilor tale",
+      "patternBoth": "{{emotion}} apare adesea în jurul lui {{trigger}}.",
+      "patternTrigger": "{{trigger}} a apărut în verificările tale recente.",
+      "patternEmotion": "{{emotion}} a apărut în verificările tale recente.",
+      "patternFallback": "Voi personaliza mai mult pe măsură ce faci check-inuri și reflectezi.",
+      "statement": "„Pot simți asta foarte puternic și totuși să aștept înainte să acționez.”",
+      "checkIntensity": "Verifică-mi intensitatea",
+      "afterBody": "Nu trebuie să fii perfect calm. Și o schimbare de un punct contează.",
+      "finish": "Finalizează",
+      "completeShift_one": "Ai scăzut cu {{count}} punct.",
+      "completeShift_other": "Ai scăzut cu {{count}} puncte.",
+      "completeNoShift": "Ai rămas prezent în moment.",
+      "completeBody": "Asta este practica: încetinește corpul, numește valul, alege următorul pas dintr-un loc mai stabil.",
+      "talkTitle": "Vorbește despre asta",
+      "talkBody": "Lasă Companion să te ajute să decizi ce să faci mai departe.",
+      "pauseTitle": "Nu o trimite încă",
+      "pauseBody": "Verifică un mesaj înainte să reacționezi.",
+      "okay": "Sunt bine deocamdată",
+      "intensityLabels": {
+        "calmer": "Puțin mai calm",
+        "activated": "Încă activat",
+        "intense": "Foarte intens",
+        "overwhelming": "Copleșit"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Nu trimite",
+      "title": "Pauză înainte să trimiți",
+      "subtitle": "Lipește mesajul. Te ajutăm să clarifici rezultatul pe care îl vrei și să răspunzi dintr-un loc mai stabil.",
+      "inputTitle": "Lipește mesajul aici",
+      "placeholder": "Lipește mesajul aici...",
+      "recipientQuestion": "Pentru cine este?",
+      "outcomeQuestion": "Ce rezultat vrei de fapt?",
+      "outcomeHint": "Alege mai întâi rezultatul, ca rescrierea să fie reglată emoțional și eficientă.",
+      "instructionQuestion": "Ajustează rescrierea (opțional)",
+      "analyze": "Analizează înainte de a trimite",
+      "noBlock": "Asta nu te va împiedica niciodată să trimiți. Îți oferă o pauză, o verificare a tiparelor și o opțiune mai calmă.",
+      "reactiveTitle": "S-ar putea să fie reactiv",
+      "groundedTitle": "Pare în mare parte echilibrat",
+      "scoreBody": "Stare emoțională probabilă: {{state}} · Risc de impulsivitate: {{risk}}",
+      "sections": {
+        "hearing": "Ce observ",
+        "intensity": "Intensitatea emoției",
+        "risk": "De ce acest nivel de risc",
+        "consequences": "Consecințe posibile",
+        "pattern": "Verificarea tiparului",
+        "noticing": "Ce observ",
+        "rewrites": "Versiuni mai calme",
+        "waiting": "Sugestie de așteptare"
+      },
+      "estimatedIntensity": "Estimat la {{intensity}}/10. Stare emoțională probabilă: {{state}}.",
+      "copied": "Copiat",
+      "copy": "Copiază versiunea",
+      "saved": "Salvat",
+      "saveDraft": "Salvează schița pusă în pauză",
+      "saveExplanation": "Salvează schița pusă în pauză stochează originalul și rescrierea aleasă ca netrimise, ca să le poți revizui mai târziu în istoricul mesajelor.",
+      "discuss": "Discută cu Companion",
+      "recipients": {
+        "partner": "Partener",
+        "parent": "Părinte",
+        "friend": "Prieten",
+        "ex": "Fost",
+        "coworker": "Coleg/ă",
+        "other": "Altul"
+      },
+      "outcomes": {
+        "express_hurt": "Exprimă durerea",
+        "set_boundary": "Pune o limită",
+        "start_conversation": "Pornește o conversație",
+        "get_response": "Obține un răspuns",
+        "end_relationship": "Încheie relația",
+        "vent_only": "Doar descarcă-te"
+      },
+      "instructions": {
+        "more_direct": "Mai direct",
+        "less_direct": "Mai puțin direct",
+        "more_compassionate": "Mai plin de compasiune",
+        "more_assertive": "Mai asertiv",
+        "shorter": "Mai scurt",
+        "longer": "Mai lung"
+      },
+      "risk": {
+        "low": "Scăzut",
+        "medium": "Mediu",
+        "high": "Ridicat",
+        "very_high": "Foarte ridicat"
+      },
+      "signals": {
+        "threatening language": "limbaj amenințător",
+        "personal attack": "atac personal",
+        "hostility": "ostilitate",
+        "repeated accusations": "acuzații repetate",
+        "urgency or pressure": "urgență sau presiune",
+        "contempt or cutoff language": "dispreț sau limbaj de tăiere a legăturii",
+        "high activation in tone": "nivel ridicat de activare în ton",
+        "emotional venting": "descărcare emoțională"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 oră",
+        "Tomorrow": "Mâine"
+      },
+      "companionPrompt": "Am folosit Nu trimite și vreau să discut asta înainte să răspund.\n\nMesajul original: {{message}}\n\nIntensitatea emoțională: {{intensity}}/10\nStare emoțională probabilă: {{state}}\nRisc de impulsivitate: {{risk}}\nDe ce: {{reason}}\nPentru cine este: {{recipient}}\nRezultatul dorit: {{outcome}}\nVerificarea tiparului: {{patterns}}\n\nOpțiuni de rescriere: {{rewrites}}\nSugestie de așteptare: {{waiting}}\n\nTe rog să mă ajuți să înțeleg de ce am nevoie de fapt și dacă ar trebui să aștept înainte să trimit ceva."
+    }
+  }
+}

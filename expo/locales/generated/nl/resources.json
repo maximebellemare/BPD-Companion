@@ -1,0 +1,1933 @@
+{
+  "auth": {
+    "welcome": {
+      "badge": "Privéaccount",
+      "heroText": "Begrijp emotionele patronen, pauzeer impulsieve reacties en oefen regulatievaardigheden.",
+      "featurePatternsTitle": "Begrijp je patronen",
+      "featurePatternsBody": "Volg emoties, triggers, angsten, impulsen en uitkomsten",
+      "featurePauseTitle": "Pauzeer vóór je reageert",
+      "featurePauseBody": "Gebruik Companion, Don’t Send It en kalmerende hulpmiddelen in moeilijke momenten",
+      "createAccount": "Account aanmaken",
+      "haveAccount": "Ik heb al een account"
+    },
+    "signIn": {
+      "title": "Welkom terug",
+      "subtitle": "Ga verder met je Companion, tools en opgeslagen emotionele kaart.",
+      "missing": "Vul je e-mailadres en wachtwoord in.",
+      "invalidEmail": "Vul een geldig e-mailadres in.",
+      "failed": "Inloggen mislukt",
+      "forgot": "Wachtwoord vergeten?",
+      "submit": "Inloggen",
+      "switchPrefix": "Nieuw hier?",
+      "switchAction": "Account aanmaken"
+    },
+    "signUp": {
+      "title": "Maak je account aan",
+      "subtitle": "Begin een privéruimte om je patronen te begrijpen, emoties te reguleren, relaties te verbeteren en vaardigheden op te bouwen die je helpen te pauzeren vóór je reageert.",
+      "displayName": "Je naam",
+      "displayNamePlaceholder": "Hoe mogen we je noemen?",
+      "passwordPlaceholder": "Minimaal 6 tekens",
+      "termsPrefix": "Door een account aan te maken ga je akkoord met onze",
+      "termsMiddle": "en",
+      "submit": "Account aanmaken",
+      "switchPrefix": "Heb je al een account?",
+      "switchAction": "Inloggen",
+      "validationName": "Vul je naam in.",
+      "validationEmail": "Vul een geldig e-mailadres in.",
+      "validationPassword": "Wachtwoord moet minimaal 6 tekens bevatten.",
+      "errors": {
+        "duplicate": "Er bestaat al een account voor dit e-mailadres. Probeer in plaats daarvan in te loggen.",
+        "rateLimit": "Te veel registratiepogingen. Wacht even en probeer het opnieuw.",
+        "invalidEmail": "Vul een geldig e-mailadres in.",
+        "weakPassword": "Kies een sterker wachtwoord van minimaal 6 tekens.",
+        "network": "Verbindingsprobleem. Probeer het opnieuw.",
+        "missingConfig": "Het aanmaken van een account is tijdelijk niet beschikbaar. Probeer het binnenkort opnieuw.",
+        "unknown": "Registratie is niet voltooid. Probeer het opnieuw."
+      }
+    },
+    "forgot": {
+      "title": "Wachtwoord resetten",
+      "subtitle": "Voer het e-mailadres van je account in en we sturen een beveiligde resetlink.",
+      "invalidEmail": "Voer het e-mailadres van je account in.",
+      "success": "Instructies voor het opnieuw instellen van je wachtwoord zijn verzonden naar {{email}}.",
+      "alertTitle": "Controleer je e-mail",
+      "failed": "Kan resetinstructies niet verzenden.",
+      "submit": "Resetlink verzenden",
+      "backToSignIn": "Terug naar inloggen"
+    }
+  },
+  "common": {
+    "language": "Taal",
+    "english": "Engels",
+    "spanish": "Spaans",
+    "back": "Terug",
+    "continue": "Doorgaan",
+    "save": "Opslaan",
+    "saving": "Opslaan...",
+    "cancel": "Annuleren",
+    "tryAgain": "Opnieuw proberen",
+    "loading": "Laden...",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "name": "Naam",
+    "privacyPolicy": "Privacybeleid",
+    "termsOfService": "Servicevoorwaarden",
+    "notTherapy": "BPD Companion is educatieve ondersteuning, geen medisch advies, crisisondersteuning of vervanging van therapie."
+  },
+  "companion": {
+    "title": "Companion",
+    "subtitle": "Een rustige plek om te begrijpen wat er gebeurde, wat je voelt en wat er meestal daarna gebeurt.",
+    "cardTitle": "Wat speelt er nu?",
+    "placeholderWithMic": "Schrijf een paar woorden of gebruik de microfoon. Je kunt bewerken vóór je verzendt.",
+    "placeholder": "Schrijf een paar woorden. Je kunt bewerken vóór je verzendt.",
+    "talkItThrough": "Praat het door",
+    "gps": "Emotionele gps",
+    "learning": "Wat ik over je leer",
+    "emptyMemory": "Ik leer je patronen kennen terwijl je incheckt en reflecteert.",
+    "pauseKicker": "Even pauzeren vóór verzending",
+    "pauseBody": "Plak eerst het bericht. Companion helpt de toon, patronen en een rustigere versie te controleren.",
+    "recent": "Recente gesprekken",
+    "conversation": "Gesprek",
+    "continueConversation": "Ga verder waar je gebleven was",
+    "quickPrompts": "Snelle prompts",
+    "startVoice": "Spraakinput starten",
+    "stopVoice": "Spraakinput stoppen",
+    "promptOverwhelmed": "Ik voel me overweldigd",
+    "promptRejected": "Ik voel me afgewezen",
+    "promptReact": "Ik wil appen/reageren",
+    "promptCalm": "Help me kalmeren",
+    "promptMessages": {
+      "overwhelmed": "Ik voel me overweldigd. Help me begrijpen wat dit heeft veroorzaakt en wat mijn lichaam nodig heeft.",
+      "rejected": "Ik voel me afgewezen. Help me scheiden wat er gebeurde van wat mijn gedachten zeggen dat het betekent.",
+      "react": "Ik wil impulsief appen of reageren. Help me benoemen wat er gebeurde, wat ik voel en wat ik meestal daarna doe.",
+      "calm": "Help me eerst kalmeren en help me daarna benoemen wat er gebeurde vlak voordat dit zo heftig werd."
+    },
+    "memoryLabels": {
+      "commonTrigger": "Veelvoorkomende trigger: {{value}}",
+      "recentEmotion": "Recente emotie: {{value}}",
+      "recurringLoop": "Terugkerende lus: {{trigger}} -> {{emotion}}",
+      "recentEmotionGreeting": "Ik zie dat {{emotion}} recent naar voren kwam. Voelt dit van vandaag daarmee verbonden, of is het een ander gevoel?"
+    },
+    "greetingFallback": "Hoi. Wat is het belangrijkst om samen door te spreken?",
+    "greetingWithName": "Hoi {{name}}. {{question}}",
+    "aiLanguageInstruction": "Taalvoorkeur: antwoord standaard in neutraal Latijns-Amerikaans Spaans. Laat de tekst van de gebruiker ongewijzigd. Vertaal eerdere gespreksgeschiedenis niet automatisch. Ga door in het Spaans, ook als de interne app-context Engels is, tenzij de gebruiker expliciet om een andere taal vraagt. Laat al het crisis- en veiligheidsgedrag ongewijzigd.",
+    "chat": {
+      "thinking": "Companion denkt na...",
+      "saveInsight": "⭐ Insight opslaan",
+      "savedInsight": "Insight opgeslagen in Insights",
+      "saveInsightHint": "Sla deze gesprek-insight op zodat die later in Insights verschijnt.",
+      "feedback": "Was dit nuttig?",
+      "emptyTitle": "Begin met wat urgent voelt",
+      "emptySubtitle": "Ik kan je recente check-ins, triggers en doelen gebruiken om je te helpen vertragen, reflecteren of pauzeren vóór je reageert.",
+      "orStartWith": "of begin met",
+      "newConversation": "Nieuw gesprek",
+      "deleteConversation": "Gesprek verwijderen",
+      "chooseSupportStyle": "Kies ondersteuningsstijl",
+      "autoDetect": "Automatisch detecteren",
+      "memoryActive": "Geheugen actief",
+      "safetyTitle": "Directe ondersteuning kan helpen",
+      "safetyText": "Als je jezelf of iemand anders mogelijk pijn gaat doen, neem dan nu contact op met de lokale hulpdiensten of een crisishulplijn.",
+      "inputPlaceholder": "Deel wat je bezighoudt...",
+      "privateHelper": "Alles hier is privé en ondersteunend",
+      "voiceStart": "Spraakinput starten",
+      "voiceStop": "Spraakinput stoppen",
+      "quickActions": {
+        "Ground me": "Gronden",
+        "Show coping tools": "Toon copingtools",
+        "Journal this": "Journaling over dit gesprek",
+        "Help me rewrite a message": "Help me een bericht herschrijven",
+        "Don't Send It": "Don't Send It",
+        "Slow this down": "Vertraag dit",
+        "Safety mode": "Veiligheidsmodus",
+        "Reflection": "Reflectie",
+        "What pattern do you see?": "Welk patroon zie je?",
+        "Help me respond securely": "Help me veilig te reageren"
+      },
+      "quickActionMessages": {
+        "Slow this down": "Ik wil dit vertragen. Kunnen we het in één kleine stap tegelijk doen?",
+        "Reflection": "Ik wil nadenken over wat ik nu voel. Kun je me helpen dit te verkennen?",
+        "What pattern do you see?": "Op basis van wat je over mij weet, welke patronen zie je hier?",
+        "Help me respond securely": "Help me een reactie formuleren die uit veiligheid komt, niet uit impulsiviteit."
+      },
+      "contextLabels": {
+        "topic": "Onderwerp: {{value}}",
+        "sharing": "Wat ik deelde: {{value}}",
+        "noted": "Companion heeft opgemerkt: {{value}}",
+        "prefill": "Uit gesprek met Companion:\n{{context}}"
+      },
+      "contextSuggestions": {
+        "factsLabel": "Wat is er gebeurd?",
+        "factsPrompt": "Help me beginnen met de feiten van wat er is gebeurd.",
+        "emotionLabel": "Geef de emotie een naam",
+        "emotionPrompt": "Help me de sterkste emotie van nu benoemen.",
+        "urgeLabel": "Wat wil ik doen?",
+        "urgePrompt": "Help me benoemen waar ik de neiging toe voel om als volgende te doen.",
+        "bodyFirstLabel": "Eerst mijn lichaam tot rust brengen",
+        "bodyFirstPrompt": "Help me mijn lichaam kalmeren voordat ik beslis wat ik ga zeggen of doen.",
+        "beforeAngerLabel": "Wat gebeurde er eerst?",
+        "beforeAngerPrompt": "Help me vaststellen wat er gebeurde vlak vóór de boosheid.",
+        "waitLabel": "Wat merkte ik op?",
+        "waitPrompt": "Help me het concrete ding benoemen dat ik opmerkte voordat het gevoel sterker werd.",
+        "emptyTypeLabel": "Welk soort leegte?",
+        "emptyTypePrompt": "Help me uitzoeken of dit voelt als verdoofd, eenzaam, losgekoppeld, verveeld of hopeloos.",
+        "whenStartedLabel": "Wanneer begon het?",
+        "whenStartedPrompt": "Help me bepalen wanneer dit gevoel begon.",
+        "rewriteLabel": "Help me het herschrijven",
+        "rewritePrompt": "Help me herschrijven wat ik wil zeggen op een rustigere, duidelijkere manier.",
+        "patternLabel": "Wat gebeurt er meestal?",
+        "patternPrompt": "Help me benoemen wat er meestal gebeurt als dit begint."
+      },
+      "starterChips": [
+        [
+          "Ik voel me verlaten",
+          "Ik voel me verlaten. Help me vertragen en begrijpen wat dit in mij raakt."
+        ],
+        [
+          "Ik wil hen weer een bericht sturen",
+          "Ik wil hen weer een bericht sturen. Help me benoemen wat er is gebeurd, wat ik voel en wat ik meestal daarna doe."
+        ],
+        [
+          "Ik voel me leeg",
+          "Ik voel me leeg en losgekoppeld. Blijf even bij me en help me benoemen wat er mogelijk gebeurt."
+        ],
+        [
+          "Ik zou iets kunnen zeggen waar ik spijt van krijg",
+          "Ik ben boos en zou iets kunnen zeggen waar ik spijt van krijg. Help me vaststellen wat er gebeurde vlak vóór de boosheid."
+        ],
+        [
+          "Help me deze trigger begrijpen",
+          "Help me deze trigger ontrafelen: wat er gebeurde, wat het voor mij betekende, welke angst opkwam en welke drang daarna kwam."
+        ]
+      ]
+    }
+  },
+  "legal": {
+    "privacy": {
+      "lastUpdated": "14 maart 2026",
+      "title": "Privacybeleid",
+      "heroTitle": "Jouw privacy telt",
+      "heroDescription": "{{brand}} is ontworpen met jouw emotionele veiligheid en gegevensprivacy centraal. We verzamelen alleen wat nodig is om je een betekenisvolle ervaring te bieden.",
+      "lastUpdatedLabel": "Laatst bijgewerkt: {{date}}",
+      "sections": [
+        {
+          "title": "Wat we verzamelen",
+          "body": [
+            "We verzamelen informatie die je vrijwillig verstrekt, waaronder:",
+            "We verzamelen je echte naam, contactpersonen, locatie of gegevens van buiten deze app niet, tenzij je die zelf expliciet verstrekt."
+          ],
+          "bullets": [
+            "Dagboeknotities en check-ingegevens",
+            "Informatie over emotionele toestand en stemming",
+            "Berichtontwerpen en communicatiepatronen",
+            "Profielvoorkeuren en instellingen",
+            "Anonieme gebruiksanalyses"
+          ]
+        },
+        {
+          "title": "Hoe we je gegevens beschermen",
+          "body": [
+            "Standaard worden alle persoonlijke gegevens lokaal op je apparaat opgeslagen. Als synchronisatie in de cloud is ingeschakeld, worden gegevens tijdens verzending en in rust versleuteld."
+          ],
+          "bullets": [
+            "End-to-end-versleuteling voor gesynchroniseerde gegevens",
+            "Geen advertenties van derden of verkoop van gegevens",
+            "Optionele biometrische vergrendeling voor toegang tot de app",
+            "Standaard anoniem posten in de community"
+          ]
+        },
+        {
+          "title": "AI-verwerking",
+          "body": [
+            "Wanneer je AI-gestuurde functies gebruikt (Companion-chat, berichtanalyse, inzichten), wordt jouw invoer door onze AI-systemen verwerkt om antwoorden te genereren."
+          ],
+          "bullets": [
+            "AI-gesprekken worden niet gebruikt om modellen te trainen",
+            "Verwerking gebeurt veilig met versleutelde verbindingen",
+            "Je kunt de geschiedenis van AI-gesprekken op elk moment verwijderen",
+            "AI-geheugen kan worden gewist in je profielinstellingen"
+          ]
+        },
+        {
+          "title": "Gegevens verwijderen",
+          "body": [
+            "Je hebt het recht om je gegevens op elk moment te verwijderen. Je kunt:",
+            "Volledige verwijdering van gegevens kun je aanvragen via de instellingen van de app of door contact op te nemen met support. Verwijdering wordt binnen 30 dagen verwerkt."
+          ],
+          "bullets": [
+            "Afzonderlijke items verwijderen (dagboeknotities, berichten, enz.)",
+            "Het geheugen van de AI Companion wissen",
+            "Verzoek indienen voor volledige verwijdering van account en gegevens",
+            "Je gegevens exporteren voordat je ze verwijdert"
+          ]
+        },
+        {
+          "title": "Neem contact met ons op",
+          "body": [
+            "Als je vragen hebt over dit privacybeleid of je gegevens, neem dan contact op:",
+            "We streven ernaar om binnen 48 uur op alle privacyvragen te reageren."
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "support@bpdcompanion.app",
+      "footer": "Door {{brand}} te gebruiken, ga je akkoord met het verzamelen en gebruiken van informatie in overeenstemming met dit beleid. We kunnen dit beleid van tijd tot tijd bijwerken en je op de hoogte brengen van belangrijke wijzigingen."
+    },
+    "terms": {
+      "lastUpdated": "14 maart 2026",
+      "title": "Gebruiksvoorwaarden",
+      "heroDescription": "Lees deze voorwaarden zorgvuldig door. Door {{brand}} te gebruiken, ga je ermee akkoord aan deze voorwaarden gebonden te zijn.",
+      "effectiveLabel": "Van kracht vanaf: {{date}}",
+      "sections": [
+        {
+          "title": "Instemming met de voorwaarden",
+          "body": [
+            "Door {{brand}} (\"de App\") te downloaden, installeren of gebruiken, ga je akkoord met deze Gebruiksvoorwaarden. Als je niet akkoord gaat met deze voorwaarden, gebruik de App dan niet.",
+            "Je moet minstens 16 jaar oud zijn om deze App te gebruiken. Als je jonger bent dan 18, laat dan een ouder of voogd deze voorwaarden samen met jou doornemen."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Aard van de app",
+          "warning": "{{brand}} is een hulpmiddel voor zelfhulp. Het is geen vervanging voor professionele geestelijke gezondheidszorg, therapie of medisch advies.",
+          "body": [
+            "De App biedt hulpmiddelen voor emotioneel bewustzijn, dagboekschrijven, ondersteuning bij communicatie en zelfreflectie. Door AI gegenereerde content is alleen bedoeld ter informatie en reflectie.",
+            "Als je in crisis bent of een spoedeisende psychische noodsituatie ervaart, neem dan onmiddellijk contact op met de lokale hulpdiensten of een crisislijn in jouw land."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Gebruikersaccounts en gegevens",
+          "body": [
+            "Je bent verantwoordelijk voor het vertrouwelijk houden van je account. Alle gegevens die je in de App invoert (dagboeknotities, berichten, check-ins) zijn jouw persoonlijke gegevens."
+          ],
+          "bullets": [
+            "Je behoudt het eigendom van je content",
+            "We slaan gegevens op zoals beschreven in ons Privacybeleid",
+            "Je kunt op elk moment verwijdering van gegevens aanvragen",
+            "We zullen je persoonlijke gegevens niet delen met derden voor advertenties"
+          ]
+        },
+        {
+          "title": "Abonnementen en betalingen",
+          "label": "Aankopen in de app",
+          "body": [
+            "BPD Companion vereist een actief lidmaatschap. Abonnementen worden gefactureerd via je App Store- of Google Play-account."
+          ],
+          "bullets": [
+            "Abonnementen worden automatisch verlengd, tenzij ze minstens 24 uur vóór het einde van de huidige periode worden opgezegd",
+            "Je kunt abonnementen beheren in de instellingen van je apparaat",
+            "Terugbetalingen worden afgehandeld door Apple/Google volgens hun beleid.",
+            "Gratis functies, waaronder crisisondersteuning, blijven altijd beschikbaar"
+          ]
+        },
+        {
+          "title": "Toegestaan gebruik",
+          "body": [
+            "Je gaat ermee akkoord om niet:"
+          ],
+          "bullets": [
+            "De App te gebruiken om anderen te schaden, te bedreigen of te intimideren",
+            "Schadelijke, beledigende of illegale inhoud te plaatsen in communityfuncties",
+            "Te proberen de App te reverse-engineeren of te misbruiken",
+            "AI-functies te gebruiken om schadelijke inhoud te genereren",
+            "Je accountgegevens met anderen te delen"
+          ]
+        },
+        {
+          "title": "Richtlijnen voor de community",
+          "body": [
+            "Communityfuncties zijn bedoeld voor steun van lotgenoten. Alle interacties in de community moeten respectvol, ondersteunend en constructief zijn.",
+            "We behouden ons het recht voor content te verwijderen of accounts te schorsen die deze richtlijnen overtreden."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Beperking van aansprakelijkheid",
+          "label": "Juridische verklaring",
+          "body": [
+            "De App wordt geleverd \"zoals deze is\", zonder enige garantie. Wij zijn niet aansprakelijk voor beslissingen die worden genomen op basis van content in de App, door AI gegenereerde suggesties of interacties in de community.",
+            "Voor zover wettelijk toegestaan, zijn wij niet aansprakelijk voor indirecte, incidentele of gevolgschade die voortvloeit uit jouw gebruik van de App."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Wijzigingen in de voorwaarden",
+          "body": [
+            "We kunnen deze voorwaarden van tijd tot tijd bijwerken. Voortgezet gebruik van de App na wijzigingen geldt als aanvaarding van de bijgewerkte voorwaarden. We brengen je via de App op de hoogte van belangrijke wijzigingen."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Voor vragen over deze voorwaarden:"
+          ],
+          "bullets": []
+        }
+      ],
+      "email": "E-mail",
+      "contactEmail": "legal@bpdcompanion.app",
+      "acceptance": "Door {{brand}} te gebruiken, erken je dat je deze Servicevoorwaarden hebt gelezen, begrepen en ermee akkoord gaat."
+    }
+  },
+  "navigation": {
+    "today": "Vandaag",
+    "companion": "Maatje",
+    "insights": "Inzichten",
+    "tools": "Tools",
+    "profile": "Profiel"
+  },
+  "notifications": {
+    "fallbackTitle": "BPD Companion",
+    "fallbackBody": "Een moment van steun is er voor je.",
+    "daily_checkin": [
+      {
+        "title": "Een moment voor jezelf",
+        "body": "Neem even de tijd om bij jezelf in te checken."
+      },
+      {
+        "title": "Hoe gaat het vandaag met je?",
+        "body": "Een korte check-in kan helderheid geven aan je dag."
+      }
+    ],
+    "weekly_reflection": [
+      {
+        "title": "Je wekelijkse reflectie staat klaar",
+        "body": "Kijk met compassie en nieuwsgierigheid terug op deze week."
+      }
+    ],
+    "relationship_support": [
+      {
+        "title": "Een zachte pauze",
+        "body": "Je hebt er misschien baat bij om even te vertragen voordat je reageert."
+      }
+    ],
+    "calm_followup": [
+      {
+        "title": "Hoe gaat het nu met je?",
+        "body": "Eerder voelde alles intens. Er is hier een rustigere plek wanneer je die nodig hebt."
+      }
+    ]
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "completion": {
+      "saving": "Je personalisatie wordt opgeslagen",
+      "preparing": "Je lidmaatschapsopties worden voorbereid",
+      "secure": "Je antwoorden worden veilig opgeslagen.",
+      "errorTitle": "Setup kon niet worden voltooid",
+      "errorBody": "Controleer je verbinding en probeer het opnieuw."
+    },
+    "welcome": {
+      "headline": "BPD Companion is gemaakt voor mensen met een borderlinepersoonlijkheidsstoornis.",
+      "subtext": "We personaliseren je ervaring in minder dan 2 minuten."
+    },
+    "steps": {
+      "personalize": "Personaliseren",
+      "hardMoments": "Moeilijke momenten",
+      "goals": "Je doelen",
+      "focus": "Gepersonaliseerde focus",
+      "howHelps": "Hoe de app helpt",
+      "membership": "Lidmaatschap"
+    },
+    "questions": {
+      "reasonsTitle": "Wat brengt je vandaag hier?",
+      "reasonsSubtitle": "Kies alles wat past. Je kunt later van richting veranderen.",
+      "reasonsOther": "Vertel ons wat je hier bracht",
+      "situationsTitle": "Welke situaties zijn het moeilijkst voor je?",
+      "situationsSubtitle": "Dit helpt BPD Companion te begrijpen waar steun als eerste moet verschijnen.",
+      "situationsOther": "Voeg nog een situatie toe",
+      "successTitle": "Hoe zou succes eruitzien over 3 maanden?",
+      "successSubtitle": "Kies de veranderingen die betekenisvol zouden voelen.",
+      "successOther": "Voeg je eigen doel toe",
+      "selectAtLeastOne": "Selecteer ten minste één."
+    },
+    "options": {
+      "emotional_overwhelm": "Emotionele overbelasting",
+      "fear_of_abandonment": "Angst om verlaten te worden",
+      "relationship_problems": "Relatieproblemen",
+      "mood_swings": "Stemmingswisselingen",
+      "anger": "Woede",
+      "impulsive_behaviours": "Impulsief gedrag",
+      "anxiety": "Angst",
+      "depression": "Depressie",
+      "self_esteem": "Zelfbeeld",
+      "recently_diagnosed": "Ik heb onlangs de diagnose gekregen",
+      "understand_myself": "Ik wil mezelf beter begrijpen",
+      "arguments": "Ruzies",
+      "feeling_ignored": "Zich genegeerd voelen",
+      "rejection": "Afwijzing",
+      "breakups": "Uit elkaar gaan",
+      "loneliness": "Eenzaamheid",
+      "family": "Familie",
+      "dating": "Dating",
+      "work": "Werk",
+      "stress": "Stress",
+      "better_emotional_control": "Betere emotionele controle",
+      "healthier_relationships": "Gezondere relaties",
+      "less_anxiety": "Minder angst",
+      "fewer_emotional_crises": "Minder emotionele crisissen",
+      "better_communication": "Betere communicatie",
+      "feeling_calmer": "Je rustiger voelen",
+      "understanding_triggers": "Mijn triggers begrijpen",
+      "building_healthy_habits": "Gezonde gewoonten opbouwen",
+      "other": "Anders"
+    },
+    "focus": {
+      "intro": "Op basis van je antwoorden is je gepersonaliseerde focus:",
+      "relationship": "Relatiestabiliteit",
+      "regulation": "Emotieregulatie",
+      "pause": "Pauzeren vóór je reageert",
+      "triggers": "Triggers begrijpen",
+      "steadiness": "Dagelijkse stabiliteit",
+      "supportWith": "Steun bij {{answer}}",
+      "helps": "BPD Companion kan hiermee helpen.",
+      "primary": "Primaire focus",
+      "secondary": "Secundaire focus",
+      "third": "Derde focus"
+    },
+    "helps": {
+      "headline": "BPD Companion kan je helpen met {{items}}.",
+      "companion": "AI Companion helpt moeilijke momenten verwerken voordat ze crisissen worden.",
+      "checkins": "Dagelijkse check-ins helpen emotionele patronen te herkennen.",
+      "tools": "Begeleide tools helpen je pauzeren voordat je reageert.",
+      "insights": "Inzichten helpen je triggers en vooruitgang te begrijpen.",
+      "community": "De community helpt gebruikers zich minder alleen te voelen.",
+      "checkinsTitle": "Dagelijkse check-ins",
+      "toolsTitle": "Pauzetools",
+      "insightsTitle": "Gepersonaliseerde inzichten"
+    },
+    "membership": {
+      "headline": "Start je gratis proefperiode.",
+      "subheadline": "Alles is vanaf dag één ontgrendeld.",
+      "transformTitle": "Stel je voor dat je je voelt:",
+      "includesTitle": "Je lidmaatschap omvat:",
+      "trialNote": "Je kunt op elk moment opzeggen vóór het einde van je proefperiode. Je wordt pas in rekening gebracht nadat je proefperiode is afgelopen.",
+      "primary": "Start gratis proefperiode",
+      "marketingTitle": "Haal meer uit je BPD Companion-proefperiode",
+      "marketingDescription": "Ontvang praktische BPD-tools, updates over nieuwe functies en aanbiedingen voor leden per e-mail.",
+      "marketingSaveError": "Je e-mailvoorkeur kon niet worden opgeslagen. Je kunt dit later aanpassen in Profiel.",
+      "referralLabel": "Verwijzingscode",
+      "referralDescription": "Heb je een code van een BPD Companion-maker? Voer die hier in.",
+      "referralPlaceholder": "CREATORCODE",
+      "referralInvalid": "Die makerscode is niet actief. Controleer de code en probeer het opnieuw.",
+      "referralSelf": "Makerscodes kunnen niet worden toegepast op het eigen account van de maker.",
+      "referralSaveError": "Die makerscode kon niet worden toegepast. Je kunt doorgaan zonder code.",
+      "transformations": [
+        "Kalm blijven tijdens ruzies in plaats van meteen te reageren",
+        "In staat zijn te begrijpen waarom je stemming vandaag veranderde",
+        "Je bewust zijn van triggers voordat ze uit de hand lopen",
+        "Meer zelfvertrouwen hebben voordat je lastige berichten verstuurt",
+        "Minder alleen en minder veroordeeld voelen",
+        "Elke dag gesteund worden, niet alleen in crisismomenten"
+      ],
+      "benefits": [
+        "Onbeperkte AI Companion",
+        "Onbeperkte check-ins",
+        "CBT-gedachtenregistratie",
+        "DBT-tools",
+        "Kalm worden en pauzeren voordat je iets verstuurt",
+        "Triggers begrijpen",
+        "Emotionele kaart",
+        "Steun voor relaties",
+        "Reflectietools",
+        "Community",
+        "Voortgang bijhouden",
+        "Toekomstige updates inbegrepen"
+      ],
+      "marketingConsentLabel": "Stuur mij nuttige e-mails en speciale aanbiedingen",
+      "marketingFooter": "Optioneel. Uitschrijven kan altijd."
+    }
+  },
+  "profile": {
+    "notSignedIn": "Niet aangemeld",
+    "you": "Jij",
+    "sections": {
+      "subscription": "ABONNEMENT",
+      "account": "ACCOUNT",
+      "communityProfile": "COMMUNITYPROFIEL",
+      "notifications": "MELDINGEN",
+      "appearance": "WEERGAVE",
+      "privacySafety": "PRIVACY & VEILIGHEID",
+      "legalHelp": "JURIDISCH & HULP",
+      "accountControl": "ACCOUNTCONTROLE"
+    },
+    "header": {
+      "eyebrow": "Account",
+      "title": "Profiel & instellingen",
+      "signedInAs": "Aangemeld als"
+    },
+    "membership": {
+      "expoLocalDescription": "Bekijk maand- en jaarplannen voor lidmaatschap.",
+      "startTitle": "Start je lidmaatschap",
+      "membershipTitle": "Lidmaatschap",
+      "manageTitle": "Lidmaatschap beheren",
+      "trialDescription": "Je proefperiode van 3 dagen is actief. Beheer je lidmaatschap op elk moment.",
+      "activeDescription": "Bekijk plannen, verlengingsgegevens en toegang tot je lidmaatschap.",
+      "plansDescription": "Bekijk maand- en jaarabonnementen.",
+      "restoreTitle": "Aankopen herstellen",
+      "restoringTitle": "Aankopen worden hersteld...",
+      "restoreDescription": "Herstel een actief abonnement in de App Store of Google Play.",
+      "restoreActive": "Abonnement hersteld. Lidmaatschap is actief.",
+      "restoreInactive": "Geen actief lidmaatschap gevonden.",
+      "restoreLoadingTitle": "Aankoop herstellen",
+      "restoreLoadingMessage": "Lidmaatschapsopties worden geladen. Probeer het over een moment opnieuw."
+    },
+    "account": {
+      "email": "E-mail",
+      "changePassword": "Wachtwoord wijzigen",
+      "changePasswordDescription": "Stuur een veilige e-mail om je wachtwoord opnieuw in te stellen.",
+      "emailRequiredTitle": "E-mail vereist",
+      "emailRequiredMessage": "Meld je aan met je e-mailadres om je wachtwoord opnieuw in te stellen.",
+      "resetSent": "Wachtwoordherstel e-mail verzonden naar {{email}}.",
+      "resetFailedTitle": "Opnieuw instellen mislukt",
+      "resetFailedMessage": "We konden geen e-mail voor het opnieuw instellen van je wachtwoord sturen.",
+      "sendResetTitle": "Wachtwoord opnieuw instellen verzenden?",
+      "sendResetMessage": "We sturen de instructies voor het opnieuw instellen naar {{email}}.",
+      "send": "Verzenden"
+    },
+    "community": {
+      "setup": "Communityprofiel instellen",
+      "description": "In de community worden je gebruikersnaam of weergavenaam getoond, nooit je e-mailadres.",
+      "username": "Gebruikersnaam",
+      "usernamePlaceholder": "gebruikersnaam",
+      "usernameHelp": "3-20 tekens. Alleen letters, cijfers en underscores.",
+      "displayName": "Weergavenaam optioneel",
+      "displayNamePlaceholder": "Hoe anderen je kunnen noemen",
+      "avatarColor": "Avatarkleur",
+      "saving": "Wordt opgeslagen...",
+      "saved": "Opgeslagen",
+      "save": "Communityprofiel opslaan",
+      "create": "Communityprofiel maken",
+      "saveError": "Communityprofiel kon niet worden opgeslagen.",
+      "errors": {
+        "tooShort": "Gebruikersnaam moet minstens 3 tekens lang zijn.",
+        "tooLong": "Gebruikersnaam mag maximaal 20 tekens hebben.",
+        "invalidCharacters": "Gebruik alleen letters, cijfers en underscores. Geen spaties.",
+        "taken": "Die gebruikersnaam is al in gebruik. Probeer een andere."
+      }
+    },
+    "notifications": {
+      "settings": "Meldingsinstellingen",
+      "summary": "{{frequency}} frequentie · {{quietHours}}",
+      "quietOn": "Rustige uren aan",
+      "quietOff": "Rustige uren uit",
+      "frequencies": {
+        "minimal": "Minimaal",
+        "balanced": "Gebalanceerd",
+        "supportive": "Ondersteunend"
+      },
+      "dailyReminder": "Dagelijkse herinnering voor check-in",
+      "dailyReminderDescription": "Een vriendelijke reminder om de gewoonte vol te houden."
+    },
+    "appearance": {
+      "language": "Taal",
+      "theme": "Themapreferentie",
+      "themeDescription": "Kies een lichte of donkere interface.",
+      "light": "Licht",
+      "dark": "Donker",
+      "replayTutorial": "App-uitleg opnieuw afspelen",
+      "replayTutorialDescription": "Bekijk Vandaag, Companion, Tools, Insights, Community en Profiel-instellingen opnieuw.",
+      "tutorialReady": "App-uitleg klaar om opnieuw af te spelen.",
+      "tutorialFailedTitle": "Uitleg kon niet opnieuw worden afgespeeld"
+    },
+    "privacy": {
+      "shareContext": "Context delen met AI Companion",
+      "shareContextDescription": "Sta de AI toe om naar je opgeslagen patronen te verwijzen.",
+      "medicalDisclaimer": "Medische disclaimer / crisisbronnen",
+      "medicalDisclaimerDescription": "Lees de veiligheidsrichtlijnen en vind opties voor dringende hulp.",
+      "crisisSettings": "Instellingen voor crisissteun",
+      "crisisSettingsDescription": "Noodcontacten en voorkeuren voor crisissteun."
+    },
+    "legal": {
+      "privacyPolicy": "Privacybeleid",
+      "privacyPolicyDescription": "Hoe je gegevens worden beschermd en gebruikt.",
+      "terms": "Gebruiksvoorwaarden",
+      "termsDescription": "Voorwaarden voor abonnement, account en appgebruik.",
+      "support": "Contact opnemen met ondersteuning",
+      "supportDescription": "Krijg hulp, meld een probleem of stuur feedback.",
+      "rate": "Beoordeel BPD Companion",
+      "rateDescription": "Deel een eerlijke beoordeling als de app je heeft geholpen."
+    },
+    "accountControl": {
+      "delete": "Account verwijderen",
+      "deleteDescription": "Vraag verwijdering van je account en persoonsgegevens aan.",
+      "logout": "Uitloggen",
+      "logoutDescription": "Meld je af op dit apparaat.",
+      "logoutFailedTitle": "Uitloggen mislukt",
+      "logoutConfirmWeb": "Uitloggen bij BPD Companion?",
+      "logoutTitle": "Uitloggen?",
+      "logoutMessage": "Je kunt je op elk moment opnieuw inloggen.",
+      "tryAgain": "Probeer het opnieuw."
+    },
+    "notificationPreferences": {
+      "title": "Meldingsvoorkeuren",
+      "subtitle": "Kies welke herinneringen goed voelen voor jou. Deze zijn bedoeld om te ondersteunen, nooit om druk uit te oefenen.",
+      "sections": {
+        "frequency": "HERINNERINGSFREQUENTIE",
+        "daily": "DAGELIJKSE HERINNERINGEN",
+        "weekly": "WEEKELIJKSE HERINNERINGEN",
+        "contextual": "CONTEXTUELE ONDERSTEUNING",
+        "membership": "LIDMAATSCHAP",
+        "smart": "SLIMME GEDRAGSMELDINGEN",
+        "quiet": "RUSTIGE UREN"
+      },
+      "frequencyHints": {
+        "minimal": "Alleen essentiële herinneringen zoals de dagelijkse check-in en wekelijkse reflectie.",
+        "balanced": "Kernherinneringen plus zachte contextuele ondersteuning.",
+        "supportive": "Alle beschikbare herinneringen, inclusief herinneringen voor streaks en opnieuw betrekken."
+      },
+      "labels": {
+        "reminderTime": "Herinneringstijd",
+        "morningTime": "Ochtendtijd",
+        "eveningTime": "Avondtijd",
+        "preferredDay": "Voorkeursdag",
+        "preferredTime": "Voorkeurstijd",
+        "start": "Begin",
+        "end": "Einde",
+        "to": "tot"
+      },
+      "weekdaysShort": [
+        "Zo",
+        "Ma",
+        "Di",
+        "Wo",
+        "Do",
+        "Vr",
+        "Za"
+      ],
+      "toggles": {
+        "dailyCheckIn": [
+          "Dagelijkse check-in",
+          "Een zachte herinnering om bij jezelf in te checken"
+        ],
+        "morningRitual": [
+          "Ochtendritueel",
+          "Begin je dag met emotioneel bewustzijn"
+        ],
+        "streakSupport": [
+          "Ondersteuning bij je streak",
+          "Aanmoediging om je check-inritme vol te houden"
+        ],
+        "weeklyReflection": [
+          "Wekelijkse reflectie",
+          "Wanneer de samenvatting van je wekelijkse reflectie klaar is"
+        ],
+        "therapistReport": [
+          "Rapport voor therapeut",
+          "Wanneer een nieuw therapierapport is gegenereerd"
+        ],
+        "weekendReminders": [
+          "Herinneringen in het weekend",
+          "Ontvang ook in het weekend herinneringen"
+        ],
+        "relationshipSupport": [
+          "Ondersteuning bij relaties",
+          "Zachte pauzeherinneringen bij relationele triggers"
+        ],
+        "regulationFollowUps": [
+          "Follow-ups bij emotieregulatie",
+          "Check-in na periodes van hoge spanning"
+        ],
+        "calmFollowups": [
+          "Rustige follow-ups",
+          "Een zachte check-in nadat intense momenten zijn geluwd"
+        ],
+        "gentleNudges": [
+          "Zachte herinneringen",
+          "Ondersteunende herinneringen aan het einde van de dag"
+        ],
+        "reengagement": [
+          "Opnieuw betrekken",
+          "Ondersteunende herinnering als je hier al een tijdje niet bent geweest"
+        ],
+        "membershipInsights": [
+          "Inzichten in je lidmaatschap",
+          "Meldingen over diepere emotionele patronen"
+        ],
+        "featureReminders": [
+          "Herinneringen aan functies",
+          "Af en toe herinneringen aan geavanceerde functies die je hebt bekeken"
+        ],
+        "membershipReminders": [
+          "Herinneringen aan lidmaatschap",
+          "Respectvolle herinneringen aan de voordelen van het lidmaatschap"
+        ],
+        "behaviorCheckIns": [
+          "Zachte check-ins",
+          "Ondersteunende herinnering als je hier al een tijdje niet bent geweest"
+        ],
+        "distressSupport": [
+          "Ondersteuning bij spanning",
+          "Ondersteunende herinneringen wanneer emotionele patronen intens zijn"
+        ],
+        "reflectionPrompts": [
+          "Reflectievragen",
+          "Dagboekvragen na intense berichtenuitwisselingen"
+        ],
+        "progressCelebrations": [
+          "Vieringen van voortgang",
+          "Vier je streaks, inzichten en emotionele groei"
+        ],
+        "quietHours": [
+          "Stille uren inschakelen",
+          "Geen meldingen tijdens dit tijdsvenster"
+        ]
+      },
+      "membershipNote": "Herinneringen aan het lidmaatschap worden nooit verstuurd tijdens momenten van hoge spanning of crisis.",
+      "smartNote": "Deze meldingen passen zich aan je gedrag en emotionele patronen aan. Ze houden altijd rekening met je huidige emotionele toestand.",
+      "safetyNote": "We sturen nooit herinneringen met schuldgevoel, dwingende formuleringen of lidmaatschapsverzoeken tijdens hoge spanning. Je emotionele veiligheid komt altijd op de eerste plaats."
+    },
+    "crisisSettings": {
+      "title": "Crisisondersteuning",
+      "save": "Opslaan",
+      "intro": "Deze instellingen helpen de app je te ondersteunen tijdens momenten van hoge spanning. Alles blijft privé op je apparaat.",
+      "emergencyContact": "Noodcontact",
+      "phoneOrName": "Telefoonnummer of naam",
+      "phonePlaceholder": "bijv. 555-123-4567 of Mama",
+      "crisisLine": "Crisislijn",
+      "preferredLine": "Voorkeursnummer voor de crisislijn",
+      "linePlaceholder": "bijv. lokale crisislijn",
+      "lineHelper": "Veiligheidsmodus kan indien beschikbaar ook automatisch regionale hulpbronnen tonen.",
+      "threshold": "Drempel voor veiligheidsmodus",
+      "thresholdDescription": "Wanneer je spanning dit niveau bereikt, stelt de app voor om de Veiligheidsmodus te activeren.",
+      "reminder": "Herinnering voor de Veiligheidsmodus",
+      "reminderDescription": "Toon een zachte herinnering wanneer de spanning hoog is",
+      "note": "Het opbouwen van een veiligheidsnet is een daad van zelfliefde. Je verdient steun in je zwaarste momenten."
+    },
+    "dataDeletion": {
+      "title": "Mijn gegevens verwijderen",
+      "warningTitle": "Het verwijderen van gegevens is permanent",
+      "warningDescription": "Geselecteerde gegevens worden permanent van dit apparaat verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "selectData": "Selecteer gegevens om te verwijderen",
+      "selectAll": "Alles selecteren",
+      "deselectAll": "Alles deselecteren",
+      "deleted": "Verwijderd",
+      "deleteButton": "Verwijder {{count}} categorie",
+      "deleteButton_plural": "Verwijder {{count}} categorieën",
+      "confirmAllTitle": "Alle gegevens verwijderen?",
+      "confirmSomeTitle": "Geselecteerde gegevens verwijderen?",
+      "confirmAllMessage": "Hiermee worden al je gegevens permanent van dit apparaat verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+      "confirmSomeMessage": "Hiermee wordt {{count}} gegevenscategorie permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+      "confirmSomeMessage_plural": "Hiermee worden {{count}} gegevenscategorieën permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+      "deletePermanently": "Permanent verwijderen",
+      "errorTitle": "Fout",
+      "errorMessage": "Er is iets misgegaan bij het verwijderen van je gegevens. Probeer het opnieuw.",
+      "needHelp": "Hulp nodig?",
+      "helpText": "Als je je account helemaal wilt verwijderen, inclusief eventuele server-side gegevens, neem dan contact met ons op via:",
+      "email": "E-mail",
+      "processing": "Verzoeken om het account te verwijderen worden binnen 30 dagen verwerkt. Je ontvangt een bevestigingsmail wanneer dit klaar is.",
+      "categories": {
+        "journal": [
+          "Dagboekinzendingen",
+          "Alle dagboekinzendingen, begeleide dagboeken en reflecties"
+        ],
+        "messages": [
+          "Berichtconcepten en geschiedenis",
+          "Alle berichtconcepten, herschrijvingen, uitkomsten en communicatiepatronen"
+        ],
+        "companion": [
+          "Gegevens van AI-metgezel",
+          "Gespreksgeschiedenis, geheugen van de companion en aangeleerde voorkeuren"
+        ],
+        "emotions": [
+          "Emotionele gegevens",
+          "Check-ins, emotionele profielen, stemminggeschiedenis en inzichten"
+        ],
+        "profile": [
+          "Profiel en voorkeuren",
+          "Je profielinstellingen, gegevens uit de onboarding en alle appvoorkeuren"
+        ]
+      }
+    },
+    "support": {
+      "title": "Ondersteuning en feedback",
+      "quickLinks": "SNELLE LINKS",
+      "emailSupport": "E-mailondersteuning",
+      "privacyDescription": "Hoe we je gegevens beschermen",
+      "termsDescription": "Gebruiksvoorwaarden",
+      "deleteDescription": "Je persoonlijke gegevens verwijderen",
+      "sendFeedback": "FEEDBACK VERSTUREN",
+      "feedbackType": "Wat voor soort feedback?",
+      "experience": "Hoe zou je je ervaring beoordelen?",
+      "message": "Je bericht",
+      "messagePlaceholder": "Vertel ons wat je bezighoudt...",
+      "submit": "Feedback versturen",
+      "missingTitle": "Ontbrekende informatie",
+      "missingMessage": "Selecteer een feedbacktype en schrijf je bericht.",
+      "errorTitle": "Fout",
+      "errorMessage": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
+      "thanks": "Dank je wel",
+      "thanksDescription": "Je feedback helpt ons {{brand}} beter te maken voor iedereen. We lezen elk bericht.",
+      "sendMore": "Meer feedback sturen",
+      "done": "Gereed",
+      "faqTitle": "VEELGESTELDE VRAGEN",
+      "types": {
+        "bug": "Foutrapport",
+        "feature": "Functie-idee",
+        "general": "Algemene feedback",
+        "appreciation": "Waardering"
+      },
+      "faq": [
+        [
+          "Zijn mijn gegevens privé?",
+          "Ja. Standaard worden alle gegevens lokaal op je apparaat opgeslagen. Zie ons Privacybeleid voor meer informatie."
+        ],
+        [
+          "Hoe zeg ik mijn abonnement op?",
+          "Je kunt abonnementen beheren via de instellingen van je apparaat (App Store of Google Play)."
+        ],
+        [
+          "Kan ik mijn gegevens verwijderen?",
+          "Ja. Ga naar Profiel > Mijn gegevens verwijderen om specifieke categorieën of alle gegevens te verwijderen."
+        ],
+        [
+          "Is de AI een echte therapeut?",
+          "Nee. De AI-metgezel is een zelfhulptool, geen vervanging voor professionele geestelijke gezondheidszorg."
+        ]
+      ]
+    },
+    "disclaimer": {
+      "title": "Disclaimer geestelijke gezondheid",
+      "heroTitle": "Belangrijke informatie",
+      "heroDescription": "Lees dit zorgvuldig door voordat je {{brand}} gebruikt",
+      "primaryWarning": "{{brand}} is een zelfhulpmetgezel-app. Het is geen vervanging voor professionele geestelijke gezondheidszorg, therapie, diagnose of medicatie.",
+      "whatItIs": "Wat deze app is",
+      "whatItIsNot": "Wat deze app niet is",
+      "aiTitle": "Door AI gegenereerde inhoud",
+      "aiIntro": "De AI-metgezel, berichtanalyse en inzichtfuncties gebruiken kunstmatige intelligentie om reacties te genereren. Deze reacties zijn:",
+      "aiFooter": "Raadpleeg altijd gekwalificeerde professionals in de geestelijke gezondheidszorg voor klinische beslissingen.",
+      "crisisTitle": "Crisisbronnen",
+      "crisisDescription": "Als jij of iemand die je kent direct gevaar loopt of een crisis op het gebied van geestelijke gezondheid ervaart, neem dan contact op met een van deze hulpbronnen:",
+      "immediateDanger": "Als je direct gevaar loopt, bel dan nu je lokale noodnummer.",
+      "footer": "We geven veel om jouw welzijn. Als je het moeilijk hebt, neem dan contact op met een professional in de geestelijke gezondheidszorg. Je verdient echte, gekwalificeerde steun.",
+      "isItems": [
+        "Een hulpmiddel voor emotioneel bewustzijn en zelfreflectie",
+        "Een metgezel om communicatieve vaardigheden te oefenen",
+        "Een plek om te journalen en je stemming bij te houden",
+        "Een aanvulling op professionele behandeling",
+        "Een plek om DBT-geïnspireerde copingvaardigheden te oefenen"
+      ],
+      "notItems": [
+        "Geen therapeut of professional in de geestelijke gezondheidszorg",
+        "Geen diagnostisch hulpmiddel",
+        "Geen vervanging voor medicatiebeheer",
+        "Geen spoed- of crisishulpdienst",
+        "Niet gekwalificeerd om klinisch advies te geven"
+      ],
+      "aiItems": [
+        "Geen klinisch advies",
+        "Niet altijd nauwkeurig of passend voor jouw situatie",
+        "Gegenereerd op basis van patronen, niet van professionele beoordeling",
+        "Bedoeld om reflectie te ondersteunen, niet om deskundige begeleiding te vervangen"
+      ]
+    }
+  },
+  "safety": {
+    "crisisBoundary": "BPD Companion is geen crisishulp. Als je jezelf of iemand anders mogelijk iets aandoet, neem dan nu contact op met de lokale hulpdiensten of een crisishulplijn.",
+    "notTherapy": "Deze app ondersteunt reflectie en het oefenen van vaardigheden. Ze vervangt geen therapie, medische zorg of noodhulp.",
+    "banner": {
+      "compactCrisis": "Je doet ertoe. Er is 24/7 steun beschikbaar.",
+      "compactElevated": "Je maakt iets zwaars mee. Er zijn tools voor je.",
+      "crisisHeader": "Je staat er nu niet alleen voor",
+      "supportHeader": "Er is steun voor je",
+      "dismiss": "Oké",
+      "immediateDanger": "Als je direct gevaar loopt, bel dan nu je lokale noodnummer.",
+      "calmTool": "Kalm worden",
+      "crisisMode": "Crisismodus",
+      "trustedContactPrompt": "Is er iemand die je vertrouwt en die je nu kunt benaderen?"
+    },
+    "mode": {
+      "title": "Je zit in een moeilijke periode",
+      "subtitle": "Dit gaat voorbij. Laten we je nu veilig houden.",
+      "breathe": "Adem met me mee",
+      "breathingInstruction": "In... 2... 3... 4... Vasthouden... Uit... 2... 3... 4... 5... 6",
+      "resourcesTitle": "Neem nu contact op",
+      "grounding": "Probeer een grondoefening",
+      "guided": "Begeleide regulatiemodus",
+      "reminder": "Je hebt elk moeilijk moment vóór dit moment overleefd.\nJe zult ook dit moment overleven."
+    },
+    "crisisMode": {
+      "title": "Crisismodus",
+      "subtitle": "Stap voor stap. Je bent hier veilig.",
+      "breathHint": "In voor 4... Vasthouden voor 4... Uit voor 6...",
+      "continueGrounding": "Verder naar gronden",
+      "groundingTitle": "Gronden 5-4-3-2-1",
+      "groundingSubtitle": "Verbind opnieuw met het hier en nu via je zintuigen",
+      "done": "Gereed",
+      "progress": "{{done}} van {{total}} voltooid",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "calmTitle": "Rustige steun",
+      "calmSubtitle": "Korte, eenvoudige begeleiding - stap voor stap",
+      "anotherThought": "Nog een zachte gedachte",
+      "openCompanion": "Open AI-metgezel",
+      "delayTitle": "Pauze voor versturen",
+      "delaySubtitle": "Geef jezelf ruimte. Je kunt het altijd later versturen.",
+      "setPause": "Stel een pauze van {{minutes}} minuten in",
+      "pauseSet": "Berichtenpauze ingesteld voor {{minutes}} minuten",
+      "pauseHint": "Gebruik deze tijd om te ademen, te gronden of gewoon stil te zijn.",
+      "crisisLines": "Crisislijnen",
+      "contactReminder": "Als je direct gevaar loopt, bel dan nu je lokale noodnummer.\n\nJe hebt elk moeilijk moment vóór dit moment overleefd.\nJe zult ook dit moment overleven.",
+      "phases": {
+        "breathing": "Ademen",
+        "grounding": "Gronden",
+        "ai_calm": "Steun",
+        "message_delay": "Pauze",
+        "contact_safe": "Neem contact op"
+      },
+      "breathLabels": {
+        "inhale": "Adem in...",
+        "hold": "Vasthouden...",
+        "exhale": "Adem uit..."
+      },
+      "senses": {
+        "sight": "Zicht",
+        "touch": "Aanraking",
+        "sound": "Geluid",
+        "smell": "Geur",
+        "taste": "Smaak"
+      },
+      "groundingPrompts": {
+        "g1": "Noem 5 dingen die je nu kunt zien",
+        "g2": "Noem 4 dingen die je kunt aanraken of voelen",
+        "g3": "Noem 3 dingen die je kunt horen",
+        "g4": "Noem 2 dingen die je kunt ruiken",
+        "g5": "Noem 1 ding dat je kunt proeven"
+      },
+      "calmResponses": [
+        "Je bent nu veilig. Laten we dit moment voor moment doen.",
+        "Dit gevoel is intens, maar het gaat voorbij. Je hebt dit eerder doorgemaakt.",
+        "Op dit moment hoeft er niets beslist te worden. Adem gewoon.",
+        "Je hoeft nu op niets te reageren. Dit moment is alleen voor jou.",
+        "Je gevoelens zijn geldig. Laten we samen gewoon even vertragen.",
+        "Eén ademhaling tegelijk. Meer hoeft je nu niet te doen.",
+        "Het is oké om je overweldigd te voelen. Door hier te zijn doe je al iets moedigs.",
+        "Er is nu niets dringends dat je aandacht nodig heeft. Wees gewoon hier."
+      ]
+    },
+    "regulation": {
+      "title": "Crisisregulatie",
+      "subtitle": "Stap voor stap. Je bent hier veilig.",
+      "entryMessages": [
+        "Het lijkt erop dat dingen nu heftig kunnen voelen. Laten we het simpel houden.",
+        "Je hoeft nu niet alles op te lossen. Eerst één kleine stap.",
+        "Laten we dit samen vertragen. Je bent hier veilig."
+      ],
+      "startCalming": "Begin nu met kalmeren",
+      "orChoose": "of kies wat je nodig hebt",
+      "choosePace": "Kies je tempo",
+      "durationQuestion": "Hoe lang wil je ademen?",
+      "beginBreathing": "Begin met ademen",
+      "breathHint": "In voor 4... Vasthouden voor 4... Uit voor 6...",
+      "continueGrounding": "Verder naar gronden",
+      "feelCalmer": "Ik voel me nu rustiger",
+      "groundTitle": "Grond jezelf",
+      "groundSubtitle": "Verbind opnieuw met het hier en nu, één zintuig tegelijk",
+      "done": "Gereed",
+      "progress": "{{done}} van {{total}} voltooid",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "nextStep": "Volgende stap",
+      "urgeTitle": "Merk de drang op",
+      "urgeSubtitle": "Welke drang voelt nu het sterkst?",
+      "intensity": "Hoe sterk is dit?",
+      "breatheFirst": "Adem eerst",
+      "groundMe": "Grond me",
+      "delayAction": "Stel actie uit",
+      "calmerNext": "Zie rustigere volgende stappen",
+      "helpNotTextTitle": "Help me nog niet te sms’en",
+      "helpNotTextSubtitle": "Je kunt een concept opslaan zonder te verzenden. Kom terug wanneer je rustiger bent.",
+      "draftLabel": "Schrijf het hier in plaats daarvan op (optioneel)",
+      "draftPlaceholder": "Wat wil je zeggen? Zet het hier veilig neer...",
+      "saveDraft": "Concept veilig opslaan",
+      "draftSaved": "Concept opgeslagen. Je kunt er later op terugkomen.",
+      "pauseTitle": "Stel een pauze in vóór het verzenden",
+      "pauseSubtitle": "Kom terug nadat de timer afloopt - de drang ebt vaak weg",
+      "breatheWaiting": "Adem terwijl je wacht",
+      "otherOptions": "Bekijk andere opties",
+      "calmNextTitle": "Je hebt afgeremd. Dat vraagt echte kracht.",
+      "calmNextSubtitle": "Kies een rustiger volgende stap, of sluit dit wanneer je er klaar voor bent.",
+      "feelBetter": "Ik voel me nu beter",
+      "entryChoices": {
+        "ec1": "Adem met me mee",
+        "ec2": "Grond me",
+        "ec3": "Help me nog niet te sms’en",
+        "ec4": "Ik heb een sterke drang"
+      },
+      "urges": {
+        "ru1": "Stuur hen een bericht",
+        "ru2": "Bel hen",
+        "ru3": "Leg alles uit",
+        "ru4": "Verdwijn",
+        "ru5": "Slaan uit",
+        "ru6": "Vraag om geruststelling",
+        "ru7": "Trek me terug",
+        "ru8": "Zeg te veel sorry"
+      },
+      "groundingSteps": {
+        "gs1": [
+          "Noem 5 dingen die je nu kunt zien",
+          "ZIEN"
+        ],
+        "gs2": [
+          "Noem 4 dingen die je lichamelijk kunt voelen",
+          "VOELEN"
+        ],
+        "gs3": [
+          "Noem 3 dingen die je kunt horen",
+          "HOREN"
+        ],
+        "gs4": [
+          "Oriënteer je op de kamer - kijk langzaam eerst naar links, dan naar rechts",
+          "ORIËNTEER"
+        ],
+        "gs5": [
+          "Voel je voeten op de vloer. Duw zachtjes omlaag.",
+          "ANKER"
+        ]
+      },
+      "compassion": [
+        "Deze drang is begrijpelijk. Hij komt voort uit een echte behoefte in jou.",
+        "Je kunt deze drang voelen zonder eraan toe te geven. Hij gaat voorbij.",
+        "De drang kan voorbijgaan zonder dat je eraan toegeeft.",
+        "Drang piekt en zakt weer. Je hoeft alleen te wachten, niet te handelen.",
+        "Dit is je zenuwstelsel dat spreekt. Je kunt het horen zonder het te volgen."
+      ],
+      "intensityLabels": {
+        "mild": "licht",
+        "moderate": "matig",
+        "strong": "sterk",
+        "very strong": "heel sterk",
+        "overwhelming": "overweldigend"
+      },
+      "delayEncouragement": {
+        "2": "Twee minuten kunnen alles veranderen. Adem gewoon door.",
+        "5": "Vijf minuten ruimte is een cadeau aan jezelf.",
+        "10": "Tien minuten is genoeg voor de meeste drangen om af te nemen."
+      },
+      "calmNextActions": {
+        "cna1": [
+          "Schrijf in een dagboek",
+          "Zet gedachten veilig om in woorden"
+        ],
+        "cna2": [
+          "Praat met AI Companion",
+          "Verwerk met rustige steun"
+        ],
+        "cna3": [
+          "Simuleer reacties",
+          "Probeer verschillende communicatie-opties"
+        ],
+        "cna4": [
+          "Gebruik veilige herschrijving",
+          "Stel een rustiger bericht op"
+        ],
+        "cna5": [
+          "Doe nog een groundingronde",
+          "Blijf rust opbouwen"
+        ],
+        "cna6": [
+          "Kom over 10 minuten terug",
+          "Gun jezelf ruimte"
+        ]
+      }
+    }
+  },
+  "subscription": {
+    "heroSubtitle": "Alles is vanaf dag één ontgrendeld: Companion, check-ins, tools, Community, inzichten en voortgangsregistratie.",
+    "whatHelpsWith": "Waar het lidmaatschap bij helpt",
+    "fullAccessIncludes": "Volledige toegang omvat",
+    "alsoIncluded": "Ook inbegrepen",
+    "tryAgain": "Opnieuw proberen",
+    "restore": "Aankoop herstellen",
+    "restoring": "Herstellen...",
+    "processing": "Verwerken...",
+    "manageTitle": "Lidmaatschap beheren",
+    "manageFallback": "Open je abonnementsinstellingen in de App Store of Google Play om je lidmaatschap te beheren.",
+    "loadingTitle": "Lidmaatschapsopties laden",
+    "unavailableTitle": "Lidmaatschapsopties niet beschikbaar",
+    "loadingBody": "Lidmaatschapsopties worden geladen. Probeer het over een moment opnieuw. Je kunt nog steeds een bestaand abonnement herstellen.",
+    "unavailableBody": "Probeer het opnieuw. Je kunt nog steeds een bestaand abonnement herstellen.",
+    "loadingAlertTitle": "Lidmaatschapsopties worden geladen",
+    "loadingAlertBody": "Probeer het over een moment opnieuw.",
+    "closeRequiresTrial": "Start je gratis proefperiode om BPD Companion te openen.",
+    "restoreActive": "Abonnement hersteld. Lidmaatschapstoegang is actief.",
+    "restoreNone": "Er is geen actief lidmaatschap gevonden voor dit store-account.",
+    "restoreFailed": "Herstellen kon niet worden voltooid. Probeer het opnieuw.",
+    "currentPlan": "Huidig abonnement",
+    "bestValue": "Beste waarde",
+    "scheduled": "Gepland",
+    "trialEligible": "{{trialLength}} proefperiode voor nieuwe in aanmerking komende abonnees · Altijd opzegbaar",
+    "cancelAnytime": "Altijd opzegbaar",
+    "trialClarifier": "Zeg op voordat je {{trialLength}} proefperiode eindigt. Er worden geen kosten in rekening gebracht totdat je proefperiode voorbij is.",
+    "settingsClarifier": "Je kunt altijd opzeggen via je abonnementsinstellingen in de App Store of Google Play.",
+    "disclaimer": "De betaling wordt bij bevestiging van aankoop in rekening gebracht via je Apple ID of Google Play-account. Het abonnement wordt automatisch verlengd, tenzij het voor het einde van de huidige periode wordt opgezegd. Je kunt je abonnement beheren en opzeggen in de instellingen van je store-account. Dit is een ondersteunende app, geen vervanging voor therapie of medisch advies.",
+    "plans": {
+      "monthly": "Maandelijks",
+      "yearly": "Jaarlijks"
+    },
+    "valueItems": {
+      "patternsTitle": "Emotionele patronen begrijpen",
+      "patternsDescription": "Koppel triggers, emoties, angsten, drangen, acties en uitkomsten.",
+      "pauseTitle": "Impulsieve reacties pauzeren",
+      "pauseDescription": "Gebruik Companion en Verstuur het niet vóór sms’jes, conflicten of spijt.",
+      "skillsTitle": "Regulatievaardigheden opbouwen",
+      "skillsDescription": "Oefen kalmeringstools, DBT-vaardigheden en korte lessen uit het echte leven."
+    },
+    "features": {
+      "companionTitle": "Onbeperkte AI Companion",
+      "companionDescription": "Praat door moeilijke momenten heen met persoonlijke context en geheugen.",
+      "checkinsTitle": "Dagelijkse check-ins en emotietracking",
+      "checkinsDescription": "Volg intensiteit, emoties, triggers, drangen, relaties en notities.",
+      "insightsTitle": "Persoonlijke inzichten en emotionele kaart",
+      "insightsDescription": "Bekijk opgeslagen inzichten, terugkerende patronen, triggers en voortgang in de tijd.",
+      "cbtDbtTitle": "CGT-denkregistratie en DBT-tools",
+      "cbtDbtDescription": "Oefen met herframen van gedachten, distress-tolerantie, STOP en copingvaardigheden.",
+      "calmTitle": "Stel me gerust",
+      "calmDescription": "Gebruik begeleide hulpmiddelen voor regulatie wanneer emoties heftig aanvoelen.",
+      "pauseTitle": "Pauzeren voordat je verstuurt",
+      "pauseDescription": "Bekijk reactieve berichten vóór sms’en, mailen of antwoorden.",
+      "relationshipsTitle": "Steun bij relaties en inzicht in triggers",
+      "relationshipsDescription": "Begrijp conflict, angst voor verlating, afwijzing, schaamte en herstel.",
+      "communityTitle": "Community- en reflectietools",
+      "communityDescription": "Voel je minder alleen, terwijl de grenzen voor crisis- en medische ondersteuning duidelijk blijven."
+    },
+    "includes": [
+      "Geen daglimieten",
+      "Onbeperkte AI Companion",
+      "Onbeperkte check-ins en emotietracking",
+      "Onbeperkte tools voor reflectie, cognitieve gedragstherapie, dialectische gedragstherapie, kalmeren en communicatie",
+      "Gepersonaliseerde inzichten, opgeslagen patronen en emotionele kaart",
+      "Community en taal voor veilige steun bij crisissituaties"
+    ],
+    "status": {
+      "yourMembership": "Je lidmaatschap",
+      "startTrialHero": "Start je {{trialLength}} proefperiode.",
+      "startMembershipHero": "Start je lidmaatschap.",
+      "managePlan": "Beheer je abonnement",
+      "choosePlan": "Kies je abonnement",
+      "checkingTitle": "Lidmaatschapsstatus controleren",
+      "checkingBody": "Je huidige lidmaatschap wordt geladen voordat we abonnementswijzigingen tonen.",
+      "membershipActive": "Lidmaatschap actief",
+      "membershipExpired": "Lidmaatschap verlopen",
+      "billingIssue": "Factureringsprobleem",
+      "renewalDate": "je verlengingsdatum",
+      "startTrialTitle": "Start je {{trialLength}} proefperiode",
+      "startMembershipTitle": "Start je lidmaatschap",
+      "fullAccess": "Je hebt volledige toegang tot alle functies, inclusief Companion, check-ins, tools, inzichten en Community.",
+      "expired": "Je vorige lidmaatschap is verlopen op {{date}}. Start opnieuw een lidmaatschap voor volledige toegang vanaf dag één.",
+      "trial": "Huidig abonnement: {{plan}}. De proefperiode wordt omgezet op {{date}}. Alles is ontgrendeld tijdens je proefperiode in de store.",
+      "trialDays": "Huidig abonnement: {{plan}}. De proefperiode eindigt over {{count}} dagen. Alles is ontgrendeld tijdens je proefperiode in de store.",
+      "trialOneDay": "Huidig abonnement: {{plan}}. De proefperiode eindigt over 1 dag. Alles is ontgrendeld tijdens je proefperiode in de store.",
+      "renews": "Huidig abonnement: {{plan}}. Verlengt op {{date}}. Je hebt volledige toegang tot alle functies, inclusief Companion, check-ins, tools, inzichten en Community.",
+      "activeNoDate": "Huidig abonnement: {{plan}}. Je hebt volledige toegang tot alle functies, inclusief Companion, check-ins, tools, inzichten en Community.",
+      "cancelled": "Huidig abonnement: {{plan}}. De toegang eindigt op {{date}}. Je kunt op elk moment de facturering beheren of een ander abonnement kiezen.",
+      "cancelledNoDate": "Huidig abonnement: {{plan}}. De toegang blijft actief tot het einde van de huidige betaalde periode.",
+      "billing": "Huidig abonnement: {{plan}}. We hebben een factureringsprobleem gedetecteerd{{dateText}}. Beheer je abonnement via de store om de toegang actief te houden.",
+      "pending": "Huidig abonnement: {{source}}. Het huidige abonnement blijft actief tot {{date}}. Gepland volgend abonnement: {{target}}. Je {{target}}-lidmaatschap begint nadat je huidige {{source}}-periode eindigt op {{date}}.",
+      "startTrialBody": "Start je {{trialLength}} proefperiode voor volledige toegang vanaf dag één. Annuleer op elk moment vóór het einde van de proefperiode.",
+      "startMembershipBody": "Start een lidmaatschap voor volledige toegang vanaf dag één. Annuleer op elk moment.",
+      "membershipActiveTitle": "{{plan}} lidmaatschap actief",
+      "trialActiveTitle": "{{plan}} proefperiode actief",
+      "membershipCancelledTitle": "{{plan}} lidmaatschap geannuleerd"
+    },
+    "actions": {
+      "continue": "Verdergaan naar BPD Companion",
+      "manage": "Bestaand abonnement beheren",
+      "scheduled": "Wissel ingepland naar {{plan}}",
+      "switch": "Wisselen naar {{plan}}",
+      "purchaseTrial": "Start {{trialLength}} proefperiode",
+      "purchaseMembership": "Start lidmaatschap",
+      "loading": "Lidmaatschapsopties laden..."
+    },
+    "planChange": {
+      "androidDated": "Je behoudt je {{source}}-lidmaatschap tot {{date}}. Daarna begint je {{target}}-lidmaatschap.",
+      "androidGeneric": "Je behoudt je {{source}}-lidmaatschap tot je huidige factureringsperiode eindigt. Daarna begint je {{target}}-lidmaatschap.",
+      "iosMonthlyToYearly": "Je jaarlidmaatschap kan direct ingaan. Apple toont het exacte bedrag en eventuele verrekening voordat je bevestigt.",
+      "iosYearlyToMonthly": "Je maandlidmaatschap begint naar verwachting nadat je huidige jaarperiode eindigt. Apple bevestigt de ingangsdatum voordat je bevestigt.",
+      "iosGeneric": "Apple toont vóór je bevestigt wanneer het nieuwe abonnement begint en eventuele verrekening."
+    },
+    "personalization": {
+      "relationship": "Relatiestress lijkt de laatste tijd actief. Het lidmaatschap houdt Companion, Don't Send It en ondersteuning bij relaties beschikbaar.",
+      "intense": "Het lijkt een intense week. Het lidmaatschap houdt kalmerende tools en Companion-ondersteuning beschikbaar wanneer je die nodig hebt.",
+      "practice": "Met het lidmaatschap kun je blijven oefenen: begrijp het patroon, pauzeer de reactie, kies de volgende stap."
+    },
+    "anchors": {
+      "weekly_reflection": "Verdergaan met diepere wekelijkse reflectie-inzichten",
+      "therapist_report": "Bewaar een volledig overzicht van je therapierapporten",
+      "unlimited_ai": "Verdergaan met onbeperkte AI Companion-ondersteuning",
+      "relationship_analysis": "Verdergaan met ondersteuning bij relatiepatronen",
+      "emotional_profile": "Ontdek diepere intelligentie over emotionele patronen",
+      "secure_rewrite": "Verdergaan met rustige, respectvolle herschrijvingen",
+      "message_simulation": "Zie waarschijnlijke uitkomsten voordat je verzendt",
+      "message_health_scoring": "Krijg een gedetailleerde analyse van de mentale gezondheid van berichten",
+      "communication_insights": "Ontdek je communicatiepatronen",
+      "unlimited_rewrites": "Verdergaan met onbeperkte herschrijvingen van berichten",
+      "fallback": "Verdergaan met diepere ondersteuningstools"
+    },
+    "trialReminder": {
+      "today": "Vandaag — Start je {{trialLength}} proefperiode",
+      "reminder": "Voor het einde — We herinneren je eraan",
+      "day3": "Na je proefperiode — Ga verder met je gekozen abonnement, tenzij je opzegt",
+      "reassurance": "We herinneren je voordat je proefperiode eindigt.",
+      "permissionNote": "Als je na het afrekenen meldingen toestaat, stuurt BPD Companion één herinnering ongeveer 24 uur voordat je proefperiode eindigt."
+    }
+  },
+  "today": {
+    "checkInToday": "Check-in van vandaag",
+    "complete": "Check-in van vandaag voltooid",
+    "viewInsights": "Bekijk de inzichten van vandaag",
+    "intensityQuestion": "Hoe intens voelt dit nu?",
+    "intensityLow": "1 = heel goed te hanteren",
+    "intensityHigh": "10 = overweldigend",
+    "custom": {
+      "trigger": "Schrijf op wat dit heeft getriggerd",
+      "emotion": "Schrijf op wat je voelt",
+      "sensation": "Schrijf op waar je het voelt",
+      "urge": "Schrijf de drang op",
+      "notes": "Wat je ook wilt zeggen..."
+    },
+    "actions": {
+      "back": "Terug",
+      "done": "Gereed",
+      "save": "Opslaan",
+      "next": "Volgende",
+      "lastHint": "Tik op een tool om het te proberen, of op Gereed om te sluiten",
+      "notesHint": "Dit wordt opgeslagen in je dagboek",
+      "skipHint": "Je mag overslaan — kies wat goed voelt",
+      "talkThrough": "Praat dit door",
+      "companionHigh": "Krijg rustiger ondersteuning met AI Companion",
+      "companionProcess": "Verwerk wat je voelt met AI Companion"
+    },
+    "options": {
+      "emotions": {
+        "e1": "Angstig",
+        "e2": "Boos",
+        "e3": "Verdrietig",
+        "e4": "Leeg",
+        "e5": "Beschaamd",
+        "e6": "Eenzaam",
+        "e7": "Afgewezen",
+        "e8": "In de steek gelaten",
+        "e9": "Jaloers",
+        "e10": "Verdoofd",
+        "e11": "Overweldigd",
+        "e12": "Kalm",
+        "e13": "Iets anders"
+      },
+      "triggers": {
+        "t1": "Vertraagd antwoord",
+        "t2": "Verandering in toon",
+        "t3": "Gevoel genegeerd te worden",
+        "t4": "Kritiek",
+        "t5": "Conflict",
+        "t6": "Schaamte",
+        "t7": "Eenzaamheid",
+        "t8": "Slaap",
+        "t9": "Werk/school",
+        "t10": "Familie",
+        "t11": "Geld",
+        "t12": "Iets anders"
+      },
+      "body": {
+        "b1": "Borst",
+        "b2": "Maag",
+        "b3": "Keel",
+        "b4": "Hoofd",
+        "b5": "Kaak",
+        "b6": "Schouders",
+        "b7": "Handen",
+        "b8": "Hele lichaam / overal",
+        "b9": "Dat weet ik niet",
+        "b10": "Iets anders"
+      },
+      "urges": {
+        "u1": "Opnieuw sms'en",
+        "u2": "Herhaaldelijk bellen",
+        "u3": "Ruziën",
+        "u4": "Zich terugtrekken",
+        "u5": "Te veel excuses maken",
+        "u6": "Sociale media checken",
+        "u7": "Om geruststelling vragen",
+        "u8": "Geld uitgeven",
+        "u9": "Drinken/middelen gebruiken",
+        "u10": "De relatie beëindigen",
+        "u11": "Iets kwetsends zeggen",
+        "u12": "Dat weet ik niet",
+        "u13": "Iets anders"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Ouder",
+        "friend": "Vriend",
+        "ex": "Ex",
+        "coworker": "Collega",
+        "other": "Anders"
+      }
+    },
+    "steps": {
+      "triggersTitle": "Wat heeft dit veroorzaakt?",
+      "triggersSubtitle": "Selecteer alles wat van toepassing is. Geen oordeel hier.",
+      "relationshipsTitle": "Wie was hierbij betrokken?",
+      "relationshipsSubtitle": "Optioneel. Dit helpt om relatie-inzichten specifiek te houden.",
+      "emotionsTitle": "Wat voel je?",
+      "emotionsSubtitle": "Geef het een naam om het te temmen. Kies wat past.",
+      "bodyTitle": "Waar voel je het?",
+      "bodySubtitle": "Je lichaam heeft wijsheid. Merk op waar.",
+      "urgesTitle": "Welke urges komen op?",
+      "urgesSubtitle": "Het is oké om urges te hebben. Door ze te benoemen krijg je meer grip.",
+      "intensityTitle": "Hoe intens voelt dit nu?",
+      "intensitySubtitle": "1 = goed te hanteren · 10 = overweldigend",
+      "notesTitle": "Nog iets?",
+      "notesSubtitle": "Optioneel. Schrijf op wat je kwijt moet.",
+      "suggestionsTitle": "Hier voor je",
+      "suggestionsSubtitle": "Op basis van wat je hebt gedeeld, kan dit nu helpen."
+    },
+    "intensityLabels": {
+      "manageable": "Goed te doen",
+      "difficult": "Moeilijk",
+      "veryIntense": "Zeer intens",
+      "overwhelming": "Overweldigend"
+    },
+    "home": {
+      "today": "Vandaag",
+      "subtitle": "Één eerlijk signaal is genoeg om te beginnen.",
+      "quickCheckIn": "Snelle check-in",
+      "checkInTitle": "Hoe voel je je nu?",
+      "completedTitle": "Check-in van vandaag voltooid ✓",
+      "notesHeader": "Snelle check-in voor vandaag",
+      "whatFeelsClosest": "Wat komt het dichtst in de buurt?",
+      "whatInfluenced": "Wat heeft dit beïnvloed?",
+      "optionalChoose": "Optioneel. Kies alles wat past.",
+      "customInfluence": "Schrijf op wat dit heeft beïnvloed",
+      "anyoneInvolved": "Was er iemand betrokken?",
+      "contextHint": "Optioneel. Dit kan alleen jij zijn, een andere persoon of een situatie.",
+      "customContext": "Schrijf wie of wat de context is",
+      "recommendedNextStep": "Aanbevolen volgende stap",
+      "medicationDue": "Medicatie moet worden ingenomen",
+      "appointmentToday": "Afspraak vandaag",
+      "upcomingAppointment": "Aankomende afspraak",
+      "quietWin": "Stille overwinning",
+      "greetings": {
+        "stillUp": "Nog wakker?",
+        "morning": "Goedemorgen",
+        "afternoon": "Goedemiddag",
+        "evening": "Goedenavond",
+        "windingDown": "Aan het afschakelen?"
+      },
+      "saved": {
+        "created": "Check-in van vandaag opgeslagen.",
+        "updated": "Check-in van vandaag bijgewerkt."
+      },
+      "actions": {
+        "calmMeDown": "Tot rust brengen",
+        "companion": "Maatje",
+        "dontSendIt": "Niet versturen",
+        "taken": "Ingenomen",
+        "talkToCompanion": "Praat met Companion",
+        "viewInsights": "Bekijk inzichten",
+        "editCheckIn": "Check-in bewerken",
+        "saveCheckIn": "Check-in opslaan",
+        "saveFirst": "Sla eerst de check-in op",
+        "gotIt": "Begrepen",
+        "continue": "Doorgaan"
+      },
+      "spiral": {
+        "kicker": "Detectie van een spiraal",
+        "title": "We hebben soortgelijke patronen eerder gezien.",
+        "body": "Dit lijkt op een patroon dat eerder tot spanning heeft geleid. Dat is niet zeker, maar nu even vertragen kan helpen.",
+        "evidence": "Signalen: {{signals}}. Zekerheid: {{confidence}}%."
+      },
+      "detailLabels": {
+        "emotion": "Emotie",
+        "strength": "Sterkte",
+        "intensity": "Intensiteit",
+        "influence": "Invloed",
+        "context": "Context",
+        "time": "Tijd"
+      },
+      "empty": {
+        "notAdded": "Niet toegevoegd",
+        "noInfluence": "Geen invloed vastgelegd",
+        "noContext": "Geen context vastgelegd"
+      },
+      "intensityLabels": {
+        "slight": "Licht",
+        "noticeable": "Opvallend",
+        "strong": "Sterk",
+        "veryStrong": "Zeer sterk",
+        "mild": "Mild",
+        "moderate": "Matig",
+        "intense": "Intens",
+        "veryIntense": "Zeer intens"
+      },
+      "emotions": {
+        "calm": "Rustig",
+        "hopeful": "Hoopvol",
+        "proud": "Trots",
+        "grateful": "Dankbaar",
+        "happy": "Blij",
+        "connected": "Verbonden",
+        "motivated": "Gemotiveerd",
+        "okay": "Oké",
+        "anxious": "Bezorgd",
+        "angry": "Boos",
+        "sad": "Verdrietig",
+        "empty": "Leeg",
+        "ashamed": "Beschaamd",
+        "rejected": "Afgewezen",
+        "abandoned": "In de steek gelaten",
+        "overwhelmed": "Overweldigd",
+        "numb": "Verdoofd",
+        "lonely": "Eenzaam",
+        "triggered": "Getriggerd",
+        "other": "Overig/aangepast"
+      },
+      "triggers": {
+        "abandonment_fear": "Angst om verlaten te worden",
+        "relationship_conflict": "Relatieconflict",
+        "delayed_reply": "Vertraagde reactie",
+        "feeling_ignored": "Genegeerd voelen",
+        "criticism": "Kritiek",
+        "loneliness": "Eenzaamheid",
+        "shame": "Schaamte",
+        "work": "Werk/school",
+        "family": "Familie",
+        "money": "Geld",
+        "sleep": "Slaap",
+        "good_sleep": "Goede slaap",
+        "exercise": "Beweging",
+        "supportive_conversation": "Ondersteunend gesprek",
+        "felt_connected": "Zich verbonden voelen",
+        "completed_something": "Iets afgerond",
+        "time_outside": "Tijd buiten",
+        "therapy_session": "Therapie/sessie",
+        "medication_routine": "Medicijnroutine",
+        "self_care": "Zelfzorg",
+        "work_progress": "Werkvoortgang",
+        "proud_moment": "Iets waar ik trots op ben",
+        "other": "Overig/aangepast"
+      },
+      "contexts": {
+        "none": "Niemand / alleen ik",
+        "partner": "Partner",
+        "friend": "Vriend",
+        "family": "Familie",
+        "work_school": "Werk/school",
+        "community": "Gemeenschap",
+        "other": "Overig/aangepast"
+      },
+      "relationships": {
+        "partner": "Partner",
+        "parent": "Ouder",
+        "friend": "Vriend",
+        "ex": "Ex",
+        "coworker": "Collega",
+        "other": "Overig"
+      },
+      "recommendations": {
+        "calm": {
+          "title": "Begin met je lichaam tot rust te brengen",
+          "body": "Als emoties heel intens voelen, stelt BPD Companion een grounding-oefening voor vóór je gaat reflecteren.",
+          "cta": "Start met Kalmeer me"
+        },
+        "pause": {
+          "title": "Pauzeer voordat je reageert",
+          "body": "Controleer het bericht of antwoord voordat je het verstuurt.",
+          "cta": "Open Niet Verzenden"
+        },
+        "reflect": {
+          "title": "Noem wat eronder zit",
+          "body": "Een paar woorden kunnen helpen om een vaag gevoel om te zetten in iets waar je voor kunt zorgen.",
+          "cta": "Voeg een reflectie toe"
+        },
+        "positive": {
+          "title": "Merk op wat hielp",
+          "savedBody": "Je check-in is opgeslagen. Positieve en stabiele momenten laten zien wat je steun geeft.",
+          "unsavedBody": "Sla op wat dit heeft beïnvloed, zodat je toekomstige inzichten kunnen zien wat helpt."
+        },
+        "default": {
+          "savedTitle": "Je inzicht groeit",
+          "unsavedTitle": "Houd het simpel",
+          "savedBody": "Je check-in is opgeslagen. Kleine entries laten patronen in de loop van de tijd zien.",
+          "unsavedBody": "Sla deze check-in op. Kleine, eerlijke entries maken de app na verloop van tijd nuttiger."
+        }
+      },
+      "smallInsight": {
+        "title": "Klein inzicht",
+        "moreCheckins": "Voltooi meer check-ins om je eerste emotionele patroon vrij te spelen.",
+        "average": "Je recente check-ins hebben een gemiddelde intensiteit van {{average}}/10. Blijf check-ins doen om dit patroon duidelijker te maken."
+      },
+      "tutorial": {
+        "title": "Hoe BPD Companion helpt",
+        "steps": [
+          "Vandaag: sla één snelle emotionele check-in op",
+          "Companion: praat door wat er gebeurde",
+          "Tools: kalmeer, pauzeer of reflecteer vóór je reageert",
+          "Inzichten: zie patronen duidelijker worden",
+          "Community: kom in contact met lotgenoten",
+          "Profiel: lidmaatschap en instellingen beheren"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "homeTitle": "Wat heb je nu nodig?",
+    "homeSubtitle": "Kies het moment waarin je bent. BPD Companion brengt je naar één nuttige actie.",
+    "suggested": "Aanbevolen",
+    "moreSupport": "Meer steun",
+    "secondary": {
+      "medications": {
+        "title": "Medicatie",
+        "description": "Houd medicatieschema's, doseringen, notities en de vandaag ingenomen doses bij."
+      },
+      "appointments": {
+        "title": "Afspraken",
+        "description": "Houd therapie-, psychiatrie-, arts- en groepsafspraken georganiseerd."
+      },
+      "community": {
+        "title": "Community",
+        "description": "Lees mee en deel met anderen die het begrijpen. Steun van lotgenoten, geen crisissteun of medisch advies."
+      },
+      "skillLibrary": "Skillbibliotheek",
+      "library": {
+        "bpdAcademy": {
+          "title": "BPD Academy",
+          "description": "Korte lessen van 2-5 minuten voor echte momenten"
+        },
+        "relationshipSimulator": {
+          "title": "Relatie Simulator",
+          "description": "Oefen lastige gesprekken veilig"
+        },
+        "rewriteMessage": {
+          "title": "Schrijf het bericht opnieuw",
+          "description": "Oefen rustige, duidelijke communicatie"
+        },
+        "spotDistortion": {
+          "title": "Herken de vertekening",
+          "description": "Herken gedachtelezen, catastroferen en meer"
+        },
+        "emotionalDetective": {
+          "title": "Emotiedetective",
+          "description": "Oefen met het vinden van trigger → uitkomst-ketens"
+        },
+        "dbt": {
+          "title": "DBT-vaardighedenacademie",
+          "description": "Praktijkscenario's uit de echte wereld"
+        },
+        "grounding": {
+          "title": "Kalmeer me",
+          "description": "Routine voor 2 minuten verlichting"
+        },
+        "cbtThoughtRecord": {
+          "title": "CBT-gedachtenregistratie",
+          "description": "Daag een pijnlijke automatische gedachte uit"
+        }
+      }
+    },
+    "calmTitle": "Kalmeer nu",
+    "calmDescription": "Bij intense emoties, paniek of overweldiging. Start Kalmeer me.",
+    "calmAction": "Kalm me",
+    "pauseTitle": "Pauzeer voordat je reageert",
+    "pauseDescription": "Voor appen, ruzie maken of impulsieve drang. Creëer een kleine ruimte vóór actie.",
+    "pauseAction": "Eerst pauzeren",
+    "triggerTitle": "Begrijp een trigger",
+    "triggerDescription": "Breng wat er gebeurde in kaart als trigger, emotie, angst en drang.",
+    "triggerAction": "Ontdek de keten",
+    "reflectTitle": "Reflecteer en leer",
+    "reflectDescription": "Haal na iets wat is gebeurd de les eruit en wat je hierna kunt proberen.",
+    "reflectAction": "Vind de les",
+    "structured": {
+      "progress": "{{current}} van {{total}}",
+      "purposeLabel": "Deze tool beantwoordt:",
+      "completionThoughtTitle": "Gedachtenregistratie opgeslagen.",
+      "completionReflectionTitle": "Reflectie opgeslagen.",
+      "completionBody": "Het is toegevoegd aan je emotionele kaart, zodat Companion en Inzichten het later kunnen gebruiken.",
+      "savedSummary": "Opgeslagen samenvatting",
+      "viewRecords": "Bekijken in Inzichten / Records",
+      "talkToCompanion": "Praat hierover met Companion",
+      "backToTools": "Terug naar Tools",
+      "startAgain": "Reflecteer op iets anders",
+      "pastRecords": "Eerdere records",
+      "thoughtRecord": "Gedachtenregistratie",
+      "intensity": "intensiteit",
+      "askCompanion": "Vraag Companion om te helpen met deze stap",
+      "saved": "Opgeslagen",
+      "saveReflection": "Reflectie opslaan",
+      "next": "Volgende",
+      "notRecorded": "Niet geregistreerd",
+      "notSure": "Nog niet zeker."
+    },
+    "reflect": {
+      "eyebrow": "Reflecteren en leren",
+      "title": "De les trekken",
+      "subtitle": "Dit is voor nadat er iets is gebeurd. Merk op wat hielp, wat het moeilijker maakte en wat je de volgende keer wilt proberen.",
+      "purpose": "Wat kan ik hiervan leren?",
+      "steps": {
+        "event": {
+          "label": "Gebeurtenis",
+          "question": "Wat is er gebeurd?",
+          "placeholder": "Beschrijf de situatie kort..."
+        },
+        "lesson": {
+          "label": "Les",
+          "question": "Wat heb je geleerd?",
+          "placeholder": "Voorbeeld: Ik moet even pauzeren voordat ik om geruststelling vraag..."
+        },
+        "different": {
+          "label": "De volgende keer",
+          "question": "Wat zou je de volgende keer anders doen?",
+          "placeholder": "Voorbeeld: 20 minuten wachten, Don’t Send It gebruiken, direct vragen..."
+        },
+        "helped": {
+          "label": "Geholpen",
+          "question": "Wat hielp?",
+          "placeholder": "Voorbeeld: Ademen, weglopen, praten met Companion..."
+        },
+        "worse": {
+          "label": "Moeilijker",
+          "question": "Wat maakte het erger?",
+          "placeholder": "Voorbeeld: Mijn telefoon steeds checken, snel berichten sturen..."
+        },
+        "emotion": {
+          "label": "Emotie",
+          "question": "Welke emotie was het belangrijkst in deze reflectie?",
+          "placeholder": "Voorbeeld: Angst, schaamte, boosheid, verdriet..."
+        },
+        "intensity": {
+          "label": "Intensiteit",
+          "question": "Hoe intens was het op het hoogtepunt?",
+          "placeholder": "Kies 1-10"
+        }
+      },
+      "summary": {
+        "whatHappened": "Wat er gebeurde: {{value}}",
+        "learned": "Wat ik heb geleerd: {{value}}",
+        "different": "De volgende keer wil ik proberen: {{value}}",
+        "helped": "Wat hielp: {{value}}",
+        "worse": "Wat het erger maakte: {{value}}"
+      },
+      "companionPrompt": "Help me om van deze reflectie één praktische les te maken.\nWat er gebeurde: {{whatHappened}}\nWat ik heb geleerd: {{learned}}\nWat ik de volgende keer anders zou doen: {{different}}\nWat hielp: {{helped}}\nWat het erger maakte: {{worse}}\nHoud het alsjeblieft kort en help me één volgende stap te kiezen."
+    },
+    "trigger": {
+      "eyebrow": "De trigger begrijpen",
+      "title": "De emotionele keten ontrafelen",
+      "subtitle": "Vertraag het moment: trigger → betekenis → angst → drang. Dit is om te begrijpen wat er emotioneel gebeurde.",
+      "purpose": "Wat raakte dit in mij?",
+      "steps": {
+        "whatHappened": {
+          "label": "Trigger",
+          "question": "Wat is er gebeurd?",
+          "placeholder": "Voorbeeld: Ze reageerden met één woord nadat ik de hele dag had gewacht..."
+        },
+        "meaning": {
+          "label": "Betekenis",
+          "question": "Wat betekende dit op dat moment voor jou?",
+          "placeholder": "Voorbeeld: Het voelde alsof ik iets verkeerd had gedaan of alsof ze afstand namen..."
+        },
+        "fear": {
+          "label": "Angst",
+          "question": "Waar was je bang voor?",
+          "placeholder": "Voorbeeld: Dat ze zouden weggaan, me afwijzen of niet meer om me zouden geven..."
+        },
+        "emotion": {
+          "label": "Emotie",
+          "question": "Welke emotie kwam op?",
+          "placeholder": "Voorbeeld: Angst, boosheid, schaamte, verdriet, leegte..."
+        },
+        "intensity": {
+          "label": "Intensiteit",
+          "question": "Hoe intens voelde het?",
+          "placeholder": "Kies 1-10"
+        },
+        "urge": {
+          "label": "Drang",
+          "question": "Welke drang kwam op?",
+          "placeholder": "Voorbeeld: Nog een bericht sturen, terugtrekken, ruzie maken, sorry zeggen, sociale media checken..."
+        },
+        "action": {
+          "label": "Actie",
+          "question": "Wat heb je gedaan?",
+          "placeholder": "Voorbeeld: Ik stuurde nog een bericht, bleef stil, leidde mezelf af..."
+        },
+        "outcome": {
+          "label": "Uitkomst",
+          "question": "Wat gebeurde er daarna?",
+          "placeholder": "Voorbeeld: Ik voelde even opluchting, daarna meer angst..."
+        }
+      },
+      "summary": {
+        "trigger": "Trigger: {{value}}",
+        "meaning": "Betekenis: {{value}}",
+        "fear": "Angst: {{value}}",
+        "emotion": "Emotie: {{value}}",
+        "urge": "Drang: {{value}}",
+        "action": "Actie: {{value}}",
+        "outcome": "Uitkomst: {{value}}",
+        "possiblePattern": "Mogelijk patroon: {{value}}",
+        "patternWithFear": "{{trigger}} raakte {{fear}}.",
+        "patternFallback": "Blijf dit bijhouden om het patroon duidelijker te zien.",
+        "suggestedNextStep": "Voorgestelde volgende stap: kies één kalmerende of uitstellende actie voordat je verder reageert."
+      },
+      "companionPrompt": "Help me deze trigger te begrijpen met behulp van de emotionele tijdlijn.\nWat er gebeurde: {{whatHappened}}\nWat het voor mij betekende: {{meaning}}\nAngst: {{fear}}\nEmotie: {{emotion}}\nDrang: {{urge}}\nActie: {{action}}\nUitkomst: {{outcome}}\nVat alsjeblieft de mogelijke angst, het mogelijke patroon en één volgende stap samen."
+    },
+    "calm": {
+      "headerTitle": "Tot rust brengen",
+      "headerSubtitle": "Kies een korte reset",
+      "kicker": "1, 2 of 5 minuten reset",
+      "title": "Tot rust brengen",
+      "body": "We vertragen je ademhaling, verankeren je zintuigen en benoemen wat de urgentie mogelijk aandrijft.",
+      "supportItems": [
+        "Begeleide ademhaling",
+        "Begeleide gronding",
+        "Tot rust brengen-flow"
+      ],
+      "chooseLength": "Kies je lengte",
+      "durationDescriptions": {
+        "60": "Snelle reset",
+        "120": "Aanbevolen",
+        "300": "Diepere rust"
+      },
+      "durationAccessibility": "Kies een Calm Me Down-sessie van {{label}}, {{description}}",
+      "intensityBefore": "Hoe intens is het nu?",
+      "intensityAfter": "Waar zit je intensiteit nu?",
+      "start": "Start Tot rust brengen",
+      "steps": {
+        "breathe": "Stap 1 van 4 · ademen",
+        "anchor": "Stap 2 van 4 · verankeren",
+        "pattern": "Stap 3 van 4 · personaliseren",
+        "after": "Stap 4 van 4 · daarna"
+      },
+      "breath": {
+        "inhale": "Inademen",
+        "hold": "Vasthouden",
+        "exhale": "Uitademen"
+      },
+      "cycle": "Cyclus {{current}} van {{total}}. {{cue}}",
+      "exhaleCue": "Laat de uitademing langzaam en volledig zijn.",
+      "followCue": "Volg de aanwijzing en houd het zacht.",
+      "skipBreathing": "Ademhalen overslaan",
+      "anchorTitle": "Kom terug naar nu",
+      "anchors": [
+        "Druk je voeten in de vloer en merk op waarop je steunt.",
+        "Zoek één rechte lijn, één zachte kleur en één object dat niet beweegt.",
+        "Leg één hand ergens stevig neer. Laat je lichaam weten dat dit moment is, niet elk moment."
+      ],
+      "didThis": "Ik heb dit gedaan",
+      "patternTitle": "Noem de golf zonder eraan toe te geven",
+      "support": {
+        "relationship": "Relatiestress kan urgentie als gevaar laten voelen. Op dit moment is het enige wat je hoeft te doen, je lichaam tot rust brengen.",
+        "abandonment": "Angst om verlaten te worden kan onmiddellijk en overtuigend voelen. Je hoeft de relatie in precies dit ene moment niet op te lossen.",
+        "shame": "Schaamte kan het laten voelen alsof je hele zelf het probleem is. Op dit moment scheiden we het gevoel van wie je bent.",
+        "conflict": "Conflict kan je zenuwstelsel gespannen houden voor de klap. Laat je lichaam eerst zakken voordat je beslist wat je gaat doen.",
+        "default": "Dit is een golf. Die kan intens zijn zonder blijvend te zijn. We bewegen samen door de komende twee minuten."
+      },
+      "basedOnEntries": "Op basis van je invoer",
+      "patternBoth": "{{emotion}} komt vaak op rond {{trigger}}.",
+      "patternTrigger": "{{trigger}} kwam naar voren in je recente check-ins.",
+      "patternEmotion": "{{emotion}} kwam naar voren in je recente check-ins.",
+      "patternFallback": "Ik zal dit verder personaliseren naarmate je check-ins doet en reflecteert.",
+      "statement": "“Ik kan dit sterk voelen en toch wachten voordat ik handel.”",
+      "checkIntensity": "Mijn intensiteit checken",
+      "afterBody": "Je hoeft niet perfect kalm te zijn. Een verschuiving van één punt telt ook.",
+      "finish": "Afronden",
+      "completeShift_one": "Je bent {{count}} punt(en) gezakt.",
+      "completeShift_other": "Je bent {{count}} punten gedaald.",
+      "completeNoShift": "Je bent bij het moment gebleven.",
+      "completeBody": "Dat is de oefening: vertraag je lichaam, benoem de golf, kies de volgende stap vanuit meer rust.",
+      "talkTitle": "Praat erover",
+      "talkBody": "Laat Companion je helpen bepalen wat je nu het beste kunt doen.",
+      "pauseTitle": "Verzend het nog niet",
+      "pauseBody": "Bekijk een bericht voordat je reageert.",
+      "okay": "Het gaat nu even goed met me",
+      "intensityLabels": {
+        "calmer": "Iets rustiger",
+        "activated": "Nog steeds geactiveerd",
+        "intense": "Zeer intens",
+        "overwhelming": "Overweldigend"
+      }
+    },
+    "dontSend": {
+      "eyebrow": "Niet verzenden",
+      "title": "Pauzeer voordat je verzendt",
+      "subtitle": "Plak het bericht. We helpen je het resultaat te verduidelijken dat je wilt en te reageren vanuit meer rust.",
+      "inputTitle": "Plak het bericht hier",
+      "placeholder": "Plak het bericht hier...",
+      "recipientQuestion": "Voor wie is dit?",
+      "outcomeQuestion": "Welk resultaat wil je echt?",
+      "outcomeHint": "Kies eerst het resultaat, zodat de herschreven versie emotioneel gereguleerd en effectief kan zijn.",
+      "instructionQuestion": "Pas de herschrijving aan (optioneel)",
+      "analyze": "Analyseer voordat je verzendt",
+      "noBlock": "Dit zal je nooit ervan weerhouden om te verzenden. Het geeft je een pauze, een patrooncheck en een rustiger alternatief.",
+      "reactiveTitle": "Dit kan een reactie uit impuls zijn",
+      "groundedTitle": "Dit lijkt over het algemeen goed gegrond",
+      "scoreBody": "Waarschijnlijke emotionele toestand: {{state}} · Impulsiviteitsrisico: {{risk}}",
+      "sections": {
+        "hearing": "Wat ik opmerk",
+        "intensity": "Emotionele intensiteit",
+        "risk": "Waarom dit risiconiveau",
+        "consequences": "Mogelijke gevolgen",
+        "pattern": "Patrooncheck",
+        "noticing": "Wat ik opmerk",
+        "rewrites": "Rustiger versies",
+        "waiting": "Suggestie om te wachten"
+      },
+      "estimatedIntensity": "Geschat op {{intensity}}/10. Waarschijnlijke emotionele toestand: {{state}}.",
+      "copied": "Gekopieerd",
+      "copy": "Versie kopiëren",
+      "saved": "Opgeslagen",
+      "saveDraft": "Opgeslagen concept bewaren",
+      "saveExplanation": "Met Opgeslagen concept bewaren worden het origineel en de gekozen herschrijving opgeslagen als niet verzonden, zodat je het later kunt bekijken in de berichtgeschiedenis.",
+      "discuss": "Bespreek met Companion",
+      "recipients": {
+        "partner": "Partner",
+        "parent": "Ouder",
+        "friend": "Vriend",
+        "ex": "Ex",
+        "coworker": "Collega",
+        "other": "Anders"
+      },
+      "outcomes": {
+        "express_hurt": "Pijn uiten",
+        "set_boundary": "Een grens stellen",
+        "start_conversation": "Een gesprek beginnen",
+        "get_response": "Een reactie krijgen",
+        "end_relationship": "De relatie beëindigen",
+        "vent_only": "Alleen even ventileren"
+      },
+      "instructions": {
+        "more_direct": "Directer maken",
+        "less_direct": "Minder direct",
+        "more_compassionate": "Meer meelevend",
+        "more_assertive": "Meer assertief",
+        "shorter": "Korter",
+        "longer": "Langer"
+      },
+      "risk": {
+        "low": "Laag",
+        "medium": "Gemiddeld",
+        "high": "Hoog",
+        "very_high": "Zeer hoog"
+      },
+      "signals": {
+        "threatening language": "bedreigende taal",
+        "personal attack": "persoonlijke aanval",
+        "hostility": "vijandigheid",
+        "repeated accusations": "herhaalde beschuldigingen",
+        "urgency or pressure": "dringendheid of druk",
+        "contempt or cutoff language": "minachtende of afhakende taal",
+        "high activation in tone": "sterk geactiveerde toon",
+        "emotional venting": "emotioneel ventileren"
+      },
+      "waiting": {
+        "5 min": "5 min",
+        "20 min": "20 min",
+        "1 hour": "1 uur",
+        "Tomorrow": "Morgen"
+      },
+      "companionPrompt": "Ik heb Niet Verzenden gebruikt en wil dit bespreken voordat ik reageer.\n\nOrigineel bericht: {{message}}\n\nEmotionele intensiteit: {{intensity}}/10\nWaarschijnlijke emotionele toestand: {{state}}\nImpulsiviteitsrisico: {{risk}}\nWaarom: {{reason}}\nVoor wie dit is: {{recipient}}\nGewenst resultaat: {{outcome}}\nPatrooncheck: {{patterns}}\n\nHerschrijfopties: {{rewrites}}\nSuggestie om te wachten: {{waiting}}\n\nHelp me begrijpen wat ik echt nodig heb en of ik moet wachten voordat ik iets verzend."
+    }
+  }
+}

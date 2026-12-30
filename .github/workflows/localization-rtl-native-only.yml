@@ -1,0 +1,134 @@
+name: BPD isolated Arabic and Hebrew native capture
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-rtl-native-only.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bpd-sandbox-native-screens
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: macos-15
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [native]
+    env:
+      CI: 'true'
+      BPD_CAPTURE_ONLY: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_NO_DOTENV: '1'
+      BPD_LOCALIZATION_QA_LOCAL: '1'
+      CAPTURE_APP: ${{ matrix.runtime == 'expo-go' && 'host.exp.Exponent' || 'app.bpdcompanion.screenshotqa' }}
+    defaults:
+      run:
+        working-directory: expo
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare disposable simulator-only application
+        run: |
+          node --check scripts/prepare-localization-capture.mjs
+          python3 -m py_compile scripts/capture-sandbox-driver.py
+          node scripts/prepare-localization-capture.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('app.config.ts')
+          s=p.read_text()
+          assert 'supportsRTL:true' in s
+          p.write_text(s.replace('supportsRTL:true','supportsRTL:true,forcesRTL:true').replace('localizationQA:true','localizationQA:true,supportsRTL:true,forcesRTL:true'))
+          PY
+          npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Generate native simulator project
+        if: matrix.runtime == 'native'
+        run: |
+          npx expo prebuild --platform ios --clean --no-install
+          cd ios
+          pod install
+      - name: Boot iPhone 16 Pro simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[d for xs in json.load(sys.stdin)["devices"].values() for d in xs if "iPhone" in d.get("name","")]; assert ds,"No available iOS simulator"; p=[d for d in ds if d["name"] == "iPhone 16 Pro"]; assert p,"No iPhone 16 Pro"; print(p[-1]["udid"])')
+          echo "CAPTURE_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo "Status bar override unavailable; visual QA required"
+          xcrun simctl list devices booted
+      - name: Compile unsigned simulator-only release build
+        if: matrix.runtime == 'native'
+        run: |
+          set -o pipefail
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' | head -1)
+          test -n "$WORKSPACE"
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator -destination "id=$CAPTURE_UDID" -derivedDataPath "$RUNNER_TEMP/bpd-capture-build" ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee "$RUNNER_TEMP/bpd-xcode.log" | awk '/^(CompileC|SwiftCompile|Ld |PhaseScriptExecution|error:|\*\* BUILD)/{print; fflush()}'
+          APP=$(find "$RUNNER_TEMP/bpd-capture-build/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' | head -1)
+          test -d "$APP"
+          ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          test "$ID" = app.bpdcompanion.screenshotqa
+          xcrun simctl install "$CAPTURE_UDID" "$APP"
+          xcrun simctl launch "$CAPTURE_UDID" "$ID" -AppleLanguages '(ar,he,en)' -AppleLocale ar_SA -RCTI18nUtil_allowRTL YES -RCTI18nUtil_forceRTL YES
+      - name: Verify application filesystem handshake
+        run: |
+          mkdir -p "$RUNNER_TEMP/bpd-raw"
+          xcrun simctl io "$CAPTURE_UDID" screenshot "$RUNNER_TEMP/bpd-raw/initial.png"
+          python3 -u scripts/capture-sandbox-driver.py --udid "$CAPTURE_UDID" --app-id "$CAPTURE_APP" --out "$RUNNER_TEMP/bpd-raw" --wait-only
+      - name: Verify native RTL direction and routes on both languages
+        run: |
+          python3 -u scripts/capture-sandbox-driver.py --udid "$CAPTURE_UDID" --app-id "$CAPTURE_APP" --out "$RUNNER_TEMP/bpd-raw" --locales ar he
+          swift scripts/review-simulator-capture.swift "$RUNNER_TEMP/bpd-raw" > "$RUNNER_TEMP/ocr-rtl.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BPD-rtl-native-captures
+          path: |
+            ${{ runner.temp }}/bpd-raw
+            ${{ runner.temp }}/ocr-rtl.json
+          retention-days: 14
+  render:
+    needs: capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retrieve genuine native pilot captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download ${{ github.run_id }} --repo "${{ github.repository }}" --name BPD-rtl-native-captures --dir "$RUNNER_TEMP/native"
+      - name: Install renderer and supporting fonts
+        working-directory: expo
+        run: |
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-noto-extra
+          npx playwright install --with-deps chromium
+      - name: Render all 20 verified native-based assets
+        working-directory: expo
+        run: |
+          node scripts/render-international-assets.mjs --raw="$RUNNER_TEMP/native/bpd-raw" --out="$RUNNER_TEMP/graphics" --locales=ar,he
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,struct
+          root=Path(os.environ['RUNNER_TEMP'])/'graphics'
+          files=list(root.glob('*/store/*.png'))
+          assert len(files)==20,len(files)
+          for p in files: assert struct.unpack('>II', p.read_bytes()[16:24])==(1206,2622),p
+          print('20 Arabic and Hebrew draft screenshots; manually inspect before uploading.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BPD-RTL-20-candidate
+          path: ${{ runner.temp }}/graphics
+          if-no-files-found: error
+          retention-days: 14

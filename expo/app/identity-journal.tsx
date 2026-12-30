@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -15,6 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X, Send, Heart, BookOpen, Trash2, ChevronDown, ChevronUp } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 import { useIdentityJournal } from '@/hooks/useIdentity';
 import { IDENTITY_JOURNAL_PROMPTS } from '@/services/identity/valuesService';
 import type { IdentityJournalPrompt } from '@/types/identity';
@@ -32,6 +35,7 @@ const JOURNAL_TAGS = ['identity', 'values', 'boundaries', 'calm', 'growth', 'con
 export default function IdentityJournalScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  useLanguage();
   const { entries, save, isSaving, remove, toggleFavorite } = useIdentityJournal();
   const [activePrompt, setActivePrompt] = useState<IdentityJournalPrompt | null>(null);
   const [journalText, setJournalText] = useState('');
@@ -93,7 +97,7 @@ export default function IdentityJournalScreen() {
             <X size={22} color={Colors.text} />
           </TouchableOpacity>
           <View style={styles.headerCenter}>
-            <Text style={styles.headerTitle}>Identity Journal</Text>
+            <Text style={styles.headerTitle}>{localizedText('Identity Journal', 'Diario de identidad')}</Text>
           </View>
           <View style={styles.closeBtn} />
         </View>
@@ -111,7 +115,7 @@ export default function IdentityJournalScreen() {
             style={styles.journalInput}
             value={journalText}
             onChangeText={setJournalText}
-            placeholder="Let your thoughts flow..."
+            placeholder={localizedText('Let your thoughts flow...', 'Deja que tus pensamientos fluyan...')}
             placeholderTextColor={Colors.textMuted}
             multiline
             textAlignVertical="top"
@@ -119,7 +123,7 @@ export default function IdentityJournalScreen() {
             testID="journal-input"
           />
 
-          <Text style={styles.tagsLabel}>Tags (optional)</Text>
+          <Text style={styles.tagsLabel}><StaticCopy english={"Tags (optional)"} lookup={"Tags (optional)"} /></Text>
           <View style={styles.tagsRow}>
             {JOURNAL_TAGS.map(tag => (
               <TouchableOpacity
@@ -142,7 +146,7 @@ export default function IdentityJournalScreen() {
             testID="save-journal"
           >
             <Send size={18} color={Colors.white} />
-            <Text style={styles.saveBtnText}>Save Entry</Text>
+            <Text style={styles.saveBtnText}>{localizedText('Save Entry', 'Guardar entrada')}</Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -160,8 +164,8 @@ export default function IdentityJournalScreen() {
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>Identity Journal</Text>
-          <Text style={styles.headerSubtitle}>Reflect on who you are</Text>
+          <Text style={styles.headerTitle}>{localizedText('Identity Journal', 'Diario de identidad')}</Text>
+          <Text style={styles.headerSubtitle}><StaticCopy english={"Reflect on who you are"} lookup={"Reflect on who you are"} /></Text>
         </View>
         <View style={styles.closeBtn} />
       </View>
@@ -170,9 +174,7 @@ export default function IdentityJournalScreen() {
         <Animated.View style={{ opacity: fadeAnim }}>
           <View style={styles.introCard}>
             <Text style={styles.introEmoji}>📖</Text>
-            <Text style={styles.introText}>
-              Identity journaling helps build a more stable sense of self. Write from wherever you are right now.
-            </Text>
+            <Text style={styles.introText}><StaticCopy english={"Identity journaling helps build a more stable sense of self. Write from wherever you are right now."} lookup={"Identity journaling helps build a more stable sense of self. Write from wherever you are right now."} /></Text>
           </View>
 
           {entries.length > 0 && (
@@ -181,7 +183,7 @@ export default function IdentityJournalScreen() {
               onPress={() => setShowEntries(!showEntries)}
             >
               <Text style={styles.entriesToggleText}>
-                {entries.length} journal entr{entries.length !== 1 ? 'ies' : 'y'}
+                {entries.length}<StaticCopy english={" journal entr"} lookup={"journal entr"} />{entries.length !== 1 ? 'ies' : 'y'}
               </Text>
               {showEntries ? (
                 <ChevronUp size={16} color={Colors.primary} />
@@ -249,7 +251,7 @@ export default function IdentityJournalScreen() {
             );
           })}
 
-          <Text style={styles.sectionTitle}>Prompts</Text>
+          <Text style={styles.sectionTitle}><StaticCopy english={"Prompts"} lookup={"Prompts"} /></Text>
 
           {Object.entries(CATEGORY_LABELS).map(([cat, meta]) => {
             const prompts = IDENTITY_JOURNAL_PROMPTS.filter(p => p.category === cat);

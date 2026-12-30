@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useEffect, useRef, useCallback } from 'react';
 import {
   View,
@@ -77,12 +78,12 @@ const LearningRecommendationCard = React.memo(function LearningRecommendationCar
             <Sparkles size={16} color={Colors.accent} />
           </View>
           <View>
-            <Text style={styles.headerTitle}>Recommended For You</Text>
+            <Text style={styles.headerTitle}><StaticCopy english={"Recommended For You"} lookup={"Recommended For You"} /></Text>
             <Text style={styles.headerSubtitle}>{contextMessage}</Text>
           </View>
         </View>
         <TouchableOpacity onPress={handleSeeAll} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Text style={styles.seeAllText}>See all</Text>
+          <Text style={styles.seeAllText}><StaticCopy english={"See all"} lookup={"See all"} /></Text>
         </TouchableOpacity>
       </View>
 
@@ -109,7 +110,7 @@ const LearningRecommendationCard = React.memo(function LearningRecommendationCar
                 </View>
                 <View style={styles.readTimeBadge}>
                   <Clock size={10} color={Colors.textMuted} />
-                  <Text style={styles.readTimeText}>{rec.lesson.readingTime} min</Text>
+                  <Text style={styles.readTimeText}>{rec.lesson.readingTime}<StaticCopy english={" min"} lookup={"min"} /></Text>
                 </View>
               </View>
               <Text style={styles.articleTitle} numberOfLines={2}>{rec.lesson.title}</Text>

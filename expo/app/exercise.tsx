@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -13,8 +14,11 @@ import { X, ChevronRight, Check, RotateCcw, Sparkles } from 'lucide-react-native
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
 import { COPING_EXERCISES } from '@/constants/data';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 
 export default function ExerciseScreen() {
+  useLanguage();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
@@ -83,9 +87,9 @@ export default function ExerciseScreen() {
     return (
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.errorState}>
-          <Text style={styles.errorText}>Exercise not found</Text>
+          <Text style={styles.errorText}><StaticCopy english={"Exercise not found"} lookup={"Exercise not found"} /></Text>
           <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.errorLink}>Go back</Text>
+            <Text style={styles.errorLink}><StaticCopy english={"Go back"} lookup={"Go back"} /></Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -107,10 +111,8 @@ export default function ExerciseScreen() {
             <View style={styles.checkCircle}>
               <Check size={32} color={Colors.white} />
             </View>
-            <Text style={styles.completedTitle}>Well done</Text>
-            <Text style={styles.completedDesc}>
-              You just did something kind for yourself.{'\n'}That takes real strength.
-            </Text>
+            <Text style={styles.completedTitle}><StaticCopy english={"Well done"} lookup={"Well done"} /></Text>
+            <Text style={styles.completedDesc}><StaticCopy english={"You just did something kind for yourself."} lookup={"You just did something kind for yourself."} />{'\n'}<StaticCopy english={"That takes real strength."} lookup={"That takes real strength."} /></Text>
 
             <View style={styles.completedActions}>
               <TouchableOpacity
@@ -119,7 +121,7 @@ export default function ExerciseScreen() {
                 activeOpacity={0.7}
               >
                 <RotateCcw size={18} color={Colors.primary} />
-                <Text style={styles.restartText}>Do it again</Text>
+                <Text style={styles.restartText}><StaticCopy english={"Do it again"} lookup={"Do it again"} /></Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -132,7 +134,7 @@ export default function ExerciseScreen() {
                 testID="exercise-companion-cta"
               >
                 <Sparkles size={18} color={Colors.primary} />
-                <Text style={styles.companionButtonText}>Reflect with AI Companion</Text>
+                <Text style={styles.companionButtonText}>{localizedText('Reflect with AI Companion', 'Reflexionar con Companion IA')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -140,7 +142,7 @@ export default function ExerciseScreen() {
                 onPress={() => router.back()}
                 activeOpacity={0.8}
               >
-                <Text style={styles.doneText}>I'm done</Text>
+                <Text style={styles.doneText}>{localizedText("I'm done", 'Terminé')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -191,7 +193,7 @@ export default function ExerciseScreen() {
               transform: [{ translateY: stepSlide }],
             }}
           >
-            <Text style={styles.stepNumber}>Step {currentStep + 1}</Text>
+            <Text style={styles.stepNumber}>{localizedText('Step', 'Paso')} {currentStep + 1}</Text>
             <Text style={styles.stepText}>{exercise.steps[currentStep]}</Text>
           </Animated.View>
         </View>
@@ -205,18 +207,18 @@ export default function ExerciseScreen() {
             {currentStep === exercise.steps.length - 1 ? (
               <>
                 <Check size={20} color={Colors.white} />
-                <Text style={styles.nextStepText}>Complete</Text>
+                <Text style={styles.nextStepText}>{localizedText('Complete', 'Completar')}</Text>
               </>
             ) : (
               <>
-                <Text style={styles.nextStepText}>Next</Text>
+                <Text style={styles.nextStepText}>{localizedText('Next', 'Siguiente')}</Text>
                 <ChevronRight size={20} color={Colors.white} />
               </>
             )}
           </TouchableOpacity>
 
           <Text style={styles.paceHint}>
-            Take your time. There's no rush.
+            {localizedText("Take your time. There's no rush.", 'Tómate tu tiempo. No hay prisa.')}
           </Text>
         </View>
       </Animated.View>

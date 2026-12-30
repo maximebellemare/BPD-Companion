@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useCallback } from 'react';
 import {
   View,
@@ -68,7 +69,7 @@ const AppointmentHomeCard = React.memo(() => {
           <Calendar size={18} color={Colors.primary} />
         </View>
         <View style={styles.cardHeaderText}>
-          <Text style={styles.cardTitle}>Appointments</Text>
+          <Text style={styles.cardTitle}><StaticCopy english={"Appointments"} lookup={"Appointments"} /></Text>
           <Text style={styles.cardSubtitle}>
             {upcomingAppointments.length > 0
               ? `${upcomingAppointments.length} upcoming`
@@ -105,7 +106,7 @@ const AppointmentHomeCard = React.memo(() => {
           {!nextAppointment.preSessionNotes && (
             <View style={styles.prepBadge}>
               <FileText size={10} color={Colors.primary} />
-              <Text style={styles.prepBadgeText}>Prep</Text>
+              <Text style={styles.prepBadgeText}><StaticCopy english={"Prep"} lookup={"Prep"} /></Text>
             </View>
           )}
         </TouchableOpacity>
@@ -115,17 +116,14 @@ const AppointmentHomeCard = React.memo(() => {
         <View style={styles.reflectBanner}>
           <AlertCircle size={14} color={Colors.accent} />
           <Text style={styles.reflectText}>
-            {reflectCount} session{reflectCount !== 1 ? 's' : ''} awaiting reflection
-          </Text>
+            {reflectCount}<StaticCopy english={" session"} lookup={"session"} />{reflectCount !== 1 ? 's' : ''}<StaticCopy english={" awaiting reflection"} lookup={"awaiting reflection"} /></Text>
         </View>
       )}
 
       {reflectCount === 0 && prepCount > 0 && !nextAppointment?.preSessionNotes && (
         <View style={styles.prepBanner}>
           <FileText size={14} color={Colors.primary} />
-          <Text style={styles.prepBannerText}>
-            Prepare for your upcoming session
-          </Text>
+          <Text style={styles.prepBannerText}><StaticCopy english={"Prepare for your upcoming session"} lookup={"Prepare for your upcoming session"} /></Text>
         </View>
       )}
     </TouchableOpacity>

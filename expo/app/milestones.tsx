@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
@@ -29,6 +30,8 @@ import Colors from '@/constants/colors';
 import { useRewards } from '@/providers/RewardsProvider';
 import { MilestoneDefinition, MilestoneLevel, MILESTONE_DEFINITIONS } from '@/types/reward';
 import { useAnalytics } from '@/providers/AnalyticsProvider';
+import { useLanguage } from '@/hooks/useLanguage';
+import { localizedText } from '@/lib/i18n/staticText';
 
 const ICON_MAP: Record<string, React.ComponentType<{ size: number; color: string }>> = {
   Heart,
@@ -44,9 +47,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ size: number; color: string
 };
 
 const LEVEL_META: Record<MilestoneLevel, { label: string; color: string; bg: string; border: string }> = {
-  bronze: { label: 'Beginning', color: '#3B82F6', bg: '#FFFFFF', border: '#D9E2EC' },
-  silver: { label: 'Growing', color: '#2E2A72', bg: '#FFFFFF', border: '#D9E2EC' },
-  gold: { label: 'Strong', color: '#3B82F6', bg: '#FFFFFF', border: '#D9E2EC' },
+  bronze: { get label() { return localizedText('Beginning', 'Comenzando'); }, color: '#3B82F6', bg: '#FFFFFF', border: '#D9E2EC' },
+  silver: { get label() { return localizedText('Growing', 'Creciendo'); }, color: '#2E2A72', bg: '#FFFFFF', border: '#D9E2EC' },
+  gold: { get label() { return localizedText('Strong', 'Fuerte'); }, color: '#3B82F6', bg: '#FFFFFF', border: '#D9E2EC' },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -66,6 +69,7 @@ export default function MilestonesScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { trackEvent } = useAnalytics();
+  useLanguage();
   const {
     unlockedMilestones,
     nextMilestones,
@@ -209,10 +213,9 @@ export default function MilestonesScreen() {
           <X size={22} color={Colors.text} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle}>Milestones</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Milestones"} lookup={"Milestones"} /></Text>
           <Text style={styles.headerSubtitle}>
-            {totalUnlocked} earned
-          </Text>
+            {totalUnlocked}<StaticCopy english={" earned"} lookup={"earned"} /></Text>
         </View>
         <View style={styles.headerRight} />
       </Animated.View>
@@ -234,22 +237,22 @@ export default function MilestonesScreen() {
           <View style={styles.summaryRow}>
             <View style={styles.summaryItem}>
               <Text style={styles.summaryValue}>{metrics.checkInDays}</Text>
-              <Text style={styles.summaryLabel}>Check-in{'\n'}days</Text>
+              <Text style={styles.summaryLabel}>{localizedText('Check-in', 'Check-in')}{'\n'}{localizedText('days', 'días')}</Text>
             </View>
             <View style={styles.summaryDivider} />
             <View style={styles.summaryItem}>
               <Text style={styles.summaryValue}>{metrics.journalDays}</Text>
-              <Text style={styles.summaryLabel}>Journal{'\n'}days</Text>
+              <Text style={styles.summaryLabel}>{localizedText('Journal', 'Diario')}{'\n'}{localizedText('days', 'días')}</Text>
             </View>
             <View style={styles.summaryDivider} />
             <View style={styles.summaryItem}>
               <Text style={styles.summaryValue}>{metrics.pauseWins}</Text>
-              <Text style={styles.summaryLabel}>Pause{'\n'}wins</Text>
+              <Text style={styles.summaryLabel}><StaticCopy english={"Pause"} lookup={"Pause"} />{'\n'}<StaticCopy english={"wins"} lookup={"wins"} /></Text>
             </View>
             <View style={styles.summaryDivider} />
             <View style={styles.summaryItem}>
               <Text style={styles.summaryValue}>{metrics.currentCheckInStreak}</Text>
-              <Text style={styles.summaryLabel}>Current{'\n'}streak</Text>
+              <Text style={styles.summaryLabel}><StaticCopy english={"Current"} lookup={"Current"} />{'\n'}<StaticCopy english={"streak"} lookup={"streak"} /></Text>
             </View>
           </View>
         </Animated.View>
@@ -261,7 +264,7 @@ export default function MilestonesScreen() {
               transform: [{ translateY: slideAnims[1] }],
             }}
           >
-            <Text style={styles.sectionTitle}>NEXT UP</Text>
+            <Text style={styles.sectionTitle}><StaticCopy english={"NEXT UP"} lookup={"NEXT UP"} /></Text>
             <View style={styles.nextSection}>
               {nextMilestones.map(milestone => {
                 const levelMeta = LEVEL_META[milestone.level];
@@ -324,10 +327,7 @@ export default function MilestonesScreen() {
         })}
 
         <View style={styles.bottomNote}>
-          <Text style={styles.bottomNoteText}>
-            Milestones celebrate your consistency.{'\n'}
-            No pressure. Just recognition.
-          </Text>
+          <Text style={styles.bottomNoteText}><StaticCopy english={"Milestones celebrate your consistency."} lookup={"Milestones celebrate your consistency."} />{'\n'}<StaticCopy english={"No pressure. Just recognition."} lookup={"No pressure. Just recognition."} /></Text>
         </View>
 
         <View style={{ height: insets.bottom + 30 }} />

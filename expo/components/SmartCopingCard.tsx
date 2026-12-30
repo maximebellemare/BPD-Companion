@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -142,9 +143,9 @@ export default function SmartCopingCard({ recommendations, topRecommendation }: 
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
           <Lightbulb size={16} color={Colors.accent} />
-          <Text style={styles.headerTitle}>Smart Suggestions</Text>
+          <Text style={styles.headerTitle}><StaticCopy english={"Smart Suggestions"} lookup={"Smart Suggestions"} /></Text>
         </View>
-        <Text style={styles.headerHint}>Based on your data</Text>
+        <Text style={styles.headerHint}><StaticCopy english={"Based on your data"} lookup={"Based on your data"} /></Text>
       </View>
 
       <TouchableOpacity

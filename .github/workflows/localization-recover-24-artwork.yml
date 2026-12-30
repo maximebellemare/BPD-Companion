@@ -1,0 +1,47 @@
+name: BPD recover 24 completed locale graphics
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-recover-24-artwork.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retrieve completed genuine native captures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 52634729168 --repo "${{ github.repository }}" --name BPD-sandbox-all-native --dir "$RUNNER_TEMP/native"
+      - name: Install renderer and supporting fonts
+        working-directory: expo
+        run: |
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-noto-extra
+          npx playwright install --with-deps chromium
+      - name: Render 240 native-based assets
+        working-directory: expo
+        run: |
+          node scripts/render-international-assets.mjs --raw="$RUNNER_TEMP/native/bpd-raw" --out="$RUNNER_TEMP/graphics" --locales=cs,da,de,el,fi,hi,hu,id,it,ja,ko,ms,nb,nl,pl,pt,ro,sv,th,tr,uk,vi,zh-Hans,zh-Hant
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,struct
+          root=Path(os.environ['RUNNER_TEMP'])/'graphics'
+          files=list(root.glob('*/store/*.png'))
+          assert len(files)==240,len(files)
+          for p in files: assert struct.unpack('>II', p.read_bytes()[16:24])==(1206,2622),p
+          print('240 draft screenshots; manually inspect before uploading.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BPD-24-recovered-artwork
+          path: ${{ runner.temp }}/graphics
+          if-no-files-found: error
+          retention-days: 14

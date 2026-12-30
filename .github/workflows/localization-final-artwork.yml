@@ -1,0 +1,101 @@
+name: BPD Companion final 280 localized screenshot candidate
+on:
+  push:
+    branches: [localization-screenshot-qa]
+    paths: [".github/workflows/localization-final-artwork.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.ref_name == 'localization-screenshot-qa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Wait for real native capture batches (no synthetic fallback)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=52634729168
+          for i in $(seq 1 400); do
+            JOBS=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN/jobs?per_page=100")
+            GOOD=$(echo "$JOBS" | jq -r '.jobs[] | select(.conclusion=="success" and (.name|contains("capture"))) | .name' | head -1)
+            if test -n "$GOOD"; then break; fi
+            if test "$(echo "$JOBS" | jq -r '[.jobs[] | select(.status!="completed")] | length')" = 0; then echo "No successful native capture jobs"; exit 1; fi
+            sleep 30
+          done
+          test -n "$GOOD"
+          if echo "$GOOD" | grep -q 'expo-go'; then ART=BPD-sandbox-all-expo-go; else ART=BPD-sandbox-all-native; fi
+          gh run download "$RUN" --repo "${{ github.repository }}" --name "$ART" --dir "$RUNNER_TEMP/batches"
+          REFRESH=52637806249
+          for i in $(seq 1 400); do
+            JOBS=$(gh api "repos/${{ github.repository }}/actions/runs/$REFRESH/jobs?per_page=100")
+            GOOD=$(echo "$JOBS" | jq -r '.jobs[] | select(.conclusion=="success" and (.name|contains("capture"))) | .name' | head -1)
+            if test -n "$GOOD"; then break; fi
+            if test "$(echo "$JOBS" | jq -r '[.jobs[] | select(.status!="completed")] | length')" = 0; then echo "Final French/Spanish native refresh failed"; exit 1; fi
+            sleep 30
+          done
+          test -n "$GOOD"
+          gh run download "$REFRESH" --repo "${{ github.repository }}" --name BPD-final-FR-ES-native --dir "$RUNNER_TEMP/refreshed"
+      - name: Validate source provenance, combine 28 genuine localized captures
+        working-directory: expo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,os,shutil,struct
+          root=Path(os.environ['RUNNER_TEMP'])
+          locales=[x for x in json.loads(Path('lib/i18n/qaLanguages.json').read_text()) if x!='en']
+          assert len(locales)==28
+          for locale in locales:
+            capture_root=root/('refreshed' if locale in ['fr','es'] else 'batches')
+            folders=[p for p in capture_root.rglob(locale) if p.is_dir() and (p/'01.png').is_file()]
+            assert len(folders)==1, (locale,folders)
+            dest=root/'raw'/locale
+            dest.mkdir(parents=True)
+            for i in range(1,11):
+              file=folders[0]/f'{i:02}.png'
+              b=file.read_bytes()
+              assert b[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',b[16:24])==(1206,2622),file
+              shutil.copyfile(file,dest/file.name)
+          assert len(list((root/'raw').glob('*/*.png')))==280
+          print('280 actual simulator screenshots validated for format and completeness.')
+          PY
+      - name: Install renderer and fonts
+        working-directory: expo
+        run: |
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm install --no-save --legacy-peer-deps playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk fonts-noto-extra
+          npx playwright install --with-deps chromium
+      - name: Render and validate 280 App Store images
+        working-directory: expo
+        run: |
+          LOCALES=$(node -p "require('./lib/i18n/qaLanguages.json').filter(x=>x!=='en').join(',')")
+          node scripts/render-international-assets.mjs --raw="$RUNNER_TEMP/raw" --out="$RUNNER_TEMP/graphics" --locales="$LOCALES"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,os,struct
+          root=Path(os.environ['RUNNER_TEMP'])/'graphics'
+          files=list(root.glob('*/store/*.png'))
+          assert len(files)==280,len(files)
+          for p in files:
+            b=p.read_bytes()
+            assert struct.unpack('>II',b[16:24])==(1206,2622),p
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert len([x for x in manifest['records'] if x['kind']=='store'])==280
+          print('280 draft images. Visual/native-language review required before uploading.')
+          PY
+      - name: Preserve draft App Store images
+        uses: actions/upload-artifact@v4
+        with:
+          name: BPD-28-final-localized-App-Store-candidate
+          path: |
+            ${{ runner.temp }}/graphics/*/store/*.png
+            ${{ runner.temp }}/graphics/manifest.json
+          if-no-files-found: error
+          retention-days: 14

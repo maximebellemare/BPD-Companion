@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -84,7 +85,7 @@ export default React.memo(function NextInterventionCard() {
           <IconComp size={22} color={style.accent} />
         </View>
         <View style={styles.content}>
-          <Text style={styles.label}>Suggested next step</Text>
+          <Text style={styles.label}><StaticCopy english={"Suggested next step"} lookup={"Suggested next step"} /></Text>
           <Text style={styles.title}>{bestNextIntervention.label}</Text>
           <Text style={styles.reason}>{bestNextIntervention.reason}</Text>
         </View>

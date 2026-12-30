@@ -1,3 +1,4 @@
+import StaticCopy from '@/components/StaticCopy';
 import React, { useRef, useEffect, useCallback } from 'react';
 import {
   View,
@@ -72,7 +73,7 @@ const BehavioralCoachingCard = React.memo(function BehavioralCoachingCard({ coac
             <Compass size={18} color={categoryMeta.color} />
           </View>
           <View style={styles.headerTextWrap}>
-            <Text style={styles.headerLabel}>Daily Coaching</Text>
+            <Text style={styles.headerLabel}><StaticCopy english={"Daily Coaching"} lookup={"Daily Coaching"} /></Text>
             <Animated.Text style={[styles.focusArea, { opacity: accentOpacity }]}>
               {focusArea}
             </Animated.Text>

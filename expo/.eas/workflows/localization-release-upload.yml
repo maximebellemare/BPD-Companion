@@ -1,0 +1,12 @@
+name: BPD Companion 1.1.20 corrected release candidate upload
+on:
+  workflow_dispatch: {}
+jobs:
+  upload_release_candidate:
+    name: Upload 1.1.20 build 1.0.75 for TestFlight
+    type: testflight
+    params:
+      build_id: 944293c3-77b6-45c2-92a9-554c84447976
+      profile: localization-testflight
+      submit_beta_review: false
+      changelog: "Release candidate: 28 additional languages plus English, localized lessons and tools, and improved right-to-left language handling. Verify onboarding, paywalls, purchases and restoration on a physical device before App Review."

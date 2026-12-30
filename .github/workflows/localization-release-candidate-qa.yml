@@ -1,0 +1,61 @@
+name: BPD localized release candidate QA
+on:
+  push:
+    branches: [international-localization-release-1.1.20]
+    paths: [".github/workflows/localization-release-candidate-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: expo
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify learning text and release locale list
+        run: |
+          node scripts/verify-learning-localization.mjs
+          node - <<'JS'
+          const assert=require('node:assert/strict'), fs=require('fs')
+          const locales=require('./lib/i18n/releaseLanguages.json')
+          assert.equal(locales.length,29)
+          assert.equal(new Set(locales).size,29)
+          assert.deepEqual(locales,require('./lib/i18n/qaLanguages.json'))
+          assert.equal(require('./app.json').expo.version,'1.1.20')
+          for(const l of locales.filter(l=>l!=='en')){
+            for(const f of ['resources.json','static.json'])assert.ok(Object.keys(require('./locales/generated/'+l+'/'+f)).length)
+          }
+          for(const f of ['app/capture-preview.tsx','components/CaptureRouteGate.tsx','lib/capture-network-guard.ts'])assert.ok(!fs.existsSync(f),f+' must not be shipped')
+          console.log('Verified 28 new locales plus English; no simulator capture harness in app.')
+          JS
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Verify normal production Expo configuration
+        env:
+          EAS_BUILD_PROFILE: production
+          BPD_COMPANION_LATEST_APPROVED_IOS_VERSION: "1.1.19"
+          BPD_COMPANION_CONFIRM_LATEST_APPROVED_VERSION: "true"
+        run: |
+          npm run preflight:ios
+          npx expo config --json > "$RUNNER_TEMP/bpd-production-config.json"
+          node - <<'JS'
+          const assert=require('node:assert/strict'), fs=require('fs')
+          const c=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/bpd-production-config.json'))
+          assert.equal(c.version,'1.1.20')
+          assert.equal(c.ios.bundleIdentifier,'app.rork.zh9wtiagi54193nc7wcvb')
+          assert.equal(c.extra.localizationQA,false)
+          assert.equal(c.extra.eas.projectId,'4b574bc9-3593-4dee-88e6-6bcbdb994641')
+          const loc=c.plugins.find(p=>Array.isArray(p)&&p[0]==='expo-localization')[1]
+          assert.equal(loc.supportsRTL,true)
+          assert.equal(loc.supportedLocales.length,29)
+          console.log('Normal app identity, production configuration, and all 29 languages verified.')
+          JS
+      - name: Build release JavaScript bundle (no publication)
+        env:
+          EAS_BUILD_PROFILE: production
+          CI: "true"
+        run: npx expo export --platform ios --output-dir "$RUNNER_TEMP/bpd-export"

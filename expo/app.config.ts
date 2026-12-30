@@ -63,7 +63,7 @@ export default ({ config }: ConfigContext) => {
     ...(localizationQA ? { version: '1.1.20', updates: { enabled: false } } : {}),
     plugins: [
       ...configuredPlugins,
-      ['expo-localization', { supportedLocales: localizationQA ? QA_LANGUAGES : RELEASE_LANGUAGES, supportsRTL: localizationQA }],
+      ['expo-localization', { supportedLocales: localizationQA ? QA_LANGUAGES : RELEASE_LANGUAGES, supportsRTL: localizationQA || RELEASE_LANGUAGES.some(language => language === 'ar' || language === 'he') }],
       [
         'expo-build-properties',
         {

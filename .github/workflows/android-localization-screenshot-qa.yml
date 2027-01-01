@@ -56,6 +56,13 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           test -r /dev/kvm && test -w /dev/kvm
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDK_BIN=$(dirname "$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)")
+          test -x "$SDK_BIN/sdkmanager"
+          export ANDROID_HOME="$SDK_ROOT"
+          export PATH="$SDK_BIN:$SDK_ROOT/platform-tools:$SDK_ROOT/emulator:$PATH"
+          printf '%s\n' "$SDK_BIN" "$SDK_ROOT/platform-tools" "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
           echo no | avdmanager create avd --force -n bpd_capture -k "system-images;android-35;google_apis;x86_64"

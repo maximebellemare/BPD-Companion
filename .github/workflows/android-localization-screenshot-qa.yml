@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: bpd-android-localization-capture
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   capture:
     if: github.ref_name == 'android-localization-screenshot-qa'
@@ -103,8 +103,8 @@ jobs:
       - name: Collect diagnostic evidence
         if: always()
         run: |
-          adb logcat -d -t 1000 > "$RUNNER_TEMP/logcat.txt" || true
-          adb exec-out screencap -p > "$RUNNER_TEMP/final-state.png" || true
+          timeout 15 adb logcat -d -t 1000 > "$RUNNER_TEMP/logcat.txt" || true
+          timeout 15 adb exec-out screencap -p > "$RUNNER_TEMP/final-state.png" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

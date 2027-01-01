@@ -17,7 +17,7 @@ import QA_LANGUAGES from './lib/i18n/qaLanguages.json';
 export default () => {
  if(process.env.BPD_CAPTURE_ONLY !== '1' || process.env.CI !== 'true') throw Error('Simulator capture config only');
  const c=app.expo as any;
- const plugins=(c.plugins??[]).filter((p:any)=>!['singular-react-native','react-native-fbsdk-next','@react-native-firebase/app','@react-native-firebase/analytics'].includes(typeof p==='string'?p:p[0]));
+ const plugins=(c.plugins??[]).filter((p:any)=>!['react-native-fbsdk-next','@react-native-firebase/app','@react-native-firebase/analytics'].includes(typeof p==='string'?p:p[0]));
  return {...c, name:'BPD Companion', slug:'bpd-companion-screenshot-qa', owner:undefined, scheme:'bpd-capture',
  runtimeVersion:undefined, updates:{enabled:false}, extra:{router:{},localizationQA:true},
  ios:{...c.ios,bundleIdentifier:'app.bpdcompanion.screenshotqa',infoPlist:{...c.ios.infoPlist,FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED:true,FirebaseAppDelegateProxyEnabled:false}},

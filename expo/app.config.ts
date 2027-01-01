@@ -63,6 +63,8 @@ export default ({ config }: ConfigContext) => {
     ...(localizationQA ? { version: '1.1.20', updates: { enabled: false } } : {}),
     plugins: [
       ...configuredPlugins,
+      // Must precede expo-localization so its Gradle mod runs after locale generation.
+      './plugins/with-android-locale-resource-qualifiers.cjs',
       ['expo-localization', { supportedLocales: localizationQA ? QA_LANGUAGES : RELEASE_LANGUAGES, supportsRTL: localizationQA || RELEASE_LANGUAGES.some(language => language === 'ar' || language === 'he') }],
       [
         'expo-build-properties',
